@@ -243,11 +243,11 @@ function createNavigatorContents(
   const screens = node.routes
     .map((route) => renderScreen(componentName, node, route, guardAliases))
     .join('\n');
-  const navigator = `${openingTag}\n${screens}\n    </${componentName}>`;
+  const navigator = `${openingTag}\n${screens}\n</${componentName}>`;
   const content = hasRootLayoutWrapper
-    ? `<NavigatorRootLayoutWrapper>\n      ${navigator}\n    </NavigatorRootLayoutWrapper>`
+    ? `<NavigatorRootLayoutWrapper>\n${navigator.replace(/^/gmu, '  ')}\n</NavigatorRootLayoutWrapper>`
     : navigator;
-  return `${imports}\n\nexport default function NavigatorLayout() {\n  return (\n    ${content}\n  );\n}\n`;
+  return `${imports}\n\nexport default function NavigatorLayout() {\n  return (\n${content.replace(/^/gmu, '    ')}\n  );\n}\n`;
 }
 
 /*** Wrap a generated screen in the conjunction of its registered route guards. */
@@ -262,7 +262,7 @@ function renderScreen(
     componentName,
     resolveExpoRouterRoutePath(route),
     options,
-    route.guards.length === 0 ? '      ' : '        ',
+    route.guards.length === 0 ? '  ' : '    ',
   );
   if (route.guards.length === 0) return screen;
 
@@ -274,9 +274,9 @@ function renderScreen(
       return `${alias}()`;
     })
     .join(' && ');
-  return `      <${componentName}.Protected guard={${guardExpression}}>
+  return `  <${componentName}.Protected guard={${guardExpression}}>
 ${screen}
-      </${componentName}.Protected>`;
+  </${componentName}.Protected>`;
 }
 
 /*** Merge route labels with the owning adapter's screen-option mapping. */
