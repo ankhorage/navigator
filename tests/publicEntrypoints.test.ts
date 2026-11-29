@@ -37,6 +37,7 @@ const publicSymbols = {
   './metadata': ['NAVIGATOR_PACKAGE_METADATA'],
   './tabs': [
     'HeadlessTabsItem',
+    'HeadlessTabsIcon',
     'HeadlessTabsLayout',
     'HeadlessTabsPresentation',
     'HeadlessTabsPresentationOrientation',

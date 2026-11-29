@@ -9,6 +9,7 @@ import { quoteJavaScriptString, serializeJavaScriptLiteral } from '@ankhorage/ut
 import { assertStaticImportBinding } from '@ankhorage/utility/validation';
 
 import { resolveExpoRouterRoutePath } from '../../../routing/domain/resolveExpoRouterRoutePath.js';
+import { renderHeadlessTabRoutes } from './renderHeadlessTabRoutes.js';
 
 /*** Generate the specialized layout file for a supported tabs implementation. */
 export function generateTabsLayoutFile(
@@ -207,11 +208,15 @@ function createHeadlessTabsFile(
       createGeneratedImport(binding.module, binding.exportName, 'NavigatorCustomTabsPresentation'),
     );
   }
-  const routes = createHeadlessTabRoutes(node.routes);
+  const iconSourceResolverImport = createHeadlessIconSourceResolverImport(node.routes, bindings);
+  if (iconSourceResolverImport !== undefined) imports.push(iconSourceResolverImport);
   const initialRouteName = resolveNavigatorInitialRouteName(node);
   const initialRoute =
     initialRouteName === undefined ? '' : ` initialRouteName=${JSON.stringify(initialRouteName)}`;
-  const routeSource = renderHeadlessTabRoutes(routes);
+  const routeSource = renderHeadlessTabRoutes(
+    node.routes,
+    iconSourceResolverImport === undefined ? undefined : 'NavigatorIconSourceResolver',
+  );
   const component = createHeadlessTabsComponent(customPresentation, initialRoute);
   return {
     path: `${directory}/_layout.tsx`,
@@ -219,17 +224,21 @@ function createHeadlessTabsFile(
   };
 }
 
-/*** Convert planned routes to the route records consumed by the Headless Tabs adapter. */
-function createHeadlessTabRoutes(
+/*** Create a generated resolver import only for Headless Tabs media-backed icons. */
+function createHeadlessIconSourceResolverImport(
   routes: readonly NavigatorRoutePlan[],
-): readonly Record<string, unknown>[] {
-  return routes.map((route) => ({
-    name: resolveExpoRouterRoutePath(route),
-    href: route.path,
-    label: route.label ?? route.name,
-    ...(route.icon === undefined ? {} : { icon: route.icon }),
-    visible: route.showInPrimaryNavigation !== false,
-  }));
+  bindings: NavigatorGenerationBindings,
+): GeneratedImport | undefined {
+  if (!routes.some((route) => hasMediaIconSource(route.icon))) return undefined;
+  const resolver = bindings.iconSourceResolver;
+  if (resolver === undefined) return undefined;
+  assertStaticImportBinding(resolver.module, resolver.exportName, 'Headless Tabs icon source');
+  return createGeneratedImport(resolver.module, resolver.exportName, 'NavigatorIconSourceResolver');
+}
+
+/*** Detect whether a Headless Tabs layout has authored media icons to resolve. */
+function hasMediaIconSource(icon: unknown): icon is { readonly source: unknown } {
+  return typeof icon === 'object' && icon !== null && 'source' in icon;
 }
 
 /*** Map semantic initial-route identity to the generated Expo Router module registration. */
@@ -306,22 +315,6 @@ function renderHeadlessTabsLayout(customPresentation: string, initialRoute: stri
   const inline = `<HeadlessTabsLayout ${properties.join(' ')} />`;
   if (inline.length <= 100) return inline;
   return `<HeadlessTabsLayout\n${properties.map((property) => `      ${property}`).join('\n')}\n    />`;
-}
-
-/*** Render Headless Tabs route records as stable multiline source objects. */
-function renderHeadlessTabRoutes(routes: readonly Readonly<Record<string, unknown>>[]): string {
-  return `[
-${routes
-  .map(
-    (route) => `  {
-${Object.entries(route)
-  .filter(([, value]) => value !== undefined)
-  .map(([key, value]) => `    ${key}: ${serializeJavaScriptLiteral(value)},`)
-  .join('\n')}
-  },`,
-  )
-  .join('\n')}
-]`;
 }
 
 /*** Render the Headless Tabs return statement without exceeding the canonical print width. */
