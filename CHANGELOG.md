@@ -1,5 +1,11 @@
 # @ankhorage/navigator
 
+## 3.7.4
+
+### Patch Changes
+
+- c2656f3: Resolve media-backed Headless Tabs icons through the consumer-provided generation binding.
+
 ## 3.7.3
 
 ### Patch Changes

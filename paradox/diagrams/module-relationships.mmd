@@ -61,6 +61,7 @@ graph LR
   module_src_features_tabs_adapters_inbound_NavigatorTabItem_tsx["src/features/tabs/adapters/inbound/NavigatorTabItem.tsx"]
   module_src_features_tabs_adapters_inbound_NavigatorTabTrigger_tsx["src/features/tabs/adapters/inbound/NavigatorTabTrigger.tsx"]
   module_src_features_tabs_adapters_outbound_generateTabsLayoutFile_ts["src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts"]
+  module_src_features_tabs_adapters_outbound_renderHeadlessTabRoutes_ts["src/features/tabs/adapters/outbound/renderHeadlessTabRoutes.ts"]
   module_src_features_tabs_application_createTabsAdapter_ts["src/features/tabs/application/createTabsAdapter.ts"]
   module_src_features_tabs_application_resolveTabsNavigatorPlan_ts["src/features/tabs/application/resolveTabsNavigatorPlan.ts"]
   module_src_features_tabs_application_resolveTabsPlan_ts["src/features/tabs/application/resolveTabsPlan.ts"]
@@ -257,6 +258,8 @@ graph LR
   module_src_features_tabs_adapters_inbound_NavigatorTabTrigger_tsx --> module_src_types_headlessTabs_ts
   module_src_features_tabs_adapters_inbound_NavigatorTabTrigger_tsx --> module_src_utils_resolveNavigatorIcon_ts
   module_src_features_tabs_adapters_outbound_generateTabsLayoutFile_ts --> module_src_features_routing_domain_resolveExpoRouterRoutePath_ts
+  module_src_features_tabs_adapters_outbound_generateTabsLayoutFile_ts --> module_src_features_tabs_adapters_outbound_renderHeadlessTabRoutes_ts
+  module_src_features_tabs_adapters_outbound_renderHeadlessTabRoutes_ts --> module_src_features_routing_domain_resolveExpoRouterRoutePath_ts
   module_src_features_tabs_application_createTabsAdapter_ts --> module_src_constants_navigator_ts
   module_src_features_tabs_application_resolveTabsNavigatorPlan_ts --> module_src_features_tabs_domain_resolveHeadlessTabsPresentation_ts
   module_src_features_tabs_application_resolveTabsPlan_ts --> module_src_features_tabs_application_resolveTabsNavigatorPlan_ts
@@ -316,6 +319,7 @@ graph LR
   module_src_utils_reportNavigatorCliResult_ts --> module_src_types_navigatorCli_ts
   module_src_utils_resolveNavigatorDependencies_ts --> module_package_json
   module_src_utils_resolveNavigatorIcon_test_ts --> module_src_utils_resolveNavigatorIcon_ts
+  module_src_utils_resolveNavigatorIcon_ts --> module_src_types_headlessTabs_ts
   module_src_utils_validateNavigator_ts --> module_src_utils_createNavigatorPlan_ts
   module_src_utils_validateNavigator_ts --> module_src_utils_validateNavigatorBindings_ts
   module_src_utils_validateNavigatorBindings_ts --> module_src_features_routing_domain_resolveExpoRouterRoutePath_ts

@@ -305,6 +305,28 @@
     "structuredRows": []
   },
   {
+    "name": "HeadlessTabsIcon",
+    "title": null,
+    "description": "Preserve named icons while allowing generated consumers to resolve media references at runtime.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/headlessTabs.ts",
+    "sourceLocation": {
+      "filePath": "src/types/headlessTabs.ts",
+      "line": 28,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/features/tabs/tabs.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
     "name": "HeadlessTabsItem",
     "title": null,
     "description": null,
@@ -321,7 +343,9 @@
     "exportPaths": [
       "src/features/tabs/tabs.ts"
     ],
-    "relatedSymbols": [],
+    "relatedSymbols": [
+      "HeadlessTabsIcon"
+    ],
     "signatures": [],
     "members": [
       {
@@ -362,7 +386,7 @@
       {
         "name": "icon",
         "kind": "property",
-        "type": "import(\"@ankhorage/contracts/dist/types\").IconSpec | undefined",
+        "type": "HeadlessTabsIcon",
         "required": false,
         "description": null
       },
@@ -437,7 +461,7 @@
     "modulePath": "src/types/headlessTabs.ts",
     "sourceLocation": {
       "filePath": "src/types/headlessTabs.ts",
-      "line": 42,
+      "line": 45,
       "column": 1
     },
     "exportPaths": [
@@ -459,7 +483,7 @@
     "modulePath": "src/types/headlessTabs.ts",
     "sourceLocation": {
       "filePath": "src/types/headlessTabs.ts",
-      "line": 45,
+      "line": 48,
       "column": 1
     },
     "exportPaths": [
@@ -481,7 +505,7 @@
     "modulePath": "src/types/headlessTabs.ts",
     "sourceLocation": {
       "filePath": "src/types/headlessTabs.ts",
-      "line": 31,
+      "line": 34,
       "column": 1
     },
     "exportPaths": [
@@ -543,7 +567,9 @@
     "exportPaths": [
       "src/features/tabs/tabs.ts"
     ],
-    "relatedSymbols": [],
+    "relatedSymbols": [
+      "HeadlessTabsIcon"
+    ],
     "signatures": [],
     "members": [
       {
@@ -570,7 +596,7 @@
       {
         "name": "icon",
         "kind": "property",
-        "type": "import(\"@ankhorage/contracts/dist/types\").IconSpec | undefined",
+        "type": "HeadlessTabsIcon",
         "required": false,
         "description": null
       },

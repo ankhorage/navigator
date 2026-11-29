@@ -113,6 +113,14 @@ Return the standalone composition catalog with target truth derived from Navigat
 - `() => readonly NavigatorExampleDescriptor[]`
   - returns: `readonly NavigatorExampleDescriptor[]`
 
+## HeadlessTabsIcon
+
+Kind: `unknown`
+Module: `src/types/headlessTabs.ts`
+Source: `src/types/headlessTabs.ts:28:1`
+
+Preserve named icons while allowing generated consumers to resolve media references at runtime.
+
 ## HeadlessTabsItem
 
 Kind: `type`
@@ -128,7 +136,7 @@ Source: `src/types/headlessTabs.ts:15:1`
 | badge | property | `ReactNode` | no |  |
 | disabled | property | `boolean` | yes |  |
 | href | property | `string` | yes |  |
-| icon | property | `import("@ankhorage/contracts/dist/types").IconSpec \| undefined` | no |  |
+| icon | property | `HeadlessTabsIcon` | no |  |
 | label | property | `string` | yes |  |
 | name | property | `string` | yes |  |
 | onPress | property | `() => void` | yes |  |
@@ -163,19 +171,19 @@ Render one stable headless Expo Router tab topology with Navigator-owned present
 
 Kind: `unknown`
 Module: `src/types/headlessTabs.ts`
-Source: `src/types/headlessTabs.ts:42:1`
+Source: `src/types/headlessTabs.ts:45:1`
 
 ## HeadlessTabsPresentationOrientation
 
 Kind: `unknown`
 Module: `src/types/headlessTabs.ts`
-Source: `src/types/headlessTabs.ts:45:1`
+Source: `src/types/headlessTabs.ts:48:1`
 
 ## HeadlessTabsPresentationProps
 
 Kind: `type`
 Module: `src/types/headlessTabs.ts`
-Source: `src/types/headlessTabs.ts:31:1`
+Source: `src/types/headlessTabs.ts:34:1`
 
 ### Members
 
@@ -199,7 +207,7 @@ Source: `src/types/headlessTabs.ts:4:1`
 | badge | property | `ReactNode` | no |  |
 | disabled | property | `boolean \| undefined` | no |  |
 | href | property | `string` | yes |  |
-| icon | property | `import("@ankhorage/contracts/dist/types").IconSpec \| undefined` | no |  |
+| icon | property | `HeadlessTabsIcon` | no |  |
 | label | property | `string` | yes |  |
 | name | property | `string` | yes |  |
 | visible | property | `boolean` | yes |  |
