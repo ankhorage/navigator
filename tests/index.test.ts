@@ -234,6 +234,12 @@ describe('@ankhorage/navigator deterministic generation', () => {
       "import { GeneratedRuntimeShell as NavigatorRootLayoutWrapper } from '@/generated/runtimeShell';",
     );
     expect(root).toContain('<NavigatorRootLayoutWrapper>');
+    expect(root).toContain(`  return (
+    <NavigatorRootLayoutWrapper>
+      <Stack initialRouteName="(app)/acquisition">`);
+    expect(root).toContain(`      </Stack>
+    </NavigatorRootLayoutWrapper>
+  );`);
     expect(nested).not.toContain('NavigatorRootLayoutWrapper');
     expect(redirect).toContain("<Redirect href='/acquisition' />");
   });
