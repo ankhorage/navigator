@@ -1,5 +1,11 @@
 # @ankhorage/navigator
 
+## 3.7.2
+
+### Patch Changes
+
+- 7c7171b: Emit formatter-compliant generated root layouts when a runtime wrapper is configured.
+
 ## 3.7.1
 
 ### Patch Changes
