@@ -5,7 +5,7 @@ export interface HeadlessTabsRoute {
   name: string;
   href: string;
   label: string;
-  icon?: RouteDefinition['icon'];
+  icon?: HeadlessTabsIcon;
   badge?: ReactNode;
   disabled?: boolean;
   visible: boolean;
@@ -16,13 +16,16 @@ export interface HeadlessTabsItem {
   readonly name: string;
   readonly href: string;
   readonly label: string;
-  readonly icon?: RouteDefinition['icon'];
+  readonly icon?: HeadlessTabsIcon;
   readonly badge?: ReactNode;
   readonly active: boolean;
   readonly disabled: boolean;
   readonly accessibilityState: Readonly<{ disabled: boolean; selected: boolean }>;
   readonly onPress: () => void;
 }
+
+/*** Preserve named icons while allowing generated consumers to resolve media references at runtime. */
+export type HeadlessTabsIcon = RouteDefinition['icon'] | { readonly source: unknown };
 
 /**
  * Presentation inputs resolved by Navigator while Expo Router remains the only routing state
