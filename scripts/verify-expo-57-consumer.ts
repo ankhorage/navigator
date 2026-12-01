@@ -53,7 +53,9 @@ function writeConsumerScreen(): void {
   mkdirSync(dirname(screenPath), { recursive: true });
   writeFileSync(
     screenPath,
-    `import { Link, usePathname } from 'expo-router';
+    `import { EmbeddedNavigator, type EmbeddedNavigatorProps } from '@ankhorage/navigator/embedded';
+import { type NavigationProp, useNavigation } from '@react-navigation/native';
+import { Link, usePathname } from 'expo-router';
 import { Pressable, Text, View } from 'react-native';
 
 const routes = [
@@ -62,6 +64,53 @@ const routes = [
   { href: '/articles/42', label: 'Article 42' },
   { href: '/docs/a/b', label: 'Documentation' },
 ] as const;
+
+const embeddedManifest: EmbeddedNavigatorProps['manifest'] = {
+  type: 'stack',
+  initialRouteName: 'embedded-tabs',
+  routes: [
+    {
+      name: 'embedded-tabs',
+      navigator: {
+        type: 'tabs',
+        initialRouteName: 'embedded-drawer',
+        routes: [
+          {
+            name: 'embedded-drawer',
+            navigator: {
+              type: 'drawer',
+              initialRouteName: 'embedded-home',
+              routes: [
+                { name: 'embedded-home', screenId: 'embedded-home' },
+                { name: 'embedded-details', screenId: 'embedded-details' },
+              ],
+            },
+          },
+        ],
+      },
+    },
+  ],
+};
+
+/** Render a target screen whose navigator capability target is the embedded tree. */
+function EmbeddedConsumerScreen({ screenId }: { readonly screenId: string }) {
+  const navigation = useNavigation<NavigationProp<{ 'embedded-details': { recordId: string } }>>();
+  const executeNavigatorNavigate = () =>
+    navigation.navigate('embedded-details', { recordId: '42' });
+
+  return (
+    <View>
+      <Text>Embedded Navigator screen: {screenId}</Text>
+      {screenId === 'embedded-home' ? (
+        <Pressable accessibilityRole="button" onPress={executeNavigatorNavigate}>
+          <Text>Navigate embedded details</Text>
+        </Pressable>
+      ) : (
+        <Text>Embedded Navigator params: recordId 42</Text>
+      )}
+    </View>
+  );
+}
 
 /*** Render the current public route and explicit browser-navigable links. */
 export function ExampleScreen() {
@@ -76,6 +125,12 @@ export function ExampleScreen() {
           </Pressable>
         </Link>
       ))}
+      <View style={{ height: 600 }}>
+        <EmbeddedNavigator
+          manifest={embeddedManifest}
+          renderScreen={({ screenId }) => <EmbeddedConsumerScreen screenId={screenId} />}
+        />
+      </View>
     </View>
   );
 }
@@ -268,6 +323,8 @@ async function verifyGeneratedNavigationAsync(): Promise<void> {
     await assertRouteAsync(page, '/articles/42');
     await page.getByRole('link', { name: 'Documentation' }).last().click();
     await assertRouteAsync(page, '/docs/a/b');
+    await page.getByRole('button', { name: 'Navigate embedded details' }).click();
+    await page.getByText('Embedded Navigator params:').first().waitFor();
     await assertNoRuntimeFailureAsync(page, errors, runtimeExceptions);
   } finally {
     await session.detach();
@@ -348,7 +405,11 @@ function runCommand(command: readonly string[], cwd: string): void {
   const result = Bun.spawnSync({
     cmd: [...command],
     cwd,
-    env: { ...process.env, npm_config_cache: join(tmpdir(), 'navigator-expo-57-npm-cache') },
+    env: {
+      ...process.env,
+      EXPO_ROUTER_DISABLE_RN_NAVIGATION_CHECK: '1',
+      npm_config_cache: join(tmpdir(), 'navigator-expo-57-npm-cache'),
+    },
     stderr: 'inherit',
     stdout: 'inherit',
   });
