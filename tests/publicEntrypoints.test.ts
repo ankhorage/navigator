@@ -34,6 +34,12 @@ const publicSymbols = {
   ],
   './cli': ['default'],
   './capabilities': ['CAPABILITIES'],
+  './embedded': [
+    'EmbeddedNavigator',
+    'EmbeddedNavigatorProps',
+    'EmbeddedNavigatorScreenInput',
+    'EmbeddedNavigatorScreenRenderer',
+  ],
   './metadata': ['NAVIGATOR_PACKAGE_METADATA'],
   './tabs': [
     'HeadlessTabsItem',
