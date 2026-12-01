@@ -54,7 +54,12 @@ function writeConsumerScreen(): void {
   writeFileSync(
     screenPath,
     `import { EmbeddedNavigator, type EmbeddedNavigatorProps } from '@ankhorage/navigator/embedded';
-import { type NavigationProp, useNavigation } from '@react-navigation/native';
+import {
+  type NavigationProp,
+  type RouteProp,
+  useNavigation,
+  useRoute,
+} from '@react-navigation/native';
 import { Link, usePathname } from 'expo-router';
 import { Pressable, Text, View } from 'react-native';
 
@@ -92,21 +97,39 @@ const embeddedManifest: EmbeddedNavigatorProps['manifest'] = {
   ],
 };
 
-/** Render a target screen whose navigator capability target is the embedded tree. */
+type EmbeddedRoutes = {
+  'embedded-details': { recordId: string };
+};
+
+type EmbeddedNavigateInput = {
+  readonly route: 'embedded-details';
+  readonly params: EmbeddedRoutes['embedded-details'];
+};
+
+/**
+ * Render a target screen mounted by EmbeddedNavigator.
+ *
+ * Connect the navigator.navigate Runtime capability input to executeNavigatorNavigate. The function
+ * calls useNavigation in this mounted component, so the capability reaches the embedded tree rather
+ * than the outer Expo Router host context.
+ */
 function EmbeddedConsumerScreen({ screenId }: { readonly screenId: string }) {
-  const navigation = useNavigation<NavigationProp<{ 'embedded-details': { recordId: string } }>>();
-  const executeNavigatorNavigate = () =>
-    navigation.navigate('embedded-details', { recordId: '42' });
+  const navigation = useNavigation<NavigationProp<EmbeddedRoutes>>();
+  const route = useRoute<RouteProp<EmbeddedRoutes, 'embedded-details'>>();
+  const executeNavigatorNavigate = (input: EmbeddedNavigateInput) =>
+    navigation.navigate(input.route, input.params);
+  const navigateEmbeddedDetails = () =>
+    executeNavigatorNavigate({ route: 'embedded-details', params: { recordId: '42' } });
 
   return (
     <View>
       <Text>Embedded Navigator screen: {screenId}</Text>
       {screenId === 'embedded-home' ? (
-        <Pressable accessibilityRole="button" onPress={executeNavigatorNavigate}>
+        <Pressable accessibilityRole="button" onPress={navigateEmbeddedDetails}>
           <Text>Navigate embedded details</Text>
         </Pressable>
       ) : (
-        <Text>Embedded Navigator params: recordId 42</Text>
+        <Text>Embedded Navigator params: recordId {route.params.recordId}</Text>
       )}
     </View>
   );
@@ -138,7 +161,12 @@ export function ExampleScreen() {
   );
 }
 
-/*** Write the canonical Expo SDK 57 consumer platform manifest. */
+/***
+ * Write the canonical Expo SDK 57 consumer platform manifest.
+ *
+ * Expo Router 57 hosts must set EXPO_ROUTER_DISABLE_RN_NAVIGATION_CHECK=1 when they mount
+ * an EmbeddedNavigator, because it owns an independent React Navigation tree.
+ */
 function writeConsumerManifest(): void {
   cpSync(resolve(repositoryRoot, 'examples', 'tabs-stack'), consumerRoot, {
     filter: (source) => !source.includes('/dist/') && !source.includes('/node_modules/'),
@@ -324,7 +352,10 @@ async function verifyGeneratedNavigationAsync(): Promise<void> {
     await page.getByRole('link', { name: 'Documentation' }).last().click();
     await assertRouteAsync(page, '/docs/a/b');
     await page.getByRole('button', { name: 'Navigate embedded details' }).click();
-    await page.getByText('Embedded Navigator params:').first().waitFor();
+    await page
+      .getByText('Embedded Navigator params: recordId 42', { exact: true })
+      .first()
+      .waitFor();
     await assertNoRuntimeFailureAsync(page, errors, runtimeExceptions);
   } finally {
     await session.detach();
