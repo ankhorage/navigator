@@ -4,6 +4,8 @@ graph TD
   package__ankhorage_navigator --> entrypoint_src_capabilities_index_ts
   entrypoint_src_cli_createCliProvider_ts["src/cli/createCliProvider.ts"]
   package__ankhorage_navigator --> entrypoint_src_cli_createCliProvider_ts
+  entrypoint_src_embedded_ts["src/embedded.ts"]
+  package__ankhorage_navigator --> entrypoint_src_embedded_ts
   entrypoint_src_features_tabs_nativeIcons_ts["src/features/tabs/nativeIcons.ts"]
   package__ankhorage_navigator --> entrypoint_src_features_tabs_nativeIcons_ts
   entrypoint_src_features_tabs_tabs_ts["src/features/tabs/tabs.ts"]
@@ -94,6 +96,7 @@ graph TD
   module_src_constants_navigator_ts["src/constants/navigator.ts"]
   package__ankhorage_navigator -.-> module_src_constants_navigator_ts
   module_src_constants_navigator_ts --> module_package_json
+  module_src_embedded_ts["src/embedded.ts"]
   module_src_features_catalog_composition_generateNavigatorExamples_ts["src/features/catalog/composition/generateNavigatorExamples.ts"]
   package__ankhorage_navigator -.-> module_src_features_catalog_composition_generateNavigatorExamples_ts
   module_src_features_catalog_composition_generateNavigatorExamples_ts --> module_src_features_catalog_composition_getNavigatorExampleCatalog_ts
@@ -171,6 +174,21 @@ graph TD
   package__ankhorage_navigator -.-> module_src_features_drawer_adapters_outbound_resolveDrawerRouteOptions_ts
   module_src_features_drawer_application_createDrawerAdapter_ts["src/features/drawer/application/createDrawerAdapter.ts"]
   package__ankhorage_navigator -.-> module_src_features_drawer_application_createDrawerAdapter_ts
+  module_src_features_embedded_adapters_inbound_EmbeddedNavigator_tsx["src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx"]
+  package__ankhorage_navigator -.-> module_src_features_embedded_adapters_inbound_EmbeddedNavigator_tsx
+  module_src_features_embedded_adapters_inbound_EmbeddedNavigator_tsx --> module_src_features_embedded_domain_resolveEmbeddedInitialRoute_ts
+  module_src_features_embedded_adapters_inbound_EmbeddedNavigator_tsx --> module_src_features_embedded_domain_resolveEmbeddedScreenOptions_ts
+  module_src_features_embedded_adapters_inbound_EmbeddedNavigator_tsx --> module_src_types_embeddedNavigation_ts
+  module_src_features_embedded_domain_resolveEmbeddedInitialRoute_test_ts["src/features/embedded/domain/resolveEmbeddedInitialRoute.test.ts"]
+  package__ankhorage_navigator -.-> module_src_features_embedded_domain_resolveEmbeddedInitialRoute_test_ts
+  module_src_features_embedded_domain_resolveEmbeddedInitialRoute_test_ts --> module_src_features_embedded_domain_resolveEmbeddedInitialRoute_ts
+  module_src_features_embedded_domain_resolveEmbeddedInitialRoute_ts["src/features/embedded/domain/resolveEmbeddedInitialRoute.ts"]
+  package__ankhorage_navigator -.-> module_src_features_embedded_domain_resolveEmbeddedInitialRoute_ts
+  module_src_features_embedded_domain_resolveEmbeddedScreenOptions_test_ts["src/features/embedded/domain/resolveEmbeddedScreenOptions.test.ts"]
+  package__ankhorage_navigator -.-> module_src_features_embedded_domain_resolveEmbeddedScreenOptions_test_ts
+  module_src_features_embedded_domain_resolveEmbeddedScreenOptions_test_ts --> module_src_features_embedded_domain_resolveEmbeddedScreenOptions_ts
+  module_src_features_embedded_domain_resolveEmbeddedScreenOptions_ts["src/features/embedded/domain/resolveEmbeddedScreenOptions.ts"]
+  package__ankhorage_navigator -.-> module_src_features_embedded_domain_resolveEmbeddedScreenOptions_ts
   module_src_features_routing_adapters_outbound_createNavigatorLayoutImports_ts["src/features/routing/adapters/outbound/createNavigatorLayoutImports.ts"]
   package__ankhorage_navigator -.-> module_src_features_routing_adapters_outbound_createNavigatorLayoutImports_ts
   module_src_features_routing_adapters_outbound_generateRootRedirectFile_ts["src/features/routing/adapters/outbound/generateRootRedirectFile.ts"]
@@ -303,6 +321,8 @@ graph TD
   module_src_features_workspace_domain_resolveWorkspaceNavigation_ts --> module_src_types_workspaceNavigation_ts
   module_src_metadata_ts["src/metadata.ts"]
   module_src_navigator_ts["src/navigator.ts"]
+  module_src_types_embeddedNavigation_ts["src/types/embeddedNavigation.ts"]
+  package__ankhorage_navigator -.-> module_src_types_embeddedNavigation_ts
   module_src_types_headlessTabs_ts["src/types/headlessTabs.ts"]
   package__ankhorage_navigator -.-> module_src_types_headlessTabs_ts
   module_src_types_nativeIcons_ts["src/types/nativeIcons.ts"]

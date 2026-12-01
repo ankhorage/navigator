@@ -43,6 +43,52 @@ Define an immutable, duplicate-free custom navigator registry for one compositio
   - registrations: `readonly CustomNavigatorRegistration[]`
   - returns: `CustomNavigatorRegistry`
 
+## EmbeddedNavigator
+
+Kind: `function`
+Module: `src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx`
+Source: `src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx:16:1`
+
+Mount an AppNavigatorManifest in navigation state isolated from its Expo Router host.
+
+### Signatures
+
+- `(props: EmbeddedNavigatorProps) => import("react").JSX.Element`
+  - props: `EmbeddedNavigatorProps`
+  - returns: `import("react").JSX.Element`
+
+## EmbeddedNavigatorProps
+
+Kind: `type`
+Module: `src/types/embeddedNavigation.ts`
+Source: `src/types/embeddedNavigation.ts:14:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| manifest | property | `AppNavigatorManifest` | yes |  |
+| renderScreen | property | `EmbeddedNavigatorScreenRenderer` | yes |  |
+
+## EmbeddedNavigatorScreenInput
+
+Kind: `type`
+Module: `src/types/embeddedNavigation.ts`
+Source: `src/types/embeddedNavigation.ts:5:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| route | property | `RouteDefinition` | yes |  |
+| screenId | property | `string` | yes |  |
+
+## EmbeddedNavigatorScreenRenderer
+
+Kind: `unknown`
+Module: `src/types/embeddedNavigation.ts`
+Source: `src/types/embeddedNavigation.ts:11:1`
+
 ## generateNavigator
 
 Kind: `function`

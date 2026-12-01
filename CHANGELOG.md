@@ -1,5 +1,11 @@
 # @ankhorage/navigator
 
+## 3.8.0
+
+### Minor Changes
+
+- 8786916: Expose an independent embedded navigation host for manifest-driven applications.
+
 ## 3.7.5
 
 ### Patch Changes

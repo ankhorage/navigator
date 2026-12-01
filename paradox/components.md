@@ -1,5 +1,18 @@
 # Components
 
+## EmbeddedNavigator
+
+Source: `src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx:16:1`
+
+Mount an AppNavigatorManifest in navigation state isolated from its Expo Router host.
+
+Export paths: `src/embedded.ts`
+
+| Prop | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| manifest | `AppNavigatorManifest` | yes | — |  |
+| renderScreen | `EmbeddedNavigatorScreenRenderer` | yes | — |  |
+
 ## HeadlessTabsLayout
 
 Source: `src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx:22:1`

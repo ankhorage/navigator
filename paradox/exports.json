@@ -122,6 +122,142 @@
     "structuredRows": []
   },
   {
+    "name": "EmbeddedNavigator",
+    "title": null,
+    "description": "Mount an AppNavigatorManifest in navigation state isolated from its Expo Router host.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx",
+    "sourceLocation": {
+      "filePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx",
+      "line": 16,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/embedded.ts"
+    ],
+    "relatedSymbols": [
+      "EmbeddedNavigatorProps"
+    ],
+    "signatures": [
+      {
+        "label": "(props: EmbeddedNavigatorProps) => import(\"react\").JSX.Element",
+        "parameters": [
+          {
+            "name": "props",
+            "type": "EmbeddedNavigatorProps",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "import(\"react\").JSX.Element",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "EmbeddedNavigatorProps",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/embeddedNavigation.ts",
+    "sourceLocation": {
+      "filePath": "src/types/embeddedNavigation.ts",
+      "line": 14,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/embedded.ts"
+    ],
+    "relatedSymbols": [
+      "EmbeddedNavigatorScreenRenderer"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "manifest",
+        "kind": "property",
+        "type": "AppNavigatorManifest",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "renderScreen",
+        "kind": "property",
+        "type": "EmbeddedNavigatorScreenRenderer",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "EmbeddedNavigatorScreenInput",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/embeddedNavigation.ts",
+    "sourceLocation": {
+      "filePath": "src/types/embeddedNavigation.ts",
+      "line": 5,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/embedded.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "route",
+        "kind": "property",
+        "type": "RouteDefinition",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "screenId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "EmbeddedNavigatorScreenRenderer",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/embeddedNavigation.ts",
+    "sourceLocation": {
+      "filePath": "src/types/embeddedNavigation.ts",
+      "line": 11,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/embedded.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
     "name": "generateNavigator",
     "title": null,
     "description": "Generate a structured deterministic Expo Router result from one resolved plan and narrow bindings.",

@@ -10,6 +10,7 @@ graph LR
   module_src_cli_commands_verify_ts["src/cli/commands/verify.ts"]
   module_src_cli_createCliProvider_ts["src/cli/createCliProvider.ts"]
   module_src_constants_navigator_ts["src/constants/navigator.ts"]
+  module_src_embedded_ts["src/embedded.ts"]
   module_src_features_catalog_composition_generateNavigatorExamples_ts["src/features/catalog/composition/generateNavigatorExamples.ts"]
   module_src_features_catalog_composition_getNavigatorCatalog_ts["src/features/catalog/composition/getNavigatorCatalog.ts"]
   module_src_features_catalog_composition_getNavigatorExampleCatalog_ts["src/features/catalog/composition/getNavigatorExampleCatalog.ts"]
@@ -30,6 +31,11 @@ graph LR
   module_src_features_custom_domain_defineCustomNavigatorRegistry_ts["src/features/custom/domain/defineCustomNavigatorRegistry.ts"]
   module_src_features_drawer_adapters_outbound_resolveDrawerRouteOptions_ts["src/features/drawer/adapters/outbound/resolveDrawerRouteOptions.ts"]
   module_src_features_drawer_application_createDrawerAdapter_ts["src/features/drawer/application/createDrawerAdapter.ts"]
+  module_src_features_embedded_adapters_inbound_EmbeddedNavigator_tsx["src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx"]
+  module_src_features_embedded_domain_resolveEmbeddedInitialRoute_test_ts["src/features/embedded/domain/resolveEmbeddedInitialRoute.test.ts"]
+  module_src_features_embedded_domain_resolveEmbeddedInitialRoute_ts["src/features/embedded/domain/resolveEmbeddedInitialRoute.ts"]
+  module_src_features_embedded_domain_resolveEmbeddedScreenOptions_test_ts["src/features/embedded/domain/resolveEmbeddedScreenOptions.test.ts"]
+  module_src_features_embedded_domain_resolveEmbeddedScreenOptions_ts["src/features/embedded/domain/resolveEmbeddedScreenOptions.ts"]
   module_src_features_routing_adapters_outbound_createNavigatorLayoutImports_ts["src/features/routing/adapters/outbound/createNavigatorLayoutImports.ts"]
   module_src_features_routing_adapters_outbound_generateRootRedirectFile_ts["src/features/routing/adapters/outbound/generateRootRedirectFile.ts"]
   module_src_features_routing_adapters_outbound_generateScreenFile_ts["src/features/routing/adapters/outbound/generateScreenFile.ts"]
@@ -77,6 +83,7 @@ graph LR
   module_src_features_workspace_domain_resolveWorkspaceNavigation_ts["src/features/workspace/domain/resolveWorkspaceNavigation.ts"]
   module_src_metadata_ts["src/metadata.ts"]
   module_src_navigator_ts["src/navigator.ts"]
+  module_src_types_embeddedNavigation_ts["src/types/embeddedNavigation.ts"]
   module_src_types_headlessTabs_ts["src/types/headlessTabs.ts"]
   module_src_types_nativeIcons_ts["src/types/nativeIcons.ts"]
   module_src_types_navigatorCli_ts["src/types/navigatorCli.ts"]
@@ -230,6 +237,11 @@ graph LR
   module_src_features_catalog_domain_createTabsNavigatorExamples_ts --> module_src_types_navigatorExamples_ts
   module_src_features_custom_application_resolveCustomNavigatorAdapterPlan_ts --> module_src_constants_navigator_ts
   module_src_features_custom_domain_addCustomNavigatorDiagnostics_ts --> module_src_constants_navigator_ts
+  module_src_features_embedded_adapters_inbound_EmbeddedNavigator_tsx --> module_src_features_embedded_domain_resolveEmbeddedInitialRoute_ts
+  module_src_features_embedded_adapters_inbound_EmbeddedNavigator_tsx --> module_src_features_embedded_domain_resolveEmbeddedScreenOptions_ts
+  module_src_features_embedded_adapters_inbound_EmbeddedNavigator_tsx --> module_src_types_embeddedNavigation_ts
+  module_src_features_embedded_domain_resolveEmbeddedInitialRoute_test_ts --> module_src_features_embedded_domain_resolveEmbeddedInitialRoute_ts
+  module_src_features_embedded_domain_resolveEmbeddedScreenOptions_test_ts --> module_src_features_embedded_domain_resolveEmbeddedScreenOptions_ts
   module_src_features_routing_adapters_outbound_generateRootRedirectFile_ts --> module_src_features_routing_domain_resolveExpoRouterRoutePath_ts
   module_src_features_routing_adapters_outbound_generateScreenFile_ts --> module_src_features_routing_domain_resolveExpoRouterRoutePath_ts
   module_src_features_routing_domain_resolveNavigatorInitialRouteName_ts --> module_src_features_routing_domain_resolveExpoRouterRoutePath_ts
