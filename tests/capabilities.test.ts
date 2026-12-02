@@ -23,6 +23,29 @@ describe('Navigator capability catalog', () => {
     expect(createCliProvider.capabilities.every(isCapability)).toBe(true);
   });
 
+  test('publishes the observable generated-app route as a read-only binding source', () => {
+    const route = CAPABILITIES.find(({ id }) => id === 'navigator.route');
+
+    expect(route).toEqual({
+      id: 'navigator.route',
+      owner: '@ankhorage/navigator',
+      access: ['read', 'subscribe'],
+      binding: { kind: 'context', bindableAs: ['source'] },
+      label: 'Current route',
+      output: {
+        schema: {
+          type: 'object',
+          required: ['route', 'path', 'params'],
+          properties: {
+            route: { type: ['string', 'null'] },
+            path: { type: 'string' },
+            params: { type: 'object', additionalProperties: true },
+          },
+        },
+      },
+    });
+  });
+
   test('publishes the proven portable navigation invocation without a speculative result', () => {
     const navigation = CAPABILITIES.find(({ id }) => id === 'navigator.navigate');
 

@@ -3,6 +3,24 @@ import type { Capability } from '@ankhorage/contracts/capability';
 /*** Publish the portable capabilities owned by Navigator. */
 export const CAPABILITIES = [
   {
+    id: 'navigator.route',
+    owner: '@ankhorage/navigator',
+    access: ['read', 'subscribe'],
+    binding: { kind: 'context', bindableAs: ['source'] },
+    label: 'Current route',
+    output: {
+      schema: {
+        type: 'object',
+        required: ['route', 'path', 'params'],
+        properties: {
+          route: { type: ['string', 'null'] },
+          path: { type: 'string' },
+          params: { type: 'object', additionalProperties: true },
+        },
+      },
+    },
+  },
+  {
     id: 'navigator.navigate',
     owner: '@ankhorage/navigator',
     access: ['invoke'],
