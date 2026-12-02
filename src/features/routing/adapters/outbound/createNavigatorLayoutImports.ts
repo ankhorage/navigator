@@ -14,9 +14,20 @@ export function createNavigatorLayoutImports(
       : [
           `import { ${rootLayoutWrapper.exportName} as NavigatorRootLayoutWrapper } from ${quoteJavaScriptString(rootLayoutWrapper.module)};`,
         ];
+  const wrapperSeparator =
+    rootLayoutWrapper === undefined ||
+    isPackageModule(adapterModule) === isPackageModule(rootLayoutWrapper.module)
+      ? []
+      : [''];
   return [
     `import { ${componentName} } from ${quoteJavaScriptString(adapterModule)};`,
+    ...wrapperSeparator,
     ...wrapperImport,
     ...(guardImports.length > 0 ? ['', ...guardImports] : []),
   ].join('\n');
+}
+
+/*** Match simple-import-sort's package grouping so generated imports need no consumer autofix. */
+function isPackageModule(module: string): boolean {
+  return /^@?\w/u.test(module);
 }
