@@ -105,6 +105,58 @@
         }
       },
       {
+        "id": "navigator.route",
+        "owner": "@ankhorage/navigator",
+        "access": [
+          "read",
+          "subscribe"
+        ],
+        "binding": {
+          "kind": "state",
+          "bindableAs": [
+            "source"
+          ]
+        },
+        "label": "Current route",
+        "output": {
+          "schema": {
+            "type": "object",
+            "required": [
+              "route",
+              "path",
+              "params"
+            ],
+            "properties": {
+              "route": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "path": {
+                "type": "string"
+              },
+              "params": {
+                "type": "object",
+                "additionalProperties": {
+                  "oneOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      {
         "id": "navigator.catalog",
         "owner": "@ankhorage/navigator",
         "access": [
