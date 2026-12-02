@@ -412,6 +412,25 @@ describe('@ankhorage/navigator tabs icon presentation', () => {
     expect(layout).toContain("source: { mediaId: 'home' }");
     expect(layout).not.toContain('resolveIconSource');
   });
+
+  test('resolves media-backed icon descriptors through the supplied presentation binding', () => {
+    const layout = generatedHeadlessLayout(
+      {
+        type: 'tabs',
+        implementation: 'headless',
+        presentation: 'bottom',
+        routes: [
+          { name: 'home', path: '/', screenId: 'home', icon: { source: { mediaId: 'home' } } },
+        ],
+      },
+      true,
+    );
+
+    expect(layout).toContain(
+      "import { resolveIconSource as NavigatorIconSourceResolver } from '@/generated-icons';",
+    );
+    expect(layout).toContain("source: NavigatorIconSourceResolver({ mediaId: 'home' })");
+  });
 });
 
 describe('@ankhorage/navigator tabs adapter diagnostics', () => {

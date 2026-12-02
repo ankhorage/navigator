@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v3.6.3",
+      "value": "v3.8.2",
       "color": "cb3837"
     },
     {
@@ -83,6 +83,7 @@
   "entrypoints": [
     "src/capabilities/index.ts",
     "src/cli/createCliProvider.ts",
+    "src/embedded.ts",
     "src/features/tabs/nativeIcons.ts",
     "src/features/tabs/tabs.ts",
     "src/metadata.ts",
@@ -244,6 +245,17 @@
       "exports": [
         "NAVIGATOR_PACKAGE_METADATA",
         "NAVIGATOR_ROUTER_POLICY"
+      ]
+    },
+    {
+      "path": "src/embedded.ts",
+      "isEntrypoint": true,
+      "dependencies": [],
+      "exports": [
+        "EmbeddedNavigator",
+        "EmbeddedNavigatorProps",
+        "EmbeddedNavigatorScreenInput",
+        "EmbeddedNavigatorScreenRenderer"
       ]
     },
     {
@@ -458,11 +470,101 @@
       ]
     },
     {
+      "path": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/embedded/domain/resolveEmbeddedInitialRoute.ts",
+        "src/features/embedded/domain/resolveEmbeddedScreenOptions.ts",
+        "src/types/embeddedNavigation.ts"
+      ],
+      "exports": [
+        "EmbeddedNavigator"
+      ]
+    },
+    {
+      "path": "src/features/embedded/domain/resolveEmbeddedInitialRoute.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/embedded/domain/resolveEmbeddedInitialRoute.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/embedded/domain/resolveEmbeddedInitialRoute.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "resolveEmbeddedInitialRoute"
+      ]
+    },
+    {
+      "path": "src/features/embedded/domain/resolveEmbeddedScreenOptions.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/embedded/domain/resolveEmbeddedScreenOptions.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/embedded/domain/resolveEmbeddedScreenOptions.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "resolveEmbeddedScreenOptions"
+      ]
+    },
+    {
+      "path": "src/features/routing/adapters/outbound/createNavigatorLayoutImports.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "createNavigatorLayoutImports"
+      ]
+    },
+    {
+      "path": "src/features/routing/adapters/outbound/generateRootRedirectFile.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/routing/domain/resolveExpoRouterRoutePath.ts"
+      ],
+      "exports": [
+        "generateRootRedirectFile"
+      ]
+    },
+    {
+      "path": "src/features/routing/adapters/outbound/generateScreenFile.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/routing/domain/resolveExpoRouterRoutePath.ts"
+      ],
+      "exports": [
+        "generateScreenFile"
+      ]
+    },
+    {
+      "path": "src/features/routing/domain/createRootOutputPlan.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "createRootOutputPlan"
+      ]
+    },
+    {
       "path": "src/features/routing/domain/resolveExpoRouterRoutePath.ts",
       "isEntrypoint": false,
       "dependencies": [],
       "exports": [
         "resolveExpoRouterRoutePath"
+      ]
+    },
+    {
+      "path": "src/features/routing/domain/resolveNavigatorInitialRouteName.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/routing/domain/resolveExpoRouterRoutePath.ts"
+      ],
+      "exports": [
+        "resolveNavigatorInitialRouteName"
       ]
     },
     {
@@ -573,6 +675,14 @@
       "dependencies": [],
       "exports": [
         "resolveNavigatorHeaderOwnership"
+      ]
+    },
+    {
+      "path": "src/features/stack/domain/shouldHideUnnamedGroupHeader.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "shouldHideUnnamedGroupHeader"
       ]
     },
     {
@@ -692,10 +802,21 @@
       "path": "src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts",
       "isEntrypoint": false,
       "dependencies": [
-        "src/features/routing/domain/resolveExpoRouterRoutePath.ts"
+        "src/features/routing/domain/resolveExpoRouterRoutePath.ts",
+        "src/features/tabs/adapters/outbound/renderHeadlessTabRoutes.ts"
       ],
       "exports": [
         "generateTabsLayoutFile"
+      ]
+    },
+    {
+      "path": "src/features/tabs/adapters/outbound/renderHeadlessTabRoutes.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/routing/domain/resolveExpoRouterRoutePath.ts"
+      ],
+      "exports": [
+        "renderHeadlessTabRoutes"
       ]
     },
     {
@@ -772,6 +893,7 @@
       "isEntrypoint": true,
       "dependencies": [],
       "exports": [
+        "HeadlessTabsIcon",
         "HeadlessTabsItem",
         "HeadlessTabsLayout",
         "HeadlessTabsPresentation",
@@ -867,10 +989,21 @@
       ]
     },
     {
+      "path": "src/types/embeddedNavigation.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "EmbeddedNavigatorProps",
+        "EmbeddedNavigatorScreenInput",
+        "EmbeddedNavigatorScreenRenderer"
+      ]
+    },
+    {
       "path": "src/types/headlessTabs.ts",
       "isEntrypoint": false,
       "dependencies": [],
       "exports": [
+        "HeadlessTabsIcon",
         "HeadlessTabsItem",
         "HeadlessTabsPresentation",
         "HeadlessTabsPresentationOrientation",
@@ -1000,9 +1133,15 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/features/drawer/adapters/outbound/resolveDrawerRouteOptions.ts",
+        "src/features/routing/adapters/outbound/createNavigatorLayoutImports.ts",
+        "src/features/routing/adapters/outbound/generateRootRedirectFile.ts",
+        "src/features/routing/adapters/outbound/generateScreenFile.ts",
+        "src/features/routing/domain/createRootOutputPlan.ts",
         "src/features/routing/domain/resolveExpoRouterRoutePath.ts",
+        "src/features/routing/domain/resolveNavigatorInitialRouteName.ts",
         "src/features/slot/adapters/outbound/generateSlotLayoutFile.ts",
         "src/features/split-view/adapters/outbound/generateSplitViewLayoutFile.ts",
+        "src/features/stack/domain/shouldHideUnnamedGroupHeader.ts",
         "src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts",
         "src/utils/resolveNavigatorRootDirectory.ts",
         "src/utils/validateNavigatorBindings.ts"
@@ -1128,7 +1267,9 @@
     {
       "path": "src/utils/resolveNavigatorIcon.ts",
       "isEntrypoint": false,
-      "dependencies": [],
+      "dependencies": [
+        "src/types/headlessTabs.ts"
+      ],
       "exports": [
         "resolveNavigatorIcon"
       ]
@@ -1164,6 +1305,7 @@
       "path": "src/utils/validateNavigatorBindings.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/routing/domain/resolveExpoRouterRoutePath.ts",
         "src/utils/isNavigatorGenerationBindings.ts"
       ],
       "exports": [
@@ -1570,6 +1712,142 @@
       "structuredRows": []
     },
     {
+      "name": "EmbeddedNavigator",
+      "title": null,
+      "description": "Mount an AppNavigatorManifest in navigation state isolated from its Expo Router host.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx",
+      "sourceLocation": {
+        "filePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx",
+        "line": 16,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/embedded.ts"
+      ],
+      "relatedSymbols": [
+        "EmbeddedNavigatorProps"
+      ],
+      "signatures": [
+        {
+          "label": "(props: EmbeddedNavigatorProps) => import(\"react\").JSX.Element",
+          "parameters": [
+            {
+              "name": "props",
+              "type": "EmbeddedNavigatorProps",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "import(\"react\").JSX.Element",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "EmbeddedNavigatorProps",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/embeddedNavigation.ts",
+      "sourceLocation": {
+        "filePath": "src/types/embeddedNavigation.ts",
+        "line": 14,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/embedded.ts"
+      ],
+      "relatedSymbols": [
+        "EmbeddedNavigatorScreenRenderer"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "manifest",
+          "kind": "property",
+          "type": "AppNavigatorManifest",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "renderScreen",
+          "kind": "property",
+          "type": "EmbeddedNavigatorScreenRenderer",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "EmbeddedNavigatorScreenInput",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/embeddedNavigation.ts",
+      "sourceLocation": {
+        "filePath": "src/types/embeddedNavigation.ts",
+        "line": 5,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/embedded.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "route",
+          "kind": "property",
+          "type": "RouteDefinition",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "screenId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "EmbeddedNavigatorScreenRenderer",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/embeddedNavigation.ts",
+      "sourceLocation": {
+        "filePath": "src/types/embeddedNavigation.ts",
+        "line": 11,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/embedded.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
       "name": "generateNavigator",
       "title": null,
       "description": "Generate a structured deterministic Expo Router result from one resolved plan and narrow bindings.",
@@ -1580,7 +1858,7 @@
       "modulePath": "src/utils/generateNavigator.ts",
       "sourceLocation": {
         "filePath": "src/utils/generateNavigator.ts",
-        "line": 23,
+        "line": 29,
         "column": 1
       },
       "exportPaths": [
@@ -1589,7 +1867,7 @@
       "relatedSymbols": [],
       "signatures": [
         {
-          "label": "(plan: NavigatorPlan, bindings: NavigatorGenerationBindings, options?: NavigatorGenerationOptions) => NavigatorGenerationResult",
+          "label": "(plan: NavigatorPlan, bindings: NavigatorGenerationBindings, options?: NavigatorGenerationOptionsWithRootShell) => NavigatorGenerationResult",
           "parameters": [
             {
               "name": "bindings",
@@ -1599,7 +1877,7 @@
             },
             {
               "name": "options",
-              "type": "NavigatorGenerationOptions",
+              "type": "NavigatorGenerationOptionsWithRootShell",
               "required": false,
               "description": null
             },
@@ -1753,6 +2031,28 @@
       "structuredRows": []
     },
     {
+      "name": "HeadlessTabsIcon",
+      "title": null,
+      "description": "Preserve named icons while allowing generated consumers to resolve media references at runtime.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/headlessTabs.ts",
+      "sourceLocation": {
+        "filePath": "src/types/headlessTabs.ts",
+        "line": 28,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/features/tabs/tabs.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
       "name": "HeadlessTabsItem",
       "title": null,
       "description": null,
@@ -1769,7 +2069,9 @@
       "exportPaths": [
         "src/features/tabs/tabs.ts"
       ],
-      "relatedSymbols": [],
+      "relatedSymbols": [
+        "HeadlessTabsIcon"
+      ],
       "signatures": [],
       "members": [
         {
@@ -1810,7 +2112,7 @@
         {
           "name": "icon",
           "kind": "property",
-          "type": "import(\"@ankhorage/contracts/dist/types\").IconSpec | undefined",
+          "type": "HeadlessTabsIcon",
           "required": false,
           "description": null
         },
@@ -1885,7 +2187,7 @@
       "modulePath": "src/types/headlessTabs.ts",
       "sourceLocation": {
         "filePath": "src/types/headlessTabs.ts",
-        "line": 42,
+        "line": 45,
         "column": 1
       },
       "exportPaths": [
@@ -1907,7 +2209,7 @@
       "modulePath": "src/types/headlessTabs.ts",
       "sourceLocation": {
         "filePath": "src/types/headlessTabs.ts",
-        "line": 45,
+        "line": 48,
         "column": 1
       },
       "exportPaths": [
@@ -1929,7 +2231,7 @@
       "modulePath": "src/types/headlessTabs.ts",
       "sourceLocation": {
         "filePath": "src/types/headlessTabs.ts",
-        "line": 31,
+        "line": 34,
         "column": 1
       },
       "exportPaths": [
@@ -1991,7 +2293,9 @@
       "exportPaths": [
         "src/features/tabs/tabs.ts"
       ],
-      "relatedSymbols": [],
+      "relatedSymbols": [
+        "HeadlessTabsIcon"
+      ],
       "signatures": [],
       "members": [
         {
@@ -2018,7 +2322,7 @@
         {
           "name": "icon",
           "kind": "property",
-          "type": "import(\"@ankhorage/contracts/dist/types\").IconSpec | undefined",
+          "type": "HeadlessTabsIcon",
           "required": false,
           "description": null
         },
@@ -2723,7 +3027,7 @@
       "modulePath": "src/utils/validateNavigatorBindings.ts",
       "sourceLocation": {
         "filePath": "src/utils/validateNavigatorBindings.ts",
-        "line": 14,
+        "line": 15,
         "column": 1
       },
       "exportPaths": [
@@ -2732,7 +3036,7 @@
       "relatedSymbols": [],
       "signatures": [
         {
-          "label": "(plan: NavigatorPlan, bindings: unknown, options?: NavigatorGenerationOptions) => readonly NavigatorDiagnostic[]",
+          "label": "(plan: NavigatorPlan, bindings: unknown, options?: NavigatorGenerationOptionsWithRootShell) => readonly NavigatorDiagnostic[]",
           "parameters": [
             {
               "name": "bindings",
@@ -2742,7 +3046,7 @@
             },
             {
               "name": "options",
-              "type": "NavigatorGenerationOptions",
+              "type": "NavigatorGenerationOptionsWithRootShell",
               "required": false,
               "description": null
             },
@@ -3119,6 +3423,36 @@
     }
   ],
   "components": [
+    {
+      "name": "EmbeddedNavigator",
+      "description": "Mount an AppNavigatorManifest in navigation state isolated from its Expo Router host.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "modulePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx",
+      "sourceLocation": {
+        "filePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx",
+        "line": 16,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/embedded.ts"
+      ],
+      "props": [
+        {
+          "name": "manifest",
+          "type": "AppNavigatorManifest",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "renderScreen",
+          "type": "EmbeddedNavigatorScreenRenderer",
+          "required": true,
+          "description": null
+        }
+      ]
+    },
     {
       "name": "HeadlessTabsLayout",
       "description": "Render one stable headless Expo Router tab topology with Navigator-owned presentations.",
@@ -4209,6 +4543,149 @@
       }
     },
     {
+      "name": "EmbeddedNavigator",
+      "description": "Mount an AppNavigatorManifest in navigation state isolated from its Expo Router host.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx",
+        "line": 16,
+        "column": 1
+      }
+    },
+    {
+      "name": "EmbeddedNavigatorNode",
+      "description": "Render one manifest node with only public React Navigation navigator implementations.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx",
+        "line": 31,
+        "column": 1
+      }
+    },
+    {
+      "name": "EmbeddedStackNavigator",
+      "description": "Render one Stack node through the public native stack implementation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx",
+        "line": 56,
+        "column": 1
+      }
+    },
+    {
+      "name": "EmbeddedTabsNavigator",
+      "description": "Render one Tabs node through the public bottom-tabs implementation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx",
+        "line": 79,
+        "column": 1
+      }
+    },
+    {
+      "name": "EmbeddedDrawerNavigator",
+      "description": "Render one Drawer node through the public React Navigation drawer implementation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx",
+        "line": 102,
+        "column": 1
+      }
+    },
+    {
+      "name": "EmbeddedRoute",
+      "description": "Render a consumer screen or recurse into its nested navigation topology.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx",
+        "line": 125,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveEmbeddedInitialRoute",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/embedded/domain/resolveEmbeddedInitialRoute.ts",
+        "line": 4,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveEmbeddedScreenOptions",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/embedded/domain/resolveEmbeddedScreenOptions.ts",
+        "line": 4,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolvePrimaryNavigationOptions",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/embedded/domain/resolveEmbeddedScreenOptions.ts",
+        "line": 16,
+        "column": 1
+      }
+    },
+    {
+      "name": "createNavigatorLayoutImports",
+      "description": "Render static adapter, optional root-wrapper, and guard imports for one generated layout.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/routing/adapters/outbound/createNavigatorLayoutImports.ts",
+        "line": 5,
+        "column": 1
+      }
+    },
+    {
+      "name": "generateRootRedirectFile",
+      "description": "Generate an opt-in Expo Router root redirect from the root navigator's configured initial route.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/routing/adapters/outbound/generateRootRedirectFile.ts",
+        "line": 7,
+        "column": 1
+      }
+    },
+    {
+      "name": "generateScreenFile",
+      "description": "Generate one routed screen re-export from its validated consumer binding.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/routing/adapters/outbound/generateScreenFile.ts",
+        "line": 12,
+        "column": 1
+      }
+    },
+    {
+      "name": "createRootOutputPlan",
+      "description": "Give an opted-in public root route its matching Expo module without changing nested semantics.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/routing/domain/createRootOutputPlan.ts",
+        "line": 4,
+        "column": 1
+      }
+    },
+    {
       "name": "resolveExpoRouterRoutePath",
       "description": "Resolve one route's Expo Router module path without changing its semantic identity.",
       "see": [],
@@ -4216,6 +4693,17 @@
       "sourceLocation": {
         "filePath": "src/features/routing/domain/resolveExpoRouterRoutePath.ts",
         "line": 4,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveNavigatorInitialRouteName",
+      "description": "Map a semantic initial route identity onto Expo Router's module registration name.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/routing/domain/resolveNavigatorInitialRouteName.ts",
+        "line": 6,
         "column": 1
       }
     },
@@ -4270,7 +4758,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/split-view/adapters/outbound/generateSplitViewLayoutFile.ts",
-        "line": 37,
+        "line": 48,
         "column": 1
       }
     },
@@ -4281,7 +4769,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/split-view/adapters/outbound/generateSplitViewLayoutFile.ts",
-        "line": 66,
+        "line": 77,
         "column": 1
       }
     },
@@ -4292,7 +4780,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/split-view/adapters/outbound/generateSplitViewLayoutFile.ts",
-        "line": 88,
+        "line": 99,
         "column": 1
       }
     },
@@ -4303,7 +4791,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/split-view/adapters/outbound/generateSplitViewLayoutFile.ts",
-        "line": 99,
+        "line": 110,
         "column": 1
       }
     },
@@ -4572,6 +5060,17 @@
       }
     },
     {
+      "name": "shouldHideUnnamedGroupHeader",
+      "description": "Keep Expo Router implementation groups from becoming visible Stack headers by default.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/stack/domain/shouldHideUnnamedGroupHeader.ts",
+        "line": 4,
+        "column": 1
+      }
+    },
+    {
       "name": "validateStackRouteOptions",
       "description": "Reject Stack options on other navigator types and native-only options on JavaScript Stack.",
       "see": [],
@@ -4743,7 +5242,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts",
-        "line": 14,
+        "line": 15,
         "column": 1
       }
     },
@@ -4754,7 +5253,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts",
-        "line": 30,
+        "line": 32,
         "column": 1
       }
     },
@@ -4765,7 +5264,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts",
-        "line": 74,
+        "line": 81,
         "column": 1
       }
     },
@@ -4776,7 +5275,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts",
-        "line": 93,
+        "line": 100,
         "column": 1
       }
     },
@@ -4787,7 +5286,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts",
-        "line": 111,
+        "line": 118,
         "column": 1
       }
     },
@@ -4798,7 +5297,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts",
-        "line": 150,
+        "line": 162,
         "column": 1
       }
     },
@@ -4809,7 +5308,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts",
-        "line": 163,
+        "line": 175,
         "column": 1
       }
     },
@@ -4820,18 +5319,29 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts",
-        "line": 171,
+        "line": 183,
         "column": 1
       }
     },
     {
-      "name": "createHeadlessTabRoutes",
-      "description": "Convert planned routes to the route records consumed by the Headless Tabs adapter.",
+      "name": "createHeadlessIconSourceResolverImport",
+      "description": "Create a generated resolver import only for Headless Tabs media-backed icons.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts",
-        "line": 205,
+        "line": 228,
+        "column": 1
+      }
+    },
+    {
+      "name": "hasMediaIconSource",
+      "description": "Detect whether a Headless Tabs layout has authored media icons to resolve.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts",
+        "line": 240,
         "column": 1
       }
     },
@@ -4842,7 +5352,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts",
-        "line": 218,
+        "line": 245,
+        "column": 1
+      }
+    },
+    {
+      "name": "createRootLayoutWrapperImport",
+      "description": "Render the validated root-only provider import consistently across specialized layouts.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts",
+        "line": 256,
         "column": 1
       }
     },
@@ -4853,7 +5374,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts",
-        "line": 236,
+        "line": 268,
         "column": 1
       }
     },
@@ -4864,7 +5385,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts",
-        "line": 248,
+        "line": 280,
         "column": 1
       }
     },
@@ -4875,7 +5396,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts",
-        "line": 261,
+        "line": 293,
         "column": 1
       }
     },
@@ -4886,7 +5407,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts",
-        "line": 266,
+        "line": 298,
         "column": 1
       }
     },
@@ -4897,7 +5418,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts",
-        "line": 271,
+        "line": 303,
         "column": 1
       }
     },
@@ -4908,18 +5429,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts",
-        "line": 276,
-        "column": 1
-      }
-    },
-    {
-      "name": "renderHeadlessTabRoutes",
-      "description": "Render Headless Tabs route records as stable multiline source objects.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts",
-        "line": 289,
+        "line": 308,
         "column": 1
       }
     },
@@ -4930,7 +5440,51 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts",
-        "line": 305,
+        "line": 321,
+        "column": 1
+      }
+    },
+    {
+      "name": "renderHeadlessTabRoutes",
+      "description": "Render stable Headless Tabs route source, resolving media icons through the consumer binding.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/tabs/adapters/outbound/renderHeadlessTabRoutes.ts",
+        "line": 7,
+        "column": 1
+      }
+    },
+    {
+      "name": "renderHeadlessTabRoute",
+      "description": "Render one portable Navigator route as a Headless Tabs runtime record.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/tabs/adapters/outbound/renderHeadlessTabRoutes.ts",
+        "line": 17,
+        "column": 1
+      }
+    },
+    {
+      "name": "renderHeadlessTabIcon",
+      "description": "Resolve media-backed icons while retaining named and unbound portable icon descriptors.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/tabs/adapters/outbound/renderHeadlessTabRoutes.ts",
+        "line": 34,
+        "column": 1
+      }
+    },
+    {
+      "name": "hasMediaIconSource",
+      "description": "Detect the authored media reference that requires consumer-specific source resolution.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/tabs/adapters/outbound/renderHeadlessTabRoutes.ts",
+        "line": 48,
         "column": 1
       }
     },
@@ -5601,7 +6155,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/utils/generateNavigator.ts",
-        "line": 23,
+        "line": 29,
         "column": 1
       }
     },
@@ -5612,7 +6166,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/utils/generateNavigator.ts",
-        "line": 63,
+        "line": 76,
         "column": 1
       }
     },
@@ -5623,7 +6177,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/utils/generateNavigator.ts",
-        "line": 81,
+        "line": 102,
         "column": 1
       }
     },
@@ -5634,7 +6188,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/utils/generateNavigator.ts",
-        "line": 109,
+        "line": 132,
+        "column": 1
+      }
+    },
+    {
+      "name": "createSpecializedLayout",
+      "description": "Delegate layouts with an adapter-owned rendering contract before shared Screen rendering.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/utils/generateNavigator.ts",
+        "line": 186,
         "column": 1
       }
     },
@@ -5645,7 +6210,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/utils/generateNavigator.ts",
-        "line": 153,
+        "line": 199,
         "column": 1
       }
     },
@@ -5656,7 +6221,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/utils/generateNavigator.ts",
-        "line": 171,
+        "line": 217,
         "column": 1
       }
     },
@@ -5667,7 +6232,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/utils/generateNavigator.ts",
-        "line": 203,
+        "line": 254,
         "column": 1
       }
     },
@@ -5678,18 +6243,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/utils/generateNavigator.ts",
-        "line": 232,
-        "column": 1
-      }
-    },
-    {
-      "name": "shouldHideUnnamedGroupHeader",
-      "description": "Keep Expo Router implementation groups from becoming visible Stack headers by default.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/utils/generateNavigator.ts",
-        "line": 258,
+        "line": 283,
         "column": 1
       }
     },
@@ -5700,29 +6254,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/utils/generateNavigator.ts",
-        "line": 269,
-        "column": 1
-      }
-    },
-    {
-      "name": "resolveNavigatorInitialRouteName",
-      "description": "Map a semantic initial route identity onto Expo Router's module registration name.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/utils/generateNavigator.ts",
-        "line": 291,
-        "column": 1
-      }
-    },
-    {
-      "name": "createScreenFile",
-      "description": "Emit a route module that re-exports its registered screen as the default component.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/utils/generateNavigator.ts",
-        "line": 300,
+        "line": 309,
         "column": 1
       }
     },
@@ -6085,7 +6617,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/utils/validateNavigatorBindings.ts",
-        "line": 14,
+        "line": 15,
+        "column": 1
+      }
+    },
+    {
+      "name": "validateRootGenerationOptions",
+      "description": "Validate optional root-only output before it can add imports or replace an index module.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/utils/validateNavigatorBindings.ts",
+        "line": 43,
         "column": 1
       }
     },
@@ -6096,7 +6639,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/utils/validateNavigatorBindings.ts",
-        "line": 41,
+        "line": 99,
         "column": 1
       }
     },
@@ -6107,7 +6650,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/utils/validateNavigatorBindings.ts",
-        "line": 62,
+        "line": 120,
         "column": 1
       }
     },
@@ -6118,7 +6661,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/utils/validateNavigatorBindings.ts",
-        "line": 97,
+        "line": 155,
         "column": 1
       }
     },
@@ -6129,7 +6672,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/utils/validateNavigatorBindings.ts",
-        "line": 124,
+        "line": 182,
         "column": 1
       }
     },
@@ -6140,7 +6683,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/utils/validateNavigatorBindings.ts",
-        "line": 147,
+        "line": 205,
         "column": 1
       }
     },
@@ -6151,7 +6694,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/utils/validateNavigatorBindings.ts",
-        "line": 165,
+        "line": 223,
         "column": 1
       }
     },
@@ -6318,6 +6861,14 @@
     },
     {
       "kind": "export",
+      "name": "EmbeddedNavigator",
+      "sourcePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx",
+      "symbolName": "EmbeddedNavigator",
+      "description": "Mount an AppNavigatorManifest in navigation state isolated from its Expo Router host.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
       "name": "generateNavigator",
       "sourcePath": "src/utils/generateNavigator.ts",
       "symbolName": "generateNavigator",
@@ -6455,6 +7006,16 @@
   ],
   "graphs": {
     "imports": [
+      {
+        "fromPath": "src/embedded.ts",
+        "toPath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx",
+        "sourcePath": "src/embedded.ts"
+      },
+      {
+        "fromPath": "src/embedded.ts",
+        "toPath": "src/types/embeddedNavigation.ts",
+        "sourcePath": "src/embedded.ts"
+      },
       {
         "fromPath": "src/metadata.ts",
         "toPath": "src/constants/navigator.ts",
@@ -7007,7 +7568,32 @@
       },
       {
         "fromPath": "src/utils/generateNavigator.ts",
+        "toPath": "src/features/routing/adapters/outbound/createNavigatorLayoutImports.ts",
+        "sourcePath": "src/utils/generateNavigator.ts"
+      },
+      {
+        "fromPath": "src/utils/generateNavigator.ts",
+        "toPath": "src/features/routing/adapters/outbound/generateRootRedirectFile.ts",
+        "sourcePath": "src/utils/generateNavigator.ts"
+      },
+      {
+        "fromPath": "src/utils/generateNavigator.ts",
+        "toPath": "src/features/routing/adapters/outbound/generateScreenFile.ts",
+        "sourcePath": "src/utils/generateNavigator.ts"
+      },
+      {
+        "fromPath": "src/utils/generateNavigator.ts",
+        "toPath": "src/features/routing/domain/createRootOutputPlan.ts",
+        "sourcePath": "src/utils/generateNavigator.ts"
+      },
+      {
+        "fromPath": "src/utils/generateNavigator.ts",
         "toPath": "src/features/routing/domain/resolveExpoRouterRoutePath.ts",
+        "sourcePath": "src/utils/generateNavigator.ts"
+      },
+      {
+        "fromPath": "src/utils/generateNavigator.ts",
+        "toPath": "src/features/routing/domain/resolveNavigatorInitialRouteName.ts",
         "sourcePath": "src/utils/generateNavigator.ts"
       },
       {
@@ -7018,6 +7604,11 @@
       {
         "fromPath": "src/utils/generateNavigator.ts",
         "toPath": "src/features/split-view/adapters/outbound/generateSplitViewLayoutFile.ts",
+        "sourcePath": "src/utils/generateNavigator.ts"
+      },
+      {
+        "fromPath": "src/utils/generateNavigator.ts",
+        "toPath": "src/features/stack/domain/shouldHideUnnamedGroupHeader.ts",
         "sourcePath": "src/utils/generateNavigator.ts"
       },
       {
@@ -7096,6 +7687,11 @@
         "sourcePath": "src/utils/resolveNavigatorIcon.test.ts"
       },
       {
+        "fromPath": "src/utils/resolveNavigatorIcon.ts",
+        "toPath": "src/types/headlessTabs.ts",
+        "sourcePath": "src/utils/resolveNavigatorIcon.ts"
+      },
+      {
         "fromPath": "src/utils/validateNavigator.ts",
         "toPath": "src/utils/createNavigatorPlan.ts",
         "sourcePath": "src/utils/validateNavigator.ts"
@@ -7104,6 +7700,11 @@
         "fromPath": "src/utils/validateNavigator.ts",
         "toPath": "src/utils/validateNavigatorBindings.ts",
         "sourcePath": "src/utils/validateNavigator.ts"
+      },
+      {
+        "fromPath": "src/utils/validateNavigatorBindings.ts",
+        "toPath": "src/features/routing/domain/resolveExpoRouterRoutePath.ts",
+        "sourcePath": "src/utils/validateNavigatorBindings.ts"
       },
       {
         "fromPath": "src/utils/validateNavigatorBindings.ts",
@@ -7661,6 +8262,21 @@
         "sourcePath": "src/features/custom/domain/addCustomNavigatorDiagnostics.ts"
       },
       {
+        "fromPath": "src/features/embedded/domain/resolveEmbeddedInitialRoute.test.ts",
+        "toPath": "src/features/embedded/domain/resolveEmbeddedInitialRoute.ts",
+        "sourcePath": "src/features/embedded/domain/resolveEmbeddedInitialRoute.test.ts"
+      },
+      {
+        "fromPath": "src/features/embedded/domain/resolveEmbeddedScreenOptions.test.ts",
+        "toPath": "src/features/embedded/domain/resolveEmbeddedScreenOptions.ts",
+        "sourcePath": "src/features/embedded/domain/resolveEmbeddedScreenOptions.test.ts"
+      },
+      {
+        "fromPath": "src/features/routing/domain/resolveNavigatorInitialRouteName.ts",
+        "toPath": "src/features/routing/domain/resolveExpoRouterRoutePath.ts",
+        "sourcePath": "src/features/routing/domain/resolveNavigatorInitialRouteName.ts"
+      },
+      {
         "fromPath": "src/features/split-view/application/resolveSplitViewAdapterPlan.ts",
         "toPath": "src/constants/navigator.ts",
         "sourcePath": "src/features/split-view/application/resolveSplitViewAdapterPlan.ts"
@@ -7734,6 +8350,31 @@
         "fromPath": "src/features/workspace/domain/resolveWorkspaceNavigation.ts",
         "toPath": "src/types/workspaceNavigation.ts",
         "sourcePath": "src/features/workspace/domain/resolveWorkspaceNavigation.ts"
+      },
+      {
+        "fromPath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx",
+        "toPath": "src/types/embeddedNavigation.ts",
+        "sourcePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx"
+      },
+      {
+        "fromPath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx",
+        "toPath": "src/features/embedded/domain/resolveEmbeddedInitialRoute.ts",
+        "sourcePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx"
+      },
+      {
+        "fromPath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx",
+        "toPath": "src/features/embedded/domain/resolveEmbeddedScreenOptions.ts",
+        "sourcePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx"
+      },
+      {
+        "fromPath": "src/features/routing/adapters/outbound/generateRootRedirectFile.ts",
+        "toPath": "src/features/routing/domain/resolveExpoRouterRoutePath.ts",
+        "sourcePath": "src/features/routing/adapters/outbound/generateRootRedirectFile.ts"
+      },
+      {
+        "fromPath": "src/features/routing/adapters/outbound/generateScreenFile.ts",
+        "toPath": "src/features/routing/domain/resolveExpoRouterRoutePath.ts",
+        "sourcePath": "src/features/routing/adapters/outbound/generateScreenFile.ts"
       },
       {
         "fromPath": "src/features/tabs/adapters/inbound/BuiltInTabsPresentation.tsx",
@@ -7819,6 +8460,16 @@
         "fromPath": "src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts",
         "toPath": "src/features/routing/domain/resolveExpoRouterRoutePath.ts",
         "sourcePath": "src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts"
+      },
+      {
+        "fromPath": "src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts",
+        "toPath": "src/features/tabs/adapters/outbound/renderHeadlessTabRoutes.ts",
+        "sourcePath": "src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts"
+      },
+      {
+        "fromPath": "src/features/tabs/adapters/outbound/renderHeadlessTabRoutes.ts",
+        "toPath": "src/features/routing/domain/resolveExpoRouterRoutePath.ts",
+        "sourcePath": "src/features/tabs/adapters/outbound/renderHeadlessTabRoutes.ts"
       },
       {
         "fromPath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx",
@@ -9247,8 +9898,20 @@
       },
       {
         "fromSymbol": "generateNavigator",
+        "toSymbol": "createRootOutputPlan",
+        "callExpression": "createRootOutputPlan",
+        "sourcePath": "src/utils/generateNavigator.ts"
+      },
+      {
+        "fromSymbol": "generateNavigator",
         "toSymbol": "collectFiles",
         "callExpression": "collectFiles",
+        "sourcePath": "src/utils/generateNavigator.ts"
+      },
+      {
+        "fromSymbol": "generateNavigator",
+        "toSymbol": "generateRootRedirectFile",
+        "callExpression": "generateRootRedirectFile",
         "sourcePath": "src/utils/generateNavigator.ts"
       },
       {
@@ -9265,8 +9928,8 @@
       },
       {
         "fromSymbol": "collectFiles",
-        "toSymbol": "createScreenFile",
-        "callExpression": "createScreenFile",
+        "toSymbol": "generateScreenFile",
+        "callExpression": "generateScreenFile",
         "sourcePath": "src/utils/generateNavigator.ts"
       },
       {
@@ -9277,14 +9940,8 @@
       },
       {
         "fromSymbol": "createLayoutFile",
-        "toSymbol": "generateTabsLayoutFile",
-        "callExpression": "generateTabsLayoutFile",
-        "sourcePath": "src/utils/generateNavigator.ts"
-      },
-      {
-        "fromSymbol": "createLayoutFile",
-        "toSymbol": "generateSplitViewLayoutFile",
-        "callExpression": "generateSplitViewLayoutFile",
+        "toSymbol": "createSpecializedLayout",
+        "callExpression": "createSpecializedLayout",
         "sourcePath": "src/utils/generateNavigator.ts"
       },
       {
@@ -9301,8 +9958,8 @@
       },
       {
         "fromSymbol": "createLayoutFile",
-        "toSymbol": "quoteJavaScriptString",
-        "callExpression": "quoteJavaScriptString",
+        "toSymbol": "createNavigatorLayoutImports",
+        "callExpression": "createNavigatorLayoutImports",
         "sourcePath": "src/utils/generateNavigator.ts"
       },
       {
@@ -9315,6 +9972,18 @@
         "fromSymbol": "createLayoutFile",
         "toSymbol": "createNavigatorContents",
         "callExpression": "createNavigatorContents",
+        "sourcePath": "src/utils/generateNavigator.ts"
+      },
+      {
+        "fromSymbol": "createSpecializedLayout",
+        "toSymbol": "generateTabsLayoutFile",
+        "callExpression": "generateTabsLayoutFile",
+        "sourcePath": "src/utils/generateNavigator.ts"
+      },
+      {
+        "fromSymbol": "createSpecializedLayout",
+        "toSymbol": "generateSplitViewLayoutFile",
+        "callExpression": "generateSplitViewLayoutFile",
         "sourcePath": "src/utils/generateNavigator.ts"
       },
       {
@@ -9381,30 +10050,6 @@
         "fromSymbol": "src/utils/generateNavigator.ts",
         "toSymbol": "serializeJavaScriptLiteral",
         "callExpression": "serializeJavaScriptLiteral",
-        "sourcePath": "src/utils/generateNavigator.ts"
-      },
-      {
-        "fromSymbol": "resolveNavigatorInitialRouteName",
-        "toSymbol": "resolveExpoRouterRoutePath",
-        "callExpression": "resolveExpoRouterRoutePath",
-        "sourcePath": "src/utils/generateNavigator.ts"
-      },
-      {
-        "fromSymbol": "createScreenFile",
-        "toSymbol": "resolveExpoRouterRoutePath",
-        "callExpression": "resolveExpoRouterRoutePath",
-        "sourcePath": "src/utils/generateNavigator.ts"
-      },
-      {
-        "fromSymbol": "createScreenFile",
-        "toSymbol": "assertStaticImportBinding",
-        "callExpression": "assertStaticImportBinding",
-        "sourcePath": "src/utils/generateNavigator.ts"
-      },
-      {
-        "fromSymbol": "createScreenFile",
-        "toSymbol": "quoteJavaScriptString",
-        "callExpression": "quoteJavaScriptString",
         "sourcePath": "src/utils/generateNavigator.ts"
       },
       {
@@ -9643,8 +10288,32 @@
       },
       {
         "fromSymbol": "validateNavigatorBindings",
+        "toSymbol": "validateRootGenerationOptions",
+        "callExpression": "validateRootGenerationOptions",
+        "sourcePath": "src/utils/validateNavigatorBindings.ts"
+      },
+      {
+        "fromSymbol": "validateNavigatorBindings",
         "toSymbol": "validateNodeBindings",
         "callExpression": "validateNodeBindings",
+        "sourcePath": "src/utils/validateNavigatorBindings.ts"
+      },
+      {
+        "fromSymbol": "validateRootGenerationOptions",
+        "toSymbol": "validateStaticImport",
+        "callExpression": "validateStaticImport",
+        "sourcePath": "src/utils/validateNavigatorBindings.ts"
+      },
+      {
+        "fromSymbol": "validateRootGenerationOptions",
+        "toSymbol": "resolveExpoRouterRoutePath",
+        "callExpression": "resolveExpoRouterRoutePath",
+        "sourcePath": "src/utils/validateNavigatorBindings.ts"
+      },
+      {
+        "fromSymbol": "src/utils/validateNavigatorBindings.ts",
+        "toSymbol": "resolveExpoRouterRoutePath",
+        "callExpression": "resolveExpoRouterRoutePath",
         "sourcePath": "src/utils/validateNavigatorBindings.ts"
       },
       {
@@ -10890,6 +11559,54 @@
         "sourcePath": "src/features/custom/domain/defineCustomNavigatorRegistry.ts"
       },
       {
+        "fromSymbol": "src/features/embedded/domain/resolveEmbeddedInitialRoute.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/embedded/domain/resolveEmbeddedInitialRoute.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/embedded/domain/resolveEmbeddedInitialRoute.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/embedded/domain/resolveEmbeddedInitialRoute.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/embedded/domain/resolveEmbeddedInitialRoute.test.ts",
+        "toSymbol": "resolveEmbeddedInitialRoute",
+        "callExpression": "resolveEmbeddedInitialRoute",
+        "sourcePath": "src/features/embedded/domain/resolveEmbeddedInitialRoute.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/embedded/domain/resolveEmbeddedScreenOptions.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/embedded/domain/resolveEmbeddedScreenOptions.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/embedded/domain/resolveEmbeddedScreenOptions.test.ts",
+        "toSymbol": "resolveEmbeddedScreenOptions",
+        "callExpression": "resolveEmbeddedScreenOptions",
+        "sourcePath": "src/features/embedded/domain/resolveEmbeddedScreenOptions.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/embedded/domain/resolveEmbeddedScreenOptions.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/embedded/domain/resolveEmbeddedScreenOptions.test.ts"
+      },
+      {
+        "fromSymbol": "resolveEmbeddedScreenOptions",
+        "toSymbol": "resolvePrimaryNavigationOptions",
+        "callExpression": "resolvePrimaryNavigationOptions",
+        "sourcePath": "src/features/embedded/domain/resolveEmbeddedScreenOptions.ts"
+      },
+      {
+        "fromSymbol": "resolveNavigatorInitialRouteName",
+        "toSymbol": "resolveExpoRouterRoutePath",
+        "callExpression": "resolveExpoRouterRoutePath",
+        "sourcePath": "src/features/routing/domain/resolveNavigatorInitialRouteName.ts"
+      },
+      {
         "fromSymbol": "addSplitViewDiagnostics",
         "toSymbol": "collectSplitViews",
         "callExpression": "collectSplitViews",
@@ -11160,9 +11877,87 @@
         "sourcePath": "src/features/workspace/domain/resolveWorkspaceNavigation.ts"
       },
       {
+        "fromSymbol": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx",
+        "toSymbol": "createNativeStackNavigator",
+        "callExpression": "createNativeStackNavigator",
+        "sourcePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx"
+      },
+      {
+        "fromSymbol": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx",
+        "toSymbol": "createBottomTabNavigator",
+        "callExpression": "createBottomTabNavigator",
+        "sourcePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx"
+      },
+      {
+        "fromSymbol": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx",
+        "toSymbol": "createDrawerNavigator",
+        "callExpression": "createDrawerNavigator",
+        "sourcePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx"
+      },
+      {
+        "fromSymbol": "EmbeddedNavigatorNode",
+        "toSymbol": "resolveEmbeddedInitialRoute",
+        "callExpression": "resolveEmbeddedInitialRoute",
+        "sourcePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx"
+      },
+      {
+        "fromSymbol": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx",
+        "toSymbol": "resolveEmbeddedScreenOptions",
+        "callExpression": "resolveEmbeddedScreenOptions",
+        "sourcePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx"
+      },
+      {
+        "fromSymbol": "EmbeddedRoute",
+        "toSymbol": "renderScreen",
+        "callExpression": "renderScreen",
+        "sourcePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx"
+      },
+      {
+        "fromSymbol": "createNavigatorLayoutImports",
+        "toSymbol": "quoteJavaScriptString",
+        "callExpression": "quoteJavaScriptString",
+        "sourcePath": "src/features/routing/adapters/outbound/createNavigatorLayoutImports.ts"
+      },
+      {
+        "fromSymbol": "generateRootRedirectFile",
+        "toSymbol": "resolveExpoRouterRoutePath",
+        "callExpression": "resolveExpoRouterRoutePath",
+        "sourcePath": "src/features/routing/adapters/outbound/generateRootRedirectFile.ts"
+      },
+      {
+        "fromSymbol": "generateRootRedirectFile",
+        "toSymbol": "quoteJavaScriptString",
+        "callExpression": "quoteJavaScriptString",
+        "sourcePath": "src/features/routing/adapters/outbound/generateRootRedirectFile.ts"
+      },
+      {
+        "fromSymbol": "generateScreenFile",
+        "toSymbol": "assertStaticImportBinding",
+        "callExpression": "assertStaticImportBinding",
+        "sourcePath": "src/features/routing/adapters/outbound/generateScreenFile.ts"
+      },
+      {
+        "fromSymbol": "generateScreenFile",
+        "toSymbol": "resolveExpoRouterRoutePath",
+        "callExpression": "resolveExpoRouterRoutePath",
+        "sourcePath": "src/features/routing/adapters/outbound/generateScreenFile.ts"
+      },
+      {
+        "fromSymbol": "generateScreenFile",
+        "toSymbol": "quoteJavaScriptString",
+        "callExpression": "quoteJavaScriptString",
+        "sourcePath": "src/features/routing/adapters/outbound/generateScreenFile.ts"
+      },
+      {
         "fromSymbol": "generateSplitViewLayoutFile",
         "toSymbol": "collectSplitViewBindings",
         "callExpression": "collectSplitViewBindings",
+        "sourcePath": "src/features/split-view/adapters/outbound/generateSplitViewLayoutFile.ts"
+      },
+      {
+        "fromSymbol": "generateSplitViewLayoutFile",
+        "toSymbol": "quoteJavaScriptString",
+        "callExpression": "quoteJavaScriptString",
         "sourcePath": "src/features/split-view/adapters/outbound/generateSplitViewLayoutFile.ts"
       },
       {
@@ -11293,6 +12088,12 @@
       },
       {
         "fromSymbol": "createNativeTabsFile",
+        "toSymbol": "createRootLayoutWrapperImport",
+        "callExpression": "createRootLayoutWrapperImport",
+        "sourcePath": "src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts"
+      },
+      {
+        "fromSymbol": "createNativeTabsFile",
         "toSymbol": "assertStaticImportBinding",
         "callExpression": "assertStaticImportBinding",
         "sourcePath": "src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts"
@@ -11341,6 +12142,12 @@
       },
       {
         "fromSymbol": "createHeadlessTabsFile",
+        "toSymbol": "createRootLayoutWrapperImport",
+        "callExpression": "createRootLayoutWrapperImport",
+        "sourcePath": "src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts"
+      },
+      {
+        "fromSymbol": "createHeadlessTabsFile",
         "toSymbol": "assertStaticImportBinding",
         "callExpression": "assertStaticImportBinding",
         "sourcePath": "src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts"
@@ -11353,8 +12160,8 @@
       },
       {
         "fromSymbol": "createHeadlessTabsFile",
-        "toSymbol": "createHeadlessTabRoutes",
-        "callExpression": "createHeadlessTabRoutes",
+        "toSymbol": "createHeadlessIconSourceResolverImport",
+        "callExpression": "createHeadlessIconSourceResolverImport",
         "sourcePath": "src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts"
       },
       {
@@ -11394,9 +12201,33 @@
         "sourcePath": "src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts"
       },
       {
+        "fromSymbol": "src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts",
+        "toSymbol": "hasMediaIconSource",
+        "callExpression": "hasMediaIconSource",
+        "sourcePath": "src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts"
+      },
+      {
+        "fromSymbol": "createHeadlessIconSourceResolverImport",
+        "toSymbol": "assertStaticImportBinding",
+        "callExpression": "assertStaticImportBinding",
+        "sourcePath": "src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts"
+      },
+      {
+        "fromSymbol": "createHeadlessIconSourceResolverImport",
+        "toSymbol": "createGeneratedImport",
+        "callExpression": "createGeneratedImport",
+        "sourcePath": "src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts"
+      },
+      {
         "fromSymbol": "resolveNavigatorInitialRouteName",
         "toSymbol": "resolveExpoRouterRoutePath",
         "callExpression": "resolveExpoRouterRoutePath",
+        "sourcePath": "src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts"
+      },
+      {
+        "fromSymbol": "createRootLayoutWrapperImport",
+        "toSymbol": "quoteJavaScriptString",
+        "callExpression": "quoteJavaScriptString",
         "sourcePath": "src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts"
       },
       {
@@ -11430,10 +12261,40 @@
         "sourcePath": "src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts"
       },
       {
-        "fromSymbol": "src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts",
+        "fromSymbol": "src/features/tabs/adapters/outbound/renderHeadlessTabRoutes.ts",
+        "toSymbol": "renderHeadlessTabRoute",
+        "callExpression": "renderHeadlessTabRoute",
+        "sourcePath": "src/features/tabs/adapters/outbound/renderHeadlessTabRoutes.ts"
+      },
+      {
+        "fromSymbol": "renderHeadlessTabRoute",
         "toSymbol": "serializeJavaScriptLiteral",
         "callExpression": "serializeJavaScriptLiteral",
-        "sourcePath": "src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts"
+        "sourcePath": "src/features/tabs/adapters/outbound/renderHeadlessTabRoutes.ts"
+      },
+      {
+        "fromSymbol": "renderHeadlessTabRoute",
+        "toSymbol": "resolveExpoRouterRoutePath",
+        "callExpression": "resolveExpoRouterRoutePath",
+        "sourcePath": "src/features/tabs/adapters/outbound/renderHeadlessTabRoutes.ts"
+      },
+      {
+        "fromSymbol": "renderHeadlessTabRoute",
+        "toSymbol": "renderHeadlessTabIcon",
+        "callExpression": "renderHeadlessTabIcon",
+        "sourcePath": "src/features/tabs/adapters/outbound/renderHeadlessTabRoutes.ts"
+      },
+      {
+        "fromSymbol": "renderHeadlessTabIcon",
+        "toSymbol": "hasMediaIconSource",
+        "callExpression": "hasMediaIconSource",
+        "sourcePath": "src/features/tabs/adapters/outbound/renderHeadlessTabRoutes.ts"
+      },
+      {
+        "fromSymbol": "renderHeadlessTabIcon",
+        "toSymbol": "serializeJavaScriptLiteral",
+        "callExpression": "serializeJavaScriptLiteral",
+        "sourcePath": "src/features/tabs/adapters/outbound/renderHeadlessTabRoutes.ts"
       },
       {
         "fromSymbol": "WorkspaceNavigator",
@@ -11724,7 +12585,7 @@
       },
       {
         "fromSymbol": "generateNavigator",
-        "toType": "NavigatorGenerationOptions",
+        "toType": "NavigatorGenerationOptionsWithRootShell",
         "sourcePath": "src/utils/generateNavigator.ts"
       },
       {
@@ -11759,7 +12620,7 @@
       },
       {
         "fromSymbol": "validateNavigatorBindings",
-        "toType": "NavigatorGenerationOptions",
+        "toType": "NavigatorGenerationOptionsWithRootShell",
         "sourcePath": "src/utils/validateNavigatorBindings.ts"
       },
       {
@@ -11809,7 +12670,7 @@
       },
       {
         "fromSymbol": "HeadlessTabsItem",
-        "toType": "IconSpec",
+        "toType": "HeadlessTabsIcon",
         "sourcePath": "src/types/headlessTabs.ts"
       },
       {
@@ -11849,7 +12710,7 @@
       },
       {
         "fromSymbol": "HeadlessTabsRoute",
-        "toType": "IconSpec",
+        "toType": "HeadlessTabsIcon",
         "sourcePath": "src/types/headlessTabs.ts"
       },
       {
@@ -11881,9 +12742,47 @@
         "fromSymbol": "WorkspaceNavigatorProps",
         "toType": "WorkspaceNavigationRoute",
         "sourcePath": "src/types/workspaceNavigation.ts"
+      },
+      {
+        "fromSymbol": "EmbeddedNavigator",
+        "toType": "EmbeddedNavigatorProps",
+        "sourcePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx"
+      },
+      {
+        "fromSymbol": "EmbeddedNavigatorProps",
+        "toType": "AppNavigatorManifest",
+        "sourcePath": "src/types/embeddedNavigation.ts"
+      },
+      {
+        "fromSymbol": "EmbeddedNavigatorProps",
+        "toType": "EmbeddedNavigatorScreenRenderer",
+        "sourcePath": "src/types/embeddedNavigation.ts"
+      },
+      {
+        "fromSymbol": "EmbeddedNavigatorScreenInput",
+        "toType": "RouteDefinition",
+        "sourcePath": "src/types/embeddedNavigation.ts"
       }
     ],
     "componentComposition": [
+      {
+        "fromComponent": "EmbeddedNavigator",
+        "toComponent": "NavigationIndependentTree",
+        "jsxElement": "<NavigationIndependentTree>",
+        "sourcePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx"
+      },
+      {
+        "fromComponent": "EmbeddedNavigator",
+        "toComponent": "NavigationContainer",
+        "jsxElement": "<NavigationContainer>",
+        "sourcePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx"
+      },
+      {
+        "fromComponent": "EmbeddedNavigator",
+        "toComponent": "EmbeddedNavigatorNode",
+        "jsxElement": "<EmbeddedNavigatorNode node={props.manifest} renderScreen={props.renderScreen} />",
+        "sourcePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx"
+      },
       {
         "fromComponent": "HeadlessTabsLayout",
         "toComponent": "Tabs",

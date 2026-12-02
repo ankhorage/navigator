@@ -1,4 +1,5 @@
 export type {
+  HeadlessTabsIcon,
   HeadlessTabsItem,
   HeadlessTabsPresentation,
   HeadlessTabsPresentationOrientation,

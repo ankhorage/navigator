@@ -85,6 +85,9 @@ describe('@ankhorage/navigator package boundary', () => {
     expect(packageJson.devDependencies?.['react-native-safe-area-context']).toMatch(
       /^~5\.\d+\.\d+$/u,
     );
+    expect(packageJson.peerDependencies?.['react-native-gesture-handler']).toBe('>=2.0.0');
+    expect(packageJson.peerDependencies?.['react-native-reanimated']).toBe('>=2.0.0');
+    expect(packageJson.peerDependencies?.['react-native-screens']).toBe('>=4.0.0');
   });
 
   test('has no Surface or ZORA dependency in production navigation code', async () => {

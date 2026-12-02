@@ -15,7 +15,7 @@
     "generate:navigator": "ankh navigator generate --manifest navigator.manifest.json --bindings navigator.bindings.json --platform web --expo-router-version 57.0.24 --target ."
   },
   "dependencies": {
-    "@ankhorage/navigator": "3.6.3",
+    "@ankhorage/navigator": "3.8.2",
     "expo": "^57.0.33",
     "expo-router": "57.0.24",
     "react": "19.2.3",
@@ -31,5 +31,5 @@
     "@types/react": "^19.3.0",
     "typescript": "~6.0.3"
   },
-  "packageManager": "bun@1.4.2"
+  "packageManager": "bun@1.4.5"
 }

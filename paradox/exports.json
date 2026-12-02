@@ -122,6 +122,142 @@
     "structuredRows": []
   },
   {
+    "name": "EmbeddedNavigator",
+    "title": null,
+    "description": "Mount an AppNavigatorManifest in navigation state isolated from its Expo Router host.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx",
+    "sourceLocation": {
+      "filePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx",
+      "line": 16,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/embedded.ts"
+    ],
+    "relatedSymbols": [
+      "EmbeddedNavigatorProps"
+    ],
+    "signatures": [
+      {
+        "label": "(props: EmbeddedNavigatorProps) => import(\"react\").JSX.Element",
+        "parameters": [
+          {
+            "name": "props",
+            "type": "EmbeddedNavigatorProps",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "import(\"react\").JSX.Element",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "EmbeddedNavigatorProps",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/embeddedNavigation.ts",
+    "sourceLocation": {
+      "filePath": "src/types/embeddedNavigation.ts",
+      "line": 14,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/embedded.ts"
+    ],
+    "relatedSymbols": [
+      "EmbeddedNavigatorScreenRenderer"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "manifest",
+        "kind": "property",
+        "type": "AppNavigatorManifest",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "renderScreen",
+        "kind": "property",
+        "type": "EmbeddedNavigatorScreenRenderer",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "EmbeddedNavigatorScreenInput",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/embeddedNavigation.ts",
+    "sourceLocation": {
+      "filePath": "src/types/embeddedNavigation.ts",
+      "line": 5,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/embedded.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "route",
+        "kind": "property",
+        "type": "RouteDefinition",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "screenId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "EmbeddedNavigatorScreenRenderer",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/embeddedNavigation.ts",
+    "sourceLocation": {
+      "filePath": "src/types/embeddedNavigation.ts",
+      "line": 11,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/embedded.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
     "name": "generateNavigator",
     "title": null,
     "description": "Generate a structured deterministic Expo Router result from one resolved plan and narrow bindings.",
@@ -132,7 +268,7 @@
     "modulePath": "src/utils/generateNavigator.ts",
     "sourceLocation": {
       "filePath": "src/utils/generateNavigator.ts",
-      "line": 23,
+      "line": 29,
       "column": 1
     },
     "exportPaths": [
@@ -141,7 +277,7 @@
     "relatedSymbols": [],
     "signatures": [
       {
-        "label": "(plan: NavigatorPlan, bindings: NavigatorGenerationBindings, options?: NavigatorGenerationOptions) => NavigatorGenerationResult",
+        "label": "(plan: NavigatorPlan, bindings: NavigatorGenerationBindings, options?: NavigatorGenerationOptionsWithRootShell) => NavigatorGenerationResult",
         "parameters": [
           {
             "name": "bindings",
@@ -151,7 +287,7 @@
           },
           {
             "name": "options",
-            "type": "NavigatorGenerationOptions",
+            "type": "NavigatorGenerationOptionsWithRootShell",
             "required": false,
             "description": null
           },
@@ -305,6 +441,28 @@
     "structuredRows": []
   },
   {
+    "name": "HeadlessTabsIcon",
+    "title": null,
+    "description": "Preserve named icons while allowing generated consumers to resolve media references at runtime.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/headlessTabs.ts",
+    "sourceLocation": {
+      "filePath": "src/types/headlessTabs.ts",
+      "line": 28,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/features/tabs/tabs.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
     "name": "HeadlessTabsItem",
     "title": null,
     "description": null,
@@ -321,7 +479,9 @@
     "exportPaths": [
       "src/features/tabs/tabs.ts"
     ],
-    "relatedSymbols": [],
+    "relatedSymbols": [
+      "HeadlessTabsIcon"
+    ],
     "signatures": [],
     "members": [
       {
@@ -362,7 +522,7 @@
       {
         "name": "icon",
         "kind": "property",
-        "type": "import(\"@ankhorage/contracts/dist/types\").IconSpec | undefined",
+        "type": "HeadlessTabsIcon",
         "required": false,
         "description": null
       },
@@ -437,7 +597,7 @@
     "modulePath": "src/types/headlessTabs.ts",
     "sourceLocation": {
       "filePath": "src/types/headlessTabs.ts",
-      "line": 42,
+      "line": 45,
       "column": 1
     },
     "exportPaths": [
@@ -459,7 +619,7 @@
     "modulePath": "src/types/headlessTabs.ts",
     "sourceLocation": {
       "filePath": "src/types/headlessTabs.ts",
-      "line": 45,
+      "line": 48,
       "column": 1
     },
     "exportPaths": [
@@ -481,7 +641,7 @@
     "modulePath": "src/types/headlessTabs.ts",
     "sourceLocation": {
       "filePath": "src/types/headlessTabs.ts",
-      "line": 31,
+      "line": 34,
       "column": 1
     },
     "exportPaths": [
@@ -543,7 +703,9 @@
     "exportPaths": [
       "src/features/tabs/tabs.ts"
     ],
-    "relatedSymbols": [],
+    "relatedSymbols": [
+      "HeadlessTabsIcon"
+    ],
     "signatures": [],
     "members": [
       {
@@ -570,7 +732,7 @@
       {
         "name": "icon",
         "kind": "property",
-        "type": "import(\"@ankhorage/contracts/dist/types\").IconSpec | undefined",
+        "type": "HeadlessTabsIcon",
         "required": false,
         "description": null
       },
@@ -1275,7 +1437,7 @@
     "modulePath": "src/utils/validateNavigatorBindings.ts",
     "sourceLocation": {
       "filePath": "src/utils/validateNavigatorBindings.ts",
-      "line": 14,
+      "line": 15,
       "column": 1
     },
     "exportPaths": [
@@ -1284,7 +1446,7 @@
     "relatedSymbols": [],
     "signatures": [
       {
-        "label": "(plan: NavigatorPlan, bindings: unknown, options?: NavigatorGenerationOptions) => readonly NavigatorDiagnostic[]",
+        "label": "(plan: NavigatorPlan, bindings: unknown, options?: NavigatorGenerationOptionsWithRootShell) => readonly NavigatorDiagnostic[]",
         "parameters": [
           {
             "name": "bindings",
@@ -1294,7 +1456,7 @@
           },
           {
             "name": "options",
-            "type": "NavigatorGenerationOptions",
+            "type": "NavigatorGenerationOptionsWithRootShell",
             "required": false,
             "description": null
           },

@@ -43,19 +43,65 @@ Define an immutable, duplicate-free custom navigator registry for one compositio
   - registrations: `readonly CustomNavigatorRegistration[]`
   - returns: `CustomNavigatorRegistry`
 
+## EmbeddedNavigator
+
+Kind: `function`
+Module: `src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx`
+Source: `src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx:16:1`
+
+Mount an AppNavigatorManifest in navigation state isolated from its Expo Router host.
+
+### Signatures
+
+- `(props: EmbeddedNavigatorProps) => import("react").JSX.Element`
+  - props: `EmbeddedNavigatorProps`
+  - returns: `import("react").JSX.Element`
+
+## EmbeddedNavigatorProps
+
+Kind: `type`
+Module: `src/types/embeddedNavigation.ts`
+Source: `src/types/embeddedNavigation.ts:14:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| manifest | property | `AppNavigatorManifest` | yes |  |
+| renderScreen | property | `EmbeddedNavigatorScreenRenderer` | yes |  |
+
+## EmbeddedNavigatorScreenInput
+
+Kind: `type`
+Module: `src/types/embeddedNavigation.ts`
+Source: `src/types/embeddedNavigation.ts:5:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| route | property | `RouteDefinition` | yes |  |
+| screenId | property | `string` | yes |  |
+
+## EmbeddedNavigatorScreenRenderer
+
+Kind: `unknown`
+Module: `src/types/embeddedNavigation.ts`
+Source: `src/types/embeddedNavigation.ts:11:1`
+
 ## generateNavigator
 
 Kind: `function`
 Module: `src/utils/generateNavigator.ts`
-Source: `src/utils/generateNavigator.ts:23:1`
+Source: `src/utils/generateNavigator.ts:29:1`
 
 Generate a structured deterministic Expo Router result from one resolved plan and narrow bindings.
 
 ### Signatures
 
-- `(plan: NavigatorPlan, bindings: NavigatorGenerationBindings, options?: NavigatorGenerationOptions) => NavigatorGenerationResult`
+- `(plan: NavigatorPlan, bindings: NavigatorGenerationBindings, options?: NavigatorGenerationOptionsWithRootShell) => NavigatorGenerationResult`
   - bindings: `NavigatorGenerationBindings`
-  - options: `NavigatorGenerationOptions` (optional)
+  - options: `NavigatorGenerationOptionsWithRootShell` (optional)
   - plan: `NavigatorPlan`
   - returns: `NavigatorGenerationResult`
 
@@ -113,6 +159,14 @@ Return the standalone composition catalog with target truth derived from Navigat
 - `() => readonly NavigatorExampleDescriptor[]`
   - returns: `readonly NavigatorExampleDescriptor[]`
 
+## HeadlessTabsIcon
+
+Kind: `unknown`
+Module: `src/types/headlessTabs.ts`
+Source: `src/types/headlessTabs.ts:28:1`
+
+Preserve named icons while allowing generated consumers to resolve media references at runtime.
+
 ## HeadlessTabsItem
 
 Kind: `type`
@@ -128,7 +182,7 @@ Source: `src/types/headlessTabs.ts:15:1`
 | badge | property | `ReactNode` | no |  |
 | disabled | property | `boolean` | yes |  |
 | href | property | `string` | yes |  |
-| icon | property | `import("@ankhorage/contracts/dist/types").IconSpec \| undefined` | no |  |
+| icon | property | `HeadlessTabsIcon` | no |  |
 | label | property | `string` | yes |  |
 | name | property | `string` | yes |  |
 | onPress | property | `() => void` | yes |  |
@@ -163,19 +217,19 @@ Render one stable headless Expo Router tab topology with Navigator-owned present
 
 Kind: `unknown`
 Module: `src/types/headlessTabs.ts`
-Source: `src/types/headlessTabs.ts:42:1`
+Source: `src/types/headlessTabs.ts:45:1`
 
 ## HeadlessTabsPresentationOrientation
 
 Kind: `unknown`
 Module: `src/types/headlessTabs.ts`
-Source: `src/types/headlessTabs.ts:45:1`
+Source: `src/types/headlessTabs.ts:48:1`
 
 ## HeadlessTabsPresentationProps
 
 Kind: `type`
 Module: `src/types/headlessTabs.ts`
-Source: `src/types/headlessTabs.ts:31:1`
+Source: `src/types/headlessTabs.ts:34:1`
 
 ### Members
 
@@ -199,7 +253,7 @@ Source: `src/types/headlessTabs.ts:4:1`
 | badge | property | `ReactNode` | no |  |
 | disabled | property | `boolean \| undefined` | no |  |
 | href | property | `string` | yes |  |
-| icon | property | `import("@ankhorage/contracts/dist/types").IconSpec \| undefined` | no |  |
+| icon | property | `HeadlessTabsIcon` | no |  |
 | label | property | `string` | yes |  |
 | name | property | `string` | yes |  |
 | visible | property | `boolean` | yes |  |
@@ -425,15 +479,15 @@ Structurally and semantically validate standalone navigator input without writin
 
 Kind: `function`
 Module: `src/utils/validateNavigatorBindings.ts`
-Source: `src/utils/validateNavigatorBindings.ts:14:1`
+Source: `src/utils/validateNavigatorBindings.ts:15:1`
 
 Validate only the narrow generated-module bindings required by a resolved navigator plan.
 
 ### Signatures
 
-- `(plan: NavigatorPlan, bindings: unknown, options?: NavigatorGenerationOptions) => readonly NavigatorDiagnostic[]`
+- `(plan: NavigatorPlan, bindings: unknown, options?: NavigatorGenerationOptionsWithRootShell) => readonly NavigatorDiagnostic[]`
   - bindings: `unknown`
-  - options: `NavigatorGenerationOptions` (optional)
+  - options: `NavigatorGenerationOptionsWithRootShell` (optional)
   - plan: `NavigatorPlan`
   - returns: `readonly NavigatorDiagnostic[]`
 

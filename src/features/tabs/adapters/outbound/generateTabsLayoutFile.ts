@@ -9,19 +9,21 @@ import { quoteJavaScriptString, serializeJavaScriptLiteral } from '@ankhorage/ut
 import { assertStaticImportBinding } from '@ankhorage/utility/validation';
 
 import { resolveExpoRouterRoutePath } from '../../../routing/domain/resolveExpoRouterRoutePath.js';
+import { renderHeadlessTabRoutes } from './renderHeadlessTabRoutes.js';
 
 /*** Generate the specialized layout file for a supported tabs implementation. */
 export function generateTabsLayoutFile(
   node: NavigatorNodePlan,
   directory: string,
   bindings: NavigatorGenerationBindings,
+  rootLayoutWrapper: NavigatorScreenModule | undefined,
 ): NavigatorGeneratedFile | undefined {
   if (node.type !== 'tabs') return undefined;
   if (node.tabs?.implementation === 'native') {
-    return createNativeTabsFile(node, directory, bindings);
+    return createNativeTabsFile(node, directory, bindings, rootLayoutWrapper);
   }
   if (node.tabs?.implementation === 'headless') {
-    return createHeadlessTabsFile(node, directory, bindings);
+    return createHeadlessTabsFile(node, directory, bindings, rootLayoutWrapper);
   }
   return undefined;
 }
@@ -31,6 +33,7 @@ function createNativeTabsFile(
   node: NavigatorNodePlan,
   directory: string,
   bindings: NavigatorGenerationBindings,
+  rootLayoutWrapper: NavigatorScreenModule | undefined,
 ): NavigatorGeneratedFile {
   const componentName = node.adapter.exportName ?? 'NativeTabs';
   const imports = [
@@ -47,6 +50,9 @@ function createNativeTabsFile(
     imports.push(
       `import { ${iconFamilies.join(', ')} } from '@ankhorage/navigator/tabs/native-icons';`,
     );
+  }
+  if (rootLayoutWrapper !== undefined) {
+    imports.push(createRootLayoutWrapperImport(rootLayoutWrapper));
   }
   let accessoryName: string | undefined;
   if (node.tabs?.bottomAccessoryScreenId !== undefined) {
@@ -66,6 +72,7 @@ function createNativeTabsFile(
       componentName,
       imports.sort().join('\n'),
       accessoryName,
+      rootLayoutWrapper !== undefined,
     ),
   };
 }
@@ -113,6 +120,7 @@ function createNativeTabsContents(
   componentName: string,
   imports: string,
   accessoryName: string | undefined,
+  hasRootLayoutWrapper: boolean,
 ): string {
   const initialRouteName = resolveNavigatorInitialRouteName(node);
   const initialRoute =
@@ -143,7 +151,11 @@ ${nativeIconSource(
     accessoryName === undefined
       ? ''
       : `\n      <${componentName}.BottomAccessory>\n        <${accessoryName} />\n      </${componentName}.BottomAccessory>`;
-  return `${imports}${initialRoute}\n\nexport default function NavigatorLayout() {\n  return (\n    <${componentName}${minimize}>\n${triggers}${accessory}\n    </${componentName}>\n  );\n}\n`;
+  const tabs = `<${componentName}${minimize}>\n${triggers}${accessory}\n    </${componentName}>`;
+  const content = hasRootLayoutWrapper
+    ? `<NavigatorRootLayoutWrapper>\n      ${tabs}\n    </NavigatorRootLayoutWrapper>`
+    : tabs;
+  return `${imports}${initialRoute}\n\nexport default function NavigatorLayout() {\n  return (\n    ${content}\n  );\n}\n`;
 }
 
 /*** Render a Native Tabs vector icon source within the canonical generated-code print width. */
@@ -172,12 +184,19 @@ function createHeadlessTabsFile(
   node: NavigatorNodePlan,
   directory: string,
   bindings: NavigatorGenerationBindings,
+  rootLayoutWrapper: NavigatorScreenModule | undefined,
 ): NavigatorGeneratedFile {
   const { tabs } = node;
   if (tabs?.presentations === undefined) {
     throw new Error('Headless Tabs planning did not preserve responsive presentations.');
   }
   const imports: GeneratedImport[] = [...HEADLESS_TABS_IMPORTS];
+  if (rootLayoutWrapper !== undefined) {
+    imports.push({
+      module: rootLayoutWrapper.module,
+      statement: createRootLayoutWrapperImport(rootLayoutWrapper),
+    });
+  }
   let customPresentation = '';
   if (tabs.customPresentationId !== undefined) {
     const binding = Reflect.get(bindings.tabPresentations ?? {}, tabs.customPresentationId) as
@@ -189,29 +208,37 @@ function createHeadlessTabsFile(
       createGeneratedImport(binding.module, binding.exportName, 'NavigatorCustomTabsPresentation'),
     );
   }
-  const routes = createHeadlessTabRoutes(node.routes);
+  const iconSourceResolverImport = createHeadlessIconSourceResolverImport(node.routes, bindings);
+  if (iconSourceResolverImport !== undefined) imports.push(iconSourceResolverImport);
   const initialRouteName = resolveNavigatorInitialRouteName(node);
   const initialRoute =
     initialRouteName === undefined ? '' : ` initialRouteName=${JSON.stringify(initialRouteName)}`;
-  const routeSource = renderHeadlessTabRoutes(routes);
+  const routeSource = renderHeadlessTabRoutes(
+    node.routes,
+    iconSourceResolverImport === undefined ? undefined : 'NavigatorIconSourceResolver',
+  );
   const component = createHeadlessTabsComponent(customPresentation, initialRoute);
   return {
     path: `${directory}/_layout.tsx`,
-    contents: `${sortGeneratedImports(imports)}\n\nconst routes = ${routeSource} as const;\nconst presentations = ${serializeJavaScriptLiteral(tabs.presentations)} as const;\n\nexport default function NavigatorLayout() {\n${renderHeadlessTabsReturn(component)}\n}\n`,
+    contents: `${sortGeneratedImports(imports)}\n\nconst routes = ${routeSource} as const;\nconst presentations = ${serializeJavaScriptLiteral(tabs.presentations)} as const;\n\nexport default function NavigatorLayout() {\n${renderHeadlessTabsReturn(component, rootLayoutWrapper !== undefined)}\n}\n`,
   };
 }
 
-/*** Convert planned routes to the route records consumed by the Headless Tabs adapter. */
-function createHeadlessTabRoutes(
+/*** Create a generated resolver import only for Headless Tabs media-backed icons. */
+function createHeadlessIconSourceResolverImport(
   routes: readonly NavigatorRoutePlan[],
-): readonly Record<string, unknown>[] {
-  return routes.map((route) => ({
-    name: resolveExpoRouterRoutePath(route),
-    href: route.path,
-    label: route.label ?? route.name,
-    ...(route.icon === undefined ? {} : { icon: route.icon }),
-    visible: route.showInPrimaryNavigation !== false,
-  }));
+  bindings: NavigatorGenerationBindings,
+): GeneratedImport | undefined {
+  if (!routes.some((route) => hasMediaIconSource(route.icon))) return undefined;
+  const resolver = bindings.iconSourceResolver;
+  if (resolver === undefined) return undefined;
+  assertStaticImportBinding(resolver.module, resolver.exportName, 'Headless Tabs icon source');
+  return createGeneratedImport(resolver.module, resolver.exportName, 'NavigatorIconSourceResolver');
+}
+
+/*** Detect whether a Headless Tabs layout has authored media icons to resolve. */
+function hasMediaIconSource(icon: unknown): icon is { readonly source: unknown } {
+  return typeof icon === 'object' && icon !== null && 'source' in icon;
 }
 
 /*** Map semantic initial-route identity to the generated Expo Router module registration. */
@@ -224,6 +251,11 @@ function resolveNavigatorInitialRouteName(node: NavigatorNodePlan): string | und
 }
 
 type GeneratedImport = Readonly<{ module: string; statement: string }>;
+
+/*** Render the validated root-only provider import consistently across specialized layouts. */
+function createRootLayoutWrapperImport(rootLayoutWrapper: NavigatorScreenModule): string {
+  return `import { ${rootLayoutWrapper.exportName} as NavigatorRootLayoutWrapper } from ${quoteJavaScriptString(rootLayoutWrapper.module)};`;
+}
 
 const HEADLESS_TABS_IMPORTS: readonly GeneratedImport[] = [
   {
@@ -285,24 +317,11 @@ function renderHeadlessTabsLayout(customPresentation: string, initialRoute: stri
   return `<HeadlessTabsLayout\n${properties.map((property) => `      ${property}`).join('\n')}\n    />`;
 }
 
-/*** Render Headless Tabs route records as stable multiline source objects. */
-function renderHeadlessTabRoutes(routes: readonly Readonly<Record<string, unknown>>[]): string {
-  return `[
-${routes
-  .map(
-    (route) => `  {
-${Object.entries(route)
-  .filter(([, value]) => value !== undefined)
-  .map(([key, value]) => `    ${key}: ${serializeJavaScriptLiteral(value)},`)
-  .join('\n')}
-  },`,
-  )
-  .join('\n')}
-]`;
-}
-
 /*** Render the Headless Tabs return statement without exceeding the canonical print width. */
-function renderHeadlessTabsReturn(component: string): string {
-  const directReturn = `  return ${component};`;
-  return directReturn.length <= 100 ? directReturn : `  return (\n    ${component}\n  );`;
+function renderHeadlessTabsReturn(component: string, hasRootLayoutWrapper: boolean): string {
+  const content = hasRootLayoutWrapper
+    ? `<NavigatorRootLayoutWrapper>\n      ${component}\n    </NavigatorRootLayoutWrapper>`
+    : component;
+  const directReturn = `  return ${content};`;
+  return directReturn.length <= 100 ? directReturn : `  return (\n    ${content}\n  );`;
 }

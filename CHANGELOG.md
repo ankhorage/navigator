@@ -1,5 +1,88 @@
 # @ankhorage/navigator
 
+## 3.8.2
+
+### Patch Changes
+
+- 800e9a5: Update dependencies: `@ankhorage/contracts`.
+
+## 3.8.1
+
+### Patch Changes
+
+- 8483df0: Update dependencies: `@ankhorage/contracts`.
+
+## 3.8.0
+
+### Minor Changes
+
+- 8786916: Expose an independent embedded navigation host for manifest-driven applications.
+
+## 3.7.5
+
+### Patch Changes
+
+- 831d183: Update dependencies: `@ankhorage/contracts`.
+
+## 3.7.4
+
+### Patch Changes
+
+- c2656f3: Resolve media-backed Headless Tabs icons through the consumer-provided generation binding.
+
+## 3.7.3
+
+### Patch Changes
+
+- 9aad649: Update dependencies: `@ankhorage/contracts`.
+
+## 3.7.2
+
+### Patch Changes
+
+- 7c7171b: Emit formatter-compliant generated root layouts when a runtime wrapper is configured.
+
+## 3.7.1
+
+### Patch Changes
+
+- 8645f00: Generate a configured root public path as the matching Expo Router index screen instead of a self redirect.
+
+## 3.7.0
+
+### Minor Changes
+
+- 9cdcb2a: Add opt-in generated Expo Router root redirects and validated root layout wrappers.
+
+### Patch Changes
+
+- 9725b97: Update dependencies: `@ankhorage/contracts`.
+- 373077f: Update dependencies: `@ankhorage/contracts`.
+
+## 3.6.7
+
+### Patch Changes
+
+- eadc2fb: Update dependencies: `@ankhorage/contracts`, `@ankhorage/utility`.
+
+## 3.6.6
+
+### Patch Changes
+
+- 762279b: Update dependencies: `@ankhorage/contracts`.
+
+## 3.6.5
+
+### Patch Changes
+
+- 0aaf57e: Update dependencies: `@ankhorage/contracts`.
+
+## 3.6.4
+
+### Patch Changes
+
+- c985f2a: Update dependencies: `@ankhorage/contracts`.
+
 ## 3.6.3
 
 ### Patch Changes
