@@ -2,4 +2,4 @@
 '@ankhorage/navigator': minor
 ---
 
-Expose reactive current-route state and the canonical back action for generated application bindings.
+Publish the readable `navigator.route` state source for generated application bindings.

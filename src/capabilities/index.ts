@@ -28,26 +28,19 @@ export const CAPABILITIES = [
     output: {
       schema: {
         type: 'object',
-        required: ['pathname', 'params', 'canGoBack'],
+        required: ['route', 'path', 'params'],
         properties: {
-          pathname: { type: 'string' },
+          route: { type: ['string', 'null'] },
+          path: { type: 'string' },
           params: {
             type: 'object',
             additionalProperties: {
               oneOf: [{ type: 'string' }, { type: 'array', items: { type: 'string' } }],
             },
           },
-          canGoBack: { type: 'boolean' },
         },
       },
     },
-  },
-  {
-    id: 'navigator.back',
-    owner: '@ankhorage/navigator',
-    access: ['invoke'],
-    binding: { kind: 'action', bindableAs: ['target'] },
-    label: 'Back',
   },
   {
     id: 'navigator.catalog',

@@ -122,12 +122,18 @@
           "schema": {
             "type": "object",
             "required": [
-              "pathname",
-              "params",
-              "canGoBack"
+              "route",
+              "path",
+              "params"
             ],
             "properties": {
-              "pathname": {
+              "route": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "path": {
                 "type": "string"
               },
               "params": {
@@ -145,27 +151,10 @@
                     }
                   ]
                 }
-              },
-              "canGoBack": {
-                "type": "boolean"
               }
             }
           }
         }
-      },
-      {
-        "id": "navigator.back",
-        "owner": "@ankhorage/navigator",
-        "access": [
-          "invoke"
-        ],
-        "binding": {
-          "kind": "action",
-          "bindableAs": [
-            "target"
-          ]
-        },
-        "label": "Back"
       },
       {
         "id": "navigator.catalog",

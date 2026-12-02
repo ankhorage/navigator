@@ -46,7 +46,7 @@ describe('Navigator capability catalog', () => {
     expect(navigation).not.toHaveProperty('output');
   });
 
-  test('publishes the readable router-owned state and canonical back intent', () => {
+  test('publishes the readable router-owned current route state', () => {
     expect(CAPABILITIES.find(({ id }) => id === 'navigator.route')).toEqual({
       id: 'navigator.route',
       owner: '@ankhorage/navigator',
@@ -56,26 +56,19 @@ describe('Navigator capability catalog', () => {
       output: {
         schema: {
           type: 'object',
-          required: ['pathname', 'params', 'canGoBack'],
+          required: ['route', 'path', 'params'],
           properties: {
-            pathname: { type: 'string' },
+            route: { type: ['string', 'null'] },
+            path: { type: 'string' },
             params: {
               type: 'object',
               additionalProperties: {
                 oneOf: [{ type: 'string' }, { type: 'array', items: { type: 'string' } }],
               },
             },
-            canGoBack: { type: 'boolean' },
           },
         },
       },
-    });
-    expect(CAPABILITIES.find(({ id }) => id === 'navigator.back')).toEqual({
-      id: 'navigator.back',
-      owner: '@ankhorage/navigator',
-      access: ['invoke'],
-      binding: { kind: 'action', bindableAs: ['target'] },
-      label: 'Back',
     });
   });
 
