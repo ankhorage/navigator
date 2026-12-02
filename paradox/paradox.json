@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v3.9.0",
+      "value": "v3.9.1",
       "color": "cb3837"
     },
     {
@@ -512,6 +512,14 @@
       "exports": [
         "resolveEmbeddedScreenOptions"
       ]
+    },
+    {
+      "path": "src/features/routing/adapters/outbound/createNavigatorLayoutImports.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/routing/adapters/outbound/createNavigatorLayoutImports.ts"
+      ],
+      "exports": []
     },
     {
       "path": "src/features/routing/adapters/outbound/createNavigatorLayoutImports.ts",
@@ -4653,6 +4661,17 @@
       }
     },
     {
+      "name": "isPackageModule",
+      "description": "Match simple-import-sort's package grouping so generated imports need no consumer autofix.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/routing/adapters/outbound/createNavigatorLayoutImports.ts",
+        "line": 31,
+        "column": 1
+      }
+    },
+    {
       "name": "generateRootRedirectFile",
       "description": "Generate an opt-in Expo Router root redirect from the root navigator's configured initial route.",
       "see": [],
@@ -8367,6 +8386,11 @@
         "sourcePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx"
       },
       {
+        "fromPath": "src/features/routing/adapters/outbound/createNavigatorLayoutImports.test.ts",
+        "toPath": "src/features/routing/adapters/outbound/createNavigatorLayoutImports.ts",
+        "sourcePath": "src/features/routing/adapters/outbound/createNavigatorLayoutImports.test.ts"
+      },
+      {
         "fromPath": "src/features/routing/adapters/outbound/generateRootRedirectFile.ts",
         "toPath": "src/features/routing/domain/resolveExpoRouterRoutePath.ts",
         "sourcePath": "src/features/routing/adapters/outbound/generateRootRedirectFile.ts"
@@ -11913,9 +11937,39 @@
         "sourcePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx"
       },
       {
+        "fromSymbol": "src/features/routing/adapters/outbound/createNavigatorLayoutImports.test.ts",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "src/features/routing/adapters/outbound/createNavigatorLayoutImports.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/routing/adapters/outbound/createNavigatorLayoutImports.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/routing/adapters/outbound/createNavigatorLayoutImports.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/routing/adapters/outbound/createNavigatorLayoutImports.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/routing/adapters/outbound/createNavigatorLayoutImports.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/routing/adapters/outbound/createNavigatorLayoutImports.test.ts",
+        "toSymbol": "createNavigatorLayoutImports",
+        "callExpression": "createNavigatorLayoutImports",
+        "sourcePath": "src/features/routing/adapters/outbound/createNavigatorLayoutImports.test.ts"
+      },
+      {
         "fromSymbol": "createNavigatorLayoutImports",
         "toSymbol": "quoteJavaScriptString",
         "callExpression": "quoteJavaScriptString",
+        "sourcePath": "src/features/routing/adapters/outbound/createNavigatorLayoutImports.ts"
+      },
+      {
+        "fromSymbol": "createNavigatorLayoutImports",
+        "toSymbol": "isPackageModule",
+        "callExpression": "isPackageModule",
         "sourcePath": "src/features/routing/adapters/outbound/createNavigatorLayoutImports.ts"
       },
       {

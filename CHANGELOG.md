@@ -1,5 +1,11 @@
 # @ankhorage/navigator
 
+## 3.9.1
+
+### Patch Changes
+
+- bae86aa: Preserve package-before-application import grouping in generated layouts with root wrappers.
+
 ## 3.9.0
 
 ### Minor Changes
