@@ -1,5 +1,11 @@
 # @ankhorage/navigator
 
+## 3.9.0
+
+### Minor Changes
+
+- 9f21510: Publish the `navigator.route` generated-app route context as a reactive binding source.
+
 ## 3.8.3
 
 ### Patch Changes
