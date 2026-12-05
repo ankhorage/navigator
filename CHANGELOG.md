@@ -1,5 +1,11 @@
 # @ankhorage/navigator
 
+## 3.9.7
+
+### Patch Changes
+
+- bce942f: Generate themed responsive Headless Tabs from the released Contracts appearance lifecycle.
+
 ## 3.9.6
 
 ### Patch Changes

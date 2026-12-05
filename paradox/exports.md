@@ -159,11 +159,17 @@ Return the standalone composition catalog with target truth derived from Navigat
 - `() => readonly NavigatorExampleDescriptor[]`
   - returns: `readonly NavigatorExampleDescriptor[]`
 
+## HeadlessTabsBrandingMediaResolver
+
+Kind: `unknown`
+Module: `src/types/headlessTabs.ts`
+Source: `src/types/headlessTabs.ts:59:1`
+
 ## HeadlessTabsIcon
 
 Kind: `unknown`
 Module: `src/types/headlessTabs.ts`
-Source: `src/types/headlessTabs.ts:28:1`
+Source: `src/types/headlessTabs.ts:33:1`
 
 Preserve named icons while allowing generated consumers to resolve media references at runtime.
 
@@ -171,7 +177,7 @@ Preserve named icons while allowing generated consumers to resolve media referen
 
 Kind: `type`
 Module: `src/types/headlessTabs.ts`
-Source: `src/types/headlessTabs.ts:15:1`
+Source: `src/types/headlessTabs.ts:20:1`
 
 ### Members
 
@@ -191,25 +197,31 @@ Source: `src/types/headlessTabs.ts:15:1`
 
 Kind: `function`
 Module: `src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx`
-Source: `src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx:22:1`
+Source: `src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx:26:1`
 
 Render one stable headless Expo Router tab topology with Navigator-owned presentations.
 
 ### Signatures
 
 - `({
+  appearance: authoredAppearance,
+  brandingMediaResolver,
   routes,
   presentations,
   initialRouteName,
   customPresentation: CustomPresentation,
   customPresentationOrientation = 'horizontal',
+  themeRoleResolver,
 }: HeadlessTabsLayoutProps) => import("react").JSX.Element`
   - {
+  appearance: authoredAppearance,
+  brandingMediaResolver,
   routes,
   presentations,
   initialRouteName,
   customPresentation: CustomPresentation,
   customPresentationOrientation = 'horizontal',
+  themeRoleResolver,
 }: `HeadlessTabsLayoutProps`
   - returns: `import("react").JSX.Element`
 
@@ -217,19 +229,19 @@ Render one stable headless Expo Router tab topology with Navigator-owned present
 
 Kind: `unknown`
 Module: `src/types/headlessTabs.ts`
-Source: `src/types/headlessTabs.ts:45:1`
+Source: `src/types/headlessTabs.ts:50:1`
 
 ## HeadlessTabsPresentationOrientation
 
 Kind: `unknown`
 Module: `src/types/headlessTabs.ts`
-Source: `src/types/headlessTabs.ts:48:1`
+Source: `src/types/headlessTabs.ts:53:1`
 
 ## HeadlessTabsPresentationProps
 
 Kind: `type`
 Module: `src/types/headlessTabs.ts`
-Source: `src/types/headlessTabs.ts:34:1`
+Source: `src/types/headlessTabs.ts:39:1`
 
 ### Members
 
@@ -240,11 +252,27 @@ Source: `src/types/headlessTabs.ts:34:1`
 | renderItem | property | `(route: HeadlessTabsRoute, render: (item: HeadlessTabsItem) => ReactNode) => ReactNode` | yes |  |
 | routes | property | `readonly HeadlessTabsRoute[]` | yes |  |
 
+## HeadlessTabsResolvedAppearance
+
+Kind: `type`
+Module: `src/types/headlessTabs.ts`
+Source: `src/types/headlessTabs.ts:64:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| background | property | `ColorValue` | yes |  |
+| branding | property | `Readonly<{ readonly label?: string; readonly source: ImageSourcePropType; }> \| undefined` | no |  |
+| divider | property | `ColorValue` | yes |  |
+| foreground | property | `ColorValue` | yes |  |
+| interaction | property | `Readonly<{ readonly selected: ColorValue; readonly hover: ColorValue; readonly pressed: ColorValue; readonly disabled: ColorValue; readonly focus: ColorValue; }>` | yes |  |
+
 ## HeadlessTabsRoute
 
 Kind: `type`
 Module: `src/types/headlessTabs.ts`
-Source: `src/types/headlessTabs.ts:4:1`
+Source: `src/types/headlessTabs.ts:9:1`
 
 ### Members
 
@@ -257,6 +285,12 @@ Source: `src/types/headlessTabs.ts:4:1`
 | label | property | `string` | yes |  |
 | name | property | `string` | yes |  |
 | visible | property | `boolean` | yes |  |
+
+## HeadlessTabsThemeRoleResolver
+
+Kind: `unknown`
+Module: `src/types/headlessTabs.ts`
+Source: `src/types/headlessTabs.ts:56:1`
 
 ## isNavigatorGenerationBindings
 

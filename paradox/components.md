@@ -15,7 +15,7 @@ Export paths: `src/embedded.ts`
 
 ## HeadlessTabsLayout
 
-Source: `src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx:22:1`
+Source: `src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx:26:1`
 
 Render one stable headless Expo Router tab topology with Navigator-owned presentations.
 
@@ -23,11 +23,14 @@ Export paths: `src/features/tabs/tabs.ts`
 
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
+| appearance | `HeadlessTabsAppearance \| undefined` | no | — |  |
+| brandingMediaResolver | `HeadlessTabsBrandingMediaResolver \| undefined` | no | — |  |
 | customPresentation | `ComponentType<HeadlessTabsPresentationProps> \| undefined` | no | — |  |
 | customPresentationOrientation | `HeadlessTabsPresentationOrientation \| undefined` | no | `'horizontal'` |  |
 | initialRouteName | `string \| undefined` | no | — |  |
 | presentations | `Readonly<Record<NavigatorResponsiveSize, ResolvedTabsPresentation>>` | yes | — |  |
 | routes | `readonly HeadlessTabsRoute[]` | yes | — |  |
+| themeRoleResolver | `HeadlessTabsThemeRoleResolver \| undefined` | no | — |  |
 
 ## WorkspaceNavigator
 

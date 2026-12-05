@@ -441,6 +441,28 @@
     "structuredRows": []
   },
   {
+    "name": "HeadlessTabsBrandingMediaResolver",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/headlessTabs.ts",
+    "sourceLocation": {
+      "filePath": "src/types/headlessTabs.ts",
+      "line": 59,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/features/tabs/tabs.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
     "name": "HeadlessTabsIcon",
     "title": null,
     "description": "Preserve named icons while allowing generated consumers to resolve media references at runtime.",
@@ -451,7 +473,7 @@
     "modulePath": "src/types/headlessTabs.ts",
     "sourceLocation": {
       "filePath": "src/types/headlessTabs.ts",
-      "line": 28,
+      "line": 33,
       "column": 1
     },
     "exportPaths": [
@@ -473,7 +495,7 @@
     "modulePath": "src/types/headlessTabs.ts",
     "sourceLocation": {
       "filePath": "src/types/headlessTabs.ts",
-      "line": 15,
+      "line": 20,
       "column": 1
     },
     "exportPaths": [
@@ -561,7 +583,7 @@
     "modulePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx",
     "sourceLocation": {
       "filePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx",
-      "line": 22,
+      "line": 26,
       "column": 1
     },
     "exportPaths": [
@@ -570,10 +592,10 @@
     "relatedSymbols": [],
     "signatures": [
       {
-        "label": "({\n  routes,\n  presentations,\n  initialRouteName,\n  customPresentation: CustomPresentation,\n  customPresentationOrientation = 'horizontal',\n}: HeadlessTabsLayoutProps) => import(\"react\").JSX.Element",
+        "label": "({\n  appearance: authoredAppearance,\n  brandingMediaResolver,\n  routes,\n  presentations,\n  initialRouteName,\n  customPresentation: CustomPresentation,\n  customPresentationOrientation = 'horizontal',\n  themeRoleResolver,\n}: HeadlessTabsLayoutProps) => import(\"react\").JSX.Element",
         "parameters": [
           {
-            "name": "{\n  routes,\n  presentations,\n  initialRouteName,\n  customPresentation: CustomPresentation,\n  customPresentationOrientation = 'horizontal',\n}",
+            "name": "{\n  appearance: authoredAppearance,\n  brandingMediaResolver,\n  routes,\n  presentations,\n  initialRouteName,\n  customPresentation: CustomPresentation,\n  customPresentationOrientation = 'horizontal',\n  themeRoleResolver,\n}",
             "type": "HeadlessTabsLayoutProps",
             "required": true,
             "description": null
@@ -597,7 +619,7 @@
     "modulePath": "src/types/headlessTabs.ts",
     "sourceLocation": {
       "filePath": "src/types/headlessTabs.ts",
-      "line": 45,
+      "line": 50,
       "column": 1
     },
     "exportPaths": [
@@ -619,7 +641,7 @@
     "modulePath": "src/types/headlessTabs.ts",
     "sourceLocation": {
       "filePath": "src/types/headlessTabs.ts",
-      "line": 48,
+      "line": 53,
       "column": 1
     },
     "exportPaths": [
@@ -641,7 +663,7 @@
     "modulePath": "src/types/headlessTabs.ts",
     "sourceLocation": {
       "filePath": "src/types/headlessTabs.ts",
-      "line": 34,
+      "line": 39,
       "column": 1
     },
     "exportPaths": [
@@ -687,6 +709,64 @@
     "structuredRows": []
   },
   {
+    "name": "HeadlessTabsResolvedAppearance",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/headlessTabs.ts",
+    "sourceLocation": {
+      "filePath": "src/types/headlessTabs.ts",
+      "line": 64,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/features/tabs/tabs.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "background",
+        "kind": "property",
+        "type": "ColorValue",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "branding",
+        "kind": "property",
+        "type": "Readonly<{ readonly label?: string; readonly source: ImageSourcePropType; }> | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "divider",
+        "kind": "property",
+        "type": "ColorValue",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "foreground",
+        "kind": "property",
+        "type": "ColorValue",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "interaction",
+        "kind": "property",
+        "type": "Readonly<{ readonly selected: ColorValue; readonly hover: ColorValue; readonly pressed: ColorValue; readonly disabled: ColorValue; readonly focus: ColorValue; }>",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
     "name": "HeadlessTabsRoute",
     "title": null,
     "description": null,
@@ -697,7 +777,7 @@
     "modulePath": "src/types/headlessTabs.ts",
     "sourceLocation": {
       "filePath": "src/types/headlessTabs.ts",
-      "line": 4,
+      "line": 9,
       "column": 1
     },
     "exportPaths": [
@@ -758,6 +838,28 @@
         "description": null
       }
     ],
+    "structuredRows": []
+  },
+  {
+    "name": "HeadlessTabsThemeRoleResolver",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/headlessTabs.ts",
+    "sourceLocation": {
+      "filePath": "src/types/headlessTabs.ts",
+      "line": 56,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/features/tabs/tabs.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
     "structuredRows": []
   },
   {

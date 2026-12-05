@@ -67,6 +67,7 @@ graph LR
   module_src_features_tabs_adapters_inbound_NativeMaterialDesignIconsFamily_ts["src/features/tabs/adapters/inbound/NativeMaterialDesignIconsFamily.ts"]
   module_src_features_tabs_adapters_inbound_NavigatorTabItem_tsx["src/features/tabs/adapters/inbound/NavigatorTabItem.tsx"]
   module_src_features_tabs_adapters_inbound_NavigatorTabTrigger_tsx["src/features/tabs/adapters/inbound/NavigatorTabTrigger.tsx"]
+  module_src_features_tabs_adapters_outbound_generateNativeTabsLayoutFile_ts["src/features/tabs/adapters/outbound/generateNativeTabsLayoutFile.ts"]
   module_src_features_tabs_adapters_outbound_generateTabsLayoutFile_ts["src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts"]
   module_src_features_tabs_adapters_outbound_renderHeadlessTabRoutes_ts["src/features/tabs/adapters/outbound/renderHeadlessTabRoutes.ts"]
   module_src_features_tabs_application_createTabsAdapter_ts["src/features/tabs/application/createTabsAdapter.ts"]
@@ -172,6 +173,8 @@ graph LR
   export_getNavigatorExampleCatalog["getNavigatorExampleCatalog"]
   module_src_features_catalog_composition_getNavigatorExampleCatalog_ts --> export_getNavigatorExampleCatalog
   export_getNavigatorExampleCatalog -.-> export_NavigatorExampleDescriptor
+  export_HeadlessTabsBrandingMediaResolver["HeadlessTabsBrandingMediaResolver"]
+  module_src_types_headlessTabs_ts --> export_HeadlessTabsBrandingMediaResolver
   export_HeadlessTabsIcon["HeadlessTabsIcon"]
   module_src_types_headlessTabs_ts --> export_HeadlessTabsIcon
   export_HeadlessTabsItem["HeadlessTabsItem"]
@@ -189,9 +192,13 @@ graph LR
   export_HeadlessTabsPresentationProps -.-> export_HeadlessTabsPresentation
   export_HeadlessTabsPresentationProps -.-> export_HeadlessTabsPresentationOrientation
   export_HeadlessTabsPresentationProps -.-> export_HeadlessTabsRoute
+  export_HeadlessTabsResolvedAppearance["HeadlessTabsResolvedAppearance"]
+  module_src_types_headlessTabs_ts --> export_HeadlessTabsResolvedAppearance
   export_HeadlessTabsRoute["HeadlessTabsRoute"]
   module_src_types_headlessTabs_ts --> export_HeadlessTabsRoute
   export_HeadlessTabsRoute -.-> export_HeadlessTabsIcon
+  export_HeadlessTabsThemeRoleResolver["HeadlessTabsThemeRoleResolver"]
+  module_src_types_headlessTabs_ts --> export_HeadlessTabsThemeRoleResolver
   export_isNavigatorGenerationBindings["isNavigatorGenerationBindings"]
   module_src_utils_isNavigatorGenerationBindings_ts --> export_isNavigatorGenerationBindings
   export_NativeFontAwesome5Family["NativeFontAwesome5Family"]
