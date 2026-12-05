@@ -24,7 +24,7 @@ export function validateNavigatorBindings(
         severity: 'error',
         path: '',
         message:
-          'Bindings must contain only screen, guard, icon-resolver, and Tabs-presentation module/symbol records.',
+          'Bindings must contain only screen, guard, resolver, and Tabs-presentation module/symbol records.',
       },
     ];
   }
@@ -100,11 +100,26 @@ function validateSuppliedBindings(
   diagnostics: NavigatorDiagnostic[],
   bindings: NavigatorGenerationBindings,
 ): void {
-  for (const [group, modules] of Object.entries({
-    screens: bindings.screens,
-    guards: bindings.guards,
-    tabPresentations: bindings.tabPresentations ?? {},
-  })) {
+  const groups: readonly (readonly [string, Readonly<Record<string, NavigatorScreenModule>>])[] = [
+    ['screens', bindings.screens],
+    ['guards', bindings.guards],
+    ['tabPresentations', bindings.tabPresentations ?? {}],
+    [
+      'iconSourceResolver',
+      bindings.iconSourceResolver === undefined ? {} : { resolver: bindings.iconSourceResolver },
+    ],
+    [
+      'themeRoleResolver',
+      bindings.themeRoleResolver === undefined ? {} : { resolver: bindings.themeRoleResolver },
+    ],
+    [
+      'brandingMediaResolver',
+      bindings.brandingMediaResolver === undefined
+        ? {}
+        : { resolver: bindings.brandingMediaResolver },
+    ],
+  ];
+  for (const [group, modules] of groups) {
     for (const [id, binding] of Object.entries(modules)) {
       validateStaticImport(
         diagnostics,
@@ -176,6 +191,22 @@ function validateTabsBindings(
       `Tabs presentation ${JSON.stringify(node.tabs.customPresentationId)}`,
     );
   }
+  if (node.tabs.appearance === undefined) return;
+  validateModuleBinding(
+    diagnostics,
+    bindings.themeRoleResolver,
+    `${node.pointer}/tabs/appearance`,
+    'missing-theme-role-resolver-binding',
+    'Headless Tabs theme-role resolver',
+  );
+  if (node.tabs.appearance.branding === undefined) return;
+  validateModuleBinding(
+    diagnostics,
+    bindings.brandingMediaResolver,
+    `${node.pointer}/tabs/appearance/branding`,
+    'missing-branding-media-resolver-binding',
+    'Headless Tabs branding-media resolver',
+  );
 }
 
 /*** Validate Split View column and inspector screen bindings. */

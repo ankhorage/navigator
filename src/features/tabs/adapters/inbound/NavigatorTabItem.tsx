@@ -1,11 +1,18 @@
+import { useState } from 'react';
+import type { PressableStateCallbackType } from 'react-native';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import type { HeadlessTabsItem } from '../../../../types/headlessTabs.js';
+import type {
+  HeadlessTabsItem,
+  HeadlessTabsResolvedAppearance,
+} from '../../../../types/headlessTabs.js';
 
 /*** Render the accessible unthemed fallback for one Navigator tab trigger. */
-export function NavigatorTabItem({ item, orientation }: NavigatorTabItemProps) {
+export function NavigatorTabItem({ appearance, item, orientation }: NavigatorTabItemProps) {
   const horizontal = orientation === 'horizontal';
   const rail = orientation === 'rail';
+  const [focused, setFocused] = useState(false);
+  const [hovered, setHovered] = useState(false);
 
   return (
     <Pressable
@@ -13,18 +20,34 @@ export function NavigatorTabItem({ item, orientation }: NavigatorTabItemProps) {
       accessibilityRole="tab"
       accessibilityState={item.accessibilityState}
       disabled={item.disabled}
+      onBlur={() => setFocused(false)}
+      onFocus={() => setFocused(true)}
+      onHoverIn={() => setHovered(true)}
+      onHoverOut={() => setHovered(false)}
       onPress={item.onPress}
-      style={horizontal ? styles.horizontalButton : styles.verticalButton}
+      style={(state) => [
+        horizontal ? styles.horizontalButton : styles.verticalButton,
+        resolveNavigationItemStyle(appearance, focused, hovered, item, state),
+      ]}
       testID={`navigator-tabs-item-${item.name}`}
     >
       <View
         style={[
           styles.content,
           rail ? styles.railContent : horizontal ? undefined : styles.sidebarContent,
-          item.active ? styles.activeContent : undefined,
+          appearance === undefined && item.active ? styles.activeContent : undefined,
         ]}
       >
-        <Text numberOfLines={1} style={item.active ? styles.activeLabel : undefined}>
+        <Text
+          numberOfLines={1}
+          style={
+            appearance === undefined
+              ? item.active
+                ? styles.activeLabel
+                : undefined
+              : { color: appearance.foreground }
+          }
+        >
           {item.label}
         </Text>
         {item.badge ? <View style={rail ? styles.railBadge : undefined}>{item.badge}</View> : null}
@@ -34,12 +57,39 @@ export function NavigatorTabItem({ item, orientation }: NavigatorTabItemProps) {
 }
 
 interface NavigatorTabItemProps {
+  appearance: HeadlessTabsResolvedAppearance | undefined;
   item: HeadlessTabsItem;
   orientation: 'horizontal' | 'rail' | 'sidebar';
 }
 
+/*** Resolve interactive chrome from application theme roles without introducing Navigator colors. */
+function resolveNavigationItemStyle(
+  appearance: HeadlessTabsResolvedAppearance | undefined,
+  focused: boolean,
+  hovered: boolean,
+  item: HeadlessTabsItem,
+  state: PressableStateCallbackType,
+) {
+  if (appearance === undefined) return undefined;
+  const backgroundColor = item.disabled
+    ? appearance.interaction.disabled
+    : state.pressed
+      ? appearance.interaction.pressed
+      : item.active
+        ? appearance.interaction.selected
+        : hovered
+          ? appearance.interaction.hover
+          : undefined;
+  return {
+    ...(backgroundColor === undefined ? {} : { backgroundColor }),
+    ...(focused
+      ? { borderColor: appearance.interaction.focus, borderWidth: StyleSheet.hairlineWidth }
+      : {}),
+  };
+}
+
 const styles = StyleSheet.create({
-  activeContent: { backgroundColor: '#e5e7eb' },
+  activeContent: {},
   activeLabel: { fontWeight: '700' },
   content: {
     alignItems: 'center',

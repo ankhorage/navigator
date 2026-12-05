@@ -1,32 +1,29 @@
 import type { ResolvedTabsPresentation } from '@ankhorage/contracts/navigator';
 import type { ReactNode } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { Image, ScrollView, StyleSheet, Text, View } from 'react-native';
 
-import type { HeadlessTabsItem, HeadlessTabsRoute } from '../../../../types/headlessTabs.js';
+import type {
+  HeadlessTabsItem,
+  HeadlessTabsResolvedAppearance,
+  HeadlessTabsRoute,
+} from '../../../../types/headlessTabs.js';
 import { NavigatorTabItem } from './NavigatorTabItem.js';
 import { NavigatorTabTrigger } from './NavigatorTabTrigger.js';
 
 /*** Render the accessible unthemed fallback for a built-in Navigator tab topology. */
-export function BuiltInTabsPresentation({ presentation, routes }: BuiltInTabsPresentationProps) {
+export function BuiltInTabsPresentation({
+  appearance,
+  presentation,
+  routes,
+}: BuiltInTabsPresentationProps) {
   const horizontal = presentation === 'bottom' || presentation === 'top';
   if (!horizontal) {
     return (
-      <ScrollView
-        accessibilityRole="tablist"
-        showsVerticalScrollIndicator={false}
-        style={styles.verticalNavigation}
-        testID={`navigator-tabs-${presentation}`}
-      >
-        <View style={presentation === 'rail' ? styles.railItems : styles.sidebarItems}>
-          {routes.map((route) => (
-            <NavigatorTabTrigger
-              key={route.name}
-              render={createItemRenderer(presentation)}
-              route={route}
-            />
-          ))}
-        </View>
-      </ScrollView>
+      <BuiltInTabsVerticalNavigation
+        appearance={appearance}
+        presentation={presentation === 'rail' ? 'rail' : 'sidebar'}
+        routes={routes}
+      />
     );
   }
   return (
@@ -38,7 +35,7 @@ export function BuiltInTabsPresentation({ presentation, routes }: BuiltInTabsPre
       {routes.map((route) => (
         <NavigatorTabTrigger
           key={route.name}
-          render={createItemRenderer('horizontal')}
+          render={createItemRenderer(appearance, 'horizontal')}
           route={route}
         />
       ))}
@@ -46,19 +43,76 @@ export function BuiltInTabsPresentation({ presentation, routes }: BuiltInTabsPre
   );
 }
 
+/*** Render the scrollable Navigator rail or sidebar, including sidebar-only branding. */
+function BuiltInTabsVerticalNavigation({
+  appearance,
+  presentation,
+  routes,
+}: BuiltInTabsVerticalNavigationProps) {
+  return (
+    <ScrollView
+      accessibilityRole="tablist"
+      showsVerticalScrollIndicator={false}
+      style={styles.verticalNavigation}
+      testID={`navigator-tabs-${presentation}`}
+    >
+      <View style={presentation === 'rail' ? styles.railItems : styles.sidebarItems}>
+        <BuiltInTabsBranding appearance={appearance} presentation={presentation} />
+        {routes.map((route) => (
+          <NavigatorTabTrigger
+            key={route.name}
+            render={createItemRenderer(appearance, presentation)}
+            route={route}
+          />
+        ))}
+      </View>
+    </ScrollView>
+  );
+}
+
+interface BuiltInTabsVerticalNavigationProps {
+  appearance: HeadlessTabsResolvedAppearance | undefined;
+  presentation: 'rail' | 'sidebar';
+  routes: readonly HeadlessTabsRoute[];
+}
+
+/*** Render branding only in the Sidebar presentation when the authored appearance supplies it. */
+function BuiltInTabsBranding({
+  appearance,
+  presentation,
+}: Pick<BuiltInTabsPresentationProps, 'appearance' | 'presentation'>) {
+  if (presentation !== 'sidebar' || appearance?.branding === undefined) return null;
+  return (
+    <View style={styles.branding} testID="navigator-tabs-branding">
+      <Image source={appearance.branding.source} style={styles.brandingLogo} />
+      {appearance.branding.label === undefined ? null : (
+        <Text numberOfLines={1} style={{ color: appearance.foreground }}>
+          {appearance.branding.label}
+        </Text>
+      )}
+    </View>
+  );
+}
+
 /*** Adapt the shared item binding to Navigator's minimal standalone item chrome. */
 function createItemRenderer(
+  appearance: HeadlessTabsResolvedAppearance | undefined,
   orientation: 'horizontal' | 'rail' | 'sidebar',
 ): (item: HeadlessTabsItem) => ReactNode {
-  return (item) => <NavigatorTabItem item={item} orientation={orientation} />;
+  return (item) => (
+    <NavigatorTabItem appearance={appearance} item={item} orientation={orientation} />
+  );
 }
 
 interface BuiltInTabsPresentationProps {
+  appearance: HeadlessTabsResolvedAppearance | undefined;
   presentation: Exclude<ResolvedTabsPresentation, 'custom'>;
   routes: readonly HeadlessTabsRoute[];
 }
 
 const styles = StyleSheet.create({
+  branding: { alignItems: 'center', gap: 8, paddingBottom: 8 },
+  brandingLogo: { height: 32, width: 32 },
   horizontalNavigation: { flexDirection: 'row' },
   railItems: { gap: 8, padding: 8, width: '100%' },
   sidebarItems: { gap: 8, padding: 16, width: '100%' },

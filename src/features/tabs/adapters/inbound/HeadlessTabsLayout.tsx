@@ -1,4 +1,5 @@
 import type {
+  HeadlessTabsAppearance,
   NavigatorResponsiveSize,
   ResolvedTabsPresentation,
 } from '@ankhorage/contracts/navigator';
@@ -9,9 +10,12 @@ import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native';
 import { type EdgeInsets, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import type {
+  HeadlessTabsBrandingMediaResolver,
   HeadlessTabsPresentationOrientation,
   HeadlessTabsPresentationProps,
+  HeadlessTabsResolvedAppearance,
   HeadlessTabsRoute,
+  HeadlessTabsThemeRoleResolver,
 } from '../../../../types/headlessTabs.js';
 import { useHydrationSafeSize } from '../../../../utils/useHydrationSafeSize.js';
 import { BuiltInTabsPresentation } from './BuiltInTabsPresentation.js';
@@ -20,11 +24,14 @@ import { NavigatorTabTrigger } from './NavigatorTabTrigger.js';
 
 /*** Render one stable headless Expo Router tab topology with Navigator-owned presentations. */
 export function HeadlessTabsLayout({
+  appearance: authoredAppearance,
+  brandingMediaResolver,
   routes,
   presentations,
   initialRouteName,
   customPresentation: CustomPresentation,
   customPresentationOrientation = 'horizontal',
+  themeRoleResolver,
 }: HeadlessTabsLayoutProps) {
   const size = useHydrationSafeSize();
   const presentation = selectPresentation(presentations, size);
@@ -34,7 +41,13 @@ export function HeadlessTabsLayout({
     customPresentationOrientation,
   );
   const layout = resolveHeadlessTabsLayout(presentation, orientation, insets);
+  const appearance = resolveHeadlessTabsAppearance(
+    authoredAppearance,
+    brandingMediaResolver,
+    themeRoleResolver,
+  );
   const navigation = createTabsNavigation({
+    appearance,
     CustomPresentation,
     orientation,
     presentation,
@@ -44,6 +57,7 @@ export function HeadlessTabsLayout({
     <Tabs options={{ initialRouteName }} style={styles.root}>
       <HeadlessTabsBody
         bottomNavigationStyle={layout.bottomNavigationStyle}
+        appearance={appearance}
         layoutStyle={layout.layoutStyle}
         navigation={navigation}
         navigationFirst={layout.navigationFirst}
@@ -67,6 +81,7 @@ function createTabsNavigation(props: Parameters<typeof TabsNavigation>[0]) {
 
 /*** Place Navigator-owned navigation chrome around the bounded tab content slot. */
 function HeadlessTabsBody({
+  appearance,
   bottomNavigationStyle,
   layoutStyle,
   navigation,
@@ -75,6 +90,7 @@ function HeadlessTabsBody({
   navigationPanelStyle,
   vertical,
 }: {
+  appearance: HeadlessTabsResolvedAppearance | undefined;
   bottomNavigationStyle: StyleProp<ViewStyle>;
   layoutStyle: StyleProp<ViewStyle>;
   navigation: ReactNode;
@@ -83,14 +99,25 @@ function HeadlessTabsBody({
   navigationPanelStyle: StyleProp<ViewStyle>;
   vertical: boolean;
 }) {
+  const backgroundStyle =
+    appearance === undefined ? undefined : { backgroundColor: appearance.background };
   return (
-    <View style={layoutStyle}>
+    <View style={[layoutStyle, backgroundStyle]}>
       {navigationFirst ? (
-        <View style={[navigationPanelStyle, navigationInsets]}>{navigation}</View>
+        <View style={[navigationPanelStyle, navigationInsets, backgroundStyle]}>{navigation}</View>
       ) : null}
-      {vertical ? <View style={styles.divider} /> : null}
+      {vertical ? (
+        <View
+          style={[
+            styles.divider,
+            appearance === undefined ? undefined : { backgroundColor: appearance.divider },
+          ]}
+        />
+      ) : null}
       <HeadlessTabsViewport />
-      {!navigationFirst ? <View style={bottomNavigationStyle}>{navigation}</View> : null}
+      {!navigationFirst ? (
+        <View style={[bottomNavigationStyle, backgroundStyle]}>{navigation}</View>
+      ) : null}
     </View>
   );
 }
@@ -100,11 +127,45 @@ function HeadlessTabsBody({
  * topology while Navigator selects bottom, top, rail, sidebar, or registered custom chrome.
  */
 interface HeadlessTabsLayoutProps {
+  appearance?: HeadlessTabsAppearance;
+  brandingMediaResolver?: HeadlessTabsBrandingMediaResolver;
   routes: readonly HeadlessTabsRoute[];
   presentations: Readonly<Record<NavigatorResponsiveSize, ResolvedTabsPresentation>>;
   initialRouteName?: string;
   customPresentation?: ComponentType<HeadlessTabsPresentationProps>;
   customPresentationOrientation?: HeadlessTabsPresentationOrientation;
+  themeRoleResolver?: HeadlessTabsThemeRoleResolver;
+}
+
+/** Resolve serializable appearance references at the application boundary before rendering. */
+function resolveHeadlessTabsAppearance(
+  appearance: HeadlessTabsAppearance | undefined,
+  brandingMediaResolver: HeadlessTabsBrandingMediaResolver | undefined,
+  themeRoleResolver: HeadlessTabsThemeRoleResolver | undefined,
+): HeadlessTabsResolvedAppearance | undefined {
+  if (appearance === undefined || themeRoleResolver === undefined) return undefined;
+  return {
+    background: themeRoleResolver(appearance.background),
+    foreground: themeRoleResolver(appearance.foreground),
+    divider: themeRoleResolver(appearance.divider),
+    interaction: {
+      disabled: themeRoleResolver(appearance.interaction.disabled),
+      focus: themeRoleResolver(appearance.interaction.focus),
+      hover: themeRoleResolver(appearance.interaction.hover),
+      pressed: themeRoleResolver(appearance.interaction.pressed),
+      selected: themeRoleResolver(appearance.interaction.selected),
+    },
+    ...(appearance.branding === undefined || brandingMediaResolver === undefined
+      ? {}
+      : {
+          branding: {
+            ...(appearance.branding.label === undefined
+              ? {}
+              : { label: appearance.branding.label }),
+            source: brandingMediaResolver(appearance.branding.logo),
+          },
+        }),
+  };
 }
 
 /*** Resolve shell geometry and safe areas for the current built-in presentation. */
@@ -181,11 +242,13 @@ function selectPresentation(
 
 /*** Select built-in or registered custom chrome for the currently visible routes. */
 function TabsNavigation({
+  appearance,
   CustomPresentation,
   orientation,
   presentation,
   routes,
 }: {
+  appearance: HeadlessTabsResolvedAppearance | undefined;
   CustomPresentation: ComponentType<HeadlessTabsPresentationProps> | undefined;
   orientation: HeadlessTabsPresentationOrientation;
   presentation: ResolvedTabsPresentation;
@@ -207,13 +270,19 @@ function TabsNavigation({
     );
   }
   if (presentation === 'custom') return null;
-  return <BuiltInTabsPresentation presentation={presentation} routes={visibleRoutes} />;
+  return (
+    <BuiltInTabsPresentation
+      appearance={appearance}
+      presentation={presentation}
+      routes={visibleRoutes}
+    />
+  );
 }
 
 const styles = StyleSheet.create({
   bottomNavigation: {},
   column: { flex: 1, flexDirection: 'column' },
-  divider: { alignSelf: 'stretch', backgroundColor: '#d1d5db', width: StyleSheet.hairlineWidth },
+  divider: { alignSelf: 'stretch', width: StyleSheet.hairlineWidth },
   hidden: { display: 'none' },
   railPanel: { flexShrink: 0, minHeight: 0, width: 88 },
   root: { flex: 1 },

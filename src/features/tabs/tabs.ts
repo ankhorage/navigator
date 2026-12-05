@@ -1,9 +1,12 @@
 export type {
+  HeadlessTabsBrandingMediaResolver,
   HeadlessTabsIcon,
   HeadlessTabsItem,
   HeadlessTabsPresentation,
   HeadlessTabsPresentationOrientation,
   HeadlessTabsPresentationProps,
+  HeadlessTabsResolvedAppearance,
   HeadlessTabsRoute,
+  HeadlessTabsThemeRoleResolver,
 } from '../../types/headlessTabs.js';
 export { HeadlessTabsLayout } from './adapters/inbound/HeadlessTabsLayout.js';

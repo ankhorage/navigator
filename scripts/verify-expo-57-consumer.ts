@@ -16,6 +16,7 @@ import { createNavigatorPlan, generateNavigator } from '../src/navigator';
 
 const repositoryRoot = resolve(import.meta.dir, '..');
 const consumerRoot = mkdtempSync(join(tmpdir(), 'navigator-expo-57-consumer-'));
+const captureRoot = resolve(tmpdir(), 'navigator-pr370-captures');
 const navigatorVersion = (
   JSON.parse(readFileSync(resolve(repositoryRoot, 'package.json'), 'utf8')) as { version: string }
 ).version;
@@ -24,6 +25,7 @@ const packageArchive = resolve(consumerRoot, `ankhorage-navigator-${navigatorVer
 try {
   packNavigator();
   writeConsumerManifest();
+  writeConsumerAppearanceResolvers();
   writeConsumerNavigatorFiles();
   writeConsumerScreen();
   runConsumerNpmCommand(['install']);
@@ -33,6 +35,45 @@ try {
   await verifyGeneratedNavigationAsync();
 } finally {
   rmSync(consumerRoot, { force: true, recursive: true });
+}
+
+/*** Write application-owned resolvers that prove Navigator never owns theme colors or media locations. */
+function writeConsumerAppearanceResolvers(): void {
+  const resolverRoot = resolve(consumerRoot, 'src/navigation');
+  mkdirSync(resolverRoot, { recursive: true });
+  writeFileSync(
+    resolve(resolverRoot, 'appearance.ts'),
+    `import type { NavigationThemeRoleReference } from '@ankhorage/contracts/navigator';
+
+const navigationColors: Readonly<Record<string, string>> = {
+  'navigation.background': '#1f2937',
+  'navigation.disabled': '#374151',
+  'navigation.divider': '#4b5563',
+  'navigation.focus': '#facc15',
+  'navigation.foreground': '#f9fafb',
+  'navigation.hover': '#374151',
+  'navigation.pressed': '#111827',
+  'navigation.selected': '#2563eb',
+};
+
+export function resolveThemeRole(reference: NavigationThemeRoleReference): string {
+  const color = navigationColors[reference.themeRole];
+  if (color === undefined) throw new Error(\`Unknown navigation theme role: \${reference.themeRole}\`);
+  return color;
+}
+`,
+  );
+  writeFileSync(
+    resolve(resolverRoot, 'branding.ts'),
+    `import type { MediaAssetReference } from '@ankhorage/contracts/media';
+import type { ImageSourcePropType } from 'react-native';
+
+export function resolveBrandingMedia(reference: MediaAssetReference): ImageSourcePropType {
+  if (reference.mediaId !== 'consumer-logo') throw new Error(\`Unknown branding media: \${reference.mediaId}\`);
+  return { uri: 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="32" height="32"%3E%3Crect width="32" height="32" rx="8" fill="%232563eb"/%3E%3C/svg%3E' };
+}
+`,
+  );
 }
 
 console.log(
@@ -180,6 +221,7 @@ function writeConsumerManifest(): void {
     ...sourceManifest,
     dependencies: {
       ...sourceManifest.dependencies,
+      '@ankhorage/contracts': '^28.4.0',
       '@ankhorage/expo-runtime': '7.0.2',
       '@ankhorage/navigator': `file:${packageArchive}`,
       '@ankhorage/surface': '9.4.6',
@@ -211,7 +253,21 @@ function writeConsumerNavigatorFiles(): void {
             navigator: {
               type: 'tabs',
               implementation: 'headless',
-              presentation: 'bottom',
+              presentation: 'responsive',
+              responsive: { compact: 'bottom', medium: 'rail', expanded: 'sidebar' },
+              appearance: {
+                background: { themeRole: 'navigation.background' },
+                foreground: { themeRole: 'navigation.foreground' },
+                divider: { themeRole: 'navigation.divider' },
+                interaction: {
+                  selected: { themeRole: 'navigation.selected' },
+                  hover: { themeRole: 'navigation.hover' },
+                  pressed: { themeRole: 'navigation.pressed' },
+                  disabled: { themeRole: 'navigation.disabled' },
+                  focus: { themeRole: 'navigation.focus' },
+                },
+                branding: { logo: { mediaId: 'consumer-logo' }, label: 'Consumer' },
+              },
               initialRouteName: 'training',
               routes: [
                 {
@@ -258,7 +314,15 @@ function writeConsumerNavigatorFiles(): void {
     ),
     {
       guards: {},
+      brandingMediaResolver: {
+        module: '@/navigation/branding',
+        exportName: 'resolveBrandingMedia',
+      },
       screens: { example: { module: '@/screens/example-screen', exportName: 'ExampleScreen' } },
+      themeRoleResolver: {
+        module: '@/navigation/appearance',
+        exportName: 'resolveThemeRole',
+      },
     },
   );
   if (result.diagnostics.length > 0) {
@@ -302,12 +366,14 @@ function verifyResolvedPlatform(): void {
   };
 
   const resolved = {
+    contracts: packageVersion('@ankhorage/contracts'),
     expoRuntime: packageVersion('@ankhorage/expo-runtime'),
     react: packageVersion('react'),
     reactDom: packageVersion('react-dom'),
     surface: packageVersion('@ankhorage/surface'),
   };
   const expected = {
+    contracts: '28.4.0',
     expoRuntime: '7.0.2',
     react: '19.2.3',
     reactDom: '19.2.3',
@@ -322,6 +388,8 @@ function verifyResolvedPlatform(): void {
 
 /*** Prove generated nested routes hydrate, navigate, and retain browser history in Chromium. */
 async function verifyGeneratedNavigationAsync(): Promise<void> {
+  rmSync(captureRoot, { force: true, recursive: true });
+  mkdirSync(captureRoot, { recursive: true });
   const server = createStaticServer(resolve(consumerRoot, 'dist/web'));
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { height: 768, width: 1024 } });
@@ -339,6 +407,12 @@ async function verifyGeneratedNavigationAsync(): Promise<void> {
   const origin = `http://127.0.0.1:${server.port}`;
   try {
     await openRouteAsync(page, origin, '/training-setup');
+    await assertThemedResponsiveNavigationAsync(page, 'desktop');
+    await page.screenshot({ path: resolve(captureRoot, 'desktop.png'), fullPage: true });
+    await page.setViewportSize({ height: 844, width: 390 });
+    await assertThemedResponsiveNavigationAsync(page, 'mobile');
+    await page.screenshot({ path: resolve(captureRoot, 'mobile.png'), fullPage: true });
+    await page.setViewportSize({ height: 768, width: 1024 });
     await page.getByTestId('navigator-tabs-item-(train)').click();
     await assertRouteAsync(page, '/training-setup');
     await page.getByRole('link', { name: 'Training table' }).click();
@@ -362,6 +436,29 @@ async function verifyGeneratedNavigationAsync(): Promise<void> {
     await page.close();
     await browser.close();
     server.stop(true);
+  }
+}
+
+/*** Assert the canonical generated layout resolves themed desktop branding and compact mobile chrome. */
+async function assertThemedResponsiveNavigationAsync(
+  page: Page,
+  viewport: 'desktop' | 'mobile',
+): Promise<void> {
+  const presentation = viewport === 'desktop' ? 'sidebar' : 'bottom';
+  await page.getByTestId(`navigator-tabs-${presentation}`).waitFor();
+  if (viewport === 'desktop') await page.getByTestId('navigator-tabs-branding').waitFor();
+  const hasThemeBackground = await page
+    .getByTestId(`navigator-tabs-${presentation}`)
+    .evaluate((element) => {
+      let candidate: Element | null = element;
+      while (candidate !== null) {
+        if (getComputedStyle(candidate).backgroundColor === 'rgb(31, 41, 55)') return true;
+        candidate = candidate.parentElement;
+      }
+      return false;
+    });
+  if (!hasThemeBackground) {
+    throw new Error(`The ${viewport} generated navigation did not resolve its theme background.`);
   }
 }
 

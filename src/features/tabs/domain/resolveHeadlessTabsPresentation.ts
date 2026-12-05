@@ -20,6 +20,7 @@ export function resolveHeadlessTabsPresentation(
 
   if (config.presentation === 'responsive') {
     return {
+      ...(config.appearance === undefined ? {} : { appearance: config.appearance }),
       presentation: resolveResponsivePresentation(
         config.responsive ?? DEFAULT_RESPONSIVE_PRESENTATION,
         size,
@@ -27,7 +28,10 @@ export function resolveHeadlessTabsPresentation(
     };
   }
 
-  return { presentation: config.presentation };
+  return {
+    ...(config.appearance === undefined ? {} : { appearance: config.appearance }),
+    presentation: config.presentation,
+  };
 }
 
 /*** Resolve the fixed presentation for one semantic responsive size. */
