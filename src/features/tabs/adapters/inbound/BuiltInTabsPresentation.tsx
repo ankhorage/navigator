@@ -19,32 +19,11 @@ export function BuiltInTabsPresentation({
   const horizontal = presentation === 'bottom' || presentation === 'top';
   if (!horizontal) {
     return (
-      <ScrollView
-        accessibilityRole="tablist"
-        showsVerticalScrollIndicator={false}
-        style={styles.verticalNavigation}
-        testID={`navigator-tabs-${presentation}`}
-      >
-        <View style={presentation === 'rail' ? styles.railItems : styles.sidebarItems}>
-          {presentation === 'sidebar' && appearance?.branding !== undefined ? (
-            <View style={styles.branding} testID="navigator-tabs-branding">
-              <Image source={appearance.branding.source} style={styles.brandingLogo} />
-              {appearance.branding.label === undefined ? null : (
-                <Text numberOfLines={1} style={{ color: appearance.foreground }}>
-                  {appearance.branding.label}
-                </Text>
-              )}
-            </View>
-          ) : null}
-          {routes.map((route) => (
-            <NavigatorTabTrigger
-              key={route.name}
-              render={createItemRenderer(appearance, presentation)}
-              route={route}
-            />
-          ))}
-        </View>
-      </ScrollView>
+      <BuiltInTabsVerticalNavigation
+        appearance={appearance}
+        presentation={presentation === 'rail' ? 'rail' : 'sidebar'}
+        routes={routes}
+      />
     );
   }
   return (
@@ -60,6 +39,57 @@ export function BuiltInTabsPresentation({
           route={route}
         />
       ))}
+    </View>
+  );
+}
+
+/*** Render the scrollable Navigator rail or sidebar, including sidebar-only branding. */
+function BuiltInTabsVerticalNavigation({
+  appearance,
+  presentation,
+  routes,
+}: BuiltInTabsVerticalNavigationProps) {
+  return (
+    <ScrollView
+      accessibilityRole="tablist"
+      showsVerticalScrollIndicator={false}
+      style={styles.verticalNavigation}
+      testID={`navigator-tabs-${presentation}`}
+    >
+      <View style={presentation === 'rail' ? styles.railItems : styles.sidebarItems}>
+        <BuiltInTabsBranding appearance={appearance} presentation={presentation} />
+        {routes.map((route) => (
+          <NavigatorTabTrigger
+            key={route.name}
+            render={createItemRenderer(appearance, presentation)}
+            route={route}
+          />
+        ))}
+      </View>
+    </ScrollView>
+  );
+}
+
+interface BuiltInTabsVerticalNavigationProps {
+  appearance: HeadlessTabsResolvedAppearance | undefined;
+  presentation: 'rail' | 'sidebar';
+  routes: readonly HeadlessTabsRoute[];
+}
+
+/*** Render branding only in the Sidebar presentation when the authored appearance supplies it. */
+function BuiltInTabsBranding({
+  appearance,
+  presentation,
+}: Pick<BuiltInTabsPresentationProps, 'appearance' | 'presentation'>) {
+  if (presentation !== 'sidebar' || appearance?.branding === undefined) return null;
+  return (
+    <View style={styles.branding} testID="navigator-tabs-branding">
+      <Image source={appearance.branding.source} style={styles.brandingLogo} />
+      {appearance.branding.label === undefined ? null : (
+        <Text numberOfLines={1} style={{ color: appearance.foreground }}>
+          {appearance.branding.label}
+        </Text>
+      )}
     </View>
   );
 }

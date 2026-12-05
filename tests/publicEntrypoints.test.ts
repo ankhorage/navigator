@@ -44,11 +44,14 @@ const publicSymbols = {
   './tabs': [
     'HeadlessTabsItem',
     'HeadlessTabsIcon',
+    'HeadlessTabsBrandingMediaResolver',
     'HeadlessTabsLayout',
     'HeadlessTabsPresentation',
     'HeadlessTabsPresentationOrientation',
     'HeadlessTabsPresentationProps',
+    'HeadlessTabsResolvedAppearance',
     'HeadlessTabsRoute',
+    'HeadlessTabsThemeRoleResolver',
   ],
   './tabs/native-icons': [
     'NativeFontAwesome5Family',

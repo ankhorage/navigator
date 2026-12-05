@@ -99,23 +99,12 @@ function HeadlessTabsBody({
   navigationPanelStyle: StyleProp<ViewStyle>;
   vertical: boolean;
 }) {
+  const backgroundStyle =
+    appearance === undefined ? undefined : { backgroundColor: appearance.background };
   return (
-    <View
-      style={[
-        layoutStyle,
-        appearance === undefined ? undefined : { backgroundColor: appearance.background },
-      ]}
-    >
+    <View style={[layoutStyle, backgroundStyle]}>
       {navigationFirst ? (
-        <View
-          style={[
-            navigationPanelStyle,
-            navigationInsets,
-            appearance === undefined ? undefined : { backgroundColor: appearance.background },
-          ]}
-        >
-          {navigation}
-        </View>
+        <View style={[navigationPanelStyle, navigationInsets, backgroundStyle]}>{navigation}</View>
       ) : null}
       {vertical ? (
         <View
@@ -127,14 +116,7 @@ function HeadlessTabsBody({
       ) : null}
       <HeadlessTabsViewport />
       {!navigationFirst ? (
-        <View
-          style={[
-            bottomNavigationStyle,
-            appearance === undefined ? undefined : { backgroundColor: appearance.background },
-          ]}
-        >
-          {navigation}
-        </View>
+        <View style={[bottomNavigationStyle, backgroundStyle]}>{navigation}</View>
       ) : null}
     </View>
   );
