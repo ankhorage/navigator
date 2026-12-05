@@ -1,5 +1,10 @@
-import type { RouteDefinition } from '@ankhorage/contracts/navigator';
+import type {
+  HeadlessTabsAppearance,
+  NavigationThemeRoleReference,
+  RouteDefinition,
+} from '@ankhorage/contracts/navigator';
 import type { ReactNode } from 'react';
+import type { ColorValue, ImageSourcePropType } from 'react-native';
 
 export interface HeadlessTabsRoute {
   name: string;
@@ -46,3 +51,29 @@ export type HeadlessTabsPresentation = 'bottom' | 'top' | 'rail' | 'sidebar' | '
 
 /** Layout direction derived from Navigator's selected responsive presentation. */
 export type HeadlessTabsPresentationOrientation = 'horizontal' | 'vertical';
+
+/** Resolve one portable navigation theme role through the consuming application's active theme. */
+export type HeadlessTabsThemeRoleResolver = (reference: NavigationThemeRoleReference) => ColorValue;
+
+/** Resolve one portable branding-media reference through the consuming application's asset boundary. */
+export type HeadlessTabsBrandingMediaResolver = (
+  branding: NonNullable<HeadlessTabsAppearance['branding']>['logo'],
+) => ImageSourcePropType;
+
+/** Runtime-ready appearance values resolved without adding application theme ownership to Navigator. */
+export interface HeadlessTabsResolvedAppearance {
+  readonly background: ColorValue;
+  readonly foreground: ColorValue;
+  readonly divider: ColorValue;
+  readonly interaction: Readonly<{
+    readonly selected: ColorValue;
+    readonly hover: ColorValue;
+    readonly pressed: ColorValue;
+    readonly disabled: ColorValue;
+    readonly focus: ColorValue;
+  }>;
+  readonly branding?: Readonly<{
+    readonly label?: string;
+    readonly source: ImageSourcePropType;
+  }>;
+}

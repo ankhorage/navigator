@@ -10,7 +10,9 @@ export function isNavigatorGenerationBindings(
   if (!isRecord(value) || !hasOnlyKeys(value, BINDING_KEYS)) return false;
   if (!isModuleRecord(value.screens) || !isModuleRecord(value.guards)) return false;
   if (value.tabPresentations !== undefined && !isModuleRecord(value.tabPresentations)) return false;
-  return value.iconSourceResolver === undefined || isModule(value.iconSourceResolver);
+  return [value.iconSourceResolver, value.themeRoleResolver, value.brandingMediaResolver].every(
+    (binding) => binding === undefined || isModule(binding),
+  );
 }
 
 /*** Validate a record of static module/symbol pairs. */
@@ -38,6 +40,13 @@ function hasOnlyKeys(value: Readonly<Record<string, unknown>>, keys: ReadonlySet
   return Object.keys(value).every((key) => keys.has(key));
 }
 
-const BINDING_KEYS = new Set(['screens', 'guards', 'iconSourceResolver', 'tabPresentations']);
+const BINDING_KEYS = new Set([
+  'screens',
+  'guards',
+  'iconSourceResolver',
+  'themeRoleResolver',
+  'brandingMediaResolver',
+  'tabPresentations',
+]);
 
 const MODULE_KEYS = new Set(['module', 'exportName']);

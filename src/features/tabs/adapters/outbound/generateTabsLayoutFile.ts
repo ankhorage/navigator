@@ -1,4 +1,5 @@
 import type {
+  HeadlessTabsAppearance,
   NavigatorGeneratedFile,
   NavigatorGenerationBindings,
   NavigatorNodePlan,
@@ -210,6 +211,8 @@ function createHeadlessTabsFile(
   }
   const iconSourceResolverImport = createHeadlessIconSourceResolverImport(node.routes, bindings);
   if (iconSourceResolverImport !== undefined) imports.push(iconSourceResolverImport);
+  const appearanceBindings = createHeadlessAppearanceBindings(tabs.appearance, bindings);
+  imports.push(...appearanceBindings.imports);
   const initialRouteName = resolveNavigatorInitialRouteName(node);
   const initialRoute =
     initialRouteName === undefined ? '' : ` initialRouteName=${JSON.stringify(initialRouteName)}`;
@@ -217,12 +220,75 @@ function createHeadlessTabsFile(
     node.routes,
     iconSourceResolverImport === undefined ? undefined : 'NavigatorIconSourceResolver',
   );
-  const component = createHeadlessTabsComponent(customPresentation, initialRoute);
+  const component = createHeadlessTabsComponent(
+    appearanceBindings.properties,
+    customPresentation,
+    initialRoute,
+  );
   return {
     path: `${directory}/_layout.tsx`,
-    contents: `${sortGeneratedImports(imports)}\n\nconst routes = ${routeSource} as const;\nconst presentations = ${serializeJavaScriptLiteral(tabs.presentations)} as const;\n\nexport default function NavigatorLayout() {\n${renderHeadlessTabsReturn(component, rootLayoutWrapper !== undefined)}\n}\n`,
+    contents: `${sortGeneratedImports(imports)}\n\nconst routes = ${routeSource} as const;\nconst presentations = ${serializeJavaScriptLiteral(tabs.presentations)} as const;${appearanceBindings.source}\n\nexport default function NavigatorLayout() {\n${renderHeadlessTabsReturn(component, rootLayoutWrapper !== undefined)}\n}\n`,
   };
 }
+
+/*** Bind the consumer-owned semantic resolvers required by an authored Tabs appearance. */
+function createHeadlessAppearanceBindings(
+  appearance: HeadlessTabsAppearance | undefined,
+  bindings: NavigatorGenerationBindings,
+): HeadlessAppearanceBindings {
+  if (appearance === undefined) return { imports: [], properties: [], source: '' };
+  const { themeRoleResolver } = bindings;
+  if (themeRoleResolver === undefined) {
+    throw new Error('Headless Tabs appearance requires a theme-role resolver binding.');
+  }
+  assertStaticImportBinding(
+    themeRoleResolver.module,
+    themeRoleResolver.exportName,
+    'theme-role resolver',
+  );
+  const imports = [
+    createGeneratedImport(
+      themeRoleResolver.module,
+      themeRoleResolver.exportName,
+      'NavigatorThemeRoleResolver',
+    ),
+  ];
+  const properties = ['appearance={appearance}', 'themeRoleResolver={NavigatorThemeRoleResolver}'];
+  if (appearance.branding === undefined) {
+    return {
+      imports,
+      properties,
+      source: `\nconst appearance = ${serializeJavaScriptLiteral(appearance)} as const;`,
+    };
+  }
+  const { brandingMediaResolver } = bindings;
+  if (brandingMediaResolver === undefined) {
+    throw new Error('Headless Tabs branding requires a branding-media resolver binding.');
+  }
+  assertStaticImportBinding(
+    brandingMediaResolver.module,
+    brandingMediaResolver.exportName,
+    'branding-media resolver',
+  );
+  return {
+    imports: [
+      ...imports,
+      createGeneratedImport(
+        brandingMediaResolver.module,
+        brandingMediaResolver.exportName,
+        'NavigatorBrandingMediaResolver',
+      ),
+    ],
+    properties: [...properties, 'brandingMediaResolver={NavigatorBrandingMediaResolver}'],
+    source: `\nconst appearance = ${serializeJavaScriptLiteral(appearance)} as const;`,
+  };
+}
+
+type HeadlessAppearanceBindings = Readonly<{
+  imports: readonly GeneratedImport[];
+  properties: readonly string[];
+  source: string;
+}>;
 
 /*** Create a generated resolver import only for Headless Tabs media-backed icons. */
 function createHeadlessIconSourceResolverImport(
@@ -300,13 +366,22 @@ function generatedImportGroup(module: string): string {
 }
 
 /*** Create one generated Headless Tabs runtime component without presentation dependencies. */
-function createHeadlessTabsComponent(customPresentation: string, initialRoute: string): string {
-  return renderHeadlessTabsLayout(customPresentation, initialRoute);
+function createHeadlessTabsComponent(
+  appearanceProperties: readonly string[],
+  customPresentation: string,
+  initialRoute: string,
+): string {
+  return renderHeadlessTabsLayout(appearanceProperties, customPresentation, initialRoute);
 }
 
 /*** Render the Headless Tabs runtime component without requiring a consumer formatter pass. */
-function renderHeadlessTabsLayout(customPresentation: string, initialRoute: string): string {
+function renderHeadlessTabsLayout(
+  appearanceProperties: readonly string[],
+  customPresentation: string,
+  initialRoute: string,
+): string {
   const properties = [
+    ...appearanceProperties,
     customPresentation.trim(),
     initialRoute.trim(),
     'presentations={presentations}',
