@@ -105,6 +105,6 @@ const styles = StyleSheet.create({
   horizontalButton: { flex: 1 },
   railBadge: { position: 'absolute', right: 2, top: 2 },
   railContent: { minHeight: 64 },
-  sidebarContent: { minHeight: 48 },
+  sidebarContent: { flexDirection: 'row', gap: 12, justifyContent: 'flex-start', minHeight: 48 },
   verticalButton: { width: '100%' },
 });

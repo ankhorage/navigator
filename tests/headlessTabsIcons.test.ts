@@ -151,3 +151,22 @@ test('renders no icon when a route has none', () => {
   expect(hosts.some(({ type }) => type === 'image')).toBe(false);
   expect(hosts.some(({ props }) => props.children === 'Home')).toBe(true);
 });
+
+/*** Resolve the merged style of the content row that holds the icon, label and badge. */
+function contentStyle(hosts: Host[]): Record<string, unknown> {
+  const content = hosts.find(
+    ({ props, type }) => type === 'view' && Array.isArray(props.style) && props.style.length === 3,
+  );
+  return Object.assign({}, ...(content?.props.style as unknown[]).filter(Boolean));
+}
+
+test('places sidebar icons left of the label while rail and bottom navigation stack them', () => {
+  const icon = { name: 'home' };
+  expect(contentStyle(render(icon, 'sidebar'))).toMatchObject({ flexDirection: 'row' });
+  expect(contentStyle(render(icon, 'rail')).flexDirection).toBeUndefined();
+  expect(contentStyle(render(icon, 'horizontal')).flexDirection).toBeUndefined();
+  const hosts = render(icon, 'sidebar');
+  expect(hosts.findIndex(({ type }) => type === 'i')).toBeLessThan(
+    hosts.findIndex(({ props }) => props.children === 'Home'),
+  );
+});
