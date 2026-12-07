@@ -143,6 +143,9 @@ test('skips unresolved media references and unknown providers but keeps label an
   expect(unresolved.some(({ props }) => props.children === 'Home')).toBe(true);
   expect(unresolved.some(({ type }) => type === 'b')).toBe(true);
   expect(glyphs(render({ name: 'home', provider: 'Unknown' }))).toEqual([]);
+  for (const inherited of ['constructor', 'toString', '__proto__']) {
+    expect(glyphs(render({ name: 'home', provider: inherited }))).toEqual([]);
+  }
 });
 
 test('renders no icon when a route has none', () => {

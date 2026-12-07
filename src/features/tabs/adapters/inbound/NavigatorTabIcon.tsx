@@ -29,6 +29,7 @@ export function NavigatorTabIcon({ color, icon }: NavigatorTabIconProps) {
       />
     );
   }
+  if (!Object.hasOwn(ICON_FAMILIES, icon.provider ?? 'Ionicons')) return null;
   const Family = ICON_FAMILIES[icon.provider ?? 'Ionicons'];
   if (Family === undefined) return null;
   return <Family color={resolvedColor} name={icon.name} size={size} />;
