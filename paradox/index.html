@@ -398,6 +398,11 @@
       <small>1 function</small>
     </button>
   </li><li>
+    <button class="nav-button" type="button" data-target="src/features/tabs/adapters/inbound/NavigatorTabIcon.tsx">
+      src/features/tabs/adapters/inbound/NavigatorTabIcon.tsx
+      <small>2 functions</small>
+    </button>
+  </li><li>
     <button class="nav-button" type="button" data-target="src/features/tabs/adapters/inbound/NavigatorTabItem.tsx">
       src/features/tabs/adapters/inbound/NavigatorTabItem.tsx
       <small>2 functions</small>
@@ -609,7 +614,7 @@
       <div class="summary">
         <div><strong>49</strong><span class="muted">public exports</span></div>
         <div><strong>3</strong><span class="muted">components</span></div>
-        <div><strong>143</strong><span class="muted">modules</span></div>
+        <div><strong>145</strong><span class="muted">modules</span></div>
         <div><strong>8</strong><span class="muted">entrypoints</span></div>
       </div>
       <h3>Entrypoints</h3>
@@ -966,10 +971,15 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/types/nativeIcons.ts</code></p>
     <p><strong>Exports:</strong> <code>NativeMaterialDesignIconsFamily</code></p>
-  </article><article class="item" data-search="src/features/tabs/adapters/inbound/NavigatorTabItem.tsx src/types/headlessTabs.ts NavigatorTabItem">
-    <h3>src/features/tabs/adapters/inbound/NavigatorTabItem.tsx</h3>
+  </article><article class="item" data-search="src/features/tabs/adapters/inbound/NavigatorTabIcon.tsx src/types/headlessTabs.ts NavigatorTabIcon">
+    <h3>src/features/tabs/adapters/inbound/NavigatorTabIcon.tsx</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/types/headlessTabs.ts</code></p>
+    <p><strong>Exports:</strong> <code>NavigatorTabIcon</code></p>
+  </article><article class="item" data-search="src/features/tabs/adapters/inbound/NavigatorTabItem.tsx src/features/tabs/adapters/inbound/NavigatorTabIcon.tsx src/types/headlessTabs.ts NavigatorTabItem">
+    <h3>src/features/tabs/adapters/inbound/NavigatorTabItem.tsx</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/features/tabs/adapters/inbound/NavigatorTabIcon.tsx</code>, <code>src/types/headlessTabs.ts</code></p>
     <p><strong>Exports:</strong> <code>NavigatorTabItem</code></p>
   </article><article class="item" data-search="src/features/tabs/adapters/inbound/NavigatorTabTrigger.tsx src/types/headlessTabs.ts src/utils/resolveNavigatorIcon.ts NavigatorTabTrigger">
     <h3>src/features/tabs/adapters/inbound/NavigatorTabTrigger.tsx</h3>
@@ -1306,6 +1316,11 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/navigator.ts</code></p>
     <p><strong>Exports:</strong> <code>generateFiles</code></p>
+  </article><article class="item" data-search="tests/headlessTabsIcons.test.ts src/types/headlessTabs.ts">
+    <h3>tests/headlessTabsIcons.test.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/types/headlessTabs.ts</code></p>
+    <p><strong>Exports:</strong> <span class="empty">None</span></p>
   </article><article class="item" data-search="tests/headlessTabsPresentation.test.ts src/types/headlessTabs.ts">
     <h3>tests/headlessTabsPresentation.test.ts</h3>
     <p class="muted">Referenced module</p>
@@ -3202,8 +3217,12 @@
   module_src_features_tabs_adapters_inbound_NativeMaterialDesignIconsFamily_ts[&quot;src/features/tabs/adapters/inbound/NativeMaterialDesignIconsFamily.ts&quot;]
   package__ankhorage_navigator -.-&gt; module_src_features_tabs_adapters_inbound_NativeMaterialDesignIconsFamily_ts
   module_src_features_tabs_adapters_inbound_NativeMaterialDesignIconsFamily_ts --&gt; module_src_types_nativeIcons_ts
+  module_src_features_tabs_adapters_inbound_NavigatorTabIcon_tsx[&quot;src/features/tabs/adapters/inbound/NavigatorTabIcon.tsx&quot;]
+  package__ankhorage_navigator -.-&gt; module_src_features_tabs_adapters_inbound_NavigatorTabIcon_tsx
+  module_src_features_tabs_adapters_inbound_NavigatorTabIcon_tsx --&gt; module_src_types_headlessTabs_ts
   module_src_features_tabs_adapters_inbound_NavigatorTabItem_tsx[&quot;src/features/tabs/adapters/inbound/NavigatorTabItem.tsx&quot;]
   package__ankhorage_navigator -.-&gt; module_src_features_tabs_adapters_inbound_NavigatorTabItem_tsx
+  module_src_features_tabs_adapters_inbound_NavigatorTabItem_tsx --&gt; module_src_features_tabs_adapters_inbound_NavigatorTabIcon_tsx
   module_src_features_tabs_adapters_inbound_NavigatorTabItem_tsx --&gt; module_src_types_headlessTabs_ts
   module_src_features_tabs_adapters_inbound_NavigatorTabTrigger_tsx[&quot;src/features/tabs/adapters/inbound/NavigatorTabTrigger.tsx&quot;]
   package__ankhorage_navigator -.-&gt; module_src_features_tabs_adapters_inbound_NavigatorTabTrigger_tsx
@@ -3459,6 +3478,9 @@
   module_tests_generateFiles_ts[&quot;tests/generateFiles.ts&quot;]
   package__ankhorage_navigator -.-&gt; module_tests_generateFiles_ts
   module_tests_generateFiles_ts --&gt; module_src_navigator_ts
+  module_tests_headlessTabsIcons_test_ts[&quot;tests/headlessTabsIcons.test.ts&quot;]
+  package__ankhorage_navigator -.-&gt; module_tests_headlessTabsIcons_test_ts
+  module_tests_headlessTabsIcons_test_ts --&gt; module_src_types_headlessTabs_ts
   module_tests_headlessTabsPresentation_test_ts[&quot;tests/headlessTabsPresentation.test.ts&quot;]
   package__ankhorage_navigator -.-&gt; module_tests_headlessTabsPresentation_test_ts
   module_tests_headlessTabsPresentation_test_ts --&gt; module_src_types_headlessTabs_ts
@@ -3771,8 +3793,12 @@
   module_src_features_tabs_adapters_inbound_NativeMaterialDesignIconsFamily_ts[&quot;src/features/tabs/adapters/inbound/NativeMaterialDesignIconsFamily.ts&quot;]
   package__ankhorage_navigator -.-&gt; module_src_features_tabs_adapters_inbound_NativeMaterialDesignIconsFamily_ts
   module_src_features_tabs_adapters_inbound_NativeMaterialDesignIconsFamily_ts --&gt; module_src_types_nativeIcons_ts
+  module_src_features_tabs_adapters_inbound_NavigatorTabIcon_tsx[&quot;src/features/tabs/adapters/inbound/NavigatorTabIcon.tsx&quot;]
+  package__ankhorage_navigator -.-&gt; module_src_features_tabs_adapters_inbound_NavigatorTabIcon_tsx
+  module_src_features_tabs_adapters_inbound_NavigatorTabIcon_tsx --&gt; module_src_types_headlessTabs_ts
   module_src_features_tabs_adapters_inbound_NavigatorTabItem_tsx[&quot;src/features/tabs/adapters/inbound/NavigatorTabItem.tsx&quot;]
   package__ankhorage_navigator -.-&gt; module_src_features_tabs_adapters_inbound_NavigatorTabItem_tsx
+  module_src_features_tabs_adapters_inbound_NavigatorTabItem_tsx --&gt; module_src_features_tabs_adapters_inbound_NavigatorTabIcon_tsx
   module_src_features_tabs_adapters_inbound_NavigatorTabItem_tsx --&gt; module_src_types_headlessTabs_ts
   module_src_features_tabs_adapters_inbound_NavigatorTabTrigger_tsx[&quot;src/features/tabs/adapters/inbound/NavigatorTabTrigger.tsx&quot;]
   package__ankhorage_navigator -.-&gt; module_src_features_tabs_adapters_inbound_NavigatorTabTrigger_tsx
@@ -4028,6 +4054,9 @@
   module_tests_generateFiles_ts[&quot;tests/generateFiles.ts&quot;]
   package__ankhorage_navigator -.-&gt; module_tests_generateFiles_ts
   module_tests_generateFiles_ts --&gt; module_src_navigator_ts
+  module_tests_headlessTabsIcons_test_ts[&quot;tests/headlessTabsIcons.test.ts&quot;]
+  package__ankhorage_navigator -.-&gt; module_tests_headlessTabsIcons_test_ts
+  module_tests_headlessTabsIcons_test_ts --&gt; module_src_types_headlessTabs_ts
   module_tests_headlessTabsPresentation_test_ts[&quot;tests/headlessTabsPresentation.test.ts&quot;]
   package__ankhorage_navigator -.-&gt; module_tests_headlessTabsPresentation_test_ts
   module_tests_headlessTabsPresentation_test_ts --&gt; module_src_types_headlessTabs_ts
@@ -4135,6 +4164,7 @@
   module_src_features_tabs_adapters_inbound_NativeFontAwesomeFamily_ts[&quot;src/features/tabs/adapters/inbound/NativeFontAwesomeFamily.ts&quot;]
   module_src_features_tabs_adapters_inbound_NativeIoniconsFamily_ts[&quot;src/features/tabs/adapters/inbound/NativeIoniconsFamily.ts&quot;]
   module_src_features_tabs_adapters_inbound_NativeMaterialDesignIconsFamily_ts[&quot;src/features/tabs/adapters/inbound/NativeMaterialDesignIconsFamily.ts&quot;]
+  module_src_features_tabs_adapters_inbound_NavigatorTabIcon_tsx[&quot;src/features/tabs/adapters/inbound/NavigatorTabIcon.tsx&quot;]
   module_src_features_tabs_adapters_inbound_NavigatorTabItem_tsx[&quot;src/features/tabs/adapters/inbound/NavigatorTabItem.tsx&quot;]
   module_src_features_tabs_adapters_inbound_NavigatorTabTrigger_tsx[&quot;src/features/tabs/adapters/inbound/NavigatorTabTrigger.tsx&quot;]
   module_src_features_tabs_adapters_outbound_generateNativeTabsLayoutFile_ts[&quot;src/features/tabs/adapters/outbound/generateNativeTabsLayoutFile.ts&quot;]
@@ -4203,6 +4233,7 @@
   module_tests_generatedTabsTypecheck_test_ts[&quot;tests/generatedTabsTypecheck.test.ts&quot;]
   module_tests_generatedWorkspaceTypecheck_test_ts[&quot;tests/generatedWorkspaceTypecheck.test.ts&quot;]
   module_tests_generateFiles_ts[&quot;tests/generateFiles.ts&quot;]
+  module_tests_headlessTabsIcons_test_ts[&quot;tests/headlessTabsIcons.test.ts&quot;]
   module_tests_headlessTabsPresentation_test_ts[&quot;tests/headlessTabsPresentation.test.ts&quot;]
   module_tests_index_test_ts[&quot;tests/index.test.ts&quot;]
   module_tests_packageBoundary_test_ts[&quot;tests/packageBoundary.test.ts&quot;]
@@ -4339,6 +4370,8 @@
   module_src_features_tabs_adapters_inbound_NativeFontAwesomeFamily_ts --&gt; module_src_types_nativeIcons_ts
   module_src_features_tabs_adapters_inbound_NativeIoniconsFamily_ts --&gt; module_src_types_nativeIcons_ts
   module_src_features_tabs_adapters_inbound_NativeMaterialDesignIconsFamily_ts --&gt; module_src_types_nativeIcons_ts
+  module_src_features_tabs_adapters_inbound_NavigatorTabIcon_tsx --&gt; module_src_types_headlessTabs_ts
+  module_src_features_tabs_adapters_inbound_NavigatorTabItem_tsx --&gt; module_src_features_tabs_adapters_inbound_NavigatorTabIcon_tsx
   module_src_features_tabs_adapters_inbound_NavigatorTabItem_tsx --&gt; module_src_types_headlessTabs_ts
   module_src_features_tabs_adapters_inbound_NavigatorTabTrigger_tsx --&gt; module_src_types_headlessTabs_ts
   module_src_features_tabs_adapters_inbound_NavigatorTabTrigger_tsx --&gt; module_src_utils_resolveNavigatorIcon_ts
@@ -4465,6 +4498,7 @@
   module_tests_generatedTabsTypecheck_test_ts --&gt; module_tests_routerPolicy_ts
   module_tests_generatedWorkspaceTypecheck_test_ts --&gt; module_src_navigator_ts
   module_tests_generateFiles_ts --&gt; module_src_navigator_ts
+  module_tests_headlessTabsIcons_test_ts --&gt; module_src_types_headlessTabs_ts
   module_tests_headlessTabsPresentation_test_ts --&gt; module_src_types_headlessTabs_ts
   module_tests_index_test_ts --&gt; module_src_constants_navigator_ts
   module_tests_index_test_ts --&gt; module_src_navigator_ts
@@ -4552,6 +4586,7 @@
   module_src_features_tabs_adapters_inbound_NativeFontAwesomeFamily_ts[&quot;src/features/tabs/adapters/inbound/NativeFontAwesomeFamily.ts&quot;]
   module_src_features_tabs_adapters_inbound_NativeIoniconsFamily_ts[&quot;src/features/tabs/adapters/inbound/NativeIoniconsFamily.ts&quot;]
   module_src_features_tabs_adapters_inbound_NativeMaterialDesignIconsFamily_ts[&quot;src/features/tabs/adapters/inbound/NativeMaterialDesignIconsFamily.ts&quot;]
+  module_src_features_tabs_adapters_inbound_NavigatorTabIcon_tsx[&quot;src/features/tabs/adapters/inbound/NavigatorTabIcon.tsx&quot;]
   module_src_features_tabs_adapters_inbound_NavigatorTabItem_tsx[&quot;src/features/tabs/adapters/inbound/NavigatorTabItem.tsx&quot;]
   module_src_features_tabs_adapters_inbound_NavigatorTabTrigger_tsx[&quot;src/features/tabs/adapters/inbound/NavigatorTabTrigger.tsx&quot;]
   module_src_features_tabs_adapters_outbound_generateNativeTabsLayoutFile_ts[&quot;src/features/tabs/adapters/outbound/generateNativeTabsLayoutFile.ts&quot;]
@@ -4620,6 +4655,7 @@
   module_tests_generatedTabsTypecheck_test_ts[&quot;tests/generatedTabsTypecheck.test.ts&quot;]
   module_tests_generatedWorkspaceTypecheck_test_ts[&quot;tests/generatedWorkspaceTypecheck.test.ts&quot;]
   module_tests_generateFiles_ts[&quot;tests/generateFiles.ts&quot;]
+  module_tests_headlessTabsIcons_test_ts[&quot;tests/headlessTabsIcons.test.ts&quot;]
   module_tests_headlessTabsPresentation_test_ts[&quot;tests/headlessTabsPresentation.test.ts&quot;]
   module_tests_index_test_ts[&quot;tests/index.test.ts&quot;]
   module_tests_packageBoundary_test_ts[&quot;tests/packageBoundary.test.ts&quot;]
@@ -4756,6 +4792,8 @@
   module_src_features_tabs_adapters_inbound_NativeFontAwesomeFamily_ts --&gt; module_src_types_nativeIcons_ts
   module_src_features_tabs_adapters_inbound_NativeIoniconsFamily_ts --&gt; module_src_types_nativeIcons_ts
   module_src_features_tabs_adapters_inbound_NativeMaterialDesignIconsFamily_ts --&gt; module_src_types_nativeIcons_ts
+  module_src_features_tabs_adapters_inbound_NavigatorTabIcon_tsx --&gt; module_src_types_headlessTabs_ts
+  module_src_features_tabs_adapters_inbound_NavigatorTabItem_tsx --&gt; module_src_features_tabs_adapters_inbound_NavigatorTabIcon_tsx
   module_src_features_tabs_adapters_inbound_NavigatorTabItem_tsx --&gt; module_src_types_headlessTabs_ts
   module_src_features_tabs_adapters_inbound_NavigatorTabTrigger_tsx --&gt; module_src_types_headlessTabs_ts
   module_src_features_tabs_adapters_inbound_NavigatorTabTrigger_tsx --&gt; module_src_utils_resolveNavigatorIcon_ts
@@ -4882,6 +4920,7 @@
   module_tests_generatedTabsTypecheck_test_ts --&gt; module_tests_routerPolicy_ts
   module_tests_generatedWorkspaceTypecheck_test_ts --&gt; module_src_navigator_ts
   module_tests_generateFiles_ts --&gt; module_src_navigator_ts
+  module_tests_headlessTabsIcons_test_ts --&gt; module_src_types_headlessTabs_ts
   module_tests_headlessTabsPresentation_test_ts --&gt; module_src_types_headlessTabs_ts
   module_tests_index_test_ts --&gt; module_src_constants_navigator_ts
   module_tests_index_test_ts --&gt; module_src_navigator_ts
@@ -4971,6 +5010,7 @@
   module_src_features_tabs_adapters_inbound_NativeFontAwesomeFamily_ts[&quot;src/features/tabs/adapters/inbound/NativeFontAwesomeFamily.ts&quot;]
   module_src_features_tabs_adapters_inbound_NativeIoniconsFamily_ts[&quot;src/features/tabs/adapters/inbound/NativeIoniconsFamily.ts&quot;]
   module_src_features_tabs_adapters_inbound_NativeMaterialDesignIconsFamily_ts[&quot;src/features/tabs/adapters/inbound/NativeMaterialDesignIconsFamily.ts&quot;]
+  module_src_features_tabs_adapters_inbound_NavigatorTabIcon_tsx[&quot;src/features/tabs/adapters/inbound/NavigatorTabIcon.tsx&quot;]
   module_src_features_tabs_adapters_inbound_NavigatorTabItem_tsx[&quot;src/features/tabs/adapters/inbound/NavigatorTabItem.tsx&quot;]
   module_src_features_tabs_adapters_inbound_NavigatorTabTrigger_tsx[&quot;src/features/tabs/adapters/inbound/NavigatorTabTrigger.tsx&quot;]
   module_src_features_tabs_adapters_outbound_generateNativeTabsLayoutFile_ts[&quot;src/features/tabs/adapters/outbound/generateNativeTabsLayoutFile.ts&quot;]
@@ -5039,6 +5079,7 @@
   module_tests_generatedTabsTypecheck_test_ts[&quot;tests/generatedTabsTypecheck.test.ts&quot;]
   module_tests_generatedWorkspaceTypecheck_test_ts[&quot;tests/generatedWorkspaceTypecheck.test.ts&quot;]
   module_tests_generateFiles_ts[&quot;tests/generateFiles.ts&quot;]
+  module_tests_headlessTabsIcons_test_ts[&quot;tests/headlessTabsIcons.test.ts&quot;]
   module_tests_headlessTabsPresentation_test_ts[&quot;tests/headlessTabsPresentation.test.ts&quot;]
   module_tests_index_test_ts[&quot;tests/index.test.ts&quot;]
   module_tests_packageBoundary_test_ts[&quot;tests/packageBoundary.test.ts&quot;]
@@ -5237,6 +5278,7 @@
   module_src_features_tabs_adapters_inbound_NativeFontAwesomeFamily_ts[&quot;src/features/tabs/adapters/inbound/NativeFontAwesomeFamily.ts&quot;]
   module_src_features_tabs_adapters_inbound_NativeIoniconsFamily_ts[&quot;src/features/tabs/adapters/inbound/NativeIoniconsFamily.ts&quot;]
   module_src_features_tabs_adapters_inbound_NativeMaterialDesignIconsFamily_ts[&quot;src/features/tabs/adapters/inbound/NativeMaterialDesignIconsFamily.ts&quot;]
+  module_src_features_tabs_adapters_inbound_NavigatorTabIcon_tsx[&quot;src/features/tabs/adapters/inbound/NavigatorTabIcon.tsx&quot;]
   module_src_features_tabs_adapters_inbound_NavigatorTabItem_tsx[&quot;src/features/tabs/adapters/inbound/NavigatorTabItem.tsx&quot;]
   module_src_features_tabs_adapters_inbound_NavigatorTabTrigger_tsx[&quot;src/features/tabs/adapters/inbound/NavigatorTabTrigger.tsx&quot;]
   module_src_features_tabs_adapters_outbound_generateNativeTabsLayoutFile_ts[&quot;src/features/tabs/adapters/outbound/generateNativeTabsLayoutFile.ts&quot;]
@@ -5305,6 +5347,7 @@
   module_tests_generatedTabsTypecheck_test_ts[&quot;tests/generatedTabsTypecheck.test.ts&quot;]
   module_tests_generatedWorkspaceTypecheck_test_ts[&quot;tests/generatedWorkspaceTypecheck.test.ts&quot;]
   module_tests_generateFiles_ts[&quot;tests/generateFiles.ts&quot;]
+  module_tests_headlessTabsIcons_test_ts[&quot;tests/headlessTabsIcons.test.ts&quot;]
   module_tests_headlessTabsPresentation_test_ts[&quot;tests/headlessTabsPresentation.test.ts&quot;]
   module_tests_index_test_ts[&quot;tests/index.test.ts&quot;]
   module_tests_packageBoundary_test_ts[&quot;tests/packageBoundary.test.ts&quot;]
@@ -6583,16 +6626,29 @@
     <p>Bound the Expo Router tab slot so route-owned scrolling receives the available viewport.</p>
 </article>
     </section>
+  </section><section id="view-src-features-tabs-adapters-inbound-navigatortabicon-tsx" class="view" data-view="src/features/tabs/adapters/inbound/NavigatorTabIcon.tsx" hidden>
+    <section class="panel">
+      <h2>src/features/tabs/adapters/inbound/NavigatorTabIcon.tsx</h2>
+      <article class="item" data-search="NavigatorTabIcon src/features/tabs/adapters/inbound/NavigatorTabIcon.tsx Render one route icon as a named vector glyph or a consumer-resolved media source.">
+    <h3>NavigatorTabIcon</h3>
+    <p class="muted"><code>src/features/tabs/adapters/inbound/NavigatorTabIcon.tsx:13:1</code></p>
+    <p>Render one route icon as a named vector glyph or a consumer-resolved media source.</p>
+</article><article class="item" data-search="isRenderableImageSource src/features/tabs/adapters/inbound/NavigatorTabIcon.tsx Accept only sources an application resolver produced; unresolved portable references are skipped.">
+    <h3>isRenderableImageSource</h3>
+    <p class="muted"><code>src/features/tabs/adapters/inbound/NavigatorTabIcon.tsx:48:1</code></p>
+    <p>Accept only sources an application resolver produced; unresolved portable references are skipped.</p>
+</article>
+    </section>
   </section><section id="view-src-features-tabs-adapters-inbound-navigatortabitem-tsx" class="view" data-view="src/features/tabs/adapters/inbound/NavigatorTabItem.tsx" hidden>
     <section class="panel">
       <h2>src/features/tabs/adapters/inbound/NavigatorTabItem.tsx</h2>
       <article class="item" data-search="NavigatorTabItem src/features/tabs/adapters/inbound/NavigatorTabItem.tsx Render the accessible unthemed fallback for one Navigator tab trigger.">
     <h3>NavigatorTabItem</h3>
-    <p class="muted"><code>src/features/tabs/adapters/inbound/NavigatorTabItem.tsx:11:1</code></p>
+    <p class="muted"><code>src/features/tabs/adapters/inbound/NavigatorTabItem.tsx:12:1</code></p>
     <p>Render the accessible unthemed fallback for one Navigator tab trigger.</p>
 </article><article class="item" data-search="resolveNavigationItemStyle src/features/tabs/adapters/inbound/NavigatorTabItem.tsx Resolve interactive chrome from application theme roles without introducing Navigator colors.">
     <h3>resolveNavigationItemStyle</h3>
-    <p class="muted"><code>src/features/tabs/adapters/inbound/NavigatorTabItem.tsx:66:1</code></p>
+    <p class="muted"><code>src/features/tabs/adapters/inbound/NavigatorTabItem.tsx:70:1</code></p>
     <p>Resolve interactive chrome from application theme roles without introducing Navigator colors.</p>
 </article>
     </section>

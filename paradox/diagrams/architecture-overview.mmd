@@ -272,8 +272,12 @@ graph TD
   module_src_features_tabs_adapters_inbound_NativeMaterialDesignIconsFamily_ts["src/features/tabs/adapters/inbound/NativeMaterialDesignIconsFamily.ts"]
   package__ankhorage_navigator -.-> module_src_features_tabs_adapters_inbound_NativeMaterialDesignIconsFamily_ts
   module_src_features_tabs_adapters_inbound_NativeMaterialDesignIconsFamily_ts --> module_src_types_nativeIcons_ts
+  module_src_features_tabs_adapters_inbound_NavigatorTabIcon_tsx["src/features/tabs/adapters/inbound/NavigatorTabIcon.tsx"]
+  package__ankhorage_navigator -.-> module_src_features_tabs_adapters_inbound_NavigatorTabIcon_tsx
+  module_src_features_tabs_adapters_inbound_NavigatorTabIcon_tsx --> module_src_types_headlessTabs_ts
   module_src_features_tabs_adapters_inbound_NavigatorTabItem_tsx["src/features/tabs/adapters/inbound/NavigatorTabItem.tsx"]
   package__ankhorage_navigator -.-> module_src_features_tabs_adapters_inbound_NavigatorTabItem_tsx
+  module_src_features_tabs_adapters_inbound_NavigatorTabItem_tsx --> module_src_features_tabs_adapters_inbound_NavigatorTabIcon_tsx
   module_src_features_tabs_adapters_inbound_NavigatorTabItem_tsx --> module_src_types_headlessTabs_ts
   module_src_features_tabs_adapters_inbound_NavigatorTabTrigger_tsx["src/features/tabs/adapters/inbound/NavigatorTabTrigger.tsx"]
   package__ankhorage_navigator -.-> module_src_features_tabs_adapters_inbound_NavigatorTabTrigger_tsx
@@ -529,6 +533,9 @@ graph TD
   module_tests_generateFiles_ts["tests/generateFiles.ts"]
   package__ankhorage_navigator -.-> module_tests_generateFiles_ts
   module_tests_generateFiles_ts --> module_src_navigator_ts
+  module_tests_headlessTabsIcons_test_ts["tests/headlessTabsIcons.test.ts"]
+  package__ankhorage_navigator -.-> module_tests_headlessTabsIcons_test_ts
+  module_tests_headlessTabsIcons_test_ts --> module_src_types_headlessTabs_ts
   module_tests_headlessTabsPresentation_test_ts["tests/headlessTabsPresentation.test.ts"]
   package__ankhorage_navigator -.-> module_tests_headlessTabsPresentation_test_ts
   module_tests_headlessTabsPresentation_test_ts --> module_src_types_headlessTabs_ts

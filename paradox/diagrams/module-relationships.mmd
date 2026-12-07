@@ -65,6 +65,7 @@ graph LR
   module_src_features_tabs_adapters_inbound_NativeFontAwesomeFamily_ts["src/features/tabs/adapters/inbound/NativeFontAwesomeFamily.ts"]
   module_src_features_tabs_adapters_inbound_NativeIoniconsFamily_ts["src/features/tabs/adapters/inbound/NativeIoniconsFamily.ts"]
   module_src_features_tabs_adapters_inbound_NativeMaterialDesignIconsFamily_ts["src/features/tabs/adapters/inbound/NativeMaterialDesignIconsFamily.ts"]
+  module_src_features_tabs_adapters_inbound_NavigatorTabIcon_tsx["src/features/tabs/adapters/inbound/NavigatorTabIcon.tsx"]
   module_src_features_tabs_adapters_inbound_NavigatorTabItem_tsx["src/features/tabs/adapters/inbound/NavigatorTabItem.tsx"]
   module_src_features_tabs_adapters_inbound_NavigatorTabTrigger_tsx["src/features/tabs/adapters/inbound/NavigatorTabTrigger.tsx"]
   module_src_features_tabs_adapters_outbound_generateNativeTabsLayoutFile_ts["src/features/tabs/adapters/outbound/generateNativeTabsLayoutFile.ts"]
@@ -133,6 +134,7 @@ graph LR
   module_tests_generatedTabsTypecheck_test_ts["tests/generatedTabsTypecheck.test.ts"]
   module_tests_generatedWorkspaceTypecheck_test_ts["tests/generatedWorkspaceTypecheck.test.ts"]
   module_tests_generateFiles_ts["tests/generateFiles.ts"]
+  module_tests_headlessTabsIcons_test_ts["tests/headlessTabsIcons.test.ts"]
   module_tests_headlessTabsPresentation_test_ts["tests/headlessTabsPresentation.test.ts"]
   module_tests_index_test_ts["tests/index.test.ts"]
   module_tests_packageBoundary_test_ts["tests/packageBoundary.test.ts"]
@@ -269,6 +271,8 @@ graph LR
   module_src_features_tabs_adapters_inbound_NativeFontAwesomeFamily_ts --> module_src_types_nativeIcons_ts
   module_src_features_tabs_adapters_inbound_NativeIoniconsFamily_ts --> module_src_types_nativeIcons_ts
   module_src_features_tabs_adapters_inbound_NativeMaterialDesignIconsFamily_ts --> module_src_types_nativeIcons_ts
+  module_src_features_tabs_adapters_inbound_NavigatorTabIcon_tsx --> module_src_types_headlessTabs_ts
+  module_src_features_tabs_adapters_inbound_NavigatorTabItem_tsx --> module_src_features_tabs_adapters_inbound_NavigatorTabIcon_tsx
   module_src_features_tabs_adapters_inbound_NavigatorTabItem_tsx --> module_src_types_headlessTabs_ts
   module_src_features_tabs_adapters_inbound_NavigatorTabTrigger_tsx --> module_src_types_headlessTabs_ts
   module_src_features_tabs_adapters_inbound_NavigatorTabTrigger_tsx --> module_src_utils_resolveNavigatorIcon_ts
@@ -395,6 +399,7 @@ graph LR
   module_tests_generatedTabsTypecheck_test_ts --> module_tests_routerPolicy_ts
   module_tests_generatedWorkspaceTypecheck_test_ts --> module_src_navigator_ts
   module_tests_generateFiles_ts --> module_src_navigator_ts
+  module_tests_headlessTabsIcons_test_ts --> module_src_types_headlessTabs_ts
   module_tests_headlessTabsPresentation_test_ts --> module_src_types_headlessTabs_ts
   module_tests_index_test_ts --> module_src_constants_navigator_ts
   module_tests_index_test_ts --> module_src_navigator_ts

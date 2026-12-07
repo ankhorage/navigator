@@ -1,5 +1,11 @@
 # @ankhorage/navigator
 
+## 3.9.8
+
+### Patch Changes
+
+- 97a0a82: Render route icons in the built-in Headless Tabs presentations. Named icons use the supported vector-icon families and resolved media sources render as images, tinted with the active theme foreground.
+
 ## 3.9.7
 
 ### Patch Changes

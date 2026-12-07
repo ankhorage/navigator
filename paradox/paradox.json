@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v3.9.7",
+      "value": "v3.9.8",
       "color": "cb3837"
     },
     {
@@ -786,9 +786,20 @@
       ]
     },
     {
+      "path": "src/features/tabs/adapters/inbound/NavigatorTabIcon.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/headlessTabs.ts"
+      ],
+      "exports": [
+        "NavigatorTabIcon"
+      ]
+    },
+    {
       "path": "src/features/tabs/adapters/inbound/NavigatorTabItem.tsx",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/tabs/adapters/inbound/NavigatorTabIcon.tsx",
         "src/types/headlessTabs.ts"
       ],
       "exports": [
@@ -1529,6 +1540,14 @@
       "exports": [
         "generateFiles"
       ]
+    },
+    {
+      "path": "tests/headlessTabsIcons.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/headlessTabs.ts"
+      ],
+      "exports": []
     },
     {
       "path": "tests/headlessTabsPresentation.test.ts",
@@ -5392,13 +5411,35 @@
       }
     },
     {
+      "name": "NavigatorTabIcon",
+      "description": "Render one route icon as a named vector glyph or a consumer-resolved media source.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/tabs/adapters/inbound/NavigatorTabIcon.tsx",
+        "line": 13,
+        "column": 1
+      }
+    },
+    {
+      "name": "isRenderableImageSource",
+      "description": "Accept only sources an application resolver produced; unresolved portable references are skipped.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/tabs/adapters/inbound/NavigatorTabIcon.tsx",
+        "line": 48,
+        "column": 1
+      }
+    },
+    {
       "name": "NavigatorTabItem",
       "description": "Render the accessible unthemed fallback for one Navigator tab trigger.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/inbound/NavigatorTabItem.tsx",
-        "line": 11,
+        "line": 12,
         "column": 1
       }
     },
@@ -5409,7 +5450,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/inbound/NavigatorTabItem.tsx",
-        "line": 66,
+        "line": 70,
         "column": 1
       }
     },
@@ -7578,6 +7619,11 @@
         "sourcePath": "tests/generateFiles.ts"
       },
       {
+        "fromPath": "tests/headlessTabsIcons.test.ts",
+        "toPath": "src/types/headlessTabs.ts",
+        "sourcePath": "tests/headlessTabsIcons.test.ts"
+      },
+      {
         "fromPath": "tests/headlessTabsPresentation.test.ts",
         "toPath": "src/types/headlessTabs.ts",
         "sourcePath": "tests/headlessTabsPresentation.test.ts"
@@ -8713,8 +8759,18 @@
         "sourcePath": "src/features/tabs/adapters/inbound/NativeMaterialDesignIconsFamily.ts"
       },
       {
+        "fromPath": "src/features/tabs/adapters/inbound/NavigatorTabIcon.tsx",
+        "toPath": "src/types/headlessTabs.ts",
+        "sourcePath": "src/features/tabs/adapters/inbound/NavigatorTabIcon.tsx"
+      },
+      {
         "fromPath": "src/features/tabs/adapters/inbound/NavigatorTabItem.tsx",
         "toPath": "src/types/headlessTabs.ts",
+        "sourcePath": "src/features/tabs/adapters/inbound/NavigatorTabItem.tsx"
+      },
+      {
+        "fromPath": "src/features/tabs/adapters/inbound/NavigatorTabItem.tsx",
+        "toPath": "src/features/tabs/adapters/inbound/NavigatorTabIcon.tsx",
         "sourcePath": "src/features/tabs/adapters/inbound/NavigatorTabItem.tsx"
       },
       {
@@ -9312,6 +9368,72 @@
         "toSymbol": "generateNavigator",
         "callExpression": "generateNavigator",
         "sourcePath": "tests/generateFiles.ts"
+      },
+      {
+        "fromSymbol": "tests/headlessTabsIcons.test.ts",
+        "toSymbol": "createElement",
+        "callExpression": "createElement",
+        "sourcePath": "tests/headlessTabsIcons.test.ts"
+      },
+      {
+        "fromSymbol": "tests/headlessTabsIcons.test.ts",
+        "toSymbol": "createFamily",
+        "callExpression": "createFamily",
+        "sourcePath": "tests/headlessTabsIcons.test.ts"
+      },
+      {
+        "fromSymbol": "flatten",
+        "toSymbol": "flatten",
+        "callExpression": "flatten",
+        "sourcePath": "tests/headlessTabsIcons.test.ts"
+      },
+      {
+        "fromSymbol": "flatten",
+        "toSymbol": "__type",
+        "callExpression": "(element.type as (props: unknown) => unknown)",
+        "sourcePath": "tests/headlessTabsIcons.test.ts"
+      },
+      {
+        "fromSymbol": "render",
+        "toSymbol": "flatten",
+        "callExpression": "flatten",
+        "sourcePath": "tests/headlessTabsIcons.test.ts"
+      },
+      {
+        "fromSymbol": "render",
+        "toSymbol": "NavigatorTabItem",
+        "callExpression": "NavigatorTabItem",
+        "sourcePath": "tests/headlessTabsIcons.test.ts"
+      },
+      {
+        "fromSymbol": "tests/headlessTabsIcons.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "tests/headlessTabsIcons.test.ts"
+      },
+      {
+        "fromSymbol": "tests/headlessTabsIcons.test.ts",
+        "toSymbol": "render",
+        "callExpression": "render",
+        "sourcePath": "tests/headlessTabsIcons.test.ts"
+      },
+      {
+        "fromSymbol": "tests/headlessTabsIcons.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "tests/headlessTabsIcons.test.ts"
+      },
+      {
+        "fromSymbol": "tests/headlessTabsIcons.test.ts",
+        "toSymbol": "glyphs",
+        "callExpression": "glyphs",
+        "sourcePath": "tests/headlessTabsIcons.test.ts"
+      },
+      {
+        "fromSymbol": "tests/headlessTabsIcons.test.ts",
+        "toSymbol": "contentStyle",
+        "callExpression": "contentStyle",
+        "sourcePath": "tests/headlessTabsIcons.test.ts"
       },
       {
         "fromSymbol": "tests/headlessTabsPresentation.test.ts",
@@ -12354,6 +12476,12 @@
         "toSymbol": "brandingMediaResolver",
         "callExpression": "brandingMediaResolver",
         "sourcePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx"
+      },
+      {
+        "fromSymbol": "NavigatorTabIcon",
+        "toSymbol": "isRenderableImageSource",
+        "callExpression": "isRenderableImageSource",
+        "sourcePath": "src/features/tabs/adapters/inbound/NavigatorTabIcon.tsx"
       },
       {
         "fromSymbol": "NavigatorTabItem",
