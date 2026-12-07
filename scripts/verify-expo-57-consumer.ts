@@ -221,7 +221,7 @@ function writeConsumerManifest(): void {
     ...sourceManifest,
     dependencies: {
       ...sourceManifest.dependencies,
-      '@ankhorage/contracts': '^28.4.0',
+      '@ankhorage/contracts': '^28.5.0',
       '@ankhorage/expo-runtime': '7.0.2',
       '@ankhorage/navigator': `file:${packageArchive}`,
       '@ankhorage/surface': '9.4.6',
@@ -373,7 +373,7 @@ function verifyResolvedPlatform(): void {
     surface: packageVersion('@ankhorage/surface'),
   };
   const expected = {
-    contracts: '28.4.0',
+    contracts: '28.5.0',
     expoRuntime: '7.0.2',
     react: '19.2.3',
     reactDom: '19.2.3',
