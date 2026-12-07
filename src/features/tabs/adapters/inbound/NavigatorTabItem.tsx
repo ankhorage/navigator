@@ -6,6 +6,7 @@ import type {
   HeadlessTabsItem,
   HeadlessTabsResolvedAppearance,
 } from '../../../../types/headlessTabs.js';
+import { NavigatorTabIcon } from './NavigatorTabIcon.js';
 
 /*** Render the accessible unthemed fallback for one Navigator tab trigger. */
 export function NavigatorTabItem({ appearance, item, orientation }: NavigatorTabItemProps) {
@@ -38,6 +39,9 @@ export function NavigatorTabItem({ appearance, item, orientation }: NavigatorTab
           appearance === undefined && item.active ? styles.activeContent : undefined,
         ]}
       >
+        {item.icon === undefined ? null : (
+          <NavigatorTabIcon color={appearance?.foreground} icon={item.icon} />
+        )}
         <Text
           numberOfLines={1}
           style={
@@ -95,6 +99,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     borderRadius: 8,
     justifyContent: 'center',
+    gap: 4,
     padding: 8,
   },
   horizontalButton: { flex: 1 },
