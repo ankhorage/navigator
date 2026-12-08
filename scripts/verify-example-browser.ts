@@ -102,9 +102,10 @@ async function assertVerticalNavigationGeometryAsync(
 
 /*** Verify meaningful content and absence of framework error overlays. */
 async function assertPageShellAsync(page: import('@playwright/test').Page, title: string) {
-  await page.getByText(title, { exact: true }).first().waitFor();
+  await page.getByText(title, { exact: true }).filter({ visible: true }).first().waitFor();
   await page
     .getByText(/Current route:/u)
+    .filter({ visible: true })
     .first()
     .waitFor();
   const overlay = page.locator(
@@ -150,7 +151,8 @@ async function assertNavigationAsync(
   if (href === undefined || href === null) return;
   console.log(`  direct route: ${href}`);
   const response = await page.goto(new URL(href, origin).href, { waitUntil: 'networkidle' });
-  const routeText = page.getByText(/Current route:/u).first();
+  // An anchored Stack can keep an inactive screen mounted but hidden.
+  const routeText = page.getByText(/Current route:/u).filter({ visible: true }).first();
   try {
     await routeText.waitFor({ timeout: 5_000 });
   } catch (error) {
@@ -162,10 +164,7 @@ async function assertNavigationAsync(
   }
   await page.goBack({ waitUntil: 'networkidle' });
   await page.goForward({ waitUntil: 'networkidle' });
-  await page
-    .getByText(/Current route:/u)
-    .first()
-    .waitFor();
+  await routeText.waitFor();
 }
 
 /*** Verify the generated screen remains meaningful under dark appearance and reload. */
@@ -175,7 +174,7 @@ async function assertAppearanceAsync(
 ): Promise<void> {
   await page.emulateMedia({ colorScheme: 'dark' });
   await page.reload({ waitUntil: 'networkidle' });
-  await page.getByText(title, { exact: true }).first().waitFor();
+  await page.getByText(title, { exact: true }).filter({ visible: true }).first().waitFor();
 }
 
 /*** Serve one static Expo export with extensionless route fallback. */
