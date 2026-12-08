@@ -143,7 +143,6 @@ function nativeIconName(icon: NavigatorRoutePlan['icon']): string {
   return icon.name;
 }
 
-
 /*** Render the validated root-only provider import consistently across specialized layouts. */
 function createRootLayoutWrapperImport(rootLayoutWrapper: NavigatorScreenModule): string {
   return `import { ${rootLayoutWrapper.exportName} as NavigatorRootLayoutWrapper } from ${quoteJavaScriptString(rootLayoutWrapper.module)};`;
