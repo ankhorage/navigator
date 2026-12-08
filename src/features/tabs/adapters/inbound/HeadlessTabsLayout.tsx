@@ -28,7 +28,6 @@ export function HeadlessTabsLayout({
   brandingMediaResolver,
   routes,
   presentations,
-  initialRouteName,
   customPresentation: CustomPresentation,
   customPresentationOrientation = 'horizontal',
   themeRoleResolver,
