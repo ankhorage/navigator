@@ -2365,7 +2365,7 @@
         {
           "name": "background",
           "kind": "property",
-          "type": "ColorValue",
+          "type": "import(\"react-native/types_generated/Libraries/StyleSheet/StyleSheetTypes\").____ColorValue_Internal",
           "required": true,
           "description": null
         },
@@ -2379,14 +2379,14 @@
         {
           "name": "divider",
           "kind": "property",
-          "type": "ColorValue",
+          "type": "import(\"react-native/types_generated/Libraries/StyleSheet/StyleSheetTypes\").____ColorValue_Internal",
           "required": true,
           "description": null
         },
         {
           "name": "foreground",
           "kind": "property",
-          "type": "ColorValue",
+          "type": "import(\"react-native/types_generated/Libraries/StyleSheet/StyleSheetTypes\").____ColorValue_Internal",
           "required": true,
           "description": null
         },
@@ -13291,7 +13291,22 @@
       },
       {
         "fromSymbol": "HeadlessTabsResolvedAppearance",
+        "toType": "Libraries",
+        "sourcePath": "src/types/headlessTabs.ts"
+      },
+      {
+        "fromSymbol": "HeadlessTabsResolvedAppearance",
         "toType": "Readonly",
+        "sourcePath": "src/types/headlessTabs.ts"
+      },
+      {
+        "fromSymbol": "HeadlessTabsResolvedAppearance",
+        "toType": "StyleSheet",
+        "sourcePath": "src/types/headlessTabs.ts"
+      },
+      {
+        "fromSymbol": "HeadlessTabsResolvedAppearance",
+        "toType": "StyleSheetTypes",
         "sourcePath": "src/types/headlessTabs.ts"
       },
       {

@@ -54,7 +54,7 @@ export function HeadlessTabsLayout({
     routes,
   });
   return (
-    <Tabs options={{ initialRouteName }} style={styles.root}>
+    <Tabs style={styles.root}>
       <HeadlessTabsBody
         bottomNavigationStyle={layout.bottomNavigationStyle}
         appearance={appearance}
