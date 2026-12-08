@@ -75,8 +75,11 @@ describe('@ankhorage/navigator package boundary', () => {
 
     expect(packageJson.peerDependencies?.['@ankhorage/surface']).toBeUndefined();
     expect(packageJson.devDependencies?.['@ankhorage/surface']).toBeUndefined();
-    expect(packageJson.peerDependencies?.['react-dom']).toMatch(/^19\.\d+\.\d+$/u);
-    expect(packageJson.devDependencies?.['react-dom']).toMatch(/^19\.\d+\.\d+$/u);
+    const reactDomPeer = packageJson.peerDependencies?.['react-dom'] ?? '';
+    const reactDomDevelopment = packageJson.devDependencies?.['react-dom'] ?? '';
+    expect(reactDomPeer).toMatch(/^19\.\d+\.(?:\d+|x)(?: \|\| 19\.\d+\.(?:\d+|x))*$/u);
+    expect(reactDomDevelopment).toMatch(/^19\.\d+\.\d+$/u);
+    expect(Bun.semver.satisfies(reactDomDevelopment, reactDomPeer)).toBe(true);
     expect(packageJson.peerDependencies?.react).toBe(packageJson.peerDependencies?.['react-dom']);
     expect(packageJson.devDependencies?.react).toBe(packageJson.devDependencies?.['react-dom']);
     expect(packageJson.peerDependencies?.['react-native-safe-area-context']).toMatch(

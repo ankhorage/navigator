@@ -17,6 +17,10 @@ mock.module('react-native-safe-area-context', () => ({
 }));
 mock.module('react-native', () => ({
   Image: () => null,
+  Platform: {
+    OS: 'web',
+    select: (values: Record<string, unknown>) => values.web ?? values.default,
+  },
   Pressable: () => null,
   ScrollView: () => null,
   StyleSheet: {
@@ -26,6 +30,9 @@ mock.module('react-native', () => ({
   },
   Text: () => null,
   View: () => null,
+}));
+mock.module('../src/features/tabs/adapters/inbound/BuiltInTabsPresentation', () => ({
+  BuiltInTabsPresentation: () => null,
 }));
 mock.module('../src/utils/useHydrationSafeSize', () => ({
   useHydrationSafeSize: () => 'compact',
