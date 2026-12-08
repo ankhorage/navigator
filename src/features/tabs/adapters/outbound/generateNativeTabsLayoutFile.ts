@@ -8,6 +8,7 @@ import type {
 import { quoteJavaScriptString } from '@ankhorage/utility/string';
 import { assertStaticImportBinding } from '@ankhorage/utility/validation';
 
+import { renderNavigatorLayoutAnchor } from '../../../routing/adapters/outbound/renderNavigatorLayoutAnchor.js';
 import { resolveExpoRouterRoutePath } from '../../../routing/domain/resolveExpoRouterRoutePath.js';
 
 /*** Generate the specialized Native Tabs layout file from one planned tabs node. */
@@ -73,11 +74,7 @@ function createNativeTabsContents(
   accessoryName: string | undefined,
   hasRootLayoutWrapper: boolean,
 ): string {
-  const initialRouteName = resolveNavigatorInitialRouteName(node);
-  const initialRoute =
-    initialRouteName === undefined
-      ? ''
-      : `\n\nexport const unstable_settings = { initialRouteName: ${quoteJavaScriptString(initialRouteName)} };`;
+  const anchor = renderNavigatorLayoutAnchor(node);
   const minimize =
     node.tabs?.minimizeBehavior === undefined
       ? ''
@@ -93,7 +90,7 @@ function createNativeTabsContents(
   const content = hasRootLayoutWrapper
     ? `<NavigatorRootLayoutWrapper>\n      ${tabs}\n    </NavigatorRootLayoutWrapper>`
     : tabs;
-  return `${imports}${initialRoute}\n\nexport default function NavigatorLayout() {\n  return (\n    ${content}\n  );\n}\n`;
+  return `${imports}${anchor}\n\nexport default function NavigatorLayout() {\n  return (\n    ${content}\n  );\n}\n`;
 }
 
 /*** Render one planned Native Tabs trigger with its optional vector icon. */
@@ -146,14 +143,6 @@ function nativeIconName(icon: NavigatorRoutePlan['icon']): string {
   return icon.name;
 }
 
-/*** Map semantic initial-route identity to the generated Expo Router module registration. */
-function resolveNavigatorInitialRouteName(node: NavigatorNodePlan): string | undefined {
-  if (node.initialRouteName === undefined) return undefined;
-  const route = node.routes.find(({ name }) => name === node.initialRouteName);
-  if (route === undefined)
-    throw new Error(`Missing initial route ${JSON.stringify(node.initialRouteName)}.`);
-  return resolveExpoRouterRoutePath(route);
-}
 
 /*** Render the validated root-only provider import consistently across specialized layouts. */
 function createRootLayoutWrapperImport(rootLayoutWrapper: NavigatorScreenModule): string {

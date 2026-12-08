@@ -15,9 +15,9 @@ import { resolveDrawerRouteOptions } from '../features/drawer/adapters/outbound/
 import { createNavigatorLayoutImports } from '../features/routing/adapters/outbound/createNavigatorLayoutImports.js';
 import { generateRootRedirectFile } from '../features/routing/adapters/outbound/generateRootRedirectFile.js';
 import { generateScreenFile } from '../features/routing/adapters/outbound/generateScreenFile.js';
+import { renderNavigatorLayoutAnchor } from '../features/routing/adapters/outbound/renderNavigatorLayoutAnchor.js';
 import { createRootOutputPlan } from '../features/routing/domain/createRootOutputPlan.js';
 import { resolveExpoRouterRoutePath } from '../features/routing/domain/resolveExpoRouterRoutePath.js';
-import { resolveNavigatorInitialRouteName } from '../features/routing/domain/resolveNavigatorInitialRouteName.js';
 import { generateSlotLayoutFile } from '../features/slot/adapters/outbound/generateSlotLayoutFile.js';
 import { generateSplitViewLayoutFile } from '../features/split-view/adapters/outbound/generateSplitViewLayoutFile.js';
 import { shouldHideUnnamedGroupHeader } from '../features/stack/domain/shouldHideUnnamedGroupHeader.js';
@@ -227,11 +227,8 @@ function createNavigatorContents(
       : node.type === 'drawer'
         ? node.drawer?.options
         : undefined;
-  const initialRouteName = resolveNavigatorInitialRouteName(node);
+  const anchor = renderNavigatorLayoutAnchor(node);
   const props = [
-    initialRouteName === undefined
-      ? undefined
-      : `initialRouteName=${JSON.stringify(initialRouteName)}`,
     navigatorOptions === undefined
       ? undefined
       : `screenOptions={${serializeJavaScriptLiteral(navigatorOptions)}}`,
@@ -247,7 +244,7 @@ function createNavigatorContents(
   const content = hasRootLayoutWrapper
     ? `<NavigatorRootLayoutWrapper>\n${navigator.replace(/^/gmu, '  ')}\n</NavigatorRootLayoutWrapper>`
     : navigator;
-  return `${imports}\n\nexport default function NavigatorLayout() {\n  return (\n${content.replace(/^/gmu, '    ')}\n  );\n}\n`;
+  return `${imports}${anchor}\n\nexport default function NavigatorLayout() {\n  return (\n${content.replace(/^/gmu, '    ')}\n  );\n}\n`;
 }
 
 /*** Wrap a generated screen in the conjunction of its registered route guards. */

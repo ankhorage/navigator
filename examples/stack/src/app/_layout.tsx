@@ -2,9 +2,11 @@ import { Stack } from 'expo-router';
 
 import { isExampleEnabled as navigatorGuard0 } from '@/guards/is-example-enabled';
 
+export const unstable_settings = { anchor: 'index' };
+
 export default function NavigatorLayout() {
   return (
-    <Stack initialRouteName="index">
+    <Stack>
       <Stack.Screen
         name="index"
         options={{

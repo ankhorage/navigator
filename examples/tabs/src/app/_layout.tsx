@@ -1,7 +1,7 @@
 import { NativeIoniconsFamily } from '@ankhorage/navigator/tabs/native-icons';
 import { NativeTabs } from 'expo-router/unstable-native-tabs';
 
-export const unstable_settings = { initialRouteName: 'index' };
+export const unstable_settings = { anchor: 'index' };
 
 export default function NavigatorLayout() {
   return (

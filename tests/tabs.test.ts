@@ -81,7 +81,7 @@ describe('@ankhorage/navigator platform tabs generation', () => {
     expect(plan.support).toBe('supported');
     expect(plan.diagnostics.map((item) => item.code)).toEqual(['alpha-adapter']);
     expect(layout).toContain("from 'expo-router/unstable-native-tabs'");
-    expect(layout).toContain("unstable_settings = { initialRouteName: 'settings' }");
+    expect(layout).toContain("unstable_settings = { anchor: 'settings' }");
     expect(layout).toContain('minimizeBehavior="onScrollDown"');
     expect(layout).toContain('<NativeTabs.Trigger name="home">');
     expect(layout).toContain("from '@ankhorage/navigator/tabs/native-icons'");
@@ -166,8 +166,8 @@ describe('@ankhorage/navigator responsive tabs generation', () => {
     });
     expect(layout).toContain("from '@ankhorage/navigator/tabs'");
     expect(layout).not.toContain('@ankhorage/surface');
-    expect(layout).toContain('initialRouteName="(account)/settings/index"');
-    expect(layout).toContain('return (\n    <HeadlessTabsLayout');
+    expect(layout).toContain("unstable_settings = { anchor: '(account)/settings/index' }");
+    expect(layout).not.toContain('initialRouteName=');
     expect(layout).toContain('<HeadlessTabsLayout');
     expect(layout).toContain("name: '(account)/settings/index'");
     expect(layout).toContain("href: '/settings'");
