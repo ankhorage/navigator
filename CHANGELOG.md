@@ -1,5 +1,11 @@
 # @ankhorage/navigator
 
+## 3.9.10
+
+### Patch Changes
+
+- a8a7435: Prepare Navigator peer and development dependencies for Expo SDK 58 and React Native 0.88.
+
 ## 3.9.9
 
 ### Patch Changes
