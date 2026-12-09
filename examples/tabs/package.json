@@ -13,7 +13,7 @@
     "generate:navigator": "ankh navigator generate --manifest navigator.manifest.json --bindings navigator.bindings.json --platform ios --expo-router-version 58.0.35 --target ."
   },
   "dependencies": {
-    "@ankhorage/navigator": "3.9.10",
+    "@ankhorage/navigator": "3.9.11",
     "@react-native-vector-icons/ionicons": "^14.0.0",
     "expo": "58.1.2",
     "expo-router": "58.0.35",
