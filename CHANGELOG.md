@@ -1,5 +1,11 @@
 # @ankhorage/navigator
 
+## 3.9.11
+
+### Patch Changes
+
+- 4c3a16e: Update dependencies: `expo-router`, `expo`, `react-native-pager-view`.
+
 ## 3.9.10
 
 ### Patch Changes
