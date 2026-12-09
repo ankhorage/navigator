@@ -152,7 +152,10 @@ async function assertNavigationAsync(
   console.log(`  direct route: ${href}`);
   const response = await page.goto(new URL(href, origin).href, { waitUntil: 'networkidle' });
   // An anchored Stack can keep an inactive screen mounted but hidden.
-  const routeText = page.getByText(/Current route:/u).filter({ visible: true }).first();
+  const routeText = page
+    .getByText(/Current route:/u)
+    .filter({ visible: true })
+    .first();
   try {
     await routeText.waitFor({ timeout: 5_000 });
   } catch (error) {
