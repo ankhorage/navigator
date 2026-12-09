@@ -12,21 +12,21 @@
     "export:android": "expo export --platform android --output-dir dist/android --clear",
     "export:ios": "expo export --platform ios --output-dir dist/ios --clear",
     "export:web": "expo export --platform web --output-dir dist/web --clear",
-    "generate:navigator": "ankh navigator generate --manifest navigator.manifest.json --bindings navigator.bindings.json --platform web --expo-router-version 57.0.24 --target ."
+    "generate:navigator": "ankh navigator generate --manifest navigator.manifest.json --bindings navigator.bindings.json --platform web --expo-router-version 58.0.34 --target ."
   },
   "dependencies": {
     "@ankhorage/navigator": "3.9.9",
-    "expo": "^57.0.33",
-    "expo-router": "57.0.24",
-    "react": "19.2.3",
-    "react-dom": "19.2.3",
-    "react-native": "0.86.3",
-    "react-native-safe-area-context": "~5.10.1",
+    "expo": "58.1.1",
+    "expo-router": "58.0.34",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-native": "0.88.2",
+    "react-native-safe-area-context": "~5.11.1",
     "react-native-web": "~0.21.4"
   },
   "devDependencies": {
     "@ankhorage/ankh": "^0.13.8",
-    "@types/react": "^19.3.0",
+    "@types/react": "^19.3.3",
     "typescript": "~6.0.3"
   },
   "packageManager": "bun@1.4.5"

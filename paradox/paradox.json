@@ -550,6 +550,16 @@
       ]
     },
     {
+      "path": "src/features/routing/adapters/outbound/renderNavigatorLayoutAnchor.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/routing/domain/resolveNavigatorInitialRouteName.ts"
+      ],
+      "exports": [
+        "renderNavigatorLayoutAnchor"
+      ]
+    },
+    {
       "path": "src/features/routing/domain/createRootOutputPlan.ts",
       "isEntrypoint": false,
       "dependencies": [],
@@ -821,6 +831,7 @@
       "path": "src/features/tabs/adapters/outbound/generateNativeTabsLayoutFile.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/routing/adapters/outbound/renderNavigatorLayoutAnchor.ts",
         "src/features/routing/domain/resolveExpoRouterRoutePath.ts"
       ],
       "exports": [
@@ -831,7 +842,7 @@
       "path": "src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts",
       "isEntrypoint": false,
       "dependencies": [
-        "src/features/routing/domain/resolveExpoRouterRoutePath.ts",
+        "src/features/routing/adapters/outbound/renderNavigatorLayoutAnchor.ts",
         "src/features/tabs/adapters/outbound/generateNativeTabsLayoutFile.ts",
         "src/features/tabs/adapters/outbound/renderHeadlessTabRoutes.ts"
       ],
@@ -1172,9 +1183,9 @@
         "src/features/routing/adapters/outbound/createNavigatorLayoutImports.ts",
         "src/features/routing/adapters/outbound/generateRootRedirectFile.ts",
         "src/features/routing/adapters/outbound/generateScreenFile.ts",
+        "src/features/routing/adapters/outbound/renderNavigatorLayoutAnchor.ts",
         "src/features/routing/domain/createRootOutputPlan.ts",
         "src/features/routing/domain/resolveExpoRouterRoutePath.ts",
-        "src/features/routing/domain/resolveNavigatorInitialRouteName.ts",
         "src/features/slot/adapters/outbound/generateSlotLayoutFile.ts",
         "src/features/split-view/adapters/outbound/generateSplitViewLayoutFile.ts",
         "src/features/stack/domain/shouldHideUnnamedGroupHeader.ts",
@@ -2226,10 +2237,10 @@
       "relatedSymbols": [],
       "signatures": [
         {
-          "label": "({\n  appearance: authoredAppearance,\n  brandingMediaResolver,\n  routes,\n  presentations,\n  initialRouteName,\n  customPresentation: CustomPresentation,\n  customPresentationOrientation = 'horizontal',\n  themeRoleResolver,\n}: HeadlessTabsLayoutProps) => import(\"react\").JSX.Element",
+          "label": "({\n  appearance: authoredAppearance,\n  brandingMediaResolver,\n  routes,\n  presentations,\n  customPresentation: CustomPresentation,\n  customPresentationOrientation = 'horizontal',\n  themeRoleResolver,\n}: HeadlessTabsLayoutProps) => import(\"react\").JSX.Element",
           "parameters": [
             {
-              "name": "{\n  appearance: authoredAppearance,\n  brandingMediaResolver,\n  routes,\n  presentations,\n  initialRouteName,\n  customPresentation: CustomPresentation,\n  customPresentationOrientation = 'horizontal',\n  themeRoleResolver,\n}",
+              "name": "{\n  appearance: authoredAppearance,\n  brandingMediaResolver,\n  routes,\n  presentations,\n  customPresentation: CustomPresentation,\n  customPresentationOrientation = 'horizontal',\n  themeRoleResolver,\n}",
               "type": "HeadlessTabsLayoutProps",
               "required": true,
               "description": null
@@ -2365,7 +2376,7 @@
         {
           "name": "background",
           "kind": "property",
-          "type": "ColorValue",
+          "type": "import(\"react-native/types_generated/Libraries/StyleSheet/StyleSheetTypes\").____ColorValue_Internal",
           "required": true,
           "description": null
         },
@@ -2379,14 +2390,14 @@
         {
           "name": "divider",
           "kind": "property",
-          "type": "ColorValue",
+          "type": "import(\"react-native/types_generated/Libraries/StyleSheet/StyleSheetTypes\").____ColorValue_Internal",
           "required": true,
           "description": null
         },
         {
           "name": "foreground",
           "kind": "property",
-          "type": "ColorValue",
+          "type": "import(\"react-native/types_generated/Libraries/StyleSheet/StyleSheetTypes\").____ColorValue_Internal",
           "required": true,
           "description": null
         },
@@ -4850,6 +4861,17 @@
       }
     },
     {
+      "name": "renderNavigatorLayoutAnchor",
+      "description": "Emit the layout anchor understood by Expo Router instead of an initial-route JSX prop.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/routing/adapters/outbound/renderNavigatorLayoutAnchor.ts",
+        "line": 7,
+        "column": 1
+      }
+    },
+    {
       "name": "createRootOutputPlan",
       "description": "Give an opted-in public root route its matching Expo module without changing nested semantics.",
       "see": [],
@@ -5318,7 +5340,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx",
-        "line": 78,
+        "line": 77,
         "column": 1
       }
     },
@@ -5329,7 +5351,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx",
-        "line": 83,
+        "line": 82,
         "column": 1
       }
     },
@@ -5340,7 +5362,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx",
-        "line": 141,
+        "line": 140,
         "column": 1
       }
     },
@@ -5351,7 +5373,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx",
-        "line": 172,
+        "line": 171,
         "column": 1
       }
     },
@@ -5362,7 +5384,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx",
-        "line": 210,
+        "line": 209,
         "column": 1
       }
     },
@@ -5373,7 +5395,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx",
-        "line": 229,
+        "line": 228,
         "column": 1
       }
     },
@@ -5384,7 +5406,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx",
-        "line": 244,
+        "line": 243,
         "column": 1
       }
     },
@@ -5395,7 +5417,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx",
-        "line": 259,
+        "line": 258,
         "column": 9
       }
     },
@@ -5483,7 +5505,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/outbound/generateNativeTabsLayoutFile.ts",
-        "line": 14,
+        "line": 15,
         "column": 1
       }
     },
@@ -5494,7 +5516,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/outbound/generateNativeTabsLayoutFile.ts",
-        "line": 51,
+        "line": 52,
         "column": 1
       }
     },
@@ -5505,7 +5527,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/outbound/generateNativeTabsLayoutFile.ts",
-        "line": 69,
+        "line": 70,
         "column": 1
       }
     },
@@ -5516,7 +5538,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/outbound/generateNativeTabsLayoutFile.ts",
-        "line": 100,
+        "line": 97,
         "column": 1
       }
     },
@@ -5527,7 +5549,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/outbound/generateNativeTabsLayoutFile.ts",
-        "line": 110,
+        "line": 107,
         "column": 1
       }
     },
@@ -5538,7 +5560,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/outbound/generateNativeTabsLayoutFile.ts",
-        "line": 118,
+        "line": 115,
         "column": 1
       }
     },
@@ -5549,7 +5571,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/outbound/generateNativeTabsLayoutFile.ts",
-        "line": 135,
+        "line": 132,
         "column": 1
       }
     },
@@ -5560,18 +5582,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/outbound/generateNativeTabsLayoutFile.ts",
-        "line": 143,
-        "column": 1
-      }
-    },
-    {
-      "name": "resolveNavigatorInitialRouteName",
-      "description": "Map semantic initial-route identity to the generated Expo Router module registration.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/tabs/adapters/outbound/generateNativeTabsLayoutFile.ts",
-        "line": 150,
+        "line": 140,
         "column": 1
       }
     },
@@ -5582,7 +5593,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/outbound/generateNativeTabsLayoutFile.ts",
-        "line": 159,
+        "line": 147,
         "column": 1
       }
     },
@@ -5615,7 +5626,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts",
-        "line": 85,
+        "line": 79,
         "column": 1
       }
     },
@@ -5626,7 +5637,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts",
-        "line": 118,
+        "line": 112,
         "column": 1
       }
     },
@@ -5637,7 +5648,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts",
-        "line": 154,
+        "line": 148,
         "column": 1
       }
     },
@@ -5648,18 +5659,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts",
-        "line": 166,
-        "column": 1
-      }
-    },
-    {
-      "name": "resolveNavigatorInitialRouteName",
-      "description": "Map semantic initial-route identity to the generated Expo Router module registration.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts",
-        "line": 171,
+        "line": 160,
         "column": 1
       }
     },
@@ -5670,7 +5670,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts",
-        "line": 182,
+        "line": 167,
         "column": 1
       }
     },
@@ -5681,7 +5681,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts",
-        "line": 194,
+        "line": 179,
         "column": 1
       }
     },
@@ -5692,7 +5692,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts",
-        "line": 206,
+        "line": 191,
         "column": 1
       }
     },
@@ -5703,7 +5703,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts",
-        "line": 219,
+        "line": 204,
         "column": 1
       }
     },
@@ -5714,7 +5714,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts",
-        "line": 224,
+        "line": 209,
         "column": 1
       }
     },
@@ -5725,7 +5725,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts",
-        "line": 229,
+        "line": 214,
         "column": 1
       }
     },
@@ -5736,7 +5736,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts",
-        "line": 238,
+        "line": 222,
         "column": 1
       }
     },
@@ -5747,7 +5747,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts",
-        "line": 256,
+        "line": 238,
         "column": 1
       }
     },
@@ -6539,7 +6539,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/utils/generateNavigator.ts",
-        "line": 254,
+        "line": 251,
         "column": 1
       }
     },
@@ -6550,7 +6550,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/utils/generateNavigator.ts",
-        "line": 283,
+        "line": 280,
         "column": 1
       }
     },
@@ -6561,7 +6561,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/utils/generateNavigator.ts",
-        "line": 309,
+        "line": 306,
         "column": 1
       }
     },
@@ -7895,17 +7895,17 @@
       },
       {
         "fromPath": "src/utils/generateNavigator.ts",
+        "toPath": "src/features/routing/adapters/outbound/renderNavigatorLayoutAnchor.ts",
+        "sourcePath": "src/utils/generateNavigator.ts"
+      },
+      {
+        "fromPath": "src/utils/generateNavigator.ts",
         "toPath": "src/features/routing/domain/createRootOutputPlan.ts",
         "sourcePath": "src/utils/generateNavigator.ts"
       },
       {
         "fromPath": "src/utils/generateNavigator.ts",
         "toPath": "src/features/routing/domain/resolveExpoRouterRoutePath.ts",
-        "sourcePath": "src/utils/generateNavigator.ts"
-      },
-      {
-        "fromPath": "src/utils/generateNavigator.ts",
-        "toPath": "src/features/routing/domain/resolveNavigatorInitialRouteName.ts",
         "sourcePath": "src/utils/generateNavigator.ts"
       },
       {
@@ -8694,6 +8694,11 @@
         "sourcePath": "src/features/routing/adapters/outbound/generateScreenFile.ts"
       },
       {
+        "fromPath": "src/features/routing/adapters/outbound/renderNavigatorLayoutAnchor.ts",
+        "toPath": "src/features/routing/domain/resolveNavigatorInitialRouteName.ts",
+        "sourcePath": "src/features/routing/adapters/outbound/renderNavigatorLayoutAnchor.ts"
+      },
+      {
         "fromPath": "src/features/tabs/adapters/inbound/BuiltInTabsPresentation.tsx",
         "toPath": "src/types/headlessTabs.ts",
         "sourcePath": "src/features/tabs/adapters/inbound/BuiltInTabsPresentation.tsx"
@@ -8785,12 +8790,17 @@
       },
       {
         "fromPath": "src/features/tabs/adapters/outbound/generateNativeTabsLayoutFile.ts",
+        "toPath": "src/features/routing/adapters/outbound/renderNavigatorLayoutAnchor.ts",
+        "sourcePath": "src/features/tabs/adapters/outbound/generateNativeTabsLayoutFile.ts"
+      },
+      {
+        "fromPath": "src/features/tabs/adapters/outbound/generateNativeTabsLayoutFile.ts",
         "toPath": "src/features/routing/domain/resolveExpoRouterRoutePath.ts",
         "sourcePath": "src/features/tabs/adapters/outbound/generateNativeTabsLayoutFile.ts"
       },
       {
         "fromPath": "src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts",
-        "toPath": "src/features/routing/domain/resolveExpoRouterRoutePath.ts",
+        "toPath": "src/features/routing/adapters/outbound/renderNavigatorLayoutAnchor.ts",
         "sourcePath": "src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts"
       },
       {
@@ -10403,8 +10413,8 @@
       },
       {
         "fromSymbol": "createNavigatorContents",
-        "toSymbol": "resolveNavigatorInitialRouteName",
-        "callExpression": "resolveNavigatorInitialRouteName",
+        "toSymbol": "renderNavigatorLayoutAnchor",
+        "callExpression": "renderNavigatorLayoutAnchor",
         "sourcePath": "src/utils/generateNavigator.ts"
       },
       {
@@ -12382,6 +12392,18 @@
         "sourcePath": "src/features/routing/adapters/outbound/generateScreenFile.ts"
       },
       {
+        "fromSymbol": "renderNavigatorLayoutAnchor",
+        "toSymbol": "resolveNavigatorInitialRouteName",
+        "callExpression": "resolveNavigatorInitialRouteName",
+        "sourcePath": "src/features/routing/adapters/outbound/renderNavigatorLayoutAnchor.ts"
+      },
+      {
+        "fromSymbol": "renderNavigatorLayoutAnchor",
+        "toSymbol": "quoteJavaScriptString",
+        "callExpression": "quoteJavaScriptString",
+        "sourcePath": "src/features/routing/adapters/outbound/renderNavigatorLayoutAnchor.ts"
+      },
+      {
         "fromSymbol": "generateSplitViewLayoutFile",
         "toSymbol": "collectSplitViewBindings",
         "callExpression": "collectSplitViewBindings",
@@ -12587,14 +12609,8 @@
       },
       {
         "fromSymbol": "createNativeTabsContents",
-        "toSymbol": "resolveNavigatorInitialRouteName",
-        "callExpression": "resolveNavigatorInitialRouteName",
-        "sourcePath": "src/features/tabs/adapters/outbound/generateNativeTabsLayoutFile.ts"
-      },
-      {
-        "fromSymbol": "createNativeTabsContents",
-        "toSymbol": "quoteJavaScriptString",
-        "callExpression": "quoteJavaScriptString",
+        "toSymbol": "renderNavigatorLayoutAnchor",
+        "callExpression": "renderNavigatorLayoutAnchor",
         "sourcePath": "src/features/tabs/adapters/outbound/generateNativeTabsLayoutFile.ts"
       },
       {
@@ -12637,12 +12653,6 @@
         "fromSymbol": "createNativeTabTrigger",
         "toSymbol": "quoteJavaScriptString",
         "callExpression": "quoteJavaScriptString",
-        "sourcePath": "src/features/tabs/adapters/outbound/generateNativeTabsLayoutFile.ts"
-      },
-      {
-        "fromSymbol": "resolveNavigatorInitialRouteName",
-        "toSymbol": "resolveExpoRouterRoutePath",
-        "callExpression": "resolveExpoRouterRoutePath",
         "sourcePath": "src/features/tabs/adapters/outbound/generateNativeTabsLayoutFile.ts"
       },
       {
@@ -12695,8 +12705,8 @@
       },
       {
         "fromSymbol": "createHeadlessTabsFile",
-        "toSymbol": "resolveNavigatorInitialRouteName",
-        "callExpression": "resolveNavigatorInitialRouteName",
+        "toSymbol": "renderNavigatorLayoutAnchor",
+        "callExpression": "renderNavigatorLayoutAnchor",
         "sourcePath": "src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts"
       },
       {
@@ -12787,12 +12797,6 @@
         "fromSymbol": "createHeadlessIconSourceResolverImport",
         "toSymbol": "createGeneratedImport",
         "callExpression": "createGeneratedImport",
-        "sourcePath": "src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts"
-      },
-      {
-        "fromSymbol": "resolveNavigatorInitialRouteName",
-        "toSymbol": "resolveExpoRouterRoutePath",
-        "callExpression": "resolveExpoRouterRoutePath",
         "sourcePath": "src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts"
       },
       {
@@ -13291,7 +13295,22 @@
       },
       {
         "fromSymbol": "HeadlessTabsResolvedAppearance",
+        "toType": "Libraries",
+        "sourcePath": "src/types/headlessTabs.ts"
+      },
+      {
+        "fromSymbol": "HeadlessTabsResolvedAppearance",
         "toType": "Readonly",
+        "sourcePath": "src/types/headlessTabs.ts"
+      },
+      {
+        "fromSymbol": "HeadlessTabsResolvedAppearance",
+        "toType": "StyleSheet",
+        "sourcePath": "src/types/headlessTabs.ts"
+      },
+      {
+        "fromSymbol": "HeadlessTabsResolvedAppearance",
+        "toType": "StyleSheetTypes",
         "sourcePath": "src/types/headlessTabs.ts"
       },
       {
@@ -13372,7 +13391,7 @@
       {
         "fromComponent": "HeadlessTabsLayout",
         "toComponent": "Tabs",
-        "jsxElement": "<Tabs options={{ initialRouteName }} style={styles.root}>",
+        "jsxElement": "<Tabs style={styles.root}>",
         "sourcePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx"
       },
       {

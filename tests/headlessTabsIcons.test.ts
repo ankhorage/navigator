@@ -15,6 +15,23 @@ function createFamily(family: string) {
     });
 }
 
+mock.module('react-native', () => ({
+  Image: 'image',
+  Platform: {
+    OS: 'web',
+    select: (values: Record<string, unknown>) => values.web ?? values.default,
+  },
+  Pressable: 'pressable',
+  ScrollView: 'scroll',
+  StyleSheet: {
+    compose: (left: unknown, right: unknown) => [left, right],
+    create: (styles: unknown) => styles,
+    hairlineWidth: 1,
+  },
+  Text: 'text',
+  View: 'view',
+}));
+
 mock.module('@react-native-vector-icons/fontawesome', () => ({
   FontAwesome: createFamily('FontAwesome'),
 }));
@@ -31,18 +48,6 @@ mock.module('@react-native-vector-icons/material-design-icons', () => ({
   MaterialDesignIcons: createFamily('MaterialDesignIcons'),
 }));
 mock.module('react', () => ({ ...actualReact, useState: (value: unknown) => [value, () => {}] }));
-mock.module('react-native', () => ({
-  Image: 'image',
-  Pressable: 'pressable',
-  ScrollView: 'scroll',
-  StyleSheet: {
-    compose: (left: unknown, right: unknown) => [left, right],
-    create: (styles: unknown) => styles,
-    hairlineWidth: 1,
-  },
-  Text: 'text',
-  View: 'view',
-}));
 
 const { NavigatorTabItem } = await import('../src/features/tabs/adapters/inbound/NavigatorTabItem');
 

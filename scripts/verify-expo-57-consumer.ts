@@ -232,6 +232,7 @@ function writeConsumerManifest(): void {
       'react-native': '0.86.3',
       'react-native-gesture-handler': '~2.32.0',
       'react-native-reanimated': '4.5.1',
+      'react-native-safe-area-context': '~5.10.1',
       'react-native-web': '0.21.3',
       'react-native-worklets': '0.10.1',
     },

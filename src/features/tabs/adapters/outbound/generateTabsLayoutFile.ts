@@ -9,7 +9,7 @@ import type {
 import { quoteJavaScriptString, serializeJavaScriptLiteral } from '@ankhorage/utility/string';
 import { assertStaticImportBinding } from '@ankhorage/utility/validation';
 
-import { resolveExpoRouterRoutePath } from '../../../routing/domain/resolveExpoRouterRoutePath.js';
+import { renderNavigatorLayoutAnchor } from '../../../routing/adapters/outbound/renderNavigatorLayoutAnchor.js';
 import { generateNativeTabsLayoutFile } from './generateNativeTabsLayoutFile.js';
 import { renderHeadlessTabRoutes } from './renderHeadlessTabRoutes.js';
 
@@ -63,21 +63,15 @@ function createHeadlessTabsFile(
   if (iconSourceResolverImport !== undefined) imports.push(iconSourceResolverImport);
   const appearanceBindings = createHeadlessAppearanceBindings(tabs.appearance, bindings);
   imports.push(...appearanceBindings.imports);
-  const initialRouteName = resolveNavigatorInitialRouteName(node);
-  const initialRoute =
-    initialRouteName === undefined ? '' : ` initialRouteName=${JSON.stringify(initialRouteName)}`;
+  const anchor = renderNavigatorLayoutAnchor(node);
   const routeSource = renderHeadlessTabRoutes(
     node.routes,
     iconSourceResolverImport === undefined ? undefined : 'NavigatorIconSourceResolver',
   );
-  const component = createHeadlessTabsComponent(
-    appearanceBindings.properties,
-    customPresentation,
-    initialRoute,
-  );
+  const component = createHeadlessTabsComponent(appearanceBindings.properties, customPresentation);
   return {
     path: `${directory}/_layout.tsx`,
-    contents: `${sortGeneratedImports(imports)}\n\nconst routes = ${routeSource} as const;\nconst presentations = ${serializeJavaScriptLiteral(tabs.presentations)} as const;${appearanceBindings.source}\n\nexport default function NavigatorLayout() {\n${renderHeadlessTabsReturn(component, rootLayoutWrapper !== undefined)}\n}\n`,
+    contents: `${sortGeneratedImports(imports)}${anchor}\n\nconst routes = ${routeSource} as const;\nconst presentations = ${serializeJavaScriptLiteral(tabs.presentations)} as const;${appearanceBindings.source}\n\nexport default function NavigatorLayout() {\n${renderHeadlessTabsReturn(component, rootLayoutWrapper !== undefined)}\n}\n`,
   };
 }
 
@@ -167,15 +161,6 @@ function hasMediaIconSource(icon: unknown): icon is { readonly source: unknown }
   return typeof icon === 'object' && icon !== null && 'source' in icon;
 }
 
-/*** Map semantic initial-route identity to the generated Expo Router module registration. */
-function resolveNavigatorInitialRouteName(node: NavigatorNodePlan): string | undefined {
-  if (node.initialRouteName === undefined) return undefined;
-  const route = node.routes.find(({ name }) => name === node.initialRouteName);
-  if (route === undefined)
-    throw new Error(`Missing initial route ${JSON.stringify(node.initialRouteName)}.`);
-  return resolveExpoRouterRoutePath(route);
-}
-
 type GeneratedImport = Readonly<{ module: string; statement: string }>;
 
 /*** Render the validated root-only provider import consistently across specialized layouts. */
@@ -229,21 +214,18 @@ function generatedImportGroup(module: string): string {
 function createHeadlessTabsComponent(
   appearanceProperties: readonly string[],
   customPresentation: string,
-  initialRoute: string,
 ): string {
-  return renderHeadlessTabsLayout(appearanceProperties, customPresentation, initialRoute);
+  return renderHeadlessTabsLayout(appearanceProperties, customPresentation);
 }
 
 /*** Render the Headless Tabs runtime component without requiring a consumer formatter pass. */
 function renderHeadlessTabsLayout(
   appearanceProperties: readonly string[],
   customPresentation: string,
-  initialRoute: string,
 ): string {
   const properties = [
     ...appearanceProperties,
     customPresentation.trim(),
-    initialRoute.trim(),
     'presentations={presentations}',
     'routes={routes}',
   ].filter((property) => property !== '');

@@ -592,10 +592,10 @@
     "relatedSymbols": [],
     "signatures": [
       {
-        "label": "({\n  appearance: authoredAppearance,\n  brandingMediaResolver,\n  routes,\n  presentations,\n  initialRouteName,\n  customPresentation: CustomPresentation,\n  customPresentationOrientation = 'horizontal',\n  themeRoleResolver,\n}: HeadlessTabsLayoutProps) => import(\"react\").JSX.Element",
+        "label": "({\n  appearance: authoredAppearance,\n  brandingMediaResolver,\n  routes,\n  presentations,\n  customPresentation: CustomPresentation,\n  customPresentationOrientation = 'horizontal',\n  themeRoleResolver,\n}: HeadlessTabsLayoutProps) => import(\"react\").JSX.Element",
         "parameters": [
           {
-            "name": "{\n  appearance: authoredAppearance,\n  brandingMediaResolver,\n  routes,\n  presentations,\n  initialRouteName,\n  customPresentation: CustomPresentation,\n  customPresentationOrientation = 'horizontal',\n  themeRoleResolver,\n}",
+            "name": "{\n  appearance: authoredAppearance,\n  brandingMediaResolver,\n  routes,\n  presentations,\n  customPresentation: CustomPresentation,\n  customPresentationOrientation = 'horizontal',\n  themeRoleResolver,\n}",
             "type": "HeadlessTabsLayoutProps",
             "required": true,
             "description": null
@@ -731,7 +731,7 @@
       {
         "name": "background",
         "kind": "property",
-        "type": "ColorValue",
+        "type": "import(\"react-native/types_generated/Libraries/StyleSheet/StyleSheetTypes\").____ColorValue_Internal",
         "required": true,
         "description": null
       },
@@ -745,14 +745,14 @@
       {
         "name": "divider",
         "kind": "property",
-        "type": "ColorValue",
+        "type": "import(\"react-native/types_generated/Libraries/StyleSheet/StyleSheetTypes\").____ColorValue_Internal",
         "required": true,
         "description": null
       },
       {
         "name": "foreground",
         "kind": "property",
-        "type": "ColorValue",
+        "type": "import(\"react-native/types_generated/Libraries/StyleSheet/StyleSheetTypes\").____ColorValue_Internal",
         "required": true,
         "description": null
       },

@@ -208,7 +208,6 @@ Render one stable headless Expo Router tab topology with Navigator-owned present
   brandingMediaResolver,
   routes,
   presentations,
-  initialRouteName,
   customPresentation: CustomPresentation,
   customPresentationOrientation = 'horizontal',
   themeRoleResolver,
@@ -218,7 +217,6 @@ Render one stable headless Expo Router tab topology with Navigator-owned present
   brandingMediaResolver,
   routes,
   presentations,
-  initialRouteName,
   customPresentation: CustomPresentation,
   customPresentationOrientation = 'horizontal',
   themeRoleResolver,
@@ -262,10 +260,10 @@ Source: `src/types/headlessTabs.ts:64:1`
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| background | property | `ColorValue` | yes |  |
+| background | property | `import("react-native/types_generated/Libraries/StyleSheet/StyleSheetTypes").____ColorValue_Internal` | yes |  |
 | branding | property | `Readonly<{ readonly label?: string; readonly source: ImageSourcePropType; }> \| undefined` | no |  |
-| divider | property | `ColorValue` | yes |  |
-| foreground | property | `ColorValue` | yes |  |
+| divider | property | `import("react-native/types_generated/Libraries/StyleSheet/StyleSheetTypes").____ColorValue_Internal` | yes |  |
+| foreground | property | `import("react-native/types_generated/Libraries/StyleSheet/StyleSheetTypes").____ColorValue_Internal` | yes |  |
 | interaction | property | `Readonly<{ readonly selected: ColorValue; readonly hover: ColorValue; readonly pressed: ColorValue; readonly disabled: ColorValue; readonly focus: ColorValue; }>` | yes |  |
 
 ## HeadlessTabsRoute

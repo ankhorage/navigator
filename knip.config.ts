@@ -13,15 +13,7 @@ export default createKnipConfig({
     'scripts/**/*.ts',
     'tests/**/*.test.ts',
   ],
-  ignoreFiles: [
-    '.prettierrc.js',
-    'eslint.config.mjs',
-    'eslint.examples.config.mjs',
-    'eslint.local.config.mjs',
-    'examples/**',
-    'paradox.config.ts',
-    'prettier.local.config.js',
-  ],
+  ignoreFiles: ['examples/**', 'paradox.config.ts'],
   // Ankh is consumed as package metadata when generating standalone example devDependencies.
-  ignoreDependencies: ['@ankhorage/ankh', 'react-native-pager-view', 'react-native-tab-view'],
+  ignoreDependencies: ['react-native-pager-view', 'react-native-tab-view'],
 });

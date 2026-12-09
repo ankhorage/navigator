@@ -236,7 +236,8 @@ describe('@ankhorage/navigator deterministic generation', () => {
     expect(root).toContain('<NavigatorRootLayoutWrapper>');
     expect(root).toContain(`  return (
     <NavigatorRootLayoutWrapper>
-      <Stack initialRouteName="(app)/acquisition">`);
+      <Stack>`);
+    expect(root).toContain("unstable_settings = { anchor: '(app)/acquisition' }");
     expect(root).toContain(`      </Stack>
     </NavigatorRootLayoutWrapper>
   );`);
@@ -261,7 +262,8 @@ describe('@ankhorage/navigator deterministic generation', () => {
     const layout = result.files.find(({ path }) => path === 'src/app/_layout.tsx')?.contents ?? '';
     expect(index).toContain('HomeScreen as default');
     expect(index).not.toContain('Redirect');
-    expect(layout).toContain('initialRouteName="index"');
+    expect(layout).toContain("unstable_settings = { anchor: 'index' }");
+    expect(layout).not.toContain('initialRouteName=');
     expect(layout).toContain('name="index"');
   });
 
@@ -499,7 +501,7 @@ describe('@ankhorage/navigator deterministic generation', () => {
       'src/app/training-setup/index.tsx',
       'src/app/training-setup/table.tsx',
     ]);
-    expect(root).toContain('initialRouteName="training-setup/index"');
+    expect(root).toContain("unstable_settings = { anchor: 'training-setup/index' }");
     expect(root).toContain('<Stack.Screen name="training-setup/index" />');
     expect(root).toContain('<Stack.Screen name="training-setup/table" />');
     expect(root).toContain('<Stack.Screen name="(content)/articles/[id]" />');
@@ -535,7 +537,7 @@ describe('@ankhorage/navigator deterministic generation', () => {
     const drawer =
       first.files.find((file) => file.path === 'src/app/(app)/_layout.tsx')?.contents ?? '';
     expect(root).toContain("from 'expo-router/js-stack'");
-    expect(root).toContain('initialRouteName="(app)"');
+    expect(root).toContain("unstable_settings = { anchor: '(app)' }");
     expect(root).toContain('<Stack.Protected guard={navigatorGuard0()}>');
     expect(drawer).toContain("drawerItemStyle: { display: 'none' }");
     expect(first.files.at(-1)?.contents).toBe(
