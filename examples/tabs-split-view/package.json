@@ -10,7 +10,7 @@
     "export:web": "expo export --platform web --output-dir dist/web --clear"
   },
   "dependencies": {
-    "@ankhorage/navigator": "3.9.9",
+    "@ankhorage/navigator": "3.9.10",
     "expo": "58.1.1",
     "expo-router": "58.0.34",
     "react": "19.3.0",
