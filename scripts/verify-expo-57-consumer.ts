@@ -1,6 +1,5 @@
 import {
   cpSync,
-  existsSync,
   mkdirSync,
   mkdtempSync,
   readFileSync,
@@ -8,11 +7,13 @@ import {
   writeFileSync,
 } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { dirname, extname, join, resolve } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 
 import { chromium, type Page } from '@playwright/test';
 
 import { createNavigatorPlan, generateNavigator } from '../src/navigator';
+
+import { createStaticExpoServer } from './utils/createStaticExpoServer';
 
 const repositoryRoot = resolve(import.meta.dir, '..');
 const consumerRoot = mkdtempSync(join(tmpdir(), 'navigator-expo-57-consumer-'));
@@ -391,7 +392,7 @@ function verifyResolvedPlatform(): void {
 async function verifyGeneratedNavigationAsync(): Promise<void> {
   rmSync(captureRoot, { force: true, recursive: true });
   mkdirSync(captureRoot, { recursive: true });
-  const server = createStaticServer(resolve(consumerRoot, 'dist/web'));
+  const server = createStaticExpoServer(resolve(consumerRoot, 'dist/web'));
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { height: 768, width: 1024 } });
   const errors: string[] = [];
@@ -506,27 +507,6 @@ async function assertNoRuntimeFailureAsync(
   if ((await page.locator('body').innerText()).trim().length === 0) {
     throw new Error('Generated navigation ended with an empty document.');
   }
-}
-
-/*** Serve the static Expo export using the extensionless URL shape emitted for public routes. */
-function createStaticServer(root: string): ReturnType<typeof Bun.serve> {
-  return Bun.serve({
-    port: 0,
-    async fetch(request) {
-      const pathname = decodeURIComponent(new URL(request.url).pathname);
-      const relativePath = pathname.replace(/^\/+|\/+$/gu, '') || 'index.html';
-      const candidates =
-        extname(relativePath) === ''
-          ? [`${relativePath}.html`, `${relativePath}/index.html`]
-          : [relativePath];
-      for (const relativeCandidate of candidates) {
-        const candidate = resolve(root, relativeCandidate);
-        if (!candidate.startsWith(`${root}/`) || !existsSync(candidate)) continue;
-        return new Response(Bun.file(candidate), { headers: { 'Cache-Control': 'no-store' } });
-      }
-      return new Response('Not found', { status: 404 });
-    },
-  });
 }
 
 /*** Run one external command with an isolated npm cache and preserved diagnostics. */

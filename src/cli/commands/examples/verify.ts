@@ -1,20 +1,14 @@
 import { verifyNavigatorExamplesAsync } from '../../../features/catalog/composition/verifyNavigatorExamplesAsync.js';
 import type { NavigatorCliExecution, NavigatorCliRunResult } from '../../../types/navigatorCli.js';
 import type { NavigatorExampleVerificationResult } from '../../../types/navigatorExamples.js';
-import { assertNavigatorCliOptions } from '../../../utils/assertNavigatorCliOptions.js';
-import { isNavigatorExampleId } from '../../../utils/isNavigatorExampleId.js';
-import { parseNavigatorCliOptions } from '../../../utils/parseNavigatorCliOptions.js';
+import { parseNavigatorExampleOptions } from '../../../utils/parseNavigatorExampleOptions.js';
+import { reportNavigatorExampleFailure } from '../../../utils/reportNavigatorExampleFailure.js';
 import { reportNavigatorCliResult } from '../../../utils/reportNavigatorCliResult.js';
 
 /*** Verify one or every root example against deterministic generation and lockfile ownership. */
 export async function verify(input: NavigatorCliExecution): Promise<NavigatorCliRunResult> {
   try {
-    const options = parseNavigatorCliOptions(input.argv);
-    assertNavigatorCliOptions(options, ['targetDirectory'], ['id', 'targetDirectory']);
-    if (options.id !== undefined && !isNavigatorExampleId(options.id)) {
-      throw new Error(`Unknown Navigator example ${JSON.stringify(options.id)}.`);
-    }
-    if (options.targetDirectory === undefined) throw new Error('Target directory is required.');
+    const options = parseNavigatorExampleOptions(input.argv);
     const result: NavigatorExampleVerificationResult = await verifyNavigatorExamplesAsync(
       options.targetDirectory,
       input.cwd,
@@ -43,26 +37,6 @@ export async function verify(input: NavigatorCliExecution): Promise<NavigatorCli
       ],
     );
   } catch (error) {
-    return reportFailure(input, error);
+    return reportNavigatorExampleFailure(input, error, 'verify');
   }
-}
-
-/*** Report deterministic example-verification input or filesystem failures. */
-function reportFailure(input: NavigatorCliExecution, error: unknown): NavigatorCliRunResult {
-  return reportNavigatorCliResult(
-    input,
-    input.argv.includes('--json') ? 'json' : 'human',
-    'navigator.examples.verify',
-    null,
-    [
-      {
-        code: 'invalid-example-input',
-        severity: 'error',
-        path: '',
-        message: error instanceof Error ? error.message : 'Invalid example verification input.',
-      },
-    ],
-    [],
-    true,
-  );
 }
