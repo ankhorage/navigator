@@ -33,7 +33,9 @@ export function reportNavigatorCliInputFailure(
         severity: 'error',
         path: '',
         message:
-          error instanceof Error ? error.message : (FALLBACK_MESSAGES.get(command) ?? 'Invalid input.'),
+          error instanceof Error
+            ? error.message
+            : (FALLBACK_MESSAGES.get(command) ?? 'Invalid input.'),
       },
     ],
     [],
