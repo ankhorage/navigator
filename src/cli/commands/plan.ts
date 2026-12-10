@@ -3,6 +3,7 @@ import { assertNavigatorCliOptions } from '../../utils/assertNavigatorCliOptions
 import { createNavigatorPlan } from '../../utils/createNavigatorPlan.js';
 import { loadNavigatorCliInputAsync } from '../../utils/loadNavigatorCliInputAsync.js';
 import { parseNavigatorCliOptions } from '../../utils/parseNavigatorCliOptions.js';
+import { reportNavigatorCliInputFailure } from '../../utils/reportNavigatorCliInputFailure.js';
 import { reportNavigatorCliResult } from '../../utils/reportNavigatorCliResult.js';
 
 /*** Resolve and print one deterministic Navigator plan and its dependency requirements. */
@@ -32,26 +33,6 @@ export async function plan(input: NavigatorCliExecution): Promise<NavigatorCliRu
       ],
     );
   } catch (error) {
-    return reportInputFailure(input, error);
+    return reportNavigatorCliInputFailure(input, error, 'navigator.plan');
   }
-}
-
-/*** Report deterministic Plan-stage input failures. */
-function reportInputFailure(input: NavigatorCliExecution, error: unknown): NavigatorCliRunResult {
-  return reportNavigatorCliResult(
-    input,
-    input.argv.includes('--json') ? 'json' : 'human',
-    'navigator.plan',
-    null,
-    [
-      {
-        code: 'invalid-cli-input',
-        severity: 'error',
-        path: '',
-        message: error instanceof Error ? error.message : 'Invalid planning input.',
-      },
-    ],
-    [],
-    true,
-  );
 }

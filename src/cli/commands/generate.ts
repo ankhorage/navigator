@@ -4,6 +4,7 @@ import { createNavigatorPlan } from '../../utils/createNavigatorPlan.js';
 import { generateNavigator } from '../../utils/generateNavigator.js';
 import { loadNavigatorCliInputAsync } from '../../utils/loadNavigatorCliInputAsync.js';
 import { parseNavigatorCliOptions } from '../../utils/parseNavigatorCliOptions.js';
+import { reportNavigatorCliInputFailure } from '../../utils/reportNavigatorCliInputFailure.js';
 import { reportNavigatorCliResult } from '../../utils/reportNavigatorCliResult.js';
 import { writeNavigatorGeneratedFilesAsync } from '../../utils/writeNavigatorGeneratedFilesAsync.js';
 
@@ -50,26 +51,6 @@ export async function generate(input: NavigatorCliExecution): Promise<NavigatorC
       ],
     );
   } catch (error) {
-    return reportInputFailure(input, error);
+    return reportNavigatorCliInputFailure(input, error, 'navigator.generate');
   }
-}
-
-/*** Report deterministic Generate-stage input or write failures. */
-function reportInputFailure(input: NavigatorCliExecution, error: unknown): NavigatorCliRunResult {
-  return reportNavigatorCliResult(
-    input,
-    input.argv.includes('--json') ? 'json' : 'human',
-    'navigator.generate',
-    null,
-    [
-      {
-        code: 'invalid-cli-input',
-        severity: 'error',
-        path: '',
-        message: error instanceof Error ? error.message : 'Invalid generation input.',
-      },
-    ],
-    [],
-    true,
-  );
 }

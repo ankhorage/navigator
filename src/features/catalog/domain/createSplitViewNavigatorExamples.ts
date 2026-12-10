@@ -1,6 +1,7 @@
 import type { NavigatorNode } from '@ankhorage/contracts/navigator';
 
 import type { NavigatorExampleDefinition } from '../../../types/navigatorExamples.js';
+import { createExampleDefinition } from './createExampleDefinition.js';
 import { createExampleScreenRoute } from './createExampleScreenRoute.js';
 
 /*** Define supported iOS Split View examples and explicit invalid nesting cases. */
@@ -54,24 +55,14 @@ function definition(
   description: string,
   manifest: NavigatorNode,
 ): NavigatorExampleDefinition {
-  return {
-    id,
-    title,
-    description,
-    manifest,
-    bindings: {
-      screens: {
-        example: { module: '@/screens/example-screen', exportName: 'ExampleScreen' },
-        primary: { module: '@/screens/primary-column-screen', exportName: 'PrimaryColumnScreen' },
-        supplementary: {
-          module: '@/screens/supplementary-column-screen',
-          exportName: 'SupplementaryColumnScreen',
-        },
-        inspector: { module: '@/screens/inspector-screen', exportName: 'InspectorScreen' },
-      },
-      guards: {},
+  return createExampleDefinition(id, title, description, manifest, {
+    primary: { module: '@/screens/primary-column-screen', exportName: 'PrimaryColumnScreen' },
+    supplementary: {
+      module: '@/screens/supplementary-column-screen',
+      exportName: 'SupplementaryColumnScreen',
     },
-  };
+    inspector: { module: '@/screens/inspector-screen', exportName: 'InspectorScreen' },
+  });
 }
 
 /*** Define one two- or three-column Split View manifest. */

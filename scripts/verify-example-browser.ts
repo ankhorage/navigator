@@ -1,9 +1,11 @@
-import { existsSync } from 'node:fs';
-import { extname, resolve } from 'node:path';
+import { resolve } from 'node:path';
 
 import { chromium } from '@playwright/test';
 
 import { getNavigatorExampleCatalog } from '../src/navigator';
+
+import { collectBrowserErrors } from './utils/collectBrowserErrors';
+import { createStaticExpoServer } from './utils/createStaticExpoServer';
 
 const repositoryRoot = resolve(import.meta.dir, '..');
 const selectedId = process.argv[2];
@@ -25,16 +27,12 @@ console.log(`\nBrowser-verified ${examples.length} Web-supported Navigator examp
 /*** Verify content, interaction, history, responsive state, scrolling, and hydration. */
 async function verifyExampleAsync(id: string, title: string): Promise<void> {
   const exportRoot = resolve(repositoryRoot, 'examples', id, 'dist/web');
-  const server = createStaticServer(exportRoot);
+  const server = createStaticExpoServer(exportRoot);
   const page = await browser.newPage({
     colorScheme: 'light',
     viewport: { width: 1024, height: 768 },
   });
-  const errors: string[] = [];
-  page.on('console', (message) => {
-    if (message.type() === 'error') errors.push(message.text());
-  });
-  page.on('pageerror', (error) => errors.push(error.message));
+  const errors = collectBrowserErrors(page);
   try {
     const origin = `http://127.0.0.1:${server.port}`;
     const entryRoute = '/';
@@ -178,26 +176,4 @@ async function assertAppearanceAsync(
   await page.emulateMedia({ colorScheme: 'dark' });
   await page.reload({ waitUntil: 'networkidle' });
   await page.getByText(title, { exact: true }).filter({ visible: true }).first().waitFor();
-}
-
-/*** Serve one static Expo export with extensionless route fallback. */
-function createStaticServer(root: string): ReturnType<typeof Bun.serve> {
-  return Bun.serve({
-    port: 0,
-    async fetch(request) {
-      const url = new URL(request.url);
-      const pathname = decodeURIComponent(url.pathname);
-      const relativePath = pathname.replace(/^\/+|\/+$/gu, '') || 'index.html';
-      const relativeCandidates =
-        extname(relativePath) === ''
-          ? [`${relativePath}.html`, `${relativePath}/index.html`]
-          : [relativePath];
-      for (const relativeCandidate of relativeCandidates) {
-        const candidate = resolve(root, relativeCandidate);
-        if (!candidate.startsWith(`${root}/`) || !existsSync(candidate)) continue;
-        return new Response(Bun.file(candidate), { headers: { 'Cache-Control': 'no-store' } });
-      }
-      return new Response('Not found', { status: 404 });
-    },
-  });
 }

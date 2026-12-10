@@ -1,14 +1,10 @@
 import { createKnipConfig } from '@ankhorage/devtools/knip';
 
-import packageJson from './package.json';
+import { getNavigatorSourceEntrypoints } from './scripts/utils/getNavigatorSourceEntrypoints';
 
 export default createKnipConfig({
   entry: [
-    ...Object.values(packageJson.exports).flatMap((entry) =>
-      typeof entry === 'string'
-        ? []
-        : [entry.default.replace('./dist/', 'src/').replace(/\.js$/u, '.ts')],
-    ),
+    ...getNavigatorSourceEntrypoints(),
     'docs/readme-usage.ts',
     'scripts/**/*.ts',
     'tests/**/*.test.ts',
