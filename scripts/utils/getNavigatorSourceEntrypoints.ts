@@ -1,4 +1,4 @@
-import packageJson from '../../package.json' with { type: 'json' }';
+import packageJson from '../../package.json' with { type: 'json' };
 
 /*** Project the Navigator public exports to their owning TypeScript source entrypoints. */
 export function getNavigatorSourceEntrypoints(): string[] {

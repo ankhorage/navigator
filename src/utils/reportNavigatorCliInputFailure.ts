@@ -1,19 +1,6 @@
 import type { NavigatorCliExecution, NavigatorCliRunResult } from '../types/navigatorCli.js';
 import { reportNavigatorCliResult } from './reportNavigatorCliResult.js';
 
-const FALLBACK_MESSAGES = new Map([
-  ['navigator.generate', 'Invalid generation input.'],
-  ['navigator.plan', 'Invalid planning input.'],
-  ['navigator.examples.generate', 'Invalid example generation input.'],
-  ['navigator.examples.verify', 'Invalid example verification input.'],
-]);
-
-type NavigatorInputCommand =
-  | 'navigator.generate'
-  | 'navigator.plan'
-  | 'navigator.examples.generate'
-  | 'navigator.examples.verify';
-
 /*** Report invalid command input using the existing command-specific diagnostic contract. */
 export function reportNavigatorCliInputFailure(
   input: NavigatorCliExecution,
@@ -42,3 +29,16 @@ export function reportNavigatorCliInputFailure(
     true,
   );
 }
+
+const FALLBACK_MESSAGES = new Map([
+  ['navigator.generate', 'Invalid generation input.'],
+  ['navigator.plan', 'Invalid planning input.'],
+  ['navigator.examples.generate', 'Invalid example generation input.'],
+  ['navigator.examples.verify', 'Invalid example verification input.'],
+]);
+
+type NavigatorInputCommand =
+  | 'navigator.generate'
+  | 'navigator.plan'
+  | 'navigator.examples.generate'
+  | 'navigator.examples.verify';
