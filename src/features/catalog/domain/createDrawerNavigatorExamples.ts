@@ -13,7 +13,12 @@ export function createDrawerNavigatorExamples(): readonly NavigatorExampleDefini
 /*** Define compositions rooted directly in Drawer. */
 function createDrawerRootExamples(): readonly NavigatorExampleDefinition[] {
   return [
-    createExampleDefinition('drawer', 'Drawer', 'Root Drawer with direct routes and no forced Stack.', drawer()),
+    createExampleDefinition(
+      'drawer',
+      'Drawer',
+      'Root Drawer with direct routes and no forced Stack.',
+      drawer(),
+    ),
     createExampleDefinition(
       'drawer-stack',
       'Drawer → Stack',
@@ -54,23 +59,34 @@ function createStackRootExamples(): readonly NavigatorExampleDefinition[] {
       'stack-drawer-stack',
       'Stack → Drawer → Stack',
       'Neutral entry Stack followed by a Drawer with a Stack branch.',
-      createExampleEntryStack('workspace', 'Workspace', drawer(stackRoute('(overview)', 'Overview'))),
+      createExampleEntryStack(
+        'workspace',
+        'Workspace',
+        drawer(stackRoute('(overview)', 'Overview')),
+      ),
     ),
     createExampleDefinition(
       'stack-drawer-tabs',
       'Stack → Drawer → Tabs',
       'Neutral entry Stack followed by Drawer and bottom Tabs.',
-      createExampleEntryStack('workspace', 'Workspace', drawer(nested('sections', 'Sections', tabs('bottom')))),
+      createExampleEntryStack(
+        'workspace',
+        'Workspace',
+        drawer(nested('sections', 'Sections', tabs('bottom'))),
+      ),
     ),
     createExampleDefinition(
       'stack-drawer-tabs-stack',
       'Stack → Drawer → Tabs → Stack',
       'Neutral entry Stack followed by Drawer, bottom Tabs, and a branch Stack.',
-      createExampleEntryStack('workspace', 'Workspace', drawer(nested('sections', 'Sections', tabsWithStack('bottom')))),
+      createExampleEntryStack(
+        'workspace',
+        'Workspace',
+        drawer(nested('sections', 'Sections', tabsWithStack('bottom'))),
+      ),
     ),
   ];
 }
-
 
 /*** Define a Drawer with direct content and an optional leading nested branch. */
 function drawer(branch?: NavigatorNode['routes'][number]): NavigatorNode {
@@ -82,7 +98,6 @@ function drawer(branch?: NavigatorNode['routes'][number]): NavigatorNode {
     ],
   };
 }
-
 
 /*** Define JavaScript Tabs with direct screen routes. */
 function tabs(presentation: 'bottom' | 'top'): NavigatorNode {

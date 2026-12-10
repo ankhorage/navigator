@@ -74,7 +74,6 @@ function createStackRootExamples(): readonly NavigatorExampleDefinition[] {
   ];
 }
 
-
 /*** Define the Native Tabs example with portable named icons. */
 function nativeTabs(): NavigatorNode {
   return {
@@ -127,7 +126,6 @@ function stackRoutes(indexName = 'index'): NavigatorNode {
     ],
   };
 }
-
 
 /*** Create one nested navigator route with an optional explicit Headless Tabs path. */
 function nested(

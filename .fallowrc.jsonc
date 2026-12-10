@@ -3,6 +3,6 @@
   "duplicates": {
     // Standalone example apps are deterministic outputs of generateNavigatorExamples.
     // Measure duplication in their owning generator, not in independently installable copies.
-    "ignore": ["examples/**"]
-  }
+    "ignore": ["examples/**"],
+  },
 }

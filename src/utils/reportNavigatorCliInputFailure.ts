@@ -21,7 +21,9 @@ export function reportNavigatorCliInputFailure(
     null,
     [
       {
-        code: command.startsWith('navigator.examples.') ? 'invalid-example-input' : 'invalid-cli-input',
+        code: command.startsWith('navigator.examples.')
+          ? 'invalid-example-input'
+          : 'invalid-cli-input',
         severity: 'error',
         path: '',
         message: error instanceof Error ? error.message : FALLBACK_MESSAGES[command],
