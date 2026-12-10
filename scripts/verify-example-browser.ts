@@ -4,6 +4,7 @@ import { chromium } from '@playwright/test';
 
 import { getNavigatorExampleCatalog } from '../src/navigator';
 
+import { collectBrowserErrors } from './utils/collectBrowserErrors';
 import { createStaticExpoServer } from './utils/createStaticExpoServer';
 
 const repositoryRoot = resolve(import.meta.dir, '..');
@@ -31,11 +32,7 @@ async function verifyExampleAsync(id: string, title: string): Promise<void> {
     colorScheme: 'light',
     viewport: { width: 1024, height: 768 },
   });
-  const errors: string[] = [];
-  page.on('console', (message) => {
-    if (message.type() === 'error') errors.push(message.text());
-  });
-  page.on('pageerror', (error) => errors.push(error.message));
+  const errors = collectBrowserErrors(page);
   try {
     const origin = `http://127.0.0.1:${server.port}`;
     const entryRoute = '/';

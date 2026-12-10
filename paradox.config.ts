@@ -1,6 +1,6 @@
 import { defineParadoxConfig } from '@ankhorage/paradox';
 
-import packageJson from './package.json';
+import { getNavigatorSourceEntrypoints } from './scripts/utils/getNavigatorSourceEntrypoints';
 
 export default defineParadoxConfig({
   mode: 'write',
@@ -16,11 +16,7 @@ export default defineParadoxConfig({
 
   package: {
     root: '.',
-    entrypoints: Object.values(packageJson.exports).flatMap((entry) =>
-      typeof entry === 'string'
-        ? []
-        : [entry.default.replace('./dist/', 'src/').replace(/\.js$/u, '.ts')],
-    ),
+    entrypoints: getNavigatorSourceEntrypoints(),
   },
 
   output: {

@@ -2,7 +2,7 @@ import { verifyNavigatorExamplesAsync } from '../../../features/catalog/composit
 import type { NavigatorCliExecution, NavigatorCliRunResult } from '../../../types/navigatorCli.js';
 import type { NavigatorExampleVerificationResult } from '../../../types/navigatorExamples.js';
 import { parseNavigatorExampleOptions } from '../../../utils/parseNavigatorExampleOptions.js';
-import { reportNavigatorExampleFailure } from '../../../utils/reportNavigatorExampleFailure.js';
+import { reportNavigatorCliInputFailure } from '../../../utils/reportNavigatorCliInputFailure.js';
 import { reportNavigatorCliResult } from '../../../utils/reportNavigatorCliResult.js';
 
 /*** Verify one or every root example against deterministic generation and lockfile ownership. */
@@ -37,6 +37,6 @@ export async function verify(input: NavigatorCliExecution): Promise<NavigatorCli
       ],
     );
   } catch (error) {
-    return reportNavigatorExampleFailure(input, error, 'verify');
+    return reportNavigatorCliInputFailure(input, error, 'navigator.examples.verify');
   }
 }

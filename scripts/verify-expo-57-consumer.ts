@@ -13,6 +13,7 @@ import { chromium, type Page } from '@playwright/test';
 
 import { createNavigatorPlan, generateNavigator } from '../src/navigator';
 
+import { collectBrowserErrors } from './utils/collectBrowserErrors';
 import { createStaticExpoServer } from './utils/createStaticExpoServer';
 
 const repositoryRoot = resolve(import.meta.dir, '..');
@@ -395,12 +396,8 @@ async function verifyGeneratedNavigationAsync(): Promise<void> {
   const server = createStaticExpoServer(resolve(consumerRoot, 'dist/web'));
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { height: 768, width: 1024 } });
-  const errors: string[] = [];
+  const errors = collectBrowserErrors(page);
   const runtimeExceptions: string[] = [];
-  page.on('console', (message) => {
-    if (message.type() === 'error') errors.push(message.text());
-  });
-  page.on('pageerror', (error) => errors.push(error.message));
   const session = await page.context().newCDPSession(page);
   session.on('Runtime.exceptionThrown', ({ exceptionDetails }) => {
     runtimeExceptions.push(exceptionDetails.exception?.description ?? exceptionDetails.text);

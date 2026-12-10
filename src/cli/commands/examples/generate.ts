@@ -2,7 +2,7 @@ import { generateNavigatorExamples } from '../../../features/catalog/composition
 import type { NavigatorCliExecution, NavigatorCliRunResult } from '../../../types/navigatorCli.js';
 import type { NavigatorExampleGenerationResult } from '../../../types/navigatorExamples.js';
 import { parseNavigatorExampleOptions } from '../../../utils/parseNavigatorExampleOptions.js';
-import { reportNavigatorExampleFailure } from '../../../utils/reportNavigatorExampleFailure.js';
+import { reportNavigatorCliInputFailure } from '../../../utils/reportNavigatorCliInputFailure.js';
 import { reportNavigatorCliResult } from '../../../utils/reportNavigatorCliResult.js';
 import { writeNavigatorGeneratedFilesAsync } from '../../../utils/writeNavigatorGeneratedFilesAsync.js';
 
@@ -25,6 +25,6 @@ export async function generate(input: NavigatorCliExecution): Promise<NavigatorC
       [`Examples: ${result.examples.length}`, `Written files: ${written.length}`],
     );
   } catch (error) {
-    return reportNavigatorExampleFailure(input, error, 'generate');
+    return reportNavigatorCliInputFailure(input, error, 'navigator.examples.generate');
   }
 }

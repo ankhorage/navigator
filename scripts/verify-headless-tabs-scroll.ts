@@ -4,6 +4,7 @@ import { join, resolve } from 'node:path';
 
 import { chromium, type Locator, type Page } from '@playwright/test';
 
+import { collectBrowserErrors } from './utils/collectBrowserErrors';
 import { createStaticExpoServer } from './utils/createStaticExpoServer';
 
 const repositoryRoot = resolve(import.meta.dir, '..');
@@ -72,11 +73,7 @@ async function verifyRouteOwnedScrollingAsync(): Promise<void> {
   const server = createStaticExpoServer(resolve(fixtureRoot, 'dist/web'));
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { height: 600, width: 390 } });
-  const errors: string[] = [];
-  page.on('console', (message) => {
-    if (message.type() === 'error') errors.push(message.text());
-  });
-  page.on('pageerror', (error) => errors.push(error.message));
+  const errors = collectBrowserErrors(page);
   try {
     await page.goto(`http://127.0.0.1:${server.port}`, { waitUntil: 'networkidle' });
     const finalAction = page.getByRole('button', { name: 'Complete example' });
