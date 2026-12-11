@@ -19,6 +19,8 @@ graph LR
   module_src_features_catalog_domain_createCoreNavigatorExamples_ts["src/features/catalog/domain/createCoreNavigatorExamples.ts"]
   module_src_features_catalog_domain_createCustomNavigatorExamples_ts["src/features/catalog/domain/createCustomNavigatorExamples.ts"]
   module_src_features_catalog_domain_createDrawerNavigatorExamples_ts["src/features/catalog/domain/createDrawerNavigatorExamples.ts"]
+  module_src_features_catalog_domain_createExampleDefinition_ts["src/features/catalog/domain/createExampleDefinition.ts"]
+  module_src_features_catalog_domain_createExampleEntryStack_ts["src/features/catalog/domain/createExampleEntryStack.ts"]
   module_src_features_catalog_domain_createExampleScreenRoute_ts["src/features/catalog/domain/createExampleScreenRoute.ts"]
   module_src_features_catalog_domain_createNavigatorCatalog_ts["src/features/catalog/domain/createNavigatorCatalog.ts"]
   module_src_features_catalog_domain_createNavigatorExampleDefinitions_ts["src/features/catalog/domain/createNavigatorExampleDefinitions.ts"]
@@ -106,9 +108,11 @@ graph LR
   module_src_utils_loadNavigatorCliInputAsync_ts["src/utils/loadNavigatorCliInputAsync.ts"]
   module_src_utils_parseExpoRouterMajor_ts["src/utils/parseExpoRouterMajor.ts"]
   module_src_utils_parseNavigatorCliOptions_ts["src/utils/parseNavigatorCliOptions.ts"]
+  module_src_utils_parseNavigatorExampleOptions_ts["src/utils/parseNavigatorExampleOptions.ts"]
   module_src_utils_readNavigatorCliJsonAsync_ts["src/utils/readNavigatorCliJsonAsync.ts"]
   module_src_utils_renderNavigatorExampleReadme_ts["src/utils/renderNavigatorExampleReadme.ts"]
   module_src_utils_renderNavigatorExamplesIndex_ts["src/utils/renderNavigatorExamplesIndex.ts"]
+  module_src_utils_reportNavigatorCliInputFailure_ts["src/utils/reportNavigatorCliInputFailure.ts"]
   module_src_utils_reportNavigatorCliResult_ts["src/utils/reportNavigatorCliResult.ts"]
   module_src_utils_resolveNavigatorDependencies_ts["src/utils/resolveNavigatorDependencies.ts"]
   module_src_utils_resolveNavigatorIcon_test_ts["src/utils/resolveNavigatorIcon.test.ts"]
@@ -153,17 +157,15 @@ graph LR
   module_src_cli_commands_examples_generate_ts --> module_src_features_catalog_composition_generateNavigatorExamples_ts
   module_src_cli_commands_examples_generate_ts --> module_src_types_navigatorCli_ts
   module_src_cli_commands_examples_generate_ts --> module_src_types_navigatorExamples_ts
-  module_src_cli_commands_examples_generate_ts --> module_src_utils_assertNavigatorCliOptions_ts
-  module_src_cli_commands_examples_generate_ts --> module_src_utils_isNavigatorExampleId_ts
-  module_src_cli_commands_examples_generate_ts --> module_src_utils_parseNavigatorCliOptions_ts
+  module_src_cli_commands_examples_generate_ts --> module_src_utils_parseNavigatorExampleOptions_ts
+  module_src_cli_commands_examples_generate_ts --> module_src_utils_reportNavigatorCliInputFailure_ts
   module_src_cli_commands_examples_generate_ts --> module_src_utils_reportNavigatorCliResult_ts
   module_src_cli_commands_examples_generate_ts --> module_src_utils_writeNavigatorGeneratedFilesAsync_ts
   module_src_cli_commands_examples_verify_ts --> module_src_features_catalog_composition_verifyNavigatorExamplesAsync_ts
   module_src_cli_commands_examples_verify_ts --> module_src_types_navigatorCli_ts
   module_src_cli_commands_examples_verify_ts --> module_src_types_navigatorExamples_ts
-  module_src_cli_commands_examples_verify_ts --> module_src_utils_assertNavigatorCliOptions_ts
-  module_src_cli_commands_examples_verify_ts --> module_src_utils_isNavigatorExampleId_ts
-  module_src_cli_commands_examples_verify_ts --> module_src_utils_parseNavigatorCliOptions_ts
+  module_src_cli_commands_examples_verify_ts --> module_src_utils_parseNavigatorExampleOptions_ts
+  module_src_cli_commands_examples_verify_ts --> module_src_utils_reportNavigatorCliInputFailure_ts
   module_src_cli_commands_examples_verify_ts --> module_src_utils_reportNavigatorCliResult_ts
   module_src_cli_commands_generate_ts --> module_src_types_navigatorCli_ts
   module_src_cli_commands_generate_ts --> module_src_utils_assertNavigatorCliOptions_ts
@@ -171,6 +173,7 @@ graph LR
   module_src_cli_commands_generate_ts --> module_src_utils_generateNavigator_ts
   module_src_cli_commands_generate_ts --> module_src_utils_loadNavigatorCliInputAsync_ts
   module_src_cli_commands_generate_ts --> module_src_utils_parseNavigatorCliOptions_ts
+  module_src_cli_commands_generate_ts --> module_src_utils_reportNavigatorCliInputFailure_ts
   module_src_cli_commands_generate_ts --> module_src_utils_reportNavigatorCliResult_ts
   module_src_cli_commands_generate_ts --> module_src_utils_writeNavigatorGeneratedFilesAsync_ts
   module_src_cli_commands_plan_ts --> module_src_types_navigatorCli_ts
@@ -178,6 +181,7 @@ graph LR
   module_src_cli_commands_plan_ts --> module_src_utils_createNavigatorPlan_ts
   module_src_cli_commands_plan_ts --> module_src_utils_loadNavigatorCliInputAsync_ts
   module_src_cli_commands_plan_ts --> module_src_utils_parseNavigatorCliOptions_ts
+  module_src_cli_commands_plan_ts --> module_src_utils_reportNavigatorCliInputFailure_ts
   module_src_cli_commands_plan_ts --> module_src_utils_reportNavigatorCliResult_ts
   module_src_cli_commands_validate_ts --> module_src_types_navigatorCli_ts
   module_src_cli_commands_validate_ts --> module_src_utils_assertNavigatorCliOptions_ts
@@ -225,8 +229,12 @@ graph LR
   module_src_features_catalog_domain_createCoreNavigatorExamples_ts --> module_src_types_navigatorExamples_ts
   module_src_features_catalog_domain_createCustomNavigatorExamples_ts --> module_src_features_catalog_domain_createExampleScreenRoute_ts
   module_src_features_catalog_domain_createCustomNavigatorExamples_ts --> module_src_types_navigatorExamples_ts
+  module_src_features_catalog_domain_createDrawerNavigatorExamples_ts --> module_src_features_catalog_domain_createExampleDefinition_ts
+  module_src_features_catalog_domain_createDrawerNavigatorExamples_ts --> module_src_features_catalog_domain_createExampleEntryStack_ts
   module_src_features_catalog_domain_createDrawerNavigatorExamples_ts --> module_src_features_catalog_domain_createExampleScreenRoute_ts
   module_src_features_catalog_domain_createDrawerNavigatorExamples_ts --> module_src_types_navigatorExamples_ts
+  module_src_features_catalog_domain_createExampleDefinition_ts --> module_src_types_navigatorExamples_ts
+  module_src_features_catalog_domain_createExampleEntryStack_ts --> module_src_features_catalog_domain_createExampleScreenRoute_ts
   module_src_features_catalog_domain_createNavigatorCatalog_ts --> module_src_constants_navigator_ts
   module_src_features_catalog_domain_createNavigatorCatalog_ts --> module_src_features_catalog_domain_createNavigatorPresetCatalog_ts
   module_src_features_catalog_domain_createNavigatorExampleDefinitions_ts --> module_src_features_catalog_domain_createCoreNavigatorExamples_ts
@@ -236,8 +244,11 @@ graph LR
   module_src_features_catalog_domain_createNavigatorExampleDefinitions_ts --> module_src_features_catalog_domain_createTabsNavigatorExamples_ts
   module_src_features_catalog_domain_createNavigatorExampleDefinitions_ts --> module_src_types_navigatorExamples_ts
   module_src_features_catalog_domain_createNavigatorPresetCatalog_ts --> module_src_features_catalog_domain_resolveNavigatorPreset_ts
+  module_src_features_catalog_domain_createSplitViewNavigatorExamples_ts --> module_src_features_catalog_domain_createExampleDefinition_ts
   module_src_features_catalog_domain_createSplitViewNavigatorExamples_ts --> module_src_features_catalog_domain_createExampleScreenRoute_ts
   module_src_features_catalog_domain_createSplitViewNavigatorExamples_ts --> module_src_types_navigatorExamples_ts
+  module_src_features_catalog_domain_createTabsNavigatorExamples_ts --> module_src_features_catalog_domain_createExampleDefinition_ts
+  module_src_features_catalog_domain_createTabsNavigatorExamples_ts --> module_src_features_catalog_domain_createExampleEntryStack_ts
   module_src_features_catalog_domain_createTabsNavigatorExamples_ts --> module_src_features_catalog_domain_createExampleScreenRoute_ts
   module_src_features_catalog_domain_createTabsNavigatorExamples_ts --> module_src_types_navigatorExamples_ts
   module_src_features_custom_application_resolveCustomNavigatorAdapterPlan_ts --> module_src_constants_navigator_ts
@@ -338,8 +349,15 @@ graph LR
   module_src_utils_loadNavigatorCliInputAsync_ts --> module_src_utils_loadCustomNavigatorRegistryAsync_ts
   module_src_utils_loadNavigatorCliInputAsync_ts --> module_src_utils_readNavigatorCliJsonAsync_ts
   module_src_utils_parseNavigatorCliOptions_ts --> module_src_types_navigatorCli_ts
+  module_src_utils_parseNavigatorExampleOptions_ts --> module_src_types_navigatorCli_ts
+  module_src_utils_parseNavigatorExampleOptions_ts --> module_src_types_navigatorExamples_ts
+  module_src_utils_parseNavigatorExampleOptions_ts --> module_src_utils_assertNavigatorCliOptions_ts
+  module_src_utils_parseNavigatorExampleOptions_ts --> module_src_utils_isNavigatorExampleId_ts
+  module_src_utils_parseNavigatorExampleOptions_ts --> module_src_utils_parseNavigatorCliOptions_ts
   module_src_utils_renderNavigatorExampleReadme_ts --> module_src_types_navigatorExamples_ts
   module_src_utils_renderNavigatorExamplesIndex_ts --> module_src_types_navigatorExamples_ts
+  module_src_utils_reportNavigatorCliInputFailure_ts --> module_src_types_navigatorCli_ts
+  module_src_utils_reportNavigatorCliInputFailure_ts --> module_src_utils_reportNavigatorCliResult_ts
   module_src_utils_reportNavigatorCliResult_ts --> module_src_types_navigatorCli_ts
   module_src_utils_resolveNavigatorDependencies_ts --> module_package_json
   module_src_utils_resolveNavigatorIcon_test_ts --> module_src_utils_resolveNavigatorIcon_ts

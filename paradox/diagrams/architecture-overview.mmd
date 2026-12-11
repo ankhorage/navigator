@@ -31,9 +31,8 @@ graph TD
   module_src_cli_commands_examples_generate_ts --> module_src_features_catalog_composition_generateNavigatorExamples_ts
   module_src_cli_commands_examples_generate_ts --> module_src_types_navigatorCli_ts
   module_src_cli_commands_examples_generate_ts --> module_src_types_navigatorExamples_ts
-  module_src_cli_commands_examples_generate_ts --> module_src_utils_assertNavigatorCliOptions_ts
-  module_src_cli_commands_examples_generate_ts --> module_src_utils_isNavigatorExampleId_ts
-  module_src_cli_commands_examples_generate_ts --> module_src_utils_parseNavigatorCliOptions_ts
+  module_src_cli_commands_examples_generate_ts --> module_src_utils_parseNavigatorExampleOptions_ts
+  module_src_cli_commands_examples_generate_ts --> module_src_utils_reportNavigatorCliInputFailure_ts
   module_src_cli_commands_examples_generate_ts --> module_src_utils_reportNavigatorCliResult_ts
   module_src_cli_commands_examples_generate_ts --> module_src_utils_writeNavigatorGeneratedFilesAsync_ts
   module_src_cli_commands_examples_verify_ts["src/cli/commands/examples/verify.ts"]
@@ -41,9 +40,8 @@ graph TD
   module_src_cli_commands_examples_verify_ts --> module_src_features_catalog_composition_verifyNavigatorExamplesAsync_ts
   module_src_cli_commands_examples_verify_ts --> module_src_types_navigatorCli_ts
   module_src_cli_commands_examples_verify_ts --> module_src_types_navigatorExamples_ts
-  module_src_cli_commands_examples_verify_ts --> module_src_utils_assertNavigatorCliOptions_ts
-  module_src_cli_commands_examples_verify_ts --> module_src_utils_isNavigatorExampleId_ts
-  module_src_cli_commands_examples_verify_ts --> module_src_utils_parseNavigatorCliOptions_ts
+  module_src_cli_commands_examples_verify_ts --> module_src_utils_parseNavigatorExampleOptions_ts
+  module_src_cli_commands_examples_verify_ts --> module_src_utils_reportNavigatorCliInputFailure_ts
   module_src_cli_commands_examples_verify_ts --> module_src_utils_reportNavigatorCliResult_ts
   module_src_cli_commands_generate_ts["src/cli/commands/generate.ts"]
   package__ankhorage_navigator -.-> module_src_cli_commands_generate_ts
@@ -53,6 +51,7 @@ graph TD
   module_src_cli_commands_generate_ts --> module_src_utils_generateNavigator_ts
   module_src_cli_commands_generate_ts --> module_src_utils_loadNavigatorCliInputAsync_ts
   module_src_cli_commands_generate_ts --> module_src_utils_parseNavigatorCliOptions_ts
+  module_src_cli_commands_generate_ts --> module_src_utils_reportNavigatorCliInputFailure_ts
   module_src_cli_commands_generate_ts --> module_src_utils_reportNavigatorCliResult_ts
   module_src_cli_commands_generate_ts --> module_src_utils_writeNavigatorGeneratedFilesAsync_ts
   module_src_cli_commands_plan_ts["src/cli/commands/plan.ts"]
@@ -62,6 +61,7 @@ graph TD
   module_src_cli_commands_plan_ts --> module_src_utils_createNavigatorPlan_ts
   module_src_cli_commands_plan_ts --> module_src_utils_loadNavigatorCliInputAsync_ts
   module_src_cli_commands_plan_ts --> module_src_utils_parseNavigatorCliOptions_ts
+  module_src_cli_commands_plan_ts --> module_src_utils_reportNavigatorCliInputFailure_ts
   module_src_cli_commands_plan_ts --> module_src_utils_reportNavigatorCliResult_ts
   module_src_cli_commands_validate_ts["src/cli/commands/validate.ts"]
   package__ankhorage_navigator -.-> module_src_cli_commands_validate_ts
@@ -133,8 +133,16 @@ graph TD
   module_src_features_catalog_domain_createCustomNavigatorExamples_ts --> module_src_types_navigatorExamples_ts
   module_src_features_catalog_domain_createDrawerNavigatorExamples_ts["src/features/catalog/domain/createDrawerNavigatorExamples.ts"]
   package__ankhorage_navigator -.-> module_src_features_catalog_domain_createDrawerNavigatorExamples_ts
+  module_src_features_catalog_domain_createDrawerNavigatorExamples_ts --> module_src_features_catalog_domain_createExampleDefinition_ts
+  module_src_features_catalog_domain_createDrawerNavigatorExamples_ts --> module_src_features_catalog_domain_createExampleEntryStack_ts
   module_src_features_catalog_domain_createDrawerNavigatorExamples_ts --> module_src_features_catalog_domain_createExampleScreenRoute_ts
   module_src_features_catalog_domain_createDrawerNavigatorExamples_ts --> module_src_types_navigatorExamples_ts
+  module_src_features_catalog_domain_createExampleDefinition_ts["src/features/catalog/domain/createExampleDefinition.ts"]
+  package__ankhorage_navigator -.-> module_src_features_catalog_domain_createExampleDefinition_ts
+  module_src_features_catalog_domain_createExampleDefinition_ts --> module_src_types_navigatorExamples_ts
+  module_src_features_catalog_domain_createExampleEntryStack_ts["src/features/catalog/domain/createExampleEntryStack.ts"]
+  package__ankhorage_navigator -.-> module_src_features_catalog_domain_createExampleEntryStack_ts
+  module_src_features_catalog_domain_createExampleEntryStack_ts --> module_src_features_catalog_domain_createExampleScreenRoute_ts
   module_src_features_catalog_domain_createExampleScreenRoute_ts["src/features/catalog/domain/createExampleScreenRoute.ts"]
   package__ankhorage_navigator -.-> module_src_features_catalog_domain_createExampleScreenRoute_ts
   module_src_features_catalog_domain_createNavigatorCatalog_ts["src/features/catalog/domain/createNavigatorCatalog.ts"]
@@ -154,10 +162,13 @@ graph TD
   module_src_features_catalog_domain_createNavigatorPresetCatalog_ts --> module_src_features_catalog_domain_resolveNavigatorPreset_ts
   module_src_features_catalog_domain_createSplitViewNavigatorExamples_ts["src/features/catalog/domain/createSplitViewNavigatorExamples.ts"]
   package__ankhorage_navigator -.-> module_src_features_catalog_domain_createSplitViewNavigatorExamples_ts
+  module_src_features_catalog_domain_createSplitViewNavigatorExamples_ts --> module_src_features_catalog_domain_createExampleDefinition_ts
   module_src_features_catalog_domain_createSplitViewNavigatorExamples_ts --> module_src_features_catalog_domain_createExampleScreenRoute_ts
   module_src_features_catalog_domain_createSplitViewNavigatorExamples_ts --> module_src_types_navigatorExamples_ts
   module_src_features_catalog_domain_createTabsNavigatorExamples_ts["src/features/catalog/domain/createTabsNavigatorExamples.ts"]
   package__ankhorage_navigator -.-> module_src_features_catalog_domain_createTabsNavigatorExamples_ts
+  module_src_features_catalog_domain_createTabsNavigatorExamples_ts --> module_src_features_catalog_domain_createExampleDefinition_ts
+  module_src_features_catalog_domain_createTabsNavigatorExamples_ts --> module_src_features_catalog_domain_createExampleEntryStack_ts
   module_src_features_catalog_domain_createTabsNavigatorExamples_ts --> module_src_features_catalog_domain_createExampleScreenRoute_ts
   module_src_features_catalog_domain_createTabsNavigatorExamples_ts --> module_src_types_navigatorExamples_ts
   module_src_features_catalog_domain_resolveNavigatorPreset_ts["src/features/catalog/domain/resolveNavigatorPreset.ts"]
@@ -416,6 +427,13 @@ graph TD
   module_src_utils_parseNavigatorCliOptions_ts["src/utils/parseNavigatorCliOptions.ts"]
   package__ankhorage_navigator -.-> module_src_utils_parseNavigatorCliOptions_ts
   module_src_utils_parseNavigatorCliOptions_ts --> module_src_types_navigatorCli_ts
+  module_src_utils_parseNavigatorExampleOptions_ts["src/utils/parseNavigatorExampleOptions.ts"]
+  package__ankhorage_navigator -.-> module_src_utils_parseNavigatorExampleOptions_ts
+  module_src_utils_parseNavigatorExampleOptions_ts --> module_src_types_navigatorCli_ts
+  module_src_utils_parseNavigatorExampleOptions_ts --> module_src_types_navigatorExamples_ts
+  module_src_utils_parseNavigatorExampleOptions_ts --> module_src_utils_assertNavigatorCliOptions_ts
+  module_src_utils_parseNavigatorExampleOptions_ts --> module_src_utils_isNavigatorExampleId_ts
+  module_src_utils_parseNavigatorExampleOptions_ts --> module_src_utils_parseNavigatorCliOptions_ts
   module_src_utils_readNavigatorCliJsonAsync_ts["src/utils/readNavigatorCliJsonAsync.ts"]
   package__ankhorage_navigator -.-> module_src_utils_readNavigatorCliJsonAsync_ts
   module_src_utils_renderNavigatorExampleReadme_ts["src/utils/renderNavigatorExampleReadme.ts"]
@@ -424,6 +442,10 @@ graph TD
   module_src_utils_renderNavigatorExamplesIndex_ts["src/utils/renderNavigatorExamplesIndex.ts"]
   package__ankhorage_navigator -.-> module_src_utils_renderNavigatorExamplesIndex_ts
   module_src_utils_renderNavigatorExamplesIndex_ts --> module_src_types_navigatorExamples_ts
+  module_src_utils_reportNavigatorCliInputFailure_ts["src/utils/reportNavigatorCliInputFailure.ts"]
+  package__ankhorage_navigator -.-> module_src_utils_reportNavigatorCliInputFailure_ts
+  module_src_utils_reportNavigatorCliInputFailure_ts --> module_src_types_navigatorCli_ts
+  module_src_utils_reportNavigatorCliInputFailure_ts --> module_src_utils_reportNavigatorCliResult_ts
   module_src_utils_reportNavigatorCliResult_ts["src/utils/reportNavigatorCliResult.ts"]
   package__ankhorage_navigator -.-> module_src_utils_reportNavigatorCliResult_ts
   module_src_utils_reportNavigatorCliResult_ts --> module_src_types_navigatorCli_ts

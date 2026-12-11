@@ -126,9 +126,8 @@
         "src/features/catalog/composition/generateNavigatorExamples.ts",
         "src/types/navigatorCli.ts",
         "src/types/navigatorExamples.ts",
-        "src/utils/assertNavigatorCliOptions.ts",
-        "src/utils/isNavigatorExampleId.ts",
-        "src/utils/parseNavigatorCliOptions.ts",
+        "src/utils/parseNavigatorExampleOptions.ts",
+        "src/utils/reportNavigatorCliInputFailure.ts",
         "src/utils/reportNavigatorCliResult.ts",
         "src/utils/writeNavigatorGeneratedFilesAsync.ts"
       ],
@@ -143,9 +142,8 @@
         "src/features/catalog/composition/verifyNavigatorExamplesAsync.ts",
         "src/types/navigatorCli.ts",
         "src/types/navigatorExamples.ts",
-        "src/utils/assertNavigatorCliOptions.ts",
-        "src/utils/isNavigatorExampleId.ts",
-        "src/utils/parseNavigatorCliOptions.ts",
+        "src/utils/parseNavigatorExampleOptions.ts",
+        "src/utils/reportNavigatorCliInputFailure.ts",
         "src/utils/reportNavigatorCliResult.ts"
       ],
       "exports": [
@@ -162,6 +160,7 @@
         "src/utils/generateNavigator.ts",
         "src/utils/loadNavigatorCliInputAsync.ts",
         "src/utils/parseNavigatorCliOptions.ts",
+        "src/utils/reportNavigatorCliInputFailure.ts",
         "src/utils/reportNavigatorCliResult.ts",
         "src/utils/writeNavigatorGeneratedFilesAsync.ts"
       ],
@@ -178,6 +177,7 @@
         "src/utils/createNavigatorPlan.ts",
         "src/utils/loadNavigatorCliInputAsync.ts",
         "src/utils/parseNavigatorCliOptions.ts",
+        "src/utils/reportNavigatorCliInputFailure.ts",
         "src/utils/reportNavigatorCliResult.ts"
       ],
       "exports": [
@@ -344,11 +344,33 @@
       "path": "src/features/catalog/domain/createDrawerNavigatorExamples.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/catalog/domain/createExampleDefinition.ts",
+        "src/features/catalog/domain/createExampleEntryStack.ts",
         "src/features/catalog/domain/createExampleScreenRoute.ts",
         "src/types/navigatorExamples.ts"
       ],
       "exports": [
         "createDrawerNavigatorExamples"
+      ]
+    },
+    {
+      "path": "src/features/catalog/domain/createExampleDefinition.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/navigatorExamples.ts"
+      ],
+      "exports": [
+        "createExampleDefinition"
+      ]
+    },
+    {
+      "path": "src/features/catalog/domain/createExampleEntryStack.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/catalog/domain/createExampleScreenRoute.ts"
+      ],
+      "exports": [
+        "createExampleEntryStack"
       ]
     },
     {
@@ -399,6 +421,7 @@
       "path": "src/features/catalog/domain/createSplitViewNavigatorExamples.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/catalog/domain/createExampleDefinition.ts",
         "src/features/catalog/domain/createExampleScreenRoute.ts",
         "src/types/navigatorExamples.ts"
       ],
@@ -410,6 +433,8 @@
       "path": "src/features/catalog/domain/createTabsNavigatorExamples.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/catalog/domain/createExampleDefinition.ts",
+        "src/features/catalog/domain/createExampleEntryStack.ts",
         "src/features/catalog/domain/createExampleScreenRoute.ts",
         "src/types/navigatorExamples.ts"
       ],
@@ -1256,6 +1281,20 @@
       ]
     },
     {
+      "path": "src/utils/parseNavigatorExampleOptions.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/navigatorCli.ts",
+        "src/types/navigatorExamples.ts",
+        "src/utils/assertNavigatorCliOptions.ts",
+        "src/utils/isNavigatorExampleId.ts",
+        "src/utils/parseNavigatorCliOptions.ts"
+      ],
+      "exports": [
+        "parseNavigatorExampleOptions"
+      ]
+    },
+    {
       "path": "src/utils/readNavigatorCliJsonAsync.ts",
       "isEntrypoint": false,
       "dependencies": [],
@@ -1281,6 +1320,17 @@
       ],
       "exports": [
         "renderNavigatorExamplesIndex"
+      ]
+    },
+    {
+      "path": "src/utils/reportNavigatorCliInputFailure.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/navigatorCli.ts",
+        "src/utils/reportNavigatorCliResult.ts"
+      ],
+      "exports": [
+        "reportNavigatorCliInputFailure"
       ]
     },
     {
@@ -3778,18 +3828,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/commands/examples/generate.ts",
-        "line": 11,
-        "column": 1
-      }
-    },
-    {
-      "name": "reportFailure",
-      "description": "Report deterministic example-generation input or write failures.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/cli/commands/examples/generate.ts",
-        "line": 39,
+        "line": 10,
         "column": 1
       }
     },
@@ -3800,18 +3839,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/commands/examples/verify.ts",
-        "line": 10,
-        "column": 1
-      }
-    },
-    {
-      "name": "reportFailure",
-      "description": "Report deterministic example-verification input or filesystem failures.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/cli/commands/examples/verify.ts",
-        "line": 51,
+        "line": 9,
         "column": 1
       }
     },
@@ -3822,18 +3850,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/commands/generate.ts",
-        "line": 11,
-        "column": 1
-      }
-    },
-    {
-      "name": "reportInputFailure",
-      "description": "Report deterministic Generate-stage input or write failures.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/cli/commands/generate.ts",
-        "line": 58,
+        "line": 12,
         "column": 1
       }
     },
@@ -3844,18 +3861,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/commands/plan.ts",
-        "line": 9,
-        "column": 1
-      }
-    },
-    {
-      "name": "reportInputFailure",
-      "description": "Report deterministic Plan-stage input failures.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/cli/commands/plan.ts",
-        "line": 40,
+        "line": 10,
         "column": 1
       }
     },
@@ -4163,7 +4169,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/catalog/domain/createDrawerNavigatorExamples.ts",
-        "line": 7,
+        "line": 9,
         "column": 1
       }
     },
@@ -4174,7 +4180,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/catalog/domain/createDrawerNavigatorExamples.ts",
-        "line": 12,
+        "line": 14,
         "column": 1
       }
     },
@@ -4185,18 +4191,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/catalog/domain/createDrawerNavigatorExamples.ts",
-        "line": 43,
-        "column": 1
-      }
-    },
-    {
-      "name": "definition",
-      "description": "Create one example definition with the common screen binding.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/catalog/domain/createDrawerNavigatorExamples.ts",
-        "line": 73,
+        "line": 50,
         "column": 1
       }
     },
@@ -4212,24 +4207,13 @@
       }
     },
     {
-      "name": "stack",
-      "description": "Define a neutral Stack sequence that leads into another navigator.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/catalog/domain/createDrawerNavigatorExamples.ts",
-        "line": 103,
-        "column": 1
-      }
-    },
-    {
       "name": "tabs",
       "description": "Define JavaScript Tabs with direct screen routes.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/catalog/domain/createDrawerNavigatorExamples.ts",
-        "line": 115,
+        "line": 103,
         "column": 1
       }
     },
@@ -4240,7 +4224,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/catalog/domain/createDrawerNavigatorExamples.ts",
-        "line": 128,
+        "line": 116,
         "column": 1
       }
     },
@@ -4251,7 +4235,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/catalog/domain/createDrawerNavigatorExamples.ts",
-        "line": 141,
+        "line": 129,
         "column": 1
       }
     },
@@ -4262,7 +4246,29 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/catalog/domain/createDrawerNavigatorExamples.ts",
-        "line": 157,
+        "line": 145,
+        "column": 1
+      }
+    },
+    {
+      "name": "createExampleDefinition",
+      "description": "Define a standalone example with its canonical screen and optional additional bindings.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/catalog/domain/createExampleDefinition.ts",
+        "line": 6,
+        "column": 1
+      }
+    },
+    {
+      "name": "createExampleEntryStack",
+      "description": "Wrap a nested navigator behind the neutral native Stack entry route.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/catalog/domain/createExampleEntryStack.ts",
+        "line": 6,
         "column": 1
       }
     },
@@ -4460,7 +4466,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/catalog/domain/createSplitViewNavigatorExamples.ts",
-        "line": 7,
+        "line": 8,
         "column": 1
       }
     },
@@ -4471,7 +4477,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/catalog/domain/createSplitViewNavigatorExamples.ts",
-        "line": 51,
+        "line": 52,
         "column": 1
       }
     },
@@ -4482,7 +4488,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/catalog/domain/createSplitViewNavigatorExamples.ts",
-        "line": 78,
+        "line": 69,
         "column": 1
       }
     },
@@ -4493,7 +4499,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/catalog/domain/createTabsNavigatorExamples.ts",
-        "line": 7,
+        "line": 9,
         "column": 1
       }
     },
@@ -4504,7 +4510,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/catalog/domain/createTabsNavigatorExamples.ts",
-        "line": 12,
+        "line": 14,
         "column": 1
       }
     },
@@ -4515,18 +4521,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/catalog/domain/createTabsNavigatorExamples.ts",
-        "line": 42,
-        "column": 1
-      }
-    },
-    {
-      "name": "definition",
-      "description": "Create one example definition with ordinary screen bindings.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/catalog/domain/createTabsNavigatorExamples.ts",
-        "line": 76,
+        "line": 44,
         "column": 1
       }
     },
@@ -4537,7 +4532,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/catalog/domain/createTabsNavigatorExamples.ts",
-        "line": 95,
+        "line": 78,
         "column": 1
       }
     },
@@ -4548,7 +4543,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/catalog/domain/createTabsNavigatorExamples.ts",
-        "line": 112,
+        "line": 95,
         "column": 1
       }
     },
@@ -4559,7 +4554,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/catalog/domain/createTabsNavigatorExamples.ts",
-        "line": 123,
+        "line": 106,
         "column": 1
       }
     },
@@ -4570,18 +4565,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/catalog/domain/createTabsNavigatorExamples.ts",
-        "line": 136,
-        "column": 1
-      }
-    },
-    {
-      "name": "stackWith",
-      "description": "Wrap one navigator behind a neutral root Stack sequence.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/catalog/domain/createTabsNavigatorExamples.ts",
-        "line": 148,
+        "line": 119,
         "column": 1
       }
     },
@@ -4592,7 +4576,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/catalog/domain/createTabsNavigatorExamples.ts",
-        "line": 157,
+        "line": 131,
         "column": 1
       }
     },
@@ -6720,6 +6704,17 @@
       }
     },
     {
+      "name": "parseNavigatorExampleOptions",
+      "description": "Parse the shared example generation and verification command options.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/utils/parseNavigatorExampleOptions.ts",
+        "line": 8,
+        "column": 1
+      }
+    },
+    {
       "name": "readNavigatorCliJsonAsync",
       "description": "Read one explicit CLI input as unknown JSON for owner-boundary parsing.",
       "see": [],
@@ -6749,6 +6744,17 @@
       "sourceLocation": {
         "filePath": "src/utils/renderNavigatorExamplesIndex.ts",
         "line": 4,
+        "column": 1
+      }
+    },
+    {
+      "name": "reportNavigatorCliInputFailure",
+      "description": "Report invalid command input using the existing command-specific diagnostic contract.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/utils/reportNavigatorCliInputFailure.ts",
+        "line": 5,
         "column": 1
       }
     },
@@ -7974,6 +7980,31 @@
         "sourcePath": "src/utils/parseNavigatorCliOptions.ts"
       },
       {
+        "fromPath": "src/utils/parseNavigatorExampleOptions.ts",
+        "toPath": "src/types/navigatorCli.ts",
+        "sourcePath": "src/utils/parseNavigatorExampleOptions.ts"
+      },
+      {
+        "fromPath": "src/utils/parseNavigatorExampleOptions.ts",
+        "toPath": "src/types/navigatorExamples.ts",
+        "sourcePath": "src/utils/parseNavigatorExampleOptions.ts"
+      },
+      {
+        "fromPath": "src/utils/parseNavigatorExampleOptions.ts",
+        "toPath": "src/utils/assertNavigatorCliOptions.ts",
+        "sourcePath": "src/utils/parseNavigatorExampleOptions.ts"
+      },
+      {
+        "fromPath": "src/utils/parseNavigatorExampleOptions.ts",
+        "toPath": "src/utils/isNavigatorExampleId.ts",
+        "sourcePath": "src/utils/parseNavigatorExampleOptions.ts"
+      },
+      {
+        "fromPath": "src/utils/parseNavigatorExampleOptions.ts",
+        "toPath": "src/utils/parseNavigatorCliOptions.ts",
+        "sourcePath": "src/utils/parseNavigatorExampleOptions.ts"
+      },
+      {
         "fromPath": "src/utils/renderNavigatorExampleReadme.ts",
         "toPath": "src/types/navigatorExamples.ts",
         "sourcePath": "src/utils/renderNavigatorExampleReadme.ts"
@@ -7982,6 +8013,16 @@
         "fromPath": "src/utils/renderNavigatorExamplesIndex.ts",
         "toPath": "src/types/navigatorExamples.ts",
         "sourcePath": "src/utils/renderNavigatorExamplesIndex.ts"
+      },
+      {
+        "fromPath": "src/utils/reportNavigatorCliInputFailure.ts",
+        "toPath": "src/types/navigatorCli.ts",
+        "sourcePath": "src/utils/reportNavigatorCliInputFailure.ts"
+      },
+      {
+        "fromPath": "src/utils/reportNavigatorCliInputFailure.ts",
+        "toPath": "src/utils/reportNavigatorCliResult.ts",
+        "sourcePath": "src/utils/reportNavigatorCliInputFailure.ts"
       },
       {
         "fromPath": "src/utils/reportNavigatorCliResult.ts",
@@ -8165,6 +8206,11 @@
       },
       {
         "fromPath": "src/cli/commands/generate.ts",
+        "toPath": "src/utils/reportNavigatorCliInputFailure.ts",
+        "sourcePath": "src/cli/commands/generate.ts"
+      },
+      {
+        "fromPath": "src/cli/commands/generate.ts",
         "toPath": "src/utils/reportNavigatorCliResult.ts",
         "sourcePath": "src/cli/commands/generate.ts"
       },
@@ -8196,6 +8242,11 @@
       {
         "fromPath": "src/cli/commands/plan.ts",
         "toPath": "src/utils/parseNavigatorCliOptions.ts",
+        "sourcePath": "src/cli/commands/plan.ts"
+      },
+      {
+        "fromPath": "src/cli/commands/plan.ts",
+        "toPath": "src/utils/reportNavigatorCliInputFailure.ts",
         "sourcePath": "src/cli/commands/plan.ts"
       },
       {
@@ -8330,17 +8381,12 @@
       },
       {
         "fromPath": "src/cli/commands/examples/generate.ts",
-        "toPath": "src/utils/assertNavigatorCliOptions.ts",
+        "toPath": "src/utils/parseNavigatorExampleOptions.ts",
         "sourcePath": "src/cli/commands/examples/generate.ts"
       },
       {
         "fromPath": "src/cli/commands/examples/generate.ts",
-        "toPath": "src/utils/isNavigatorExampleId.ts",
-        "sourcePath": "src/cli/commands/examples/generate.ts"
-      },
-      {
-        "fromPath": "src/cli/commands/examples/generate.ts",
-        "toPath": "src/utils/parseNavigatorCliOptions.ts",
+        "toPath": "src/utils/reportNavigatorCliInputFailure.ts",
         "sourcePath": "src/cli/commands/examples/generate.ts"
       },
       {
@@ -8370,17 +8416,12 @@
       },
       {
         "fromPath": "src/cli/commands/examples/verify.ts",
-        "toPath": "src/utils/assertNavigatorCliOptions.ts",
+        "toPath": "src/utils/parseNavigatorExampleOptions.ts",
         "sourcePath": "src/cli/commands/examples/verify.ts"
       },
       {
         "fromPath": "src/cli/commands/examples/verify.ts",
-        "toPath": "src/utils/isNavigatorExampleId.ts",
-        "sourcePath": "src/cli/commands/examples/verify.ts"
-      },
-      {
-        "fromPath": "src/cli/commands/examples/verify.ts",
-        "toPath": "src/utils/parseNavigatorCliOptions.ts",
+        "toPath": "src/utils/reportNavigatorCliInputFailure.ts",
         "sourcePath": "src/cli/commands/examples/verify.ts"
       },
       {
@@ -8495,8 +8536,28 @@
       },
       {
         "fromPath": "src/features/catalog/domain/createDrawerNavigatorExamples.ts",
+        "toPath": "src/features/catalog/domain/createExampleDefinition.ts",
+        "sourcePath": "src/features/catalog/domain/createDrawerNavigatorExamples.ts"
+      },
+      {
+        "fromPath": "src/features/catalog/domain/createDrawerNavigatorExamples.ts",
+        "toPath": "src/features/catalog/domain/createExampleEntryStack.ts",
+        "sourcePath": "src/features/catalog/domain/createDrawerNavigatorExamples.ts"
+      },
+      {
+        "fromPath": "src/features/catalog/domain/createDrawerNavigatorExamples.ts",
         "toPath": "src/features/catalog/domain/createExampleScreenRoute.ts",
         "sourcePath": "src/features/catalog/domain/createDrawerNavigatorExamples.ts"
+      },
+      {
+        "fromPath": "src/features/catalog/domain/createExampleDefinition.ts",
+        "toPath": "src/types/navigatorExamples.ts",
+        "sourcePath": "src/features/catalog/domain/createExampleDefinition.ts"
+      },
+      {
+        "fromPath": "src/features/catalog/domain/createExampleEntryStack.ts",
+        "toPath": "src/features/catalog/domain/createExampleScreenRoute.ts",
+        "sourcePath": "src/features/catalog/domain/createExampleEntryStack.ts"
       },
       {
         "fromPath": "src/features/catalog/domain/createNavigatorCatalog.ts",
@@ -8550,12 +8611,27 @@
       },
       {
         "fromPath": "src/features/catalog/domain/createSplitViewNavigatorExamples.ts",
+        "toPath": "src/features/catalog/domain/createExampleDefinition.ts",
+        "sourcePath": "src/features/catalog/domain/createSplitViewNavigatorExamples.ts"
+      },
+      {
+        "fromPath": "src/features/catalog/domain/createSplitViewNavigatorExamples.ts",
         "toPath": "src/features/catalog/domain/createExampleScreenRoute.ts",
         "sourcePath": "src/features/catalog/domain/createSplitViewNavigatorExamples.ts"
       },
       {
         "fromPath": "src/features/catalog/domain/createTabsNavigatorExamples.ts",
         "toPath": "src/types/navigatorExamples.ts",
+        "sourcePath": "src/features/catalog/domain/createTabsNavigatorExamples.ts"
+      },
+      {
+        "fromPath": "src/features/catalog/domain/createTabsNavigatorExamples.ts",
+        "toPath": "src/features/catalog/domain/createExampleDefinition.ts",
+        "sourcePath": "src/features/catalog/domain/createTabsNavigatorExamples.ts"
+      },
+      {
+        "fromPath": "src/features/catalog/domain/createTabsNavigatorExamples.ts",
+        "toPath": "src/features/catalog/domain/createExampleEntryStack.ts",
         "sourcePath": "src/features/catalog/domain/createTabsNavigatorExamples.ts"
       },
       {
@@ -10580,6 +10656,24 @@
         "sourcePath": "src/utils/parseNavigatorCliOptions.ts"
       },
       {
+        "fromSymbol": "parseNavigatorExampleOptions",
+        "toSymbol": "parseNavigatorCliOptions",
+        "callExpression": "parseNavigatorCliOptions",
+        "sourcePath": "src/utils/parseNavigatorExampleOptions.ts"
+      },
+      {
+        "fromSymbol": "parseNavigatorExampleOptions",
+        "toSymbol": "assertNavigatorCliOptions",
+        "callExpression": "assertNavigatorCliOptions",
+        "sourcePath": "src/utils/parseNavigatorExampleOptions.ts"
+      },
+      {
+        "fromSymbol": "parseNavigatorExampleOptions",
+        "toSymbol": "isNavigatorExampleId",
+        "callExpression": "isNavigatorExampleId",
+        "sourcePath": "src/utils/parseNavigatorExampleOptions.ts"
+      },
+      {
         "fromSymbol": "readNavigatorCliJsonAsync",
         "toSymbol": "readFile",
         "callExpression": "readFile",
@@ -10590,6 +10684,12 @@
         "toSymbol": "resolve",
         "callExpression": "resolve",
         "sourcePath": "src/utils/readNavigatorCliJsonAsync.ts"
+      },
+      {
+        "fromSymbol": "reportNavigatorCliInputFailure",
+        "toSymbol": "reportNavigatorCliResult",
+        "callExpression": "reportNavigatorCliResult",
+        "sourcePath": "src/utils/reportNavigatorCliInputFailure.ts"
       },
       {
         "fromSymbol": "reportNavigatorCliResult",
@@ -11073,14 +11173,8 @@
       },
       {
         "fromSymbol": "generate",
-        "toSymbol": "reportInputFailure",
-        "callExpression": "reportInputFailure",
-        "sourcePath": "src/cli/commands/generate.ts"
-      },
-      {
-        "fromSymbol": "reportInputFailure",
-        "toSymbol": "reportNavigatorCliResult",
-        "callExpression": "reportNavigatorCliResult",
+        "toSymbol": "reportNavigatorCliInputFailure",
+        "callExpression": "reportNavigatorCliInputFailure",
         "sourcePath": "src/cli/commands/generate.ts"
       },
       {
@@ -11115,14 +11209,8 @@
       },
       {
         "fromSymbol": "plan",
-        "toSymbol": "reportInputFailure",
-        "callExpression": "reportInputFailure",
-        "sourcePath": "src/cli/commands/plan.ts"
-      },
-      {
-        "fromSymbol": "reportInputFailure",
-        "toSymbol": "reportNavigatorCliResult",
-        "callExpression": "reportNavigatorCliResult",
+        "toSymbol": "reportNavigatorCliInputFailure",
+        "callExpression": "reportNavigatorCliInputFailure",
         "sourcePath": "src/cli/commands/plan.ts"
       },
       {
@@ -11235,20 +11323,8 @@
       },
       {
         "fromSymbol": "generate",
-        "toSymbol": "parseNavigatorCliOptions",
-        "callExpression": "parseNavigatorCliOptions",
-        "sourcePath": "src/cli/commands/examples/generate.ts"
-      },
-      {
-        "fromSymbol": "generate",
-        "toSymbol": "assertNavigatorCliOptions",
-        "callExpression": "assertNavigatorCliOptions",
-        "sourcePath": "src/cli/commands/examples/generate.ts"
-      },
-      {
-        "fromSymbol": "generate",
-        "toSymbol": "isNavigatorExampleId",
-        "callExpression": "isNavigatorExampleId",
+        "toSymbol": "parseNavigatorExampleOptions",
+        "callExpression": "parseNavigatorExampleOptions",
         "sourcePath": "src/cli/commands/examples/generate.ts"
       },
       {
@@ -11271,32 +11347,14 @@
       },
       {
         "fromSymbol": "generate",
-        "toSymbol": "reportFailure",
-        "callExpression": "reportFailure",
-        "sourcePath": "src/cli/commands/examples/generate.ts"
-      },
-      {
-        "fromSymbol": "reportFailure",
-        "toSymbol": "reportNavigatorCliResult",
-        "callExpression": "reportNavigatorCliResult",
+        "toSymbol": "reportNavigatorCliInputFailure",
+        "callExpression": "reportNavigatorCliInputFailure",
         "sourcePath": "src/cli/commands/examples/generate.ts"
       },
       {
         "fromSymbol": "verify",
-        "toSymbol": "parseNavigatorCliOptions",
-        "callExpression": "parseNavigatorCliOptions",
-        "sourcePath": "src/cli/commands/examples/verify.ts"
-      },
-      {
-        "fromSymbol": "verify",
-        "toSymbol": "assertNavigatorCliOptions",
-        "callExpression": "assertNavigatorCliOptions",
-        "sourcePath": "src/cli/commands/examples/verify.ts"
-      },
-      {
-        "fromSymbol": "verify",
-        "toSymbol": "isNavigatorExampleId",
-        "callExpression": "isNavigatorExampleId",
+        "toSymbol": "parseNavigatorExampleOptions",
+        "callExpression": "parseNavigatorExampleOptions",
         "sourcePath": "src/cli/commands/examples/verify.ts"
       },
       {
@@ -11313,14 +11371,8 @@
       },
       {
         "fromSymbol": "verify",
-        "toSymbol": "reportFailure",
-        "callExpression": "reportFailure",
-        "sourcePath": "src/cli/commands/examples/verify.ts"
-      },
-      {
-        "fromSymbol": "reportFailure",
-        "toSymbol": "reportNavigatorCliResult",
-        "callExpression": "reportNavigatorCliResult",
+        "toSymbol": "reportNavigatorCliInputFailure",
+        "callExpression": "reportNavigatorCliInputFailure",
         "sourcePath": "src/cli/commands/examples/verify.ts"
       },
       {
@@ -11505,8 +11557,8 @@
       },
       {
         "fromSymbol": "createDrawerRootExamples",
-        "toSymbol": "definition",
-        "callExpression": "definition",
+        "toSymbol": "createExampleDefinition",
+        "callExpression": "createExampleDefinition",
         "sourcePath": "src/features/catalog/domain/createDrawerNavigatorExamples.ts"
       },
       {
@@ -11541,14 +11593,14 @@
       },
       {
         "fromSymbol": "createStackRootExamples",
-        "toSymbol": "definition",
-        "callExpression": "definition",
+        "toSymbol": "createExampleDefinition",
+        "callExpression": "createExampleDefinition",
         "sourcePath": "src/features/catalog/domain/createDrawerNavigatorExamples.ts"
       },
       {
         "fromSymbol": "createStackRootExamples",
-        "toSymbol": "stack",
-        "callExpression": "stack",
+        "toSymbol": "createExampleEntryStack",
+        "callExpression": "createExampleEntryStack",
         "sourcePath": "src/features/catalog/domain/createDrawerNavigatorExamples.ts"
       },
       {
@@ -11588,12 +11640,6 @@
         "sourcePath": "src/features/catalog/domain/createDrawerNavigatorExamples.ts"
       },
       {
-        "fromSymbol": "stack",
-        "toSymbol": "createExampleScreenRoute",
-        "callExpression": "createExampleScreenRoute",
-        "sourcePath": "src/features/catalog/domain/createDrawerNavigatorExamples.ts"
-      },
-      {
         "fromSymbol": "tabs",
         "toSymbol": "createExampleScreenRoute",
         "callExpression": "createExampleScreenRoute",
@@ -11616,6 +11662,12 @@
         "toSymbol": "createExampleScreenRoute",
         "callExpression": "createExampleScreenRoute",
         "sourcePath": "src/features/catalog/domain/createDrawerNavigatorExamples.ts"
+      },
+      {
+        "fromSymbol": "createExampleEntryStack",
+        "toSymbol": "createExampleScreenRoute",
+        "callExpression": "createExampleScreenRoute",
+        "sourcePath": "src/features/catalog/domain/createExampleEntryStack.ts"
       },
       {
         "fromSymbol": "createNavigatorCatalog",
@@ -11804,6 +11856,12 @@
         "sourcePath": "src/features/catalog/domain/createSplitViewNavigatorExamples.ts"
       },
       {
+        "fromSymbol": "definition",
+        "toSymbol": "createExampleDefinition",
+        "callExpression": "createExampleDefinition",
+        "sourcePath": "src/features/catalog/domain/createSplitViewNavigatorExamples.ts"
+      },
+      {
         "fromSymbol": "splitView",
         "toSymbol": "createExampleScreenRoute",
         "callExpression": "createExampleScreenRoute",
@@ -11823,8 +11881,8 @@
       },
       {
         "fromSymbol": "createTabsRootExamples",
-        "toSymbol": "definition",
-        "callExpression": "definition",
+        "toSymbol": "createExampleDefinition",
+        "callExpression": "createExampleDefinition",
         "sourcePath": "src/features/catalog/domain/createTabsNavigatorExamples.ts"
       },
       {
@@ -11865,14 +11923,14 @@
       },
       {
         "fromSymbol": "createStackRootExamples",
-        "toSymbol": "definition",
-        "callExpression": "definition",
+        "toSymbol": "createExampleDefinition",
+        "callExpression": "createExampleDefinition",
         "sourcePath": "src/features/catalog/domain/createTabsNavigatorExamples.ts"
       },
       {
         "fromSymbol": "createStackRootExamples",
-        "toSymbol": "stackWith",
-        "callExpression": "stackWith",
+        "toSymbol": "createExampleEntryStack",
+        "callExpression": "createExampleEntryStack",
         "sourcePath": "src/features/catalog/domain/createTabsNavigatorExamples.ts"
       },
       {
@@ -11913,12 +11971,6 @@
       },
       {
         "fromSymbol": "stackRoutes",
-        "toSymbol": "createExampleScreenRoute",
-        "callExpression": "createExampleScreenRoute",
-        "sourcePath": "src/features/catalog/domain/createTabsNavigatorExamples.ts"
-      },
-      {
-        "fromSymbol": "stackWith",
         "toSymbol": "createExampleScreenRoute",
         "callExpression": "createExampleScreenRoute",
         "sourcePath": "src/features/catalog/domain/createTabsNavigatorExamples.ts"
