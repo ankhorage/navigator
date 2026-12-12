@@ -12,7 +12,7 @@ import { createStaticExpoServer } from './utils/createStaticExpoServer';
 const repositoryRoot = resolve(import.meta.dir, '..');
 const platform = parseExpoConsumerPlatform();
 const consumerRoot = mkdtempSync(join(tmpdir(), `navigator-expo-${platform.sdkMajor}-consumer-`));
-const captureRoot = resolve(tmpdir(), 'navigator-pr370-captures');
+const captureRoot = resolve(tmpdir(), `navigator-expo-${platform.sdkMajor}-captures`);
 const navigatorVersion = (
   JSON.parse(readFileSync(resolve(repositoryRoot, 'package.json'), 'utf8')) as { version: string }
 ).version;
