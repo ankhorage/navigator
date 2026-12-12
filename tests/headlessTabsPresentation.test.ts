@@ -158,6 +158,7 @@ test('binds a supplied custom presentation to every selected responsive mode', (
     expect(switchTab).toHaveBeenCalledWith('settings', {});
 
     if (presentation === 'sidebar') {
+      expect(navigationPanel.props.style[0]).toMatchObject({ width: 280 });
       renderedPresentation.props.sidebarCollapse.requestToggle();
       expect(sidebarCollapsed).toBe(true);
 
@@ -169,7 +170,32 @@ test('binds a supplied custom presentation to every selected responsive mode', (
       const collapsedBody = collapsedLayout.props.children[0];
       const collapsedBodyView = collapsedBody.type(collapsedBody.props);
       const collapsedPanel = collapsedBodyView.props.children[0];
+      const collapsedNavigation = collapsedPanel.props.children;
+      const collapsedPresentation = collapsedNavigation.type(collapsedNavigation.props);
+      expect(collapsedPresentation.props.sidebarCollapse).toEqual({
+        collapsed: true,
+        requestToggle: expect.any(Function),
+      });
       expect(collapsedPanel.props.style[0]).toMatchObject({ width: 88 });
+
+      collapsedPresentation.props.sidebarCollapse.requestToggle();
+      expect(sidebarCollapsed).toBe(false);
+
+      const restoredLayout = HeadlessTabsLayout({
+        customPresentation: CustomPresentation,
+        presentations: { compact: presentation, expanded: presentation, medium: presentation },
+        routes: [route],
+      });
+      const restoredBody = restoredLayout.props.children[0];
+      const restoredBodyView = restoredBody.type(restoredBody.props);
+      const restoredPanel = restoredBodyView.props.children[0];
+      const restoredNavigation = restoredPanel.props.children;
+      const restoredPresentation = restoredNavigation.type(restoredNavigation.props);
+      expect(restoredPresentation.props.sidebarCollapse).toEqual({
+        collapsed: false,
+        requestToggle: expect.any(Function),
+      });
+      expect(restoredPanel.props.style[0]).toMatchObject({ width: 280 });
     }
   }
 });
