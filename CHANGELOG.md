@@ -1,5 +1,11 @@
 # @ankhorage/navigator
 
+## 3.9.12
+
+### Patch Changes
+
+- c4880c8: Update dependencies: `@ankhorage/contracts`.
+
 ## 3.9.11
 
 ### Patch Changes
