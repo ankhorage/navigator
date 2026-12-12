@@ -9,10 +9,10 @@
   extends: ['github>ankhorage/renovate'],
   packageRules: [
     {
-      description: 'Expo SDK 57 platform React contract',
+      description: 'Expo SDK 58 platform React contract',
       matchDepTypes: ['devDependencies', 'peerDependencies'],
       matchPackageNames: ['react', 'react-dom'],
-      allowedVersions: '19.2.3',
+      allowedVersions: '19.3.0',
     },
   ],
 }

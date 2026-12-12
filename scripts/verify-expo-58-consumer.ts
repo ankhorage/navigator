@@ -10,7 +10,7 @@ import { collectBrowserErrors } from './utils/collectBrowserErrors';
 import { createStaticExpoServer } from './utils/createStaticExpoServer';
 
 const repositoryRoot = resolve(import.meta.dir, '..');
-const consumerRoot = mkdtempSync(join(tmpdir(), 'navigator-expo-57-consumer-'));
+const consumerRoot = mkdtempSync(join(tmpdir(), 'navigator-expo-58-consumer-'));
 const captureRoot = resolve(tmpdir(), 'navigator-pr370-captures');
 const navigatorVersion = (
   JSON.parse(readFileSync(resolve(repositoryRoot, 'package.json'), 'utf8')) as { version: string }
@@ -72,7 +72,7 @@ export function resolveBrandingMedia(reference: MediaAssetReference): ImageSourc
 }
 
 console.log(
-  '\nVerified the Expo SDK 57 npm consumer peer contract, static Web export, and browser navigation.',
+  '\nVerified the Expo SDK 58 npm consumer peer contract, static Web export, and browser navigation.',
 );
 
 /*** Pack the current Navigator artifact for an isolated npm consumer. */
@@ -198,9 +198,9 @@ export function ExampleScreen() {
 }
 
 /***
- * Write the canonical Expo SDK 57 consumer platform manifest.
+ * Write the canonical Expo SDK 58 consumer platform manifest.
  *
- * Expo Router 57 hosts must set EXPO_ROUTER_DISABLE_RN_NAVIGATION_CHECK=1 when they mount
+ * Expo Router hosts must set EXPO_ROUTER_DISABLE_RN_NAVIGATION_CHECK=1 when they mount
  * an EmbeddedNavigator, because it owns an independent React Navigation tree.
  */
 function writeConsumerManifest(): void {
@@ -217,25 +217,25 @@ function writeConsumerManifest(): void {
     dependencies: {
       ...sourceManifest.dependencies,
       '@ankhorage/contracts': '^28.6.0',
-      '@ankhorage/expo-runtime': '7.0.2',
+      '@ankhorage/expo-runtime': '9.0.5',
       '@ankhorage/navigator': `file:${packageArchive}`,
-      '@ankhorage/surface': '9.4.6',
-      expo: '57.0.31',
-      'expo-router': '57.0.24',
-      react: '19.2.3',
-      'react-dom': '19.2.3',
-      'react-native': '0.86.3',
-      'react-native-gesture-handler': '~2.32.0',
-      'react-native-reanimated': '4.5.1',
-      'react-native-safe-area-context': '~5.10.1',
-      'react-native-web': '0.21.3',
-      'react-native-worklets': '0.10.1',
+      '@ankhorage/surface': '10.0.1',
+      expo: '58.1.3',
+      'expo-router': '58.1.0',
+      react: '19.3.0',
+      'react-dom': '19.3.0',
+      'react-native': '0.88.2',
+      'react-native-gesture-handler': '~3.3.0',
+      'react-native-reanimated': '4.7.1',
+      'react-native-safe-area-context': '~5.11.1',
+      'react-native-web': '0.21.4',
+      'react-native-worklets': '0.13.0',
     },
   };
   writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
 }
 
-/*** Generate nested group, index, dynamic, catch-all, and Headless Tabs routes into the Expo 57 consumer. */
+/*** Generate nested group, index, dynamic, catch-all, and Headless Tabs routes into the Expo 58 consumer. */
 function writeConsumerNavigatorFiles(): void {
   const result = generateNavigator(
     createNavigatorPlan(
@@ -306,7 +306,7 @@ function writeConsumerNavigatorFiles(): void {
           },
         ],
       },
-      { expoRouterVersion: '57.0.24', platform: 'web' },
+      { expoRouterVersion: '58.1.0', platform: 'web' },
     ),
     {
       guards: {},
@@ -323,7 +323,7 @@ function writeConsumerNavigatorFiles(): void {
   );
   if (result.diagnostics.length > 0) {
     throw new Error(
-      `Generated Expo 57 consumer has diagnostics: ${JSON.stringify(result.diagnostics)}.`,
+      `Generated Expo 58 consumer has diagnostics: ${JSON.stringify(result.diagnostics)}.`,
     );
   }
   const paths = result.files.map(({ path }) => path);
@@ -334,7 +334,7 @@ function writeConsumerNavigatorFiles(): void {
     'src/app/(app)/(train)/docs/[...slug].tsx',
   ]) {
     if (!paths.includes(expectedPath)) {
-      throw new Error(`Generated Expo 57 consumer is missing ${JSON.stringify(expectedPath)}.`);
+      throw new Error(`Generated Expo 58 consumer is missing ${JSON.stringify(expectedPath)}.`);
     }
   }
   for (const file of result.files) {
@@ -369,15 +369,15 @@ function verifyResolvedPlatform(): void {
     surface: packageVersion('@ankhorage/surface'),
   };
   const expected = {
-    contracts: '28.6.0',
-    expoRuntime: '7.0.2',
-    react: '19.2.3',
-    reactDom: '19.2.3',
-    surface: '9.4.6',
+    contracts: '28.7.0',
+    expoRuntime: '9.0.5',
+    react: '19.3.0',
+    reactDom: '19.3.0',
+    surface: '10.0.1',
   };
   if (JSON.stringify(resolved) !== JSON.stringify(expected)) {
     throw new Error(
-      `npm resolved an incompatible Expo SDK 57 platform: ${JSON.stringify(resolved)}.`,
+      `npm resolved an incompatible Expo SDK 58 platform: ${JSON.stringify(resolved)}.`,
     );
   }
 }
@@ -507,7 +507,7 @@ function runCommand(command: readonly string[], cwd: string): void {
     env: {
       ...process.env,
       EXPO_ROUTER_DISABLE_RN_NAVIGATION_CHECK: '1',
-      npm_config_cache: join(tmpdir(), 'navigator-expo-57-npm-cache'),
+      npm_config_cache: join(tmpdir(), 'navigator-expo-58-npm-cache'),
     },
     stderr: 'inherit',
     stdout: 'inherit',
