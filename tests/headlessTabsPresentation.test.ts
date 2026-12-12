@@ -4,6 +4,17 @@ import { createElement, type ReactNode } from 'react';
 import type { HeadlessTabsItem } from '../src/types/headlessTabs';
 
 const switchTab = mock(() => undefined);
+const react = await import('react');
+const setSidebarCollapsed = mock((update: boolean | ((collapsed: boolean) => boolean)) => {
+  sidebarCollapsed = typeof update === 'function' ? update(sidebarCollapsed) : update;
+});
+let sidebarCollapsed = false;
+
+mock.module('react', () => ({
+  ...react,
+  useCallback: <T extends (...args: never[]) => unknown>(callback: T) => callback,
+  useState: () => [sidebarCollapsed, setSidebarCollapsed],
+}));
 
 mock.module('expo-router/ui', () => ({
   TabList: ({ children }: { children: ReactNode }) => children,
@@ -109,6 +120,8 @@ test('binds a supplied custom presentation to every selected responsive mode', (
 
   for (const [presentation, orientation] of expected) {
     switchTab.mockClear();
+    setSidebarCollapsed.mockClear();
+    sidebarCollapsed = false;
     const CustomPresentation = () => null;
     const layout = HeadlessTabsLayout({
       customPresentation: CustomPresentation,
@@ -124,6 +137,14 @@ test('binds a supplied custom presentation to every selected responsive mode', (
     expect(renderedPresentation.type).toBe(CustomPresentation);
     expect(renderedPresentation.props.presentation).toBe(presentation);
     expect(renderedPresentation.props.orientation).toBe(orientation);
+    expect(renderedPresentation.props.sidebarCollapse).toEqual(
+      presentation === 'sidebar'
+        ? {
+            collapsed: false,
+            requestToggle: expect.any(Function),
+          }
+        : undefined,
+    );
 
     let item: HeadlessTabsItem | undefined;
     const trigger = renderedPresentation.props.renderItem(route, (current: HeadlessTabsItem) => {
@@ -135,5 +156,20 @@ test('binds a supplied custom presentation to every selected responsive mode', (
     expect(item?.active).toBe(true);
     item?.onPress();
     expect(switchTab).toHaveBeenCalledWith('settings', {});
+
+    if (presentation === 'sidebar') {
+      renderedPresentation.props.sidebarCollapse.requestToggle();
+      expect(sidebarCollapsed).toBe(true);
+
+      const collapsedLayout = HeadlessTabsLayout({
+        customPresentation: CustomPresentation,
+        presentations: { compact: presentation, expanded: presentation, medium: presentation },
+        routes: [route],
+      });
+      const collapsedBody = collapsedLayout.props.children[0];
+      const collapsedBodyView = collapsedBody.type(collapsedBody.props);
+      const collapsedPanel = collapsedBodyView.props.children[0];
+      expect(collapsedPanel.props.style[0]).toMatchObject({ width: 88 });
+    }
   }
 });

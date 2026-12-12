@@ -51,6 +51,7 @@ const publicSymbols = {
     'HeadlessTabsPresentationProps',
     'HeadlessTabsResolvedAppearance',
     'HeadlessTabsRoute',
+    'HeadlessTabsSidebarCollapse',
     'HeadlessTabsThemeRoleResolver',
   ],
   './tabs/native-icons': [

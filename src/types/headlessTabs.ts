@@ -40,10 +40,18 @@ export interface HeadlessTabsPresentationProps {
   readonly presentation: HeadlessTabsPresentation;
   readonly routes: readonly HeadlessTabsRoute[];
   readonly orientation: HeadlessTabsPresentationOrientation;
+  /** Navigator-owned collapse state for the currently rendered sidebar presentation. */
+  readonly sidebarCollapse?: HeadlessTabsSidebarCollapse;
   readonly renderItem: (
     route: HeadlessTabsRoute,
     render: (item: HeadlessTabsItem) => ReactNode,
   ) => ReactNode;
+}
+
+/** Controlled sidebar state that a custom presentation may render and request to toggle. */
+export interface HeadlessTabsSidebarCollapse {
+  readonly collapsed: boolean;
+  readonly requestToggle: () => void;
 }
 
 /** The presentation selected by Navigator's responsive policy. */

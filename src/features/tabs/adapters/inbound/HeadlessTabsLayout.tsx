@@ -5,8 +5,8 @@ import type {
 } from '@ankhorage/contracts/navigator';
 import type { Href } from 'expo-router';
 import { TabList, Tabs, TabTrigger } from 'expo-router/ui';
-import { type ComponentType, type ReactNode } from 'react';
-import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native';
+import { type ComponentType, useCallback, useState } from 'react';
+import { type StyleProp, StyleSheet, type ViewStyle } from 'react-native';
 import { type EdgeInsets, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import type {
@@ -19,7 +19,7 @@ import type {
 } from '../../../../types/headlessTabs.js';
 import { useHydrationSafeSize } from '../../../../utils/useHydrationSafeSize.js';
 import { BuiltInTabsPresentation } from './BuiltInTabsPresentation.js';
-import { HeadlessTabsViewport } from './HeadlessTabsViewport.js';
+import { HeadlessTabsBody } from './HeadlessTabsBody.js';
 import { NavigatorTabTrigger } from './NavigatorTabTrigger.js';
 
 /*** Render one stable headless Expo Router tab topology with Navigator-owned presentations. */
@@ -34,35 +34,30 @@ export function HeadlessTabsLayout({
 }: HeadlessTabsLayoutProps) {
   const size = useHydrationSafeSize();
   const presentation = selectPresentation(presentations, size);
+  const sidebarCollapse = useSidebarCollapse(presentation);
   const insets = useSafeAreaInsets();
-  const orientation = resolveHeadlessTabsPresentationOrientation(
-    presentation,
-    customPresentationOrientation,
-  );
-  const layout = resolveHeadlessTabsLayout(presentation, orientation, insets);
-  const appearance = resolveHeadlessTabsAppearance(
+  const model = createHeadlessTabsLayoutModel({
     authoredAppearance,
     brandingMediaResolver,
-    themeRoleResolver,
-  );
-  const navigation = createTabsNavigation({
-    appearance,
+    customPresentationOrientation,
     CustomPresentation,
-    orientation,
+    insets,
     presentation,
     routes,
+    sidebarCollapse,
+    themeRoleResolver,
   });
   return (
     <Tabs style={styles.root}>
       <HeadlessTabsBody
-        bottomNavigationStyle={layout.bottomNavigationStyle}
-        appearance={appearance}
-        layoutStyle={layout.layoutStyle}
-        navigation={navigation}
-        navigationFirst={layout.navigationFirst}
-        navigationInsets={layout.navigationInsets}
-        navigationPanelStyle={layout.navigationPanelStyle}
-        vertical={layout.vertical}
+        bottomNavigationStyle={model.layout.bottomNavigationStyle}
+        appearance={model.appearance}
+        layoutStyle={model.layout.layoutStyle}
+        navigation={model.navigation}
+        navigationFirst={model.layout.navigationFirst}
+        navigationInsets={model.layout.navigationInsets}
+        navigationPanelStyle={model.layout.navigationPanelStyle}
+        vertical={model.layout.vertical}
       />
       <TabList style={styles.hidden}>
         {routes.map((route) => (
@@ -73,52 +68,71 @@ export function HeadlessTabsLayout({
   );
 }
 
+/*** Keep sidebar collapse state and its layout request within Navigator's presentation owner. */
+function useSidebarCollapse(
+  presentation: ResolvedTabsPresentation,
+): HeadlessTabsPresentationProps['sidebarCollapse'] {
+  const [collapsed, setCollapsed] = useState(false);
+  const requestToggle = useCallback(() => {
+    setCollapsed((current) => !current);
+  }, []);
+  return presentation === 'sidebar' ? { collapsed, requestToggle } : undefined;
+}
+
+/*** Assemble the current presentation model while retaining layout ownership in Navigator. */
+function createHeadlessTabsLayoutModel({
+  authoredAppearance,
+  brandingMediaResolver,
+  customPresentationOrientation,
+  CustomPresentation,
+  insets,
+  presentation,
+  routes,
+  sidebarCollapse,
+  themeRoleResolver,
+}: {
+  authoredAppearance: HeadlessTabsAppearance | undefined;
+  brandingMediaResolver: HeadlessTabsBrandingMediaResolver | undefined;
+  customPresentationOrientation: HeadlessTabsPresentationOrientation;
+  CustomPresentation: ComponentType<HeadlessTabsPresentationProps> | undefined;
+  insets: EdgeInsets;
+  presentation: ResolvedTabsPresentation;
+  routes: readonly HeadlessTabsRoute[];
+  sidebarCollapse: HeadlessTabsPresentationProps['sidebarCollapse'];
+  themeRoleResolver: HeadlessTabsThemeRoleResolver | undefined;
+}) {
+  const orientation = resolveHeadlessTabsPresentationOrientation(
+    presentation,
+    customPresentationOrientation,
+  );
+  const appearance = resolveHeadlessTabsAppearance(
+    authoredAppearance,
+    brandingMediaResolver,
+    themeRoleResolver,
+  );
+  const layout = resolveHeadlessTabsLayout(
+    presentation,
+    orientation,
+    insets,
+    sidebarCollapse?.collapsed ?? false,
+  );
+  return {
+    appearance,
+    layout,
+    navigation: createTabsNavigation({
+      appearance,
+      CustomPresentation,
+      orientation,
+      presentation,
+      routes,
+      sidebarCollapse,
+    }),
+  };
+}
+
 /*** Construct the current Navigator presentation without changing the headless Expo Router topology. */
 function createTabsNavigation(props: Parameters<typeof TabsNavigation>[0]) {
   return <TabsNavigation {...props} />;
-}
-
-/*** Place Navigator-owned navigation chrome around the bounded tab content slot. */
-function HeadlessTabsBody({
-  appearance,
-  bottomNavigationStyle,
-  layoutStyle,
-  navigation,
-  navigationFirst,
-  navigationInsets,
-  navigationPanelStyle,
-  vertical,
-}: {
-  appearance: HeadlessTabsResolvedAppearance | undefined;
-  bottomNavigationStyle: StyleProp<ViewStyle>;
-  layoutStyle: StyleProp<ViewStyle>;
-  navigation: ReactNode;
-  navigationFirst: boolean;
-  navigationInsets: ViewStyle | undefined;
-  navigationPanelStyle: StyleProp<ViewStyle>;
-  vertical: boolean;
-}) {
-  const backgroundStyle =
-    appearance === undefined ? undefined : { backgroundColor: appearance.background };
-  return (
-    <View style={[layoutStyle, backgroundStyle]}>
-      {navigationFirst ? (
-        <View style={[navigationPanelStyle, navigationInsets, backgroundStyle]}>{navigation}</View>
-      ) : null}
-      {vertical ? (
-        <View
-          style={[
-            styles.divider,
-            appearance === undefined ? undefined : { backgroundColor: appearance.divider },
-          ]}
-        />
-      ) : null}
-      <HeadlessTabsViewport />
-      {!navigationFirst ? (
-        <View style={[bottomNavigationStyle, backgroundStyle]}>{navigation}</View>
-      ) : null}
-    </View>
-  );
 }
 
 /**
@@ -172,6 +186,7 @@ function resolveHeadlessTabsLayout(
   presentation: ResolvedTabsPresentation,
   orientation: HeadlessTabsPresentationOrientation,
   insets: EdgeInsets,
+  sidebarCollapsed: boolean,
 ): ResolvedHeadlessTabsLayout {
   const vertical =
     presentation === 'rail' ||
@@ -191,7 +206,9 @@ function resolveHeadlessTabsLayout(
     presentation === 'rail'
       ? styles.railPanel
       : presentation === 'sidebar'
-        ? styles.sidebarPanel
+        ? sidebarCollapsed
+          ? styles.railPanel
+          : styles.sidebarPanel
         : undefined;
   return {
     bottomNavigationStyle: StyleSheet.compose(styles.bottomNavigation, {
@@ -246,12 +263,14 @@ function TabsNavigation({
   orientation,
   presentation,
   routes,
+  sidebarCollapse,
 }: {
   appearance: HeadlessTabsResolvedAppearance | undefined;
   CustomPresentation: ComponentType<HeadlessTabsPresentationProps> | undefined;
   orientation: HeadlessTabsPresentationOrientation;
   presentation: ResolvedTabsPresentation;
   routes: readonly HeadlessTabsRoute[];
+  sidebarCollapse: HeadlessTabsPresentationProps['sidebarCollapse'];
 }) {
   const visibleRoutes = routes.filter((route) => route.visible);
   /*** Bind a custom renderer to the active Expo Router tab context for one visible route. */
@@ -265,6 +284,7 @@ function TabsNavigation({
         presentation={presentation}
         renderItem={renderItem}
         routes={visibleRoutes}
+        sidebarCollapse={sidebarCollapse}
       />
     );
   }
@@ -281,7 +301,6 @@ function TabsNavigation({
 const styles = StyleSheet.create({
   bottomNavigation: {},
   column: { flex: 1, flexDirection: 'column' },
-  divider: { alignSelf: 'stretch', width: StyleSheet.hairlineWidth },
   hidden: { display: 'none' },
   railPanel: { flexShrink: 0, minHeight: 0, width: 88 },
   root: { flex: 1 },
