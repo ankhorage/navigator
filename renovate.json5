@@ -10,7 +10,7 @@
   packageRules: [
     {
       description: 'Expo SDK 58 platform React contract',
-      matchDepTypes: ['devDependencies', 'peerDependencies'],
+      matchDepTypes: ['devDependencies'],
       matchPackageNames: ['react', 'react-dom'],
       allowedVersions: '19.3.0',
     },
