@@ -369,7 +369,7 @@ function verifyResolvedPlatform(): void {
     surface: packageVersion('@ankhorage/surface'),
   };
   const expected = {
-    contracts: '28.6.0',
+    contracts: '28.7.0',
     expoRuntime: '7.0.2',
     react: '19.2.3',
     reactDom: '19.2.3',
