@@ -47,7 +47,16 @@ mock.module('@react-native-vector-icons/ionicons', () => ({
 mock.module('@react-native-vector-icons/material-design-icons', () => ({
   MaterialDesignIcons: createFamily('MaterialDesignIcons'),
 }));
-mock.module('react', () => ({ ...actualReact, useState: (value: unknown) => [value, () => {}] }));
+/** Interaction flags the mocked item state hook reports in declaration order: focused, hovered. */
+const interaction = { calls: 0, focused: false, hovered: false };
+mock.module('react', () => ({
+  ...actualReact,
+  useState: () => {
+    const state = interaction.calls % 2 === 0 ? interaction.focused : interaction.hovered;
+    interaction.calls += 1;
+    return [state, () => {}];
+  },
+}));
 
 const { NavigatorTabItem } = await import('../src/features/tabs/adapters/inbound/NavigatorTabItem');
 
@@ -177,4 +186,45 @@ test('places sidebar icons left of the label while rail and bottom navigation st
   expect(hosts.findIndex(({ type }) => type === 'i')).toBeLessThan(
     hosts.findIndex(({ props }) => props.children === 'Home'),
   );
+});
+
+/*** Resolve the Pressable style one built-in sidebar item reports for a given interaction state. */
+function itemStyle(
+  overrides: Partial<HeadlessTabsItem>,
+  { focused = false, hovered = false, pressed = false } = {},
+): unknown {
+  interaction.calls = 0;
+  interaction.focused = focused;
+  interaction.hovered = hovered;
+  const item: HeadlessTabsItem = {
+    accessibilityState: { disabled: false, selected: false },
+    active: false,
+    disabled: false,
+    href: '/home',
+    label: 'Home',
+    name: 'home',
+    onPress: () => undefined,
+    ...overrides,
+  };
+  const [pressable] = flatten(NavigatorTabItem({ appearance, item, orientation: 'sidebar' }));
+  const style = pressable?.props.style as (state: { pressed: boolean }) => unknown[];
+  const resolved = style({ pressed })[1];
+  interaction.focused = false;
+  interaction.hovered = false;
+  return resolved;
+}
+
+test('resolves item chrome from the interaction theme roles in precedence order', () => {
+  expect(itemStyle({ active: true })).toEqual({ backgroundColor: '#5' });
+  expect(itemStyle({}, { hovered: true })).toEqual({ backgroundColor: '#3' });
+  expect(itemStyle({ active: true }, { hovered: true })).toEqual({ backgroundColor: '#5' });
+  expect(itemStyle({ active: true }, { pressed: true })).toEqual({ backgroundColor: '#4' });
+  expect(itemStyle({ active: true, disabled: true }, { pressed: true })).toEqual({
+    backgroundColor: '#1',
+  });
+  expect(itemStyle({})).toEqual({});
+});
+
+test('marks keyboard focus with the focus theme role', () => {
+  expect(itemStyle({}, { focused: true })).toEqual({ borderColor: '#2', borderWidth: 1 });
 });
