@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v3.9.14",
+      "value": "v3.9.15",
       "color": "cb3837"
     },
     {
@@ -1601,6 +1601,14 @@
       "exports": [
         "generateFiles"
       ]
+    },
+    {
+      "path": "tests/headlessTabsAppearance.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/navigator.ts"
+      ],
+      "exports": []
     },
     {
       "path": "tests/headlessTabsIcons.test.ts",
@@ -7625,6 +7633,11 @@
         "sourcePath": "tests/generateFiles.ts"
       },
       {
+        "fromPath": "tests/headlessTabsAppearance.test.ts",
+        "toPath": "src/navigator.ts",
+        "sourcePath": "tests/headlessTabsAppearance.test.ts"
+      },
+      {
         "fromPath": "tests/headlessTabsIcons.test.ts",
         "toPath": "src/types/headlessTabs.ts",
         "sourcePath": "tests/headlessTabsIcons.test.ts"
@@ -9456,6 +9469,60 @@
         "sourcePath": "tests/generateFiles.ts"
       },
       {
+        "fromSymbol": "tests/headlessTabsAppearance.test.ts",
+        "toSymbol": "role",
+        "callExpression": "role",
+        "sourcePath": "tests/headlessTabsAppearance.test.ts"
+      },
+      {
+        "fromSymbol": "plan",
+        "toSymbol": "createNavigatorPlan",
+        "callExpression": "createNavigatorPlan",
+        "sourcePath": "tests/headlessTabsAppearance.test.ts"
+      },
+      {
+        "fromSymbol": "tests/headlessTabsAppearance.test.ts",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "tests/headlessTabsAppearance.test.ts"
+      },
+      {
+        "fromSymbol": "tests/headlessTabsAppearance.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "tests/headlessTabsAppearance.test.ts"
+      },
+      {
+        "fromSymbol": "tests/headlessTabsAppearance.test.ts",
+        "toSymbol": "plan",
+        "callExpression": "plan",
+        "sourcePath": "tests/headlessTabsAppearance.test.ts"
+      },
+      {
+        "fromSymbol": "tests/headlessTabsAppearance.test.ts",
+        "toSymbol": "manifest",
+        "callExpression": "manifest",
+        "sourcePath": "tests/headlessTabsAppearance.test.ts"
+      },
+      {
+        "fromSymbol": "tests/headlessTabsAppearance.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "tests/headlessTabsAppearance.test.ts"
+      },
+      {
+        "fromSymbol": "tests/headlessTabsAppearance.test.ts",
+        "toSymbol": "generateNavigator",
+        "callExpression": "generateNavigator",
+        "sourcePath": "tests/headlessTabsAppearance.test.ts"
+      },
+      {
+        "fromSymbol": "tests/headlessTabsAppearance.test.ts",
+        "toSymbol": "layoutOf",
+        "callExpression": "layoutOf",
+        "sourcePath": "tests/headlessTabsAppearance.test.ts"
+      },
+      {
         "fromSymbol": "tests/headlessTabsIcons.test.ts",
         "toSymbol": "createElement",
         "callExpression": "createElement",
@@ -9519,6 +9586,30 @@
         "fromSymbol": "tests/headlessTabsIcons.test.ts",
         "toSymbol": "contentStyle",
         "callExpression": "contentStyle",
+        "sourcePath": "tests/headlessTabsIcons.test.ts"
+      },
+      {
+        "fromSymbol": "itemStyle",
+        "toSymbol": "flatten",
+        "callExpression": "flatten",
+        "sourcePath": "tests/headlessTabsIcons.test.ts"
+      },
+      {
+        "fromSymbol": "itemStyle",
+        "toSymbol": "NavigatorTabItem",
+        "callExpression": "NavigatorTabItem",
+        "sourcePath": "tests/headlessTabsIcons.test.ts"
+      },
+      {
+        "fromSymbol": "itemStyle",
+        "toSymbol": "style",
+        "callExpression": "style",
+        "sourcePath": "tests/headlessTabsIcons.test.ts"
+      },
+      {
+        "fromSymbol": "tests/headlessTabsIcons.test.ts",
+        "toSymbol": "itemStyle",
+        "callExpression": "itemStyle",
         "sourcePath": "tests/headlessTabsIcons.test.ts"
       },
       {
