@@ -2,7 +2,7 @@ export {};
 
 const platform = {
   dependencies: {
-    '@ankhorage/contracts': '^28.6.0',
+    '@ankhorage/contracts': '28.7.1',
     '@ankhorage/expo-runtime': '7.0.2',
     '@ankhorage/surface': '9.4.6',
     expo: '57.0.31',
@@ -17,7 +17,7 @@ const platform = {
     'react-native-worklets': '0.10.1',
   },
   expected: {
-    contracts: '28.7.0',
+    contracts: '28.7.1',
     expoRuntime: '7.0.2',
     react: '19.2.3',
     reactDom: '19.2.3',
