@@ -1,5 +1,11 @@
 # @ankhorage/navigator
 
+## 3.9.14
+
+### Patch Changes
+
+- d1c88c6: Update dependencies: `@ankhorage/utility`.
+
 ## 3.9.13
 
 ### Patch Changes
