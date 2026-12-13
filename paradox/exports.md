@@ -163,7 +163,7 @@ Return the standalone composition catalog with target truth derived from Navigat
 
 Kind: `unknown`
 Module: `src/types/headlessTabs.ts`
-Source: `src/types/headlessTabs.ts:59:1`
+Source: `src/types/headlessTabs.ts:67:1`
 
 ## HeadlessTabsIcon
 
@@ -227,13 +227,13 @@ Render one stable headless Expo Router tab topology with Navigator-owned present
 
 Kind: `unknown`
 Module: `src/types/headlessTabs.ts`
-Source: `src/types/headlessTabs.ts:50:1`
+Source: `src/types/headlessTabs.ts:58:1`
 
 ## HeadlessTabsPresentationOrientation
 
 Kind: `unknown`
 Module: `src/types/headlessTabs.ts`
-Source: `src/types/headlessTabs.ts:53:1`
+Source: `src/types/headlessTabs.ts:61:1`
 
 ## HeadlessTabsPresentationProps
 
@@ -249,12 +249,13 @@ Source: `src/types/headlessTabs.ts:39:1`
 | presentation | property | `HeadlessTabsPresentation` | yes |  |
 | renderItem | property | `(route: HeadlessTabsRoute, render: (item: HeadlessTabsItem) => ReactNode) => ReactNode` | yes |  |
 | routes | property | `readonly HeadlessTabsRoute[]` | yes |  |
+| sidebarCollapse | property | `HeadlessTabsSidebarCollapse \| undefined` | no |  |
 
 ## HeadlessTabsResolvedAppearance
 
 Kind: `type`
 Module: `src/types/headlessTabs.ts`
-Source: `src/types/headlessTabs.ts:64:1`
+Source: `src/types/headlessTabs.ts:72:1`
 
 ### Members
 
@@ -284,11 +285,24 @@ Source: `src/types/headlessTabs.ts:9:1`
 | name | property | `string` | yes |  |
 | visible | property | `boolean` | yes |  |
 
+## HeadlessTabsSidebarCollapse
+
+Kind: `type`
+Module: `src/types/headlessTabs.ts`
+Source: `src/types/headlessTabs.ts:52:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| collapsed | property | `boolean` | yes |  |
+| requestToggle | property | `() => void` | yes |  |
+
 ## HeadlessTabsThemeRoleResolver
 
 Kind: `unknown`
 Module: `src/types/headlessTabs.ts`
-Source: `src/types/headlessTabs.ts:56:1`
+Source: `src/types/headlessTabs.ts:64:1`
 
 ## isNavigatorGenerationBindings
 

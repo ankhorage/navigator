@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v3.9.15",
+      "value": "v3.10.0",
       "color": "cb3837"
     },
     {
@@ -749,11 +749,22 @@
       ]
     },
     {
+      "path": "src/features/tabs/adapters/inbound/HeadlessTabsBody.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/tabs/adapters/inbound/HeadlessTabsViewport.tsx",
+        "src/types/headlessTabs.ts"
+      ],
+      "exports": [
+        "HeadlessTabsBody"
+      ]
+    },
+    {
       "path": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx",
       "isEntrypoint": false,
       "dependencies": [
         "src/features/tabs/adapters/inbound/BuiltInTabsPresentation.tsx",
-        "src/features/tabs/adapters/inbound/HeadlessTabsViewport.tsx",
+        "src/features/tabs/adapters/inbound/HeadlessTabsBody.tsx",
         "src/features/tabs/adapters/inbound/NavigatorTabTrigger.tsx",
         "src/types/headlessTabs.ts",
         "src/utils/useHydrationSafeSize.ts"
@@ -968,6 +979,7 @@
         "HeadlessTabsPresentationProps",
         "HeadlessTabsResolvedAppearance",
         "HeadlessTabsRoute",
+        "HeadlessTabsSidebarCollapse",
         "HeadlessTabsThemeRoleResolver"
       ]
     },
@@ -1080,6 +1092,7 @@
         "HeadlessTabsPresentationProps",
         "HeadlessTabsResolvedAppearance",
         "HeadlessTabsRoute",
+        "HeadlessTabsSidebarCollapse",
         "HeadlessTabsThemeRoleResolver"
       ]
     },
@@ -2154,7 +2167,7 @@
       "modulePath": "src/types/headlessTabs.ts",
       "sourceLocation": {
         "filePath": "src/types/headlessTabs.ts",
-        "line": 59,
+        "line": 67,
         "column": 1
       },
       "exportPaths": [
@@ -2322,7 +2335,7 @@
       "modulePath": "src/types/headlessTabs.ts",
       "sourceLocation": {
         "filePath": "src/types/headlessTabs.ts",
-        "line": 50,
+        "line": 58,
         "column": 1
       },
       "exportPaths": [
@@ -2344,7 +2357,7 @@
       "modulePath": "src/types/headlessTabs.ts",
       "sourceLocation": {
         "filePath": "src/types/headlessTabs.ts",
-        "line": 53,
+        "line": 61,
         "column": 1
       },
       "exportPaths": [
@@ -2376,7 +2389,8 @@
         "HeadlessTabsItem",
         "HeadlessTabsPresentation",
         "HeadlessTabsPresentationOrientation",
-        "HeadlessTabsRoute"
+        "HeadlessTabsRoute",
+        "HeadlessTabsSidebarCollapse"
       ],
       "signatures": [],
       "members": [
@@ -2407,6 +2421,13 @@
           "type": "readonly HeadlessTabsRoute[]",
           "required": true,
           "description": null
+        },
+        {
+          "name": "sidebarCollapse",
+          "kind": "property",
+          "type": "HeadlessTabsSidebarCollapse | undefined",
+          "required": false,
+          "description": null
         }
       ],
       "structuredRows": []
@@ -2422,7 +2443,7 @@
       "modulePath": "src/types/headlessTabs.ts",
       "sourceLocation": {
         "filePath": "src/types/headlessTabs.ts",
-        "line": 64,
+        "line": 72,
         "column": 1
       },
       "exportPaths": [
@@ -2544,6 +2565,43 @@
       "structuredRows": []
     },
     {
+      "name": "HeadlessTabsSidebarCollapse",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/headlessTabs.ts",
+      "sourceLocation": {
+        "filePath": "src/types/headlessTabs.ts",
+        "line": 52,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/features/tabs/tabs.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "collapsed",
+          "kind": "property",
+          "type": "boolean",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "requestToggle",
+          "kind": "property",
+          "type": "() => void",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
       "name": "HeadlessTabsThemeRoleResolver",
       "title": null,
       "description": null,
@@ -2554,7 +2612,7 @@
       "modulePath": "src/types/headlessTabs.ts",
       "sourceLocation": {
         "filePath": "src/types/headlessTabs.ts",
-        "line": 56,
+        "line": 64,
         "column": 1
       },
       "exportPaths": [
@@ -5315,6 +5373,17 @@
       }
     },
     {
+      "name": "HeadlessTabsBody",
+      "description": "Render Navigator-owned navigation chrome around the stable headless tab viewport.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/tabs/adapters/inbound/HeadlessTabsBody.tsx",
+        "line": 8,
+        "column": 1
+      }
+    },
+    {
       "name": "HeadlessTabsLayout",
       "description": "Render one stable headless Expo Router tab topology with Navigator-owned presentations.",
       "see": [],
@@ -5326,24 +5395,35 @@
       }
     },
     {
+      "name": "useSidebarCollapse",
+      "description": "Keep sidebar collapse state and its layout request within Navigator's presentation owner.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx",
+        "line": 72,
+        "column": 1
+      }
+    },
+    {
+      "name": "createHeadlessTabsLayoutModel",
+      "description": "Assemble the current presentation model while retaining layout ownership in Navigator.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx",
+        "line": 83,
+        "column": 1
+      }
+    },
+    {
       "name": "createTabsNavigation",
       "description": "Construct the current Navigator presentation without changing the headless Expo Router topology.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx",
-        "line": 77,
-        "column": 1
-      }
-    },
-    {
-      "name": "HeadlessTabsBody",
-      "description": "Place Navigator-owned navigation chrome around the bounded tab content slot.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx",
-        "line": 82,
+        "line": 134,
         "column": 1
       }
     },
@@ -5354,7 +5434,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx",
-        "line": 140,
+        "line": 154,
         "column": 1
       }
     },
@@ -5365,7 +5445,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx",
-        "line": 171,
+        "line": 185,
         "column": 1
       }
     },
@@ -5376,7 +5456,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx",
-        "line": 209,
+        "line": 226,
         "column": 1
       }
     },
@@ -5387,7 +5467,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx",
-        "line": 228,
+        "line": 245,
         "column": 1
       }
     },
@@ -5398,7 +5478,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx",
-        "line": 243,
+        "line": 260,
         "column": 1
       }
     },
@@ -5409,7 +5489,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx",
-        "line": 258,
+        "line": 277,
         "column": 9
       }
     },
@@ -8803,6 +8883,16 @@
         "sourcePath": "src/features/tabs/adapters/inbound/BuiltInTabsPresentation.tsx"
       },
       {
+        "fromPath": "src/features/tabs/adapters/inbound/HeadlessTabsBody.tsx",
+        "toPath": "src/types/headlessTabs.ts",
+        "sourcePath": "src/features/tabs/adapters/inbound/HeadlessTabsBody.tsx"
+      },
+      {
+        "fromPath": "src/features/tabs/adapters/inbound/HeadlessTabsBody.tsx",
+        "toPath": "src/features/tabs/adapters/inbound/HeadlessTabsViewport.tsx",
+        "sourcePath": "src/features/tabs/adapters/inbound/HeadlessTabsBody.tsx"
+      },
+      {
         "fromPath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx",
         "toPath": "src/types/headlessTabs.ts",
         "sourcePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx"
@@ -8819,7 +8909,7 @@
       },
       {
         "fromPath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx",
-        "toPath": "src/features/tabs/adapters/inbound/HeadlessTabsViewport.tsx",
+        "toPath": "src/features/tabs/adapters/inbound/HeadlessTabsBody.tsx",
         "sourcePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx"
       },
       {
@@ -9616,6 +9706,12 @@
         "fromSymbol": "tests/headlessTabsPresentation.test.ts",
         "toSymbol": "mock",
         "callExpression": "mock",
+        "sourcePath": "tests/headlessTabsPresentation.test.ts"
+      },
+      {
+        "fromSymbol": "tests/headlessTabsPresentation.test.ts",
+        "toSymbol": "update",
+        "callExpression": "update",
         "sourcePath": "tests/headlessTabsPresentation.test.ts"
       },
       {
@@ -12602,30 +12698,60 @@
       },
       {
         "fromSymbol": "HeadlessTabsLayout",
+        "toSymbol": "useSidebarCollapse",
+        "callExpression": "useSidebarCollapse",
+        "sourcePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx"
+      },
+      {
+        "fromSymbol": "HeadlessTabsLayout",
         "toSymbol": "useSafeAreaInsets",
         "callExpression": "useSafeAreaInsets",
         "sourcePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx"
       },
       {
         "fromSymbol": "HeadlessTabsLayout",
+        "toSymbol": "createHeadlessTabsLayoutModel",
+        "callExpression": "createHeadlessTabsLayoutModel",
+        "sourcePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx"
+      },
+      {
+        "fromSymbol": "useSidebarCollapse",
+        "toSymbol": "useState",
+        "callExpression": "useState",
+        "sourcePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx"
+      },
+      {
+        "fromSymbol": "useSidebarCollapse",
+        "toSymbol": "useCallback",
+        "callExpression": "useCallback",
+        "sourcePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx"
+      },
+      {
+        "fromSymbol": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx",
+        "toSymbol": "setCollapsed",
+        "callExpression": "setCollapsed",
+        "sourcePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx"
+      },
+      {
+        "fromSymbol": "createHeadlessTabsLayoutModel",
         "toSymbol": "resolveHeadlessTabsPresentationOrientation",
         "callExpression": "resolveHeadlessTabsPresentationOrientation",
         "sourcePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx"
       },
       {
-        "fromSymbol": "HeadlessTabsLayout",
-        "toSymbol": "resolveHeadlessTabsLayout",
-        "callExpression": "resolveHeadlessTabsLayout",
-        "sourcePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx"
-      },
-      {
-        "fromSymbol": "HeadlessTabsLayout",
+        "fromSymbol": "createHeadlessTabsLayoutModel",
         "toSymbol": "resolveHeadlessTabsAppearance",
         "callExpression": "resolveHeadlessTabsAppearance",
         "sourcePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx"
       },
       {
-        "fromSymbol": "HeadlessTabsLayout",
+        "fromSymbol": "createHeadlessTabsLayoutModel",
+        "toSymbol": "resolveHeadlessTabsLayout",
+        "callExpression": "resolveHeadlessTabsLayout",
+        "sourcePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx"
+      },
+      {
+        "fromSymbol": "createHeadlessTabsLayoutModel",
         "toSymbol": "createTabsNavigation",
         "callExpression": "createTabsNavigation",
         "sourcePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx"
@@ -13423,6 +13549,11 @@
       },
       {
         "fromSymbol": "HeadlessTabsPresentationProps",
+        "toType": "HeadlessTabsSidebarCollapse",
+        "sourcePath": "src/types/headlessTabs.ts"
+      },
+      {
+        "fromSymbol": "HeadlessTabsPresentationProps",
         "toType": "ReactNode",
         "sourcePath": "src/types/headlessTabs.ts"
       },
@@ -13540,7 +13671,7 @@
       {
         "fromComponent": "HeadlessTabsLayout",
         "toComponent": "HeadlessTabsBody",
-        "jsxElement": "<HeadlessTabsBody\n        bottomNavigationStyle={layout.bottomNavigationStyle}\n        appearance={appearance}\n        layoutStyle={layout.layoutStyle}\n        navigation={navigation}\n        navigationFirst={layout.navigationFirst}\n        navigationInsets={layout.navigationInsets}\n        navigationPanelStyle={layout.navigationPanelStyle}\n        vertical={layout.vertical}\n      />",
+        "jsxElement": "<HeadlessTabsBody\n        bottomNavigationStyle={model.layout.bottomNavigationStyle}\n        appearance={model.appearance}\n        layoutStyle={model.layout.layoutStyle}\n        navigation={model.navigation}\n        navigationFirst={model.layout.navigationFirst}\n        navigationInsets={model.layout.navigationInsets}\n        navigationPanelStyle={model.layout.navigationPanelStyle}\n        vertical={model.layout.vertical}\n      />",
         "sourcePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx"
       },
       {

@@ -61,6 +61,7 @@ graph LR
   module_src_features_stack_domain_shouldHideUnnamedGroupHeader_ts["src/features/stack/domain/shouldHideUnnamedGroupHeader.ts"]
   module_src_features_stack_domain_validateStackRouteOptions_ts["src/features/stack/domain/validateStackRouteOptions.ts"]
   module_src_features_tabs_adapters_inbound_BuiltInTabsPresentation_tsx["src/features/tabs/adapters/inbound/BuiltInTabsPresentation.tsx"]
+  module_src_features_tabs_adapters_inbound_HeadlessTabsBody_tsx["src/features/tabs/adapters/inbound/HeadlessTabsBody.tsx"]
   module_src_features_tabs_adapters_inbound_HeadlessTabsLayout_tsx["src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx"]
   module_src_features_tabs_adapters_inbound_HeadlessTabsViewport_tsx["src/features/tabs/adapters/inbound/HeadlessTabsViewport.tsx"]
   module_src_features_tabs_adapters_inbound_NativeFontAwesome5Family_ts["src/features/tabs/adapters/inbound/NativeFontAwesome5Family.ts"]
@@ -200,11 +201,14 @@ graph LR
   export_HeadlessTabsPresentationProps -.-> export_HeadlessTabsPresentation
   export_HeadlessTabsPresentationProps -.-> export_HeadlessTabsPresentationOrientation
   export_HeadlessTabsPresentationProps -.-> export_HeadlessTabsRoute
+  export_HeadlessTabsPresentationProps -.-> export_HeadlessTabsSidebarCollapse
   export_HeadlessTabsResolvedAppearance["HeadlessTabsResolvedAppearance"]
   module_src_types_headlessTabs_ts --> export_HeadlessTabsResolvedAppearance
   export_HeadlessTabsRoute["HeadlessTabsRoute"]
   module_src_types_headlessTabs_ts --> export_HeadlessTabsRoute
   export_HeadlessTabsRoute -.-> export_HeadlessTabsIcon
+  export_HeadlessTabsSidebarCollapse["HeadlessTabsSidebarCollapse"]
+  module_src_types_headlessTabs_ts --> export_HeadlessTabsSidebarCollapse
   export_HeadlessTabsThemeRoleResolver["HeadlessTabsThemeRoleResolver"]
   module_src_types_headlessTabs_ts --> export_HeadlessTabsThemeRoleResolver
   export_isNavigatorGenerationBindings["isNavigatorGenerationBindings"]

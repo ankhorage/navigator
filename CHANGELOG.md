@@ -1,5 +1,11 @@
 # @ankhorage/navigator
 
+## 3.10.0
+
+### Minor Changes
+
+- 3cb3537: Expose Navigator-owned sidebar collapse state and a toggle request callback to custom headless tabs presentations.
+
 ## 3.9.15
 
 ### Patch Changes

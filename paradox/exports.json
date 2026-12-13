@@ -451,7 +451,7 @@
     "modulePath": "src/types/headlessTabs.ts",
     "sourceLocation": {
       "filePath": "src/types/headlessTabs.ts",
-      "line": 59,
+      "line": 67,
       "column": 1
     },
     "exportPaths": [
@@ -619,7 +619,7 @@
     "modulePath": "src/types/headlessTabs.ts",
     "sourceLocation": {
       "filePath": "src/types/headlessTabs.ts",
-      "line": 50,
+      "line": 58,
       "column": 1
     },
     "exportPaths": [
@@ -641,7 +641,7 @@
     "modulePath": "src/types/headlessTabs.ts",
     "sourceLocation": {
       "filePath": "src/types/headlessTabs.ts",
-      "line": 53,
+      "line": 61,
       "column": 1
     },
     "exportPaths": [
@@ -673,7 +673,8 @@
       "HeadlessTabsItem",
       "HeadlessTabsPresentation",
       "HeadlessTabsPresentationOrientation",
-      "HeadlessTabsRoute"
+      "HeadlessTabsRoute",
+      "HeadlessTabsSidebarCollapse"
     ],
     "signatures": [],
     "members": [
@@ -704,6 +705,13 @@
         "type": "readonly HeadlessTabsRoute[]",
         "required": true,
         "description": null
+      },
+      {
+        "name": "sidebarCollapse",
+        "kind": "property",
+        "type": "HeadlessTabsSidebarCollapse | undefined",
+        "required": false,
+        "description": null
       }
     ],
     "structuredRows": []
@@ -719,7 +727,7 @@
     "modulePath": "src/types/headlessTabs.ts",
     "sourceLocation": {
       "filePath": "src/types/headlessTabs.ts",
-      "line": 64,
+      "line": 72,
       "column": 1
     },
     "exportPaths": [
@@ -841,6 +849,43 @@
     "structuredRows": []
   },
   {
+    "name": "HeadlessTabsSidebarCollapse",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/headlessTabs.ts",
+    "sourceLocation": {
+      "filePath": "src/types/headlessTabs.ts",
+      "line": 52,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/features/tabs/tabs.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "collapsed",
+        "kind": "property",
+        "type": "boolean",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "requestToggle",
+        "kind": "property",
+        "type": "() => void",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
     "name": "HeadlessTabsThemeRoleResolver",
     "title": null,
     "description": null,
@@ -851,7 +896,7 @@
     "modulePath": "src/types/headlessTabs.ts",
     "sourceLocation": {
       "filePath": "src/types/headlessTabs.ts",
-      "line": 56,
+      "line": 64,
       "column": 1
     },
     "exportPaths": [
