@@ -7,6 +7,7 @@ export type {
   HeadlessTabsPresentationProps,
   HeadlessTabsResolvedAppearance,
   HeadlessTabsRoute,
+  HeadlessTabsSidebarCollapse,
   HeadlessTabsThemeRoleResolver,
 } from '../../types/headlessTabs.js';
 export { HeadlessTabsLayout } from './adapters/inbound/HeadlessTabsLayout.js';
