@@ -5,8 +5,8 @@ import { generateWorkspaceLayout } from './generateWorkspaceLayout.js';
 test('generates a Navigator-owned workspace layout from consumer runtime and access bindings', () => {
   const generated = generateWorkspaceLayout({
     rootDirectory: 'src/app/admin',
-    useWorkspace: { module: '@example/admin', exportName: 'useAdminWorkspace' },
-    accessGate: { module: '@example/admin', exportName: 'AdminAccessGate' },
+    useWorkspace: { exportName: 'useAdminWorkspace', module: '@example/admin' },
+    accessGate: { exportName: 'AdminAccessGate', module: '@example/admin' },
   });
 
   expect(generated.path).toBe('src/app/admin/_layout.tsx');
@@ -23,7 +23,7 @@ test('generates a Navigator-owned workspace layout from consumer runtime and acc
 test('generates an unguarded workspace when the consumer owns no separate access gate', () => {
   const generated = generateWorkspaceLayout({
     rootDirectory: 'src/app/(workspace)',
-    useWorkspace: { module: '@example/workspace', exportName: 'useWorkspace' },
+    useWorkspace: { exportName: 'useWorkspace', module: '@example/workspace' },
   });
   expect(generated.contents).toContain('return <WorkspaceContent />;');
   expect(generated.contents).not.toContain('WorkspaceAccessGate');
@@ -33,13 +33,13 @@ test('rejects unsafe generation directories and import bindings', () => {
   expect(() =>
     generateWorkspaceLayout({
       rootDirectory: 'src/app/../outside',
-      useWorkspace: { module: '@example/admin', exportName: 'useAdminWorkspace' },
+      useWorkspace: { exportName: 'useAdminWorkspace', module: '@example/admin' },
     }),
   ).toThrow('safe descendant');
   expect(() =>
     generateWorkspaceLayout({
       rootDirectory: 'src/app/admin',
-      useWorkspace: { module: '@example/admin', exportName: 'useAdminWorkspace;evil' },
+      useWorkspace: { exportName: 'useAdminWorkspace;evil', module: '@example/admin' },
     }),
   ).toThrow();
 });

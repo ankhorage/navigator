@@ -1,9 +1,10 @@
-import type { NavigatorNode, RouteDefinition } from '@ankhorage/contracts/navigator';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createDrawerNavigator } from '@react-navigation/drawer';
 import { NavigationContainer, NavigationIndependentTree } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import type { ReactNode } from 'react';
+
+import type { NavigatorNode, RouteDefinition } from '@ankhorage/contracts/navigator';
 
 import type {
   EmbeddedNavigatorProps,
@@ -44,7 +45,7 @@ function EmbeddedNavigatorNode({
       return <EmbeddedDrawerNavigator node={node} renderScreen={renderScreen} />;
     case 'slot':
       return (
-        <EmbeddedRoute route={resolveEmbeddedInitialRoute(node)} renderScreen={renderScreen} />
+        <EmbeddedRoute renderScreen={renderScreen} route={resolveEmbeddedInitialRoute(node)} />
       );
     case 'custom':
     case 'split-view':
@@ -68,7 +69,7 @@ function EmbeddedStackNavigator({
           name={route.name}
           options={resolveEmbeddedScreenOptions(node.type, route)}
         >
-          {() => <EmbeddedRoute route={route} renderScreen={renderScreen} />}
+          {() => <EmbeddedRoute renderScreen={renderScreen} route={route} />}
         </Stack.Screen>
       ))}
     </Stack.Navigator>
@@ -91,7 +92,7 @@ function EmbeddedTabsNavigator({
           name={route.name}
           options={resolveEmbeddedScreenOptions(node.type, route)}
         >
-          {() => <EmbeddedRoute route={route} renderScreen={renderScreen} />}
+          {() => <EmbeddedRoute renderScreen={renderScreen} route={route} />}
         </Tabs.Screen>
       ))}
     </Tabs.Navigator>
@@ -114,7 +115,7 @@ function EmbeddedDrawerNavigator({
           name={route.name}
           options={resolveEmbeddedScreenOptions(node.type, route)}
         >
-          {() => <EmbeddedRoute route={route} renderScreen={renderScreen} />}
+          {() => <EmbeddedRoute renderScreen={renderScreen} route={route} />}
         </Drawer.Screen>
       ))}
     </Drawer.Navigator>
@@ -126,8 +127,8 @@ function EmbeddedRoute({
   route,
   renderScreen,
 }: {
-  route: RouteDefinition;
   renderScreen: EmbeddedNavigatorScreenRenderer;
+  route: RouteDefinition;
 }): ReactNode {
   if (route.navigator !== undefined) {
     return <EmbeddedNavigatorNode node={route.navigator} renderScreen={renderScreen} />;

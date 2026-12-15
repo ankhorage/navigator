@@ -2,19 +2,19 @@ import { HeadlessTabsLayout } from '@ankhorage/navigator/tabs';
 
 const routes = [
   {
-    name: '(overview)',
     href: '/workspace',
     label: 'Overview',
+    name: '(overview)',
     visible: true,
   },
   {
-    name: 'library',
     href: '/workspace/library',
     label: 'Library',
+    name: 'library',
     visible: true,
   },
 ] as const;
-const presentations = { compact: 'bottom', medium: 'rail', expanded: 'sidebar' } as const;
+const presentations = { compact: 'bottom', expanded: 'sidebar', medium: 'rail' } as const;
 
 export default function NavigatorLayout() {
   return <HeadlessTabsLayout presentations={presentations} routes={routes} />;

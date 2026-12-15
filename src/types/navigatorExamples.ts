@@ -36,19 +36,19 @@ export type NavigatorExampleId =
   | 'tabs-stack';
 
 export interface NavigatorExampleDefinition {
-  readonly id: NavigatorExampleId;
-  readonly title: string;
-  readonly description: string;
-  readonly manifest: AppNavigatorManifest;
   readonly bindings: NavigatorGenerationBindings;
+  readonly description: string;
+  readonly id: NavigatorExampleId;
+  readonly manifest: AppNavigatorManifest;
+  readonly title: string;
   readonly customNavigatorRegistrations?: readonly CustomNavigatorRegistration[];
 }
 
 export interface NavigatorExampleTarget {
-  readonly platform: NavigatorRuntimePlatform;
-  readonly support: NavigatorSupportStatus;
   readonly capabilityIds: readonly NavigatorCapabilityId[];
   readonly diagnostics: readonly NavigatorDiagnostic[];
+  readonly platform: NavigatorRuntimePlatform;
+  readonly support: NavigatorSupportStatus;
   readonly verification: readonly {
     readonly kind: NavigatorVerificationKind;
     readonly status: NavigatorVerificationStatus;
@@ -56,10 +56,10 @@ export interface NavigatorExampleTarget {
 }
 
 export interface NavigatorExampleDescriptor {
-  readonly id: NavigatorExampleId;
-  readonly title: string;
   readonly description: string;
+  readonly id: NavigatorExampleId;
   readonly targets: readonly NavigatorExampleTarget[];
+  readonly title: string;
 }
 
 export interface NavigatorExampleGenerationResult {
@@ -69,10 +69,10 @@ export interface NavigatorExampleGenerationResult {
 
 export interface NavigatorExampleVerificationResult {
   readonly examples: readonly {
-    readonly id: NavigatorExampleId;
-    readonly current: boolean;
-    readonly missingFiles: readonly string[];
     readonly changedFiles: readonly string[];
+    readonly current: boolean;
+    readonly id: NavigatorExampleId;
+    readonly missingFiles: readonly string[];
   }[];
   readonly verified: boolean;
 }

@@ -49,8 +49,8 @@ function createAdaptiveTabsPlan(
 function createNativeTabsPlan(
   platform: NavigatorRuntimePlatform,
   config?: {
-    minimizeBehavior?: TabsNavigatorPlan['minimizeBehavior'];
     bottomAccessory?: { screenId: string };
+    minimizeBehavior?: TabsNavigatorPlan['minimizeBehavior'];
   },
 ): TabsNavigatorPlan {
   if (platform === 'web') {
@@ -88,8 +88,8 @@ function createHeadlessTabsPlan(
   const resolved = resolveHeadlessTabsPresentation(config, size);
   const presentations = {
     compact: resolveHeadlessTabsPresentation(config, 'compact').presentation,
-    medium: resolveHeadlessTabsPresentation(config, 'medium').presentation,
     expanded: resolveHeadlessTabsPresentation(config, 'expanded').presentation,
+    medium: resolveHeadlessTabsPresentation(config, 'medium').presentation,
   };
   return {
     implementation: 'headless',

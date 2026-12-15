@@ -1,20 +1,20 @@
 {
   "screens": {
     "example": {
-      "module": "@/screens/example-screen",
-      "exportName": "ExampleScreen"
+      "exportName": "ExampleScreen",
+      "module": "@/screens/example-screen"
     },
     "primary": {
-      "module": "@/screens/primary-column-screen",
-      "exportName": "PrimaryColumnScreen"
+      "exportName": "PrimaryColumnScreen",
+      "module": "@/screens/primary-column-screen"
     },
     "supplementary": {
-      "module": "@/screens/supplementary-column-screen",
-      "exportName": "SupplementaryColumnScreen"
+      "exportName": "SupplementaryColumnScreen",
+      "module": "@/screens/supplementary-column-screen"
     },
     "inspector": {
-      "module": "@/screens/inspector-screen",
-      "exportName": "InspectorScreen"
+      "exportName": "InspectorScreen",
+      "module": "@/screens/inspector-screen"
     }
   },
   "guards": {}

@@ -5,6 +5,7 @@ import type {
   NavigatorExampleId,
   NavigatorExampleVerificationResult,
 } from '../../../types/navigatorExamples.js';
+
 import { generateNavigatorExamples } from './generateNavigatorExamples.js';
 
 /*** Verify checked-in example bytes and app-owned lockfiles against deterministic generation. */

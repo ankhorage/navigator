@@ -1,6 +1,7 @@
-import type { NavigatorResponsiveSize } from '@ankhorage/contracts/navigator';
 import { useSyncExternalStore } from 'react';
 import { Dimensions } from 'react-native';
+
+import type { NavigatorResponsiveSize } from '@ankhorage/contracts/navigator';
 
 /*** Resolve Navigator-owned responsive policy from the current React Native viewport. */
 export function useHydrationSafeSize(): NavigatorResponsiveSize {

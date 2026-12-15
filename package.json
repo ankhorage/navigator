@@ -2,38 +2,36 @@
   "name": "@ankhorage/navigator",
   "version": "3.10.0",
   "description": "Standalone manifest-driven navigator capability for Expo Router across React Native and React Native Web.",
-  "type": "module",
+  "keywords": [
+    "ankhorage",
+    "drawer",
+    "expo",
+    "expo-router",
+    "navigation",
+    "navigator",
+    "react-native",
+    "react-native-web",
+    "responsive",
+    "tabs",
+    "typescript"
+  ],
   "license": "MIT",
-  "sideEffects": false,
   "homepage": "https://github.com/ankhorage/navigator#readme",
-  "bugs": {
-    "url": "https://github.com/ankhorage/navigator/issues"
-  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/ankhorage/navigator.git"
   },
-  "keywords": [
-    "ankhorage",
-    "react-native",
-    "react-native-web",
-    "expo",
-    "expo-router",
-    "navigator",
-    "navigation",
-    "tabs",
-    "drawer",
-    "responsive",
-    "typescript"
-  ],
+  "bugs": {
+    "url": "https://github.com/ankhorage/navigator/issues"
+  },
+  "type": "module",
+  "packageManager": "bun@1.4.5",
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
   "main": "./dist/navigator.js",
   "types": "./dist/navigator.d.ts",
-  "files": [
-    "dist",
-    "README.md",
-    "CHANGELOG.md",
-    "LICENSE"
-  ],
   "exports": {
     ".": {
       "types": "./dist/navigator.d.ts",
@@ -69,6 +67,12 @@
     },
     "./package.json": "./package.json"
   },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
   "ankh": {
     "category": "navigator",
     "provider": "./dist/cli/createCliProvider.js",
@@ -237,36 +241,33 @@
       }
     ]
   },
-  "publishConfig": {
-    "access": "public"
-  },
   "scripts": {
     "build": "rm -rf dist tsconfig.tsbuildinfo && bun x tsc -p tsconfig.build.json",
     "changeset": "ankhorage-changeset",
     "changeset:status": "ankhorage-changeset status --since=origin/main",
     "docs": "paradox",
-    "examples:generate": "bun run build && bun scripts/run-local-example-provider.ts generate --target . && bun run format",
-    "examples:exports": "bun scripts/verify-example-exports.ts",
+    "examples:acceptance": "bun run examples:consumer && bun run examples:validate && bun run examples:exports && bun run examples:browser && bun run examples:local-scroll",
     "examples:browser": "bun scripts/verify-example-browser.ts",
     "examples:consumer": "bun scripts/verify-expo-57-consumer.ts && bun scripts/verify-expo-58-consumer.ts",
+    "examples:exports": "bun scripts/verify-example-exports.ts",
+    "examples:generate": "bun run build && bun scripts/run-local-example-provider.ts generate --target . && bun run format",
     "examples:local-scroll": "bun scripts/verify-headless-tabs-scroll.ts",
-    "examples:acceptance": "bun run examples:consumer && bun run examples:validate && bun run examples:exports && bun run examples:browser && bun run examples:local-scroll",
-    "examples:validate": "bun scripts/validate-example-projects.ts",
     "examples:synchronize": "bun run examples:generate && bun scripts/synchronize-example-lockfiles.ts",
+    "examples:validate": "bun scripts/validate-example-projects.ts",
     "examples:verify": "bun run build && bun scripts/run-local-example-provider.ts verify --target .",
-    "test": "bun test src tests",
-    "typecheck": "bun x tsc --noEmit -p tsconfig.json && bun x tsc --noEmit -p tsconfig.scripts.json",
-    "version-packages": "ankhorage-changeset version",
-    "lint": "ankhorage-eslint . --max-warnings=0",
-    "lint:fix": "ankhorage-eslint . --fix --max-warnings=0",
     "format": "ankhorage-prettier --write .",
     "format:check": "ankhorage-prettier --check .",
     "knip:check": "ankhorage-knip",
-    "release:synchronize": "bun run examples:synchronize && bun run docs && bun run format"
+    "lint": "ankhorage-eslint . --max-warnings=0",
+    "lint:fix": "ankhorage-eslint . --fix --max-warnings=0",
+    "release:synchronize": "bun run examples:synchronize && bun run docs && bun run format",
+    "test": "bun test src tests",
+    "typecheck": "bun x tsc --noEmit -p tsconfig.json && bun x tsc --noEmit -p tsconfig.scripts.json",
+    "version-packages": "ankhorage-changeset version"
   },
   "dependencies": {
     "@ankhorage/capability": "^0.2.3",
-    "@ankhorage/contracts": "^28.7.1",
+    "@ankhorage/contracts": "^29.0.0",
     "@ankhorage/utility": "^1.12.0"
   },
   "peerDependencies": {
@@ -332,6 +333,5 @@
     "react-native-web": "~0.21.4",
     "react-native-worklets": "^0.14.1",
     "typescript": "~6.0.3"
-  },
-  "packageManager": "bun@1.4.5"
+  }
 }

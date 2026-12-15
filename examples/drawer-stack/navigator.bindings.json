@@ -1,8 +1,8 @@
 {
   "screens": {
     "example": {
-      "module": "@/screens/example-screen",
-      "exportName": "ExampleScreen"
+      "exportName": "ExampleScreen",
+      "module": "@/screens/example-screen"
     }
   },
   "guards": {}

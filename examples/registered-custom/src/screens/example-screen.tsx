@@ -23,8 +23,8 @@ export function ExampleScreen() {
 
   return (
     <ScrollView
-      contentInsetAdjustmentBehavior="automatic"
       contentContainerStyle={styles.content}
+      contentInsetAdjustmentBehavior="automatic"
       style={dark ? styles.rootDark : styles.rootLight}
     >
       <TitleSection dark={dark} pathname={pathname} />
@@ -73,7 +73,7 @@ function StateSection({
       <Text selectable style={[styles.count, text]}>
         Count: {count}
       </Text>
-      <Pressable accessibilityRole="button" onPress={onIncrement} style={styles.button}>
+      <Pressable accessibilityRole="button" style={styles.button} onPress={onIncrement}>
         <Text selectable style={styles.buttonText}>
           Increment counter
         </Text>
@@ -92,7 +92,7 @@ function RoutesSection({ dark }: { dark: boolean }) {
         Routes
       </Text>
       {routes.map((route) => (
-        <Link key={route.href} href={route.href as Href} asChild>
+        <Link asChild href={route.href as Href} key={route.href}>
           <Pressable accessibilityRole="link" style={StyleSheet.flatten([styles.routeCard, card])}>
             <Text selectable style={text}>
               {route.label} — {route.href}
@@ -102,10 +102,10 @@ function RoutesSection({ dark }: { dark: boolean }) {
       ))}
       <Pressable
         accessibilityRole="button"
+        style={[styles.routeCard, card]}
         onPress={() => {
           if (router.canGoBack()) router.back();
         }}
-        style={[styles.routeCard, card]}
       >
         <Text selectable style={text}>
           Back
@@ -121,7 +121,7 @@ function ScrollEvidence({ dark }: { dark: boolean }) {
   return (
     <View style={styles.section}>
       {Array.from({ length: 24 }, (_, index) => (
-        <Text key={index} selectable style={[styles.evidence, text]}>
+        <Text selectable key={index} style={[styles.evidence, text]}>
           Scroll evidence {index + 1}: neutral content keeps the final action below the fold.
         </Text>
       ))}
@@ -134,8 +134,8 @@ function FinalAction({ completed, onComplete }: { completed: boolean; onComplete
   return (
     <Pressable
       accessibilityRole="button"
-      onPress={onComplete}
       style={[styles.finalAction, completed ? styles.finalComplete : styles.finalPending]}
+      onPress={onComplete}
     >
       <Text selectable style={styles.finalText}>
         {completed ? 'Final action reached' : 'Complete example'}
@@ -147,13 +147,13 @@ function FinalAction({ completed, onComplete }: { completed: boolean; onComplete
 const styles = StyleSheet.create({
   rootDark: { backgroundColor: '#111113' },
   rootLight: { backgroundColor: '#f7f7f8' },
-  content: { padding: 24, gap: 20 },
+  content: { gap: 20, padding: 24 },
   section: { gap: 10 },
   titleSection: { gap: 8 },
   title: { fontSize: 30, fontWeight: '700' },
   route: { fontSize: 16 },
   description: { opacity: 0.72 },
-  card: { borderRadius: 18, padding: 18, gap: 12 },
+  card: { borderRadius: 18, gap: 12, padding: 18 },
   cardDark: { backgroundColor: '#242428' },
   cardLight: { backgroundColor: '#ffffff' },
   heading: { fontSize: 18, fontWeight: '600' },

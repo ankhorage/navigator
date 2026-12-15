@@ -41,23 +41,23 @@ export function WorkspaceNavigator(props: WorkspaceNavigatorProps) {
         active={active}
         compact={compact}
         exitLabel={exit?.label}
+        title={title}
         onExit={leave}
         onOpenMenu={() => setMenuOpen(true)}
-        title={title}
       />
       <WorkspaceBody
         compact={compact}
         medium={size === 'medium'}
         navigation={navigation}
-        onNavigate={navigate}
         title={title}
+        onNavigate={navigate}
       />
       {compact && menuOpen ? (
         <WorkspaceNavigationOverlay
           navigation={navigation}
+          title={title}
           onClose={() => setMenuOpen(false)}
           onNavigate={navigate}
-          title={title}
         />
       ) : null}
     </SafeAreaView>
@@ -75,17 +75,17 @@ function WorkspaceBody({
   compact: boolean;
   medium: boolean;
   navigation: readonly ResolvedWorkspaceNavigationRoute[];
-  onNavigate: (route: ResolvedWorkspaceNavigationRoute) => void;
   title: string;
+  onNavigate: (route: ResolvedWorkspaceNavigationRoute) => void;
 }) {
   return (
     <View style={styles.body}>
       {!compact ? (
         <WorkspaceNavigationList
           navigation={navigation}
-          onNavigate={onNavigate}
           title={title}
           width={medium ? 220 : 280}
+          onNavigate={onNavigate}
         />
       ) : null}
       <View style={styles.content}>
@@ -104,26 +104,26 @@ function WorkspaceHeader({
   onOpenMenu,
   title,
 }: {
-  active: WorkspaceNavigatorProps['routes'][number] | undefined;
+  active: undefined | WorkspaceNavigatorProps['routes'][number];
   compact: boolean;
   exitLabel: string | undefined;
+  title: string;
   onExit: () => void;
   onOpenMenu: () => void;
-  title: string;
 }) {
   return (
     <View style={styles.header}>
       {exitLabel ? (
-        <Pressable accessibilityRole="button" onPress={onExit} style={styles.headerAction}>
+        <Pressable accessibilityRole="button" style={styles.headerAction} onPress={onExit}>
           <Text style={styles.headerActionText}>{exitLabel}</Text>
         </Pressable>
       ) : null}
       <View style={styles.headerTitle}>
-        <Text style={styles.title} numberOfLines={1}>
+        <Text numberOfLines={1} style={styles.title}>
           {active?.label ?? title}
         </Text>
         {active?.description ? (
-          <Text style={styles.description} numberOfLines={1}>
+          <Text numberOfLines={1} style={styles.description}>
             {active.description}
           </Text>
         ) : null}
@@ -132,8 +132,8 @@ function WorkspaceHeader({
         <Pressable
           accessibilityLabel={`Open ${title} navigation`}
           accessibilityRole="button"
-          onPress={onOpenMenu}
           style={styles.headerAction}
+          onPress={onOpenMenu}
         >
           <Text style={styles.headerActionText}>Menu</Text>
         </Pressable>
@@ -150,23 +150,23 @@ function WorkspaceNavigationOverlay({
   title,
 }: {
   navigation: readonly ResolvedWorkspaceNavigationRoute[];
+  title: string;
   onClose: () => void;
   onNavigate: (route: ResolvedWorkspaceNavigationRoute) => void;
-  title: string;
 }) {
   return (
     <View style={styles.overlay}>
       <Pressable
         accessibilityLabel="Close navigation"
         accessibilityRole="button"
-        onPress={onClose}
         style={styles.scrim}
+        onPress={onClose}
       />
       <WorkspaceNavigationList
         navigation={navigation}
-        onNavigate={onNavigate}
         title={title}
         width={280}
+        onNavigate={onNavigate}
       />
     </View>
   );
@@ -180,9 +180,9 @@ function WorkspaceNavigationList({
   width,
 }: {
   navigation: readonly ResolvedWorkspaceNavigationRoute[];
-  onNavigate: (route: ResolvedWorkspaceNavigationRoute) => void;
   title: string;
   width: number;
+  onNavigate: (route: ResolvedWorkspaceNavigationRoute) => void;
 }) {
   return (
     <ScrollView
@@ -192,7 +192,7 @@ function WorkspaceNavigationList({
     >
       <Text style={styles.navigationTitle}>{title}</Text>
       {navigation.map((route) => (
-        <WorkspaceNavigationItem key={route.id} onNavigate={onNavigate} route={route} />
+        <WorkspaceNavigationItem key={route.id} route={route} onNavigate={onNavigate} />
       ))}
     </ScrollView>
   );
@@ -203,8 +203,8 @@ function WorkspaceNavigationItem({
   onNavigate,
   route,
 }: {
-  onNavigate: (route: ResolvedWorkspaceNavigationRoute) => void;
   route: ResolvedWorkspaceNavigationRoute;
+  onNavigate: (route: ResolvedWorkspaceNavigationRoute) => void;
 }) {
   return (
     <Pressable
@@ -212,13 +212,13 @@ function WorkspaceNavigationItem({
       accessibilityRole="link"
       accessibilityState={{ disabled: route.href === null, selected: route.selected }}
       disabled={route.href === null}
-      onPress={() => onNavigate(route)}
       style={[
         styles.navigationItem,
         { marginLeft: route.depth * 16 },
         route.active ? styles.activeNavigationItem : null,
         route.href === null ? styles.disabled : null,
       ]}
+      onPress={() => onNavigate(route)}
     >
       <Text style={route.selected ? styles.selectedText : undefined}>{route.label}</Text>
     </Pressable>
@@ -267,5 +267,5 @@ const styles = StyleSheet.create({
     top: 0,
     zIndex: 2,
   },
-  scrim: { bottom: 0, left: 0, position: 'absolute', right: 0, top: 0, backgroundColor: '#0008' },
+  scrim: { backgroundColor: '#0008', bottom: 0, left: 0, position: 'absolute', right: 0, top: 0 },
 });

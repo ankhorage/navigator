@@ -20,8 +20,8 @@ export function createExampleScreenRoute(
 }
 
 interface ExampleScreenRouteOptions {
-  readonly path?: string;
   readonly guarded?: boolean;
   readonly icon?: RouteDefinition['icon'];
+  readonly path?: string;
   readonly presentation?: NonNullable<RouteDefinition['stackOptions']>['presentation'];
 }

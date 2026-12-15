@@ -2,17 +2,18 @@
   "name": "navigator-example-drawer-stack",
   "version": "1.0.0",
   "private": true,
+  "packageManager": "bun@1.4.5",
   "main": "expo-router/entry",
   "scripts": {
-    "start": "expo start",
     "android": "expo start --android",
-    "ios": "expo start --ios",
-    "web": "expo start --web",
-    "typecheck": "tsc --noEmit",
     "export:android": "expo export --platform android --output-dir dist/android --clear",
     "export:ios": "expo export --platform ios --output-dir dist/ios --clear",
     "export:web": "expo export --platform web --output-dir dist/web --clear",
-    "generate:navigator": "ankh navigator generate --manifest navigator.manifest.json --bindings navigator.bindings.json --platform web --expo-router-version 58.0.35 --target ."
+    "generate:navigator": "ankh navigator generate --manifest navigator.manifest.json --bindings navigator.bindings.json --platform web --expo-router-version 58.0.35 --target .",
+    "ios": "expo start --ios",
+    "start": "expo start",
+    "typecheck": "tsc --noEmit",
+    "web": "expo start --web"
   },
   "dependencies": {
     "@ankhorage/navigator": "3.10.0",
@@ -30,6 +31,5 @@
     "@ankhorage/ankh": "^0.13.10",
     "@types/react": "^19.3.3",
     "typescript": "~6.0.3"
-  },
-  "packageManager": "bun@1.4.5"
+  }
 }

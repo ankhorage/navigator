@@ -39,8 +39,8 @@ interface NavigatorTabIconProps {
   /** Active theme foreground; wins over the authored icon color so themes stay authoritative. */
   color: ColorValue | undefined;
   icon: NonNullable<HeadlessTabsIcon> & {
-    readonly size?: number | string;
     readonly color?: string;
+    readonly size?: number | string;
   };
 }
 
@@ -63,7 +63,7 @@ type VectorIconComponent = ComponentType<{
   size: number;
 }>;
 
-const ICON_FAMILIES: Readonly<Record<string, VectorIconComponent | undefined>> = {
+const ICON_FAMILIES: Readonly<Record<string, undefined | VectorIconComponent>> = {
   FontAwesome: FontAwesome as unknown as VectorIconComponent,
   FontAwesome5: FontAwesome5 as unknown as VectorIconComponent,
   FontAwesome6: FontAwesome6 as unknown as VectorIconComponent,

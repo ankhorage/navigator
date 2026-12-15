@@ -1,6 +1,7 @@
 import type { CustomNavigatorRegistration } from '@ankhorage/contracts/navigator';
 
 import type { NavigatorExampleDefinition } from '../../../types/navigatorExamples.js';
+
 import { createExampleScreenRoute } from './createExampleScreenRoute.js';
 
 /*** Define the registered custom navigator example and its narrow integration record. */
@@ -20,7 +21,7 @@ export function createCustomNavigatorExamples(): readonly NavigatorExampleDefini
         ],
       },
       bindings: {
-        screens: { example: { module: '@/screens/example-screen', exportName: 'ExampleScreen' } },
+        screens: { example: { exportName: 'ExampleScreen', module: '@/screens/example-screen' } },
         guards: {},
       },
       customNavigatorRegistrations: [EXAMPLE_TABS],
@@ -42,8 +43,8 @@ const EXAMPLE_TABS: CustomNavigatorRegistration = {
       : [
           {
             code: 'invalid-back-behavior',
-            path: '/backBehavior',
             message: 'The example requires router-owned history behavior.',
+            path: '/backBehavior',
           },
         ];
   },

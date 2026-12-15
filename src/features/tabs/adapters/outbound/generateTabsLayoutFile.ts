@@ -10,6 +10,7 @@ import { quoteJavaScriptString, serializeJavaScriptLiteral } from '@ankhorage/ut
 import { assertStaticImportBinding } from '@ankhorage/utility/validation';
 
 import { renderNavigatorLayoutAnchor } from '../../../routing/adapters/outbound/renderNavigatorLayoutAnchor.js';
+
 import { generateNativeTabsLayoutFile } from './generateNativeTabsLayoutFile.js';
 import { renderHeadlessTabRoutes } from './renderHeadlessTabRoutes.js';
 

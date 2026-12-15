@@ -146,7 +146,7 @@ function isPortableConfig(value: unknown, ancestors: Set<object>): boolean {
       return false;
     }
   } else {
-    const prototype = Object.getPrototypeOf(value) as object | null;
+    const prototype = Object.getPrototypeOf(value) as null | object;
     if (prototype !== Object.prototype && prototype !== null) return false;
     if (Reflect.ownKeys(value).some((key) => typeof key !== 'string')) return false;
   }

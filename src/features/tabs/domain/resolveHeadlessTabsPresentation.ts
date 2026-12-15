@@ -51,6 +51,6 @@ function resolveResponsivePresentation(
 
 const DEFAULT_RESPONSIVE_PRESENTATION = {
   compact: 'bottom',
-  medium: 'rail',
   expanded: 'sidebar',
+  medium: 'rail',
 } as const satisfies Record<NavigatorResponsiveSize, FixedHeadlessTabsPresentation>;

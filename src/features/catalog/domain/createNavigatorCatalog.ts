@@ -8,6 +8,7 @@ import type {
 } from '@ankhorage/contracts/navigator';
 
 import { NAVIGATOR_ROUTER_POLICY } from '../../../constants/navigator.js';
+
 import { createNavigatorPresetCatalog } from './createNavigatorPresetCatalog.js';
 
 /*** Create the package-owned navigation catalog from explicit owner dependency policy. */
@@ -145,8 +146,8 @@ function createExtensionCapabilities(
 
 interface NavigatorCatalogDependencyPolicy {
   packageName: string;
-  version: string;
   peerDependencies: Readonly<Record<string, string>>;
+  version: string;
 }
 
 /*** Build one capability descriptor with deterministic targets and owner-derived dependencies. */
@@ -198,23 +199,23 @@ function resolveTargetSupport(
 }
 
 interface CapabilityOptions {
-  implementation?: NavigatorCapabilityDescriptor['implementation'];
-  presentation?: NavigatorCapabilityDescriptor['presentation'];
-  stability?: NavigatorCapabilityDescriptor['stability'];
-  targetSupport?: Readonly<Record<NavigatorRuntimePlatform, NavigatorSupportStatus>>;
   dependencies?: readonly NavigatorDependencyRequirement[];
-  requirements?: NavigatorCapabilityDescriptor['requirements'];
+  implementation?: NavigatorCapabilityDescriptor['implementation'];
   incompatibilities?: NavigatorCapabilityDescriptor['incompatibilities'];
   limitations?: NavigatorCapabilityDescriptor['limitations'];
+  presentation?: NavigatorCapabilityDescriptor['presentation'];
+  requirements?: NavigatorCapabilityDescriptor['requirements'];
+  stability?: NavigatorCapabilityDescriptor['stability'];
+  targetSupport?: Readonly<Record<NavigatorRuntimePlatform, NavigatorSupportStatus>>;
 }
 
 /*** Create one capability requirement record. */
-function requires(id: string, description: string): { id: string; description: string } {
+function requires(id: string, description: string): { description: string; id: string } {
   return { id, description };
 }
 
 /*** Describe one Expo Router major-version requirement from owner policy. */
-function requiresRouter(major: number): { id: string; description: string } {
+function requiresRouter(major: number): { description: string; id: string } {
   return requires(`expo-router-${major}`, `Requires Expo Router ${major}.0.0 or newer.`);
 }
 

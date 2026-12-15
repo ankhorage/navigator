@@ -3,6 +3,7 @@ import type { AnkhCommandExecutionRequest, AnkhRuntimeCommandProvider } from '@a
 import packageJson from '../../package.json' with { type: 'json' };
 import { CAPABILITIES } from '../capabilities/index.js';
 import type { NavigatorCliExecution } from '../types/navigatorCli.js';
+
 import { catalog } from './commands/catalog.js';
 import { generate as generateExamples } from './commands/examples/generate.js';
 import { verify as verifyExamples } from './commands/examples/verify.js';
@@ -66,7 +67,7 @@ export default {
 
 /*** Define one public command descriptor from its package-owned capability. */
 function descriptor(
-  path: string | readonly string[],
+  path: readonly string[] | string,
   capability: (typeof CAPABILITIES)[number]['id'],
   summary: string,
 ) {
@@ -81,7 +82,7 @@ function descriptor(
 
 /*** Adapt the Ankh execution request to Navigator's narrow command input. */
 function binding(
-  path: string | readonly string[],
+  path: readonly string[] | string,
   handler: (
     input: NavigatorCliExecution,
   ) => Promise<{ readonly exitCode: number }> | { readonly exitCode: number },

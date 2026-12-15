@@ -6,8 +6,8 @@ import type {
 export interface NavigatorCliExecution {
   readonly argv: readonly string[];
   readonly cwd: string;
-  readonly writeStdout: (text: string) => void;
   readonly writeStderr: (text: string) => void;
+  readonly writeStdout: (text: string) => void;
 }
 
 export interface NavigatorCliRunResult {
@@ -16,15 +16,15 @@ export interface NavigatorCliRunResult {
 
 export interface NavigatorCliOptions {
   readonly format: 'human' | 'json';
+  readonly includeScreenFiles: boolean;
+  readonly bindingsPath?: string;
+  readonly customNavigatorsPath?: string;
+  readonly expoRouterVersion?: string;
   readonly id?: string;
   readonly kind?: 'capability' | 'preset';
   readonly manifestPath?: string;
-  readonly bindingsPath?: string;
-  readonly customNavigatorsPath?: string;
-  readonly targetDirectory?: string;
   readonly platform?: NavigatorRuntimePlatform;
-  readonly expoRouterVersion?: string;
   readonly responsiveSize?: NavigatorResponsiveSize;
   readonly rootDirectory?: string;
-  readonly includeScreenFiles: boolean;
+  readonly targetDirectory?: string;
 }

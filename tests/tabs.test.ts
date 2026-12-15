@@ -92,8 +92,8 @@ describe('@ankhorage/navigator platform tabs generation', () => {
       '<NativeTabs.Trigger.VectorIcon\n              family={NativeIoniconsFamily}\n              name="information-circle-outline"',
     );
     expect(await formatGeneratedLayout(layout)).toBe(layout);
-    expect(layout.indexOf("from '@ankhorage/navigator/tabs/native-icons'")).toBeLessThan(
-      layout.indexOf("from 'expo-router/unstable-native-tabs'"),
+    expect(layout.indexOf("from 'expo-router/unstable-native-tabs'")).toBeLessThan(
+      layout.indexOf("from '@ankhorage/navigator/tabs/native-icons'"),
     );
     expect(layout).toContain('<NativeTabs.BottomAccessory>');
   });

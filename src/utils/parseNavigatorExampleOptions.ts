@@ -1,5 +1,6 @@
 import type { NavigatorCliOptions } from '../types/navigatorCli.js';
 import type { NavigatorExampleId } from '../types/navigatorExamples.js';
+
 import { assertNavigatorCliOptions } from './assertNavigatorCliOptions.js';
 import { isNavigatorExampleId } from './isNavigatorExampleId.js';
 import { parseNavigatorCliOptions } from './parseNavigatorCliOptions.js';
@@ -7,8 +8,8 @@ import { parseNavigatorCliOptions } from './parseNavigatorCliOptions.js';
 /*** Parse the shared example generation and verification command options. */
 export function parseNavigatorExampleOptions(argv: readonly string[]): {
   readonly format: NavigatorCliOptions['format'];
-  readonly id?: NavigatorExampleId;
   readonly targetDirectory: string;
+  readonly id?: NavigatorExampleId;
 } {
   const options = parseNavigatorCliOptions(argv);
   assertNavigatorCliOptions(options, ['targetDirectory'], ['id', 'targetDirectory']);

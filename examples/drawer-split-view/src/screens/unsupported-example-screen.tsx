@@ -3,7 +3,7 @@ import { ScrollView, StyleSheet, Text } from 'react-native';
 /*** Display the expected diagnostics without presenting a fallback as capability support. */
 export function UnsupportedExampleScreen() {
   return (
-    <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={styles.content}>
+    <ScrollView contentContainerStyle={styles.content} contentInsetAdjustmentBehavior="automatic">
       <Text selectable style={styles.title}>
         Drawer → Split View
       </Text>
@@ -19,6 +19,6 @@ export function UnsupportedExampleScreen() {
 }
 
 const styles = StyleSheet.create({
-  content: { padding: 24, gap: 16 },
+  content: { gap: 16, padding: 24 },
   title: { fontSize: 30, fontWeight: '700' },
 });

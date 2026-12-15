@@ -1,31 +1,32 @@
+import type { ReactNode } from 'react';
+import type { ColorValue, ImageSourcePropType } from 'react-native';
+
 import type {
   HeadlessTabsAppearance,
   NavigationThemeRoleReference,
   RouteDefinition,
 } from '@ankhorage/contracts/navigator';
-import type { ReactNode } from 'react';
-import type { ColorValue, ImageSourcePropType } from 'react-native';
 
 export interface HeadlessTabsRoute {
-  name: string;
   href: string;
   label: string;
-  icon?: HeadlessTabsIcon;
+  name: string;
+  visible: boolean;
   badge?: ReactNode;
   disabled?: boolean;
-  visible: boolean;
+  icon?: HeadlessTabsIcon;
 }
 
 /** A route binding resolved from the active Expo Router headless tab context. */
 export interface HeadlessTabsItem {
-  readonly name: string;
-  readonly href: string;
-  readonly label: string;
-  readonly icon?: HeadlessTabsIcon;
-  readonly badge?: ReactNode;
+  readonly accessibilityState: Readonly<{ disabled: boolean; selected: boolean }>;
   readonly active: boolean;
   readonly disabled: boolean;
-  readonly accessibilityState: Readonly<{ disabled: boolean; selected: boolean }>;
+  readonly href: string;
+  readonly label: string;
+  readonly name: string;
+  readonly badge?: ReactNode;
+  readonly icon?: HeadlessTabsIcon;
   readonly onPress: () => void;
 }
 
@@ -37,9 +38,9 @@ export type HeadlessTabsIcon = RouteDefinition['icon'] | { readonly source: unkn
  * owner. A visual package consumes these values without importing Navigator internals.
  */
 export interface HeadlessTabsPresentationProps {
+  readonly orientation: HeadlessTabsPresentationOrientation;
   readonly presentation: HeadlessTabsPresentation;
   readonly routes: readonly HeadlessTabsRoute[];
-  readonly orientation: HeadlessTabsPresentationOrientation;
   /** Navigator-owned collapse state for the currently rendered sidebar presentation. */
   readonly sidebarCollapse?: HeadlessTabsSidebarCollapse;
   readonly renderItem: (
@@ -55,7 +56,7 @@ export interface HeadlessTabsSidebarCollapse {
 }
 
 /** The presentation selected by Navigator's responsive policy. */
-export type HeadlessTabsPresentation = 'bottom' | 'top' | 'rail' | 'sidebar' | 'custom';
+export type HeadlessTabsPresentation = 'bottom' | 'custom' | 'rail' | 'sidebar' | 'top';
 
 /** Layout direction derived from Navigator's selected responsive presentation. */
 export type HeadlessTabsPresentationOrientation = 'horizontal' | 'vertical';
@@ -71,17 +72,17 @@ export type HeadlessTabsBrandingMediaResolver = (
 /** Runtime-ready appearance values resolved without adding application theme ownership to Navigator. */
 export interface HeadlessTabsResolvedAppearance {
   readonly background: ColorValue;
-  readonly foreground: ColorValue;
   readonly divider: ColorValue;
+  readonly foreground: ColorValue;
   readonly interaction: Readonly<{
-    readonly selected: ColorValue;
-    readonly hover: ColorValue;
-    readonly pressed: ColorValue;
     readonly disabled: ColorValue;
     readonly focus: ColorValue;
+    readonly hover: ColorValue;
+    readonly pressed: ColorValue;
+    readonly selected: ColorValue;
   }>;
   readonly branding?: Readonly<{
-    readonly label?: string;
     readonly source: ImageSourcePropType;
+    readonly label?: string;
   }>;
 }

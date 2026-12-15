@@ -1,6 +1,7 @@
 import type { NavigatorNode } from '@ankhorage/contracts/navigator';
 
 import type { NavigatorExampleDefinition } from '../../../types/navigatorExamples.js';
+
 import { createExampleDefinition } from './createExampleDefinition.js';
 import { createExampleEntryStack } from './createExampleEntryStack.js';
 import { createExampleScreenRoute } from './createExampleScreenRoute.js';
@@ -82,10 +83,10 @@ function nativeTabs(): NavigatorNode {
     initialRouteName: 'index',
     routes: [
       createExampleScreenRoute('index', 'Overview', {
-        icon: { provider: 'Ionicons', name: 'home' },
+        icon: { name: 'home', provider: 'Ionicons' },
       }),
       createExampleScreenRoute('settings', 'Settings', {
-        icon: { provider: 'Ionicons', name: 'settings' },
+        icon: { name: 'settings', provider: 'Ionicons' },
       }),
     ],
   };
@@ -109,7 +110,7 @@ function headlessTabs(routes: NavigatorNode['routes'], responsive = false): Navi
         type: 'tabs',
         implementation: 'headless',
         presentation: 'responsive',
-        responsive: { compact: 'bottom', medium: 'rail', expanded: 'sidebar' },
+        responsive: { compact: 'bottom', expanded: 'sidebar', medium: 'rail' },
         routes,
       }
     : { type: 'tabs', implementation: 'headless', presentation: 'bottom', routes };

@@ -2,12 +2,13 @@
   "name": "navigator-example-drawer-split-view",
   "version": "1.0.0",
   "private": true,
+  "packageManager": "bun@1.4.5",
   "main": "expo-router/entry",
   "scripts": {
+    "export:web": "expo export --platform web --output-dir dist/web --clear",
     "start": "expo start",
-    "web": "expo start --web",
     "typecheck": "tsc --noEmit",
-    "export:web": "expo export --platform web --output-dir dist/web --clear"
+    "web": "expo start --web"
   },
   "dependencies": {
     "@ankhorage/navigator": "3.10.0",
@@ -22,6 +23,5 @@
     "@ankhorage/ankh": "^0.13.10",
     "@types/react": "^19.3.3",
     "typescript": "~6.0.3"
-  },
-  "packageManager": "bun@1.4.5"
+  }
 }

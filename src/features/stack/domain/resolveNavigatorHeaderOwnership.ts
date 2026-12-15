@@ -43,8 +43,8 @@ interface ResolvedNavigatorHeader {
 
 /** A pure resolution result for app shells that need one explicit header owner. */
 interface NavigatorHeaderOwnership {
-  owner: NavigatorHeaderOwner;
   navigatorHeaders: readonly ResolvedNavigatorHeader[];
+  owner: NavigatorHeaderOwner;
 }
 
 /** Walk the one nested route branch that contains the requested screen. */

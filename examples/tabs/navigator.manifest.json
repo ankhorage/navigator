@@ -8,8 +8,8 @@
       "label": "Overview",
       "screenId": "example",
       "icon": {
-        "provider": "Ionicons",
-        "name": "home"
+        "name": "home",
+        "provider": "Ionicons"
       }
     },
     {
@@ -17,8 +17,8 @@
       "label": "Settings",
       "screenId": "example",
       "icon": {
-        "provider": "Ionicons",
-        "name": "settings"
+        "name": "settings",
+        "provider": "Ionicons"
       }
     }
   ]

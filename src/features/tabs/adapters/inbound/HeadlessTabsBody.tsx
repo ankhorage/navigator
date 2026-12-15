@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native';
 
 import type { HeadlessTabsResolvedAppearance } from '../../../../types/headlessTabs.js';
+
 import { HeadlessTabsViewport } from './HeadlessTabsViewport.js';
 
 /*** Render Navigator-owned navigation chrome around the stable headless tab viewport. */
@@ -44,7 +45,7 @@ interface HeadlessTabsBodyProps {
   layoutStyle: StyleProp<ViewStyle>;
   navigation: ReactNode;
   navigationFirst: boolean;
-  navigationInsets: ViewStyle | undefined;
+  navigationInsets: undefined | ViewStyle;
   navigationPanelStyle: StyleProp<ViewStyle>;
   vertical: boolean;
 }
