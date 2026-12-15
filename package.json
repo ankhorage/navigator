@@ -308,7 +308,7 @@
     }
   },
   "devDependencies": {
-    "@ankhorage/ankh": "^0.13.10",
+    "@ankhorage/ankh": "^0.13.13",
     "@ankhorage/devtools": "^2.19.3",
     "@ankhorage/paradox": "^0.7.5",
     "@playwright/test": "^1.65.2",
