@@ -12,7 +12,7 @@ Publish the portable capabilities owned by Navigator.
 
 Kind: `function`
 Module: `src/utils/createNavigatorPlan.ts`
-Source: `src/utils/createNavigatorPlan.ts:31:1`
+Source: `src/utils/createNavigatorPlan.ts:32:1`
 
 Create a disposable, provider-aware plan from only the navigator desired-state slice.
 
@@ -27,7 +27,7 @@ Create a disposable, provider-aware plan from only the navigator desired-state s
 
 Kind: `unknown`
 Module: `src/cli/createCliProvider.ts`
-Source: `src/cli/createCliProvider.ts:14:1`
+Source: `src/cli/createCliProvider.ts:15:1`
 
 ## defineCustomNavigatorRegistry
 
@@ -47,7 +47,7 @@ Define an immutable, duplicate-free custom navigator registry for one compositio
 
 Kind: `function`
 Module: `src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx`
-Source: `src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx:16:1`
+Source: `src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx:17:1`
 
 Mount an AppNavigatorManifest in navigation state isolated from its Expo Router host.
 
@@ -61,7 +61,7 @@ Mount an AppNavigatorManifest in navigation state isolated from its Expo Router 
 
 Kind: `type`
 Module: `src/types/embeddedNavigation.ts`
-Source: `src/types/embeddedNavigation.ts:14:1`
+Source: `src/types/embeddedNavigation.ts:15:1`
 
 ### Members
 
@@ -74,7 +74,7 @@ Source: `src/types/embeddedNavigation.ts:14:1`
 
 Kind: `type`
 Module: `src/types/embeddedNavigation.ts`
-Source: `src/types/embeddedNavigation.ts:5:1`
+Source: `src/types/embeddedNavigation.ts:6:1`
 
 ### Members
 
@@ -87,13 +87,13 @@ Source: `src/types/embeddedNavigation.ts:5:1`
 
 Kind: `unknown`
 Module: `src/types/embeddedNavigation.ts`
-Source: `src/types/embeddedNavigation.ts:11:1`
+Source: `src/types/embeddedNavigation.ts:12:1`
 
 ## generateNavigator
 
 Kind: `function`
 Module: `src/utils/generateNavigator.ts`
-Source: `src/utils/generateNavigator.ts:29:1`
+Source: `src/utils/generateNavigator.ts:30:1`
 
 Generate a structured deterministic Expo Router result from one resolved plan and narrow bindings.
 
@@ -109,7 +109,7 @@ Generate a structured deterministic Expo Router result from one resolved plan an
 
 Kind: `function`
 Module: `src/features/catalog/composition/generateNavigatorExamples.ts`
-Source: `src/features/catalog/composition/generateNavigatorExamples.ts:22:1`
+Source: `src/features/catalog/composition/generateNavigatorExamples.ts:23:1`
 
 Generate one or every complete root examples application as a deterministic file set.
 
@@ -150,7 +150,7 @@ Return the package-owned catalog with dependencies derived from published owner 
 
 Kind: `function`
 Module: `src/features/catalog/composition/getNavigatorExampleCatalog.ts`
-Source: `src/features/catalog/composition/getNavigatorExampleCatalog.ts:16:1`
+Source: `src/features/catalog/composition/getNavigatorExampleCatalog.ts:17:1`
 
 Return the standalone composition catalog with target truth derived from Navigator policy.
 
@@ -163,13 +163,13 @@ Return the standalone composition catalog with target truth derived from Navigat
 
 Kind: `unknown`
 Module: `src/types/headlessTabs.ts`
-Source: `src/types/headlessTabs.ts:67:1`
+Source: `src/types/headlessTabs.ts:68:1`
 
 ## HeadlessTabsIcon
 
 Kind: `unknown`
 Module: `src/types/headlessTabs.ts`
-Source: `src/types/headlessTabs.ts:33:1`
+Source: `src/types/headlessTabs.ts:34:1`
 
 Preserve named icons while allowing generated consumers to resolve media references at runtime.
 
@@ -177,7 +177,7 @@ Preserve named icons while allowing generated consumers to resolve media referen
 
 Kind: `type`
 Module: `src/types/headlessTabs.ts`
-Source: `src/types/headlessTabs.ts:20:1`
+Source: `src/types/headlessTabs.ts:21:1`
 
 ### Members
 
@@ -197,7 +197,7 @@ Source: `src/types/headlessTabs.ts:20:1`
 
 Kind: `function`
 Module: `src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx`
-Source: `src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx:26:1`
+Source: `src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx:28:1`
 
 Render one stable headless Expo Router tab topology with Navigator-owned presentations.
 
@@ -227,19 +227,19 @@ Render one stable headless Expo Router tab topology with Navigator-owned present
 
 Kind: `unknown`
 Module: `src/types/headlessTabs.ts`
-Source: `src/types/headlessTabs.ts:58:1`
+Source: `src/types/headlessTabs.ts:59:1`
 
 ## HeadlessTabsPresentationOrientation
 
 Kind: `unknown`
 Module: `src/types/headlessTabs.ts`
-Source: `src/types/headlessTabs.ts:61:1`
+Source: `src/types/headlessTabs.ts:62:1`
 
 ## HeadlessTabsPresentationProps
 
 Kind: `type`
 Module: `src/types/headlessTabs.ts`
-Source: `src/types/headlessTabs.ts:39:1`
+Source: `src/types/headlessTabs.ts:40:1`
 
 ### Members
 
@@ -255,23 +255,23 @@ Source: `src/types/headlessTabs.ts:39:1`
 
 Kind: `type`
 Module: `src/types/headlessTabs.ts`
-Source: `src/types/headlessTabs.ts:72:1`
+Source: `src/types/headlessTabs.ts:73:1`
 
 ### Members
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | background | property | `import("react-native/types_generated/Libraries/StyleSheet/StyleSheetTypes").____ColorValue_Internal` | yes |  |
-| branding | property | `Readonly<{ readonly label?: string; readonly source: ImageSourcePropType; }> \| undefined` | no |  |
+| branding | property | `Readonly<{ readonly source: ImageSourcePropType; readonly label?: string; }> \| undefined` | no |  |
 | divider | property | `import("react-native/types_generated/Libraries/StyleSheet/StyleSheetTypes").____ColorValue_Internal` | yes |  |
 | foreground | property | `import("react-native/types_generated/Libraries/StyleSheet/StyleSheetTypes").____ColorValue_Internal` | yes |  |
-| interaction | property | `Readonly<{ readonly selected: ColorValue; readonly hover: ColorValue; readonly pressed: ColorValue; readonly disabled: ColorValue; readonly focus: ColorValue; }>` | yes |  |
+| interaction | property | `Readonly<{ readonly disabled: ColorValue; readonly focus: ColorValue; readonly hover: ColorValue; readonly pressed: ColorValue; readonly selected: ColorValue; }>` | yes |  |
 
 ## HeadlessTabsRoute
 
 Kind: `type`
 Module: `src/types/headlessTabs.ts`
-Source: `src/types/headlessTabs.ts:9:1`
+Source: `src/types/headlessTabs.ts:10:1`
 
 ### Members
 
@@ -289,7 +289,7 @@ Source: `src/types/headlessTabs.ts:9:1`
 
 Kind: `type`
 Module: `src/types/headlessTabs.ts`
-Source: `src/types/headlessTabs.ts:52:1`
+Source: `src/types/headlessTabs.ts:53:1`
 
 ### Members
 
@@ -302,7 +302,7 @@ Source: `src/types/headlessTabs.ts:52:1`
 
 Kind: `unknown`
 Module: `src/types/headlessTabs.ts`
-Source: `src/types/headlessTabs.ts:64:1`
+Source: `src/types/headlessTabs.ts:65:1`
 
 ## isNavigatorGenerationBindings
 
@@ -426,7 +426,7 @@ Source: `src/types/navigatorExamples.ts:70:1`
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| examples | property | `readonly { readonly id: NavigatorExampleId; readonly current: boolean; readonly missingFiles: readonly string[]; readonly changedFiles: readonly string[]; }[]` | yes |  |
+| examples | property | `readonly { readonly changedFiles: readonly string[]; readonly current: boolean; readonly id: NavigatorExampleId; readonly missingFiles: readonly string[]; }[]` | yes |  |
 | verified | property | `boolean` | yes |  |
 
 ## NavigatorVerificationResult
@@ -440,7 +440,7 @@ Source: `src/types/navigatorVerification.ts:9:1`
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | capabilityIds | property | `readonly string[]` | yes |  |
-| checks | property | `readonly { readonly kind: NavigatorVerificationKind; readonly status: NavigatorVerificationStatus; readonly message: string; }[]` | yes |  |
+| checks | property | `readonly { readonly kind: NavigatorVerificationKind; readonly message: string; readonly status: NavigatorVerificationStatus; }[]` | yes |  |
 | deterministic | property | `boolean` | yes |  |
 | diagnostics | property | `readonly NavigatorDiagnostic[]` | yes |  |
 | support | property | `NavigatorSupportStatus` | yes |  |
@@ -525,7 +525,7 @@ Structurally and semantically validate standalone navigator input without writin
 
 Kind: `function`
 Module: `src/utils/validateNavigatorBindings.ts`
-Source: `src/utils/validateNavigatorBindings.ts:15:1`
+Source: `src/utils/validateNavigatorBindings.ts:16:1`
 
 Validate only the narrow generated-module bindings required by a resolved navigator plan.
 
@@ -541,7 +541,7 @@ Validate only the narrow generated-module bindings required by a resolved naviga
 
 Kind: `function`
 Module: `src/utils/validateNavigatorManifest.ts`
-Source: `src/utils/validateNavigatorManifest.ts:23:1`
+Source: `src/utils/validateNavigatorManifest.ts:24:1`
 
 Validate one navigator desired-state slice for a concrete Expo Router target.
 
@@ -557,7 +557,7 @@ Validate one navigator desired-state slice for a concrete Expo Router target.
 
 Kind: `function`
 Module: `src/utils/verifyNavigator.ts`
-Source: `src/utils/verifyNavigator.ts:15:1`
+Source: `src/utils/verifyNavigator.ts:16:1`
 
 Verify deterministic Navigator-owned structure and report stronger runtime evidence separately.
 
@@ -573,7 +573,7 @@ Verify deterministic Navigator-owned structure and report stronger runtime evide
 
 Kind: `function`
 Module: `src/features/catalog/composition/verifyNavigatorExamplesAsync.ts`
-Source: `src/features/catalog/composition/verifyNavigatorExamplesAsync.ts:11:1`
+Source: `src/features/catalog/composition/verifyNavigatorExamplesAsync.ts:12:1`
 
 Verify checked-in example bytes and app-owned lockfiles against deterministic generation.
 

@@ -1,6 +1,6 @@
 {
   "name": "@ankhorage/navigator",
-  "version": "3.10.0",
+  "version": "3.10.1",
   "description": "Standalone manifest-driven navigator capability for Expo Router across React Native and React Native Web.",
   "keywords": [
     "ankhorage",
@@ -110,8 +110,8 @@
                 "type": "string"
               },
               "params": {
-                "type": "object",
-                "additionalProperties": true
+                "additionalProperties": true,
+                "type": "object"
               }
             }
           }
@@ -141,8 +141,8 @@
                 "type": "string"
               },
               "params": {
-                "type": "object",
-                "additionalProperties": true
+                "additionalProperties": true,
+                "type": "object"
               }
             }
           }
@@ -309,7 +309,7 @@
   },
   "devDependencies": {
     "@ankhorage/ankh": "^0.13.10",
-    "@ankhorage/devtools": "^2.18.8",
+    "@ankhorage/devtools": "^2.19.3",
     "@ankhorage/paradox": "^0.7.5",
     "@playwright/test": "^1.65.2",
     "@react-native-vector-icons/fontawesome": "^14.0.0",

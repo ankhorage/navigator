@@ -32,7 +32,7 @@
     "modulePath": "src/utils/createNavigatorPlan.ts",
     "sourceLocation": {
       "filePath": "src/utils/createNavigatorPlan.ts",
-      "line": 31,
+      "line": 32,
       "column": 1
     },
     "exportPaths": [
@@ -74,7 +74,7 @@
     "modulePath": "src/cli/createCliProvider.ts",
     "sourceLocation": {
       "filePath": "src/cli/createCliProvider.ts",
-      "line": 14,
+      "line": 15,
       "column": 1
     },
     "exportPaths": [
@@ -132,7 +132,7 @@
     "modulePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx",
     "sourceLocation": {
       "filePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx",
-      "line": 16,
+      "line": 17,
       "column": 1
     },
     "exportPaths": [
@@ -170,7 +170,7 @@
     "modulePath": "src/types/embeddedNavigation.ts",
     "sourceLocation": {
       "filePath": "src/types/embeddedNavigation.ts",
-      "line": 14,
+      "line": 15,
       "column": 1
     },
     "exportPaths": [
@@ -209,7 +209,7 @@
     "modulePath": "src/types/embeddedNavigation.ts",
     "sourceLocation": {
       "filePath": "src/types/embeddedNavigation.ts",
-      "line": 5,
+      "line": 6,
       "column": 1
     },
     "exportPaths": [
@@ -246,7 +246,7 @@
     "modulePath": "src/types/embeddedNavigation.ts",
     "sourceLocation": {
       "filePath": "src/types/embeddedNavigation.ts",
-      "line": 11,
+      "line": 12,
       "column": 1
     },
     "exportPaths": [
@@ -268,7 +268,7 @@
     "modulePath": "src/utils/generateNavigator.ts",
     "sourceLocation": {
       "filePath": "src/utils/generateNavigator.ts",
-      "line": 29,
+      "line": 30,
       "column": 1
     },
     "exportPaths": [
@@ -316,7 +316,7 @@
     "modulePath": "src/features/catalog/composition/generateNavigatorExamples.ts",
     "sourceLocation": {
       "filePath": "src/features/catalog/composition/generateNavigatorExamples.ts",
-      "line": 22,
+      "line": 23,
       "column": 1
     },
     "exportPaths": [
@@ -420,7 +420,7 @@
     "modulePath": "src/features/catalog/composition/getNavigatorExampleCatalog.ts",
     "sourceLocation": {
       "filePath": "src/features/catalog/composition/getNavigatorExampleCatalog.ts",
-      "line": 16,
+      "line": 17,
       "column": 1
     },
     "exportPaths": [
@@ -451,7 +451,7 @@
     "modulePath": "src/types/headlessTabs.ts",
     "sourceLocation": {
       "filePath": "src/types/headlessTabs.ts",
-      "line": 67,
+      "line": 68,
       "column": 1
     },
     "exportPaths": [
@@ -473,7 +473,7 @@
     "modulePath": "src/types/headlessTabs.ts",
     "sourceLocation": {
       "filePath": "src/types/headlessTabs.ts",
-      "line": 33,
+      "line": 34,
       "column": 1
     },
     "exportPaths": [
@@ -495,7 +495,7 @@
     "modulePath": "src/types/headlessTabs.ts",
     "sourceLocation": {
       "filePath": "src/types/headlessTabs.ts",
-      "line": 20,
+      "line": 21,
       "column": 1
     },
     "exportPaths": [
@@ -583,7 +583,7 @@
     "modulePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx",
     "sourceLocation": {
       "filePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx",
-      "line": 26,
+      "line": 28,
       "column": 1
     },
     "exportPaths": [
@@ -619,7 +619,7 @@
     "modulePath": "src/types/headlessTabs.ts",
     "sourceLocation": {
       "filePath": "src/types/headlessTabs.ts",
-      "line": 58,
+      "line": 59,
       "column": 1
     },
     "exportPaths": [
@@ -641,7 +641,7 @@
     "modulePath": "src/types/headlessTabs.ts",
     "sourceLocation": {
       "filePath": "src/types/headlessTabs.ts",
-      "line": 61,
+      "line": 62,
       "column": 1
     },
     "exportPaths": [
@@ -663,7 +663,7 @@
     "modulePath": "src/types/headlessTabs.ts",
     "sourceLocation": {
       "filePath": "src/types/headlessTabs.ts",
-      "line": 39,
+      "line": 40,
       "column": 1
     },
     "exportPaths": [
@@ -727,7 +727,7 @@
     "modulePath": "src/types/headlessTabs.ts",
     "sourceLocation": {
       "filePath": "src/types/headlessTabs.ts",
-      "line": 72,
+      "line": 73,
       "column": 1
     },
     "exportPaths": [
@@ -746,7 +746,7 @@
       {
         "name": "branding",
         "kind": "property",
-        "type": "Readonly<{ readonly label?: string; readonly source: ImageSourcePropType; }> | undefined",
+        "type": "Readonly<{ readonly source: ImageSourcePropType; readonly label?: string; }> | undefined",
         "required": false,
         "description": null
       },
@@ -767,7 +767,7 @@
       {
         "name": "interaction",
         "kind": "property",
-        "type": "Readonly<{ readonly selected: ColorValue; readonly hover: ColorValue; readonly pressed: ColorValue; readonly disabled: ColorValue; readonly focus: ColorValue; }>",
+        "type": "Readonly<{ readonly disabled: ColorValue; readonly focus: ColorValue; readonly hover: ColorValue; readonly pressed: ColorValue; readonly selected: ColorValue; }>",
         "required": true,
         "description": null
       }
@@ -785,7 +785,7 @@
     "modulePath": "src/types/headlessTabs.ts",
     "sourceLocation": {
       "filePath": "src/types/headlessTabs.ts",
-      "line": 9,
+      "line": 10,
       "column": 1
     },
     "exportPaths": [
@@ -859,7 +859,7 @@
     "modulePath": "src/types/headlessTabs.ts",
     "sourceLocation": {
       "filePath": "src/types/headlessTabs.ts",
-      "line": 52,
+      "line": 53,
       "column": 1
     },
     "exportPaths": [
@@ -896,7 +896,7 @@
     "modulePath": "src/types/headlessTabs.ts",
     "sourceLocation": {
       "filePath": "src/types/headlessTabs.ts",
-      "line": 64,
+      "line": 65,
       "column": 1
     },
     "exportPaths": [
@@ -1273,7 +1273,7 @@
       {
         "name": "examples",
         "kind": "property",
-        "type": "readonly { readonly id: NavigatorExampleId; readonly current: boolean; readonly missingFiles: readonly string[]; readonly changedFiles: readonly string[]; }[]",
+        "type": "readonly { readonly changedFiles: readonly string[]; readonly current: boolean; readonly id: NavigatorExampleId; readonly missingFiles: readonly string[]; }[]",
         "required": true,
         "description": null
       },
@@ -1317,7 +1317,7 @@
       {
         "name": "checks",
         "kind": "property",
-        "type": "readonly { readonly kind: NavigatorVerificationKind; readonly status: NavigatorVerificationStatus; readonly message: string; }[]",
+        "type": "readonly { readonly kind: NavigatorVerificationKind; readonly message: string; readonly status: NavigatorVerificationStatus; }[]",
         "required": true,
         "description": null
       },
@@ -1584,7 +1584,7 @@
     "modulePath": "src/utils/validateNavigatorBindings.ts",
     "sourceLocation": {
       "filePath": "src/utils/validateNavigatorBindings.ts",
-      "line": 15,
+      "line": 16,
       "column": 1
     },
     "exportPaths": [
@@ -1632,7 +1632,7 @@
     "modulePath": "src/utils/validateNavigatorManifest.ts",
     "sourceLocation": {
       "filePath": "src/utils/validateNavigatorManifest.ts",
-      "line": 23,
+      "line": 24,
       "column": 1
     },
     "exportPaths": [
@@ -1680,7 +1680,7 @@
     "modulePath": "src/utils/verifyNavigator.ts",
     "sourceLocation": {
       "filePath": "src/utils/verifyNavigator.ts",
-      "line": 15,
+      "line": 16,
       "column": 1
     },
     "exportPaths": [
@@ -1730,7 +1730,7 @@
     "modulePath": "src/features/catalog/composition/verifyNavigatorExamplesAsync.ts",
     "sourceLocation": {
       "filePath": "src/features/catalog/composition/verifyNavigatorExamplesAsync.ts",
-      "line": 11,
+      "line": 12,
       "column": 1
     },
     "exportPaths": [

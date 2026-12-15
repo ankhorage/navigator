@@ -2,7 +2,7 @@
 
 ## EmbeddedNavigator
 
-Source: `src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx:16:1`
+Source: `src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx:17:1`
 
 Mount an AppNavigatorManifest in navigation state isolated from its Expo Router host.
 
@@ -15,7 +15,7 @@ Export paths: `src/embedded.ts`
 
 ## HeadlessTabsLayout
 
-Source: `src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx:26:1`
+Source: `src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx:28:1`
 
 Render one stable headless Expo Router tab topology with Navigator-owned presentations.
 
