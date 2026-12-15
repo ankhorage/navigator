@@ -12,6 +12,6 @@ export default defineCustomNavigatorRegistry([
     validateConfig: (config) =>
       config?.backBehavior === 'history'
         ? []
-        : [{ code: 'invalid-back-behavior', path: '/backBehavior', message: 'Expected history.' }],
+        : [{ code: 'invalid-back-behavior', message: 'Expected history.', path: '/backBehavior' }],
   },
 ]);

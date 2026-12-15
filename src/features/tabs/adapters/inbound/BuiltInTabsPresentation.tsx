@@ -1,12 +1,14 @@
-import type { ResolvedTabsPresentation } from '@ankhorage/contracts/navigator';
 import type { ReactNode } from 'react';
 import { Image, ScrollView, StyleSheet, Text, View } from 'react-native';
+
+import type { ResolvedTabsPresentation } from '@ankhorage/contracts/navigator';
 
 import type {
   HeadlessTabsItem,
   HeadlessTabsResolvedAppearance,
   HeadlessTabsRoute,
 } from '../../../../types/headlessTabs.js';
+
 import { NavigatorTabItem } from './NavigatorTabItem.js';
 import { NavigatorTabTrigger } from './NavigatorTabTrigger.js';
 

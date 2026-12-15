@@ -22,6 +22,7 @@ import { generateSlotLayoutFile } from '../features/slot/adapters/outbound/gener
 import { generateSplitViewLayoutFile } from '../features/split-view/adapters/outbound/generateSplitViewLayoutFile.js';
 import { shouldHideUnnamedGroupHeader } from '../features/stack/domain/shouldHideUnnamedGroupHeader.js';
 import { generateTabsLayoutFile } from '../features/tabs/adapters/outbound/generateTabsLayoutFile.js';
+
 import { resolveNavigatorRootDirectory } from './resolveNavigatorRootDirectory.js';
 import { validateNavigatorBindings } from './validateNavigatorBindings.js';
 
@@ -92,10 +93,10 @@ const APP_DIRECTORY = 'src/app';
 
 /*** Generation additions owned by Navigator until their Contracts release is consumed. */
 type NavigatorGenerationOptionsWithRootShell = NavigatorGenerationOptions & {
-  /** Emit the canonical Expo Router root entry for the configured root initial route. */
-  readonly rootRedirect?: true;
   /** Statically imported provider component that wraps only the generated root layout. */
   readonly rootLayoutWrapper?: NavigatorScreenModule;
+  /** Emit the canonical Expo Router root entry for the configured root initial route. */
+  readonly rootRedirect?: true;
 };
 
 /*** Traverse the plan to emit layouts and optional screen bindings in their route directories. */

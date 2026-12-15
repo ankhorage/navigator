@@ -1,6 +1,7 @@
 import type { NavigatorNode } from '@ankhorage/contracts/navigator';
 
 import type { NavigatorExampleDefinition } from '../../../types/navigatorExamples.js';
+
 import { createExampleDefinition } from './createExampleDefinition.js';
 import { createExampleEntryStack } from './createExampleEntryStack.js';
 import { createExampleScreenRoute } from './createExampleScreenRoute.js';

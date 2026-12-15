@@ -16,6 +16,7 @@ import { addStackAdapterDiagnostics } from '../features/stack/domain/addStackAda
 import { resolveEffectiveStackConfig } from '../features/stack/domain/resolveEffectiveStackConfig.js';
 import { validateStackRouteOptions } from '../features/stack/domain/validateStackRouteOptions.js';
 import { addTabsAdapterDiagnostics } from '../features/tabs/domain/addTabsAdapterDiagnostics.js';
+
 import { parseExpoRouterMajor } from './parseExpoRouterMajor.js';
 import { validatePresetTopology } from './validatePresetTopology.js';
 

@@ -23,6 +23,7 @@ import { resolveEffectiveStackConfig } from '../features/stack/domain/resolveEff
 import { createTabsAdapter } from '../features/tabs/application/createTabsAdapter.js';
 import { resolveTabsPlan } from '../features/tabs/application/resolveTabsPlan.js';
 import { resolveEffectiveTabsConfig } from '../features/tabs/domain/resolveEffectiveTabsConfig.js';
+
 import { parseExpoRouterMajor } from './parseExpoRouterMajor.js';
 import { resolveNavigatorDependencies } from './resolveNavigatorDependencies.js';
 import { validateNavigatorManifest } from './validateNavigatorManifest.js';

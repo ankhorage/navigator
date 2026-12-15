@@ -1,4 +1,5 @@
 import type { NavigatorExampleDefinition } from '../../../types/navigatorExamples.js';
+
 import { createExampleScreenRoute } from './createExampleScreenRoute.js';
 
 /*** Define the standalone Slot and Stack examples. */
@@ -41,7 +42,7 @@ export function createCoreNavigatorExamples(): readonly NavigatorExampleDefiniti
 /*** Create narrow bindings shared by ordinary example screens and optional guards. */
 function sharedBindings(guarded = false): NavigatorExampleDefinition['bindings'] {
   return {
-    screens: { example: { module: '@/screens/example-screen', exportName: 'ExampleScreen' } },
+    screens: { example: { exportName: 'ExampleScreen', module: '@/screens/example-screen' } },
     guards: guarded
       ? {
           'example-enabled': {

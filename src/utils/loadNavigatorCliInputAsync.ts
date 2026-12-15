@@ -7,6 +7,7 @@ import type {
 import { isAppNavigatorManifest } from '@ankhorage/contracts/navigator';
 
 import type { NavigatorCliOptions } from '../types/navigatorCli.js';
+
 import { isNavigatorGenerationBindings } from './isNavigatorGenerationBindings.js';
 import { loadCustomNavigatorRegistryAsync } from './loadCustomNavigatorRegistryAsync.js';
 import { readNavigatorCliJsonAsync } from './readNavigatorCliJsonAsync.js';
@@ -50,10 +51,10 @@ export async function loadNavigatorCliInputAsync(
 }
 
 interface LoadedNavigatorCliInput {
-  readonly manifest: AppNavigatorManifest;
   readonly bindings: NavigatorGenerationBindings | undefined;
-  readonly planOptions: CreateNavigatorPlanOptions;
   readonly generationOptions: NavigatorGenerationOptions;
+  readonly manifest: AppNavigatorManifest;
+  readonly planOptions: CreateNavigatorPlanOptions;
 }
 
 /*** Load required or optional generated-module bindings from JSON. */

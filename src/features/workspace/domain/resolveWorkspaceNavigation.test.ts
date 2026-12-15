@@ -3,13 +3,13 @@ import { expect, test } from 'bun:test';
 import { resolveWorkspaceNavigation } from './resolveWorkspaceNavigation.js';
 
 const routes = [
-  { id: 'home', label: 'Home', href: '/admin' },
-  { id: 'apis', label: 'APIs', href: '/admin/apis' },
-  { id: 'catalog', label: 'Catalog', href: '/admin/apis/catalog', parentId: 'apis' },
+  { href: '/admin', id: 'home', label: 'Home' },
+  { href: '/admin/apis', id: 'apis', label: 'APIs' },
+  { href: '/admin/apis/catalog', id: 'catalog', label: 'Catalog', parentId: 'apis' },
   {
+    href: '/admin/apis/catalog/42',
     id: 'detail',
     label: 'Detail',
-    href: '/admin/apis/catalog/42',
     parentId: 'catalog',
     visible: false,
   },

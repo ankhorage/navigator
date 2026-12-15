@@ -11,8 +11,8 @@ export function NavigatorTabTrigger({ render, route }: NavigatorTabTriggerProps)
 }
 
 interface NavigatorTabTriggerProps {
-  render: (item: HeadlessTabsItem) => ReactNode;
   route: HeadlessTabsRoute;
+  render: (item: HeadlessTabsItem) => ReactNode;
 }
 
 /*** Expose one active Expo Router tab as a presentation-neutral item binding. */

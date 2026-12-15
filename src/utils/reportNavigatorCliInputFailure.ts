@@ -1,4 +1,5 @@
 import type { NavigatorCliExecution, NavigatorCliRunResult } from '../types/navigatorCli.js';
+
 import { reportNavigatorCliResult } from './reportNavigatorCliResult.js';
 
 /*** Report invalid command input using the existing command-specific diagnostic contract. */
@@ -38,7 +39,7 @@ const FALLBACK_MESSAGES = new Map([
 ]);
 
 type NavigatorInputCommand =
-  | 'navigator.generate'
-  | 'navigator.plan'
   | 'navigator.examples.generate'
-  | 'navigator.examples.verify';
+  | 'navigator.examples.verify'
+  | 'navigator.generate'
+  | 'navigator.plan';

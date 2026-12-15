@@ -1,5 +1,6 @@
-import type { AppNavigatorManifest, RouteDefinition } from '@ankhorage/contracts/navigator';
 import type { ReactNode } from 'react';
+
+import type { AppNavigatorManifest, RouteDefinition } from '@ankhorage/contracts/navigator';
 
 /** Input supplied to the consumer-owned renderer for a manifest screen route. */
 export interface EmbeddedNavigatorScreenInput {

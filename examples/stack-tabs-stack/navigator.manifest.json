@@ -16,8 +16,8 @@
         "presentation": "responsive",
         "responsive": {
           "compact": "bottom",
-          "medium": "rail",
-          "expanded": "sidebar"
+          "expanded": "sidebar",
+          "medium": "rail"
         },
         "routes": [
           {

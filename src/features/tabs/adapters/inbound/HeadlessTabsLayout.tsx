@@ -1,13 +1,14 @@
-import type {
-  HeadlessTabsAppearance,
-  NavigatorResponsiveSize,
-  ResolvedTabsPresentation,
-} from '@ankhorage/contracts/navigator';
 import type { Href } from 'expo-router';
 import { TabList, Tabs, TabTrigger } from 'expo-router/ui';
 import { type ComponentType, useCallback, useState } from 'react';
 import { type StyleProp, StyleSheet, type ViewStyle } from 'react-native';
 import { type EdgeInsets, useSafeAreaInsets } from 'react-native-safe-area-context';
+
+import type {
+  HeadlessTabsAppearance,
+  NavigatorResponsiveSize,
+  ResolvedTabsPresentation,
+} from '@ankhorage/contracts/navigator';
 
 import type {
   HeadlessTabsBrandingMediaResolver,
@@ -18,6 +19,7 @@ import type {
   HeadlessTabsThemeRoleResolver,
 } from '../../../../types/headlessTabs.js';
 import { useHydrationSafeSize } from '../../../../utils/useHydrationSafeSize.js';
+
 import { BuiltInTabsPresentation } from './BuiltInTabsPresentation.js';
 import { HeadlessTabsBody } from './HeadlessTabsBody.js';
 import { NavigatorTabTrigger } from './NavigatorTabTrigger.js';
@@ -50,8 +52,8 @@ export function HeadlessTabsLayout({
   return (
     <Tabs style={styles.root}>
       <HeadlessTabsBody
-        bottomNavigationStyle={model.layout.bottomNavigationStyle}
         appearance={model.appearance}
+        bottomNavigationStyle={model.layout.bottomNavigationStyle}
         layoutStyle={model.layout.layoutStyle}
         navigation={model.navigation}
         navigationFirst={model.layout.navigationFirst}
@@ -93,8 +95,8 @@ function createHeadlessTabsLayoutModel({
 }: {
   authoredAppearance: HeadlessTabsAppearance | undefined;
   brandingMediaResolver: HeadlessTabsBrandingMediaResolver | undefined;
-  customPresentationOrientation: HeadlessTabsPresentationOrientation;
   CustomPresentation: ComponentType<HeadlessTabsPresentationProps> | undefined;
+  customPresentationOrientation: HeadlessTabsPresentationOrientation;
   insets: EdgeInsets;
   presentation: ResolvedTabsPresentation;
   routes: readonly HeadlessTabsRoute[];
@@ -140,13 +142,13 @@ function createTabsNavigation(props: Parameters<typeof TabsNavigation>[0]) {
  * topology while Navigator selects bottom, top, rail, sidebar, or registered custom chrome.
  */
 interface HeadlessTabsLayoutProps {
+  presentations: Readonly<Record<NavigatorResponsiveSize, ResolvedTabsPresentation>>;
+  routes: readonly HeadlessTabsRoute[];
   appearance?: HeadlessTabsAppearance;
   brandingMediaResolver?: HeadlessTabsBrandingMediaResolver;
-  routes: readonly HeadlessTabsRoute[];
-  presentations: Readonly<Record<NavigatorResponsiveSize, ResolvedTabsPresentation>>;
-  initialRouteName?: string;
   customPresentation?: ComponentType<HeadlessTabsPresentationProps>;
   customPresentationOrientation?: HeadlessTabsPresentationOrientation;
+  initialRouteName?: string;
   themeRoleResolver?: HeadlessTabsThemeRoleResolver;
 }
 
@@ -236,7 +238,7 @@ interface ResolvedHeadlessTabsLayout {
   bottomNavigationStyle: StyleProp<ViewStyle>;
   layoutStyle: StyleProp<ViewStyle>;
   navigationFirst: boolean;
-  navigationInsets: ViewStyle | undefined;
+  navigationInsets: undefined | ViewStyle;
   navigationPanelStyle: StyleProp<ViewStyle>;
   vertical: boolean;
 }

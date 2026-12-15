@@ -9,6 +9,7 @@ import type {
   NavigatorExampleDefinition,
   NavigatorExampleDescriptor,
 } from '../types/navigatorExamples.js';
+
 import { createNavigatorExampleScreenFiles } from './createNavigatorExampleScreenFiles.js';
 import { renderNavigatorExampleReadme } from './renderNavigatorExampleReadme.js';
 
@@ -101,6 +102,7 @@ function createPackageManifest(
     name: `navigator-example-${definition.id}`,
     version: '1.0.0',
     private: true,
+    packageManager: packageJson.packageManager,
     main: 'expo-router/entry',
     scripts: createExampleScripts(definition, generationPlatform, runnablePlatforms),
     dependencies: Object.fromEntries(
@@ -111,7 +113,6 @@ function createPackageManifest(
       '@types/react': packageJson.devDependencies['@types/react'],
       typescript: packageJson.devDependencies.typescript,
     },
-    packageManager: packageJson.packageManager,
   };
 }
 
@@ -125,22 +126,24 @@ function createExampleScripts(
     definition.customNavigatorRegistrations === undefined
       ? ''
       : ' --custom-navigators navigator.custom-navigators.ts';
-  return {
-    start: 'expo start',
-    ...Object.fromEntries(
-      runnablePlatforms.map((platform) => [platform, `expo start --${platform}`]),
-    ),
-    typecheck: 'tsc --noEmit',
-    ...Object.fromEntries(
-      runnablePlatforms.map((platform) => [
-        `export:${platform}`,
-        `expo export --platform ${platform} --output-dir dist/${platform} --clear`,
-      ]),
-    ),
-    ...(generationPlatform === undefined
-      ? {}
-      : { 'generate:navigator': createGenerationScript(generationPlatform, customPath) }),
-  };
+  return Object.fromEntries(
+    Object.entries({
+      start: 'expo start',
+      ...Object.fromEntries(
+        runnablePlatforms.map((platform) => [platform, `expo start --${platform}`]),
+      ),
+      typecheck: 'tsc --noEmit',
+      ...Object.fromEntries(
+        runnablePlatforms.map((platform) => [
+          `export:${platform}`,
+          `expo export --platform ${platform} --output-dir dist/${platform} --clear`,
+        ]),
+      ),
+      ...(generationPlatform === undefined
+        ? {}
+        : { 'generate:navigator': createGenerationScript(generationPlatform, customPath) }),
+    }).sort(([left], [right]) => left.localeCompare(right)),
+  );
 }
 
 /*** Decide whether the isolated app needs Web runtime peers. */
@@ -175,13 +178,13 @@ function resolvePackageRange(packageName: string): string {
 /*** Create a strict Expo TypeScript configuration without a local Navigator alias. */
 function createTypeScriptConfig(): Readonly<Record<string, unknown>> {
   return {
-    extends: 'expo/tsconfig.base',
     compilerOptions: {
       baseUrl: '.',
       ignoreDeprecations: '6.0',
       paths: { '@/*': ['./src/*'] },
       strict: true,
     },
+    extends: 'expo/tsconfig.base',
     include: [
       'navigator.custom-navigators.ts',
       'src/**/*.ts',
@@ -208,7 +211,7 @@ export default defineCustomNavigatorRegistry([
     validateConfig: (config) =>
       config?.backBehavior === 'history'
         ? []
-        : [{ code: 'invalid-back-behavior', path: '/backBehavior', message: 'Expected history.' }],
+        : [{ code: 'invalid-back-behavior', message: 'Expected history.', path: '/backBehavior' }],
   },
 ]);
 `;

@@ -1,6 +1,7 @@
 import type { NavigatorNode } from '@ankhorage/contracts/navigator';
 
 import type { NavigatorExampleDefinition } from '../../../types/navigatorExamples.js';
+
 import { createExampleDefinition } from './createExampleDefinition.js';
 import { createExampleScreenRoute } from './createExampleScreenRoute.js';
 
@@ -56,12 +57,12 @@ function definition(
   manifest: NavigatorNode,
 ): NavigatorExampleDefinition {
   return createExampleDefinition(id, title, description, manifest, {
-    primary: { module: '@/screens/primary-column-screen', exportName: 'PrimaryColumnScreen' },
+    primary: { exportName: 'PrimaryColumnScreen', module: '@/screens/primary-column-screen' },
     supplementary: {
-      module: '@/screens/supplementary-column-screen',
       exportName: 'SupplementaryColumnScreen',
+      module: '@/screens/supplementary-column-screen',
     },
-    inspector: { module: '@/screens/inspector-screen', exportName: 'InspectorScreen' },
+    inspector: { exportName: 'InspectorScreen', module: '@/screens/inspector-screen' },
   });
 }
 

@@ -17,7 +17,7 @@ export function createExampleDefinition(
     manifest,
     bindings: {
       screens: {
-        example: { module: '@/screens/example-screen', exportName: 'ExampleScreen' },
+        example: { exportName: 'ExampleScreen', module: '@/screens/example-screen' },
         ...screens,
       },
       guards: {},

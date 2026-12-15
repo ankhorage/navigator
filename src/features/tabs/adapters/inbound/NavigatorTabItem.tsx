@@ -6,6 +6,7 @@ import type {
   HeadlessTabsItem,
   HeadlessTabsResolvedAppearance,
 } from '../../../../types/headlessTabs.js';
+
 import { NavigatorTabIcon } from './NavigatorTabIcon.js';
 
 /*** Render the accessible unthemed fallback for one Navigator tab trigger. */
@@ -21,16 +22,16 @@ export function NavigatorTabItem({ appearance, item, orientation }: NavigatorTab
       accessibilityRole="tab"
       accessibilityState={item.accessibilityState}
       disabled={item.disabled}
-      onBlur={() => setFocused(false)}
-      onFocus={() => setFocused(true)}
-      onHoverIn={() => setHovered(true)}
-      onHoverOut={() => setHovered(false)}
-      onPress={item.onPress}
       style={(state) => [
         horizontal ? styles.horizontalButton : styles.verticalButton,
         resolveNavigationItemStyle(appearance, focused, hovered, item, state),
       ]}
       testID={`navigator-tabs-item-${item.name}`}
+      onBlur={() => setFocused(false)}
+      onFocus={() => setFocused(true)}
+      onHoverIn={() => setHovered(true)}
+      onHoverOut={() => setHovered(false)}
+      onPress={item.onPress}
     >
       <View
         style={[
@@ -98,8 +99,8 @@ const styles = StyleSheet.create({
   content: {
     alignItems: 'center',
     borderRadius: 8,
-    justifyContent: 'center',
     gap: 4,
+    justifyContent: 'center',
     padding: 8,
   },
   horizontalButton: { flex: 1 },

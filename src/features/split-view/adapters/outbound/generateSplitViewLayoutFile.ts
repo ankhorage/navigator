@@ -93,7 +93,7 @@ function resolveSplitViewBinding(
   return { alias, element, module };
 }
 
-type SplitViewRole = 'primary' | 'supplementary' | 'inspector';
+type SplitViewRole = 'inspector' | 'primary' | 'supplementary';
 
 /*** Render deterministic imports for referenced Split View column and inspector screens. */
 function renderSplitViewImports(bindings: readonly SplitViewBinding[]): string {

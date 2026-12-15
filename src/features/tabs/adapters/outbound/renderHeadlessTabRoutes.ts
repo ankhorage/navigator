@@ -19,10 +19,10 @@ function renderHeadlessTabRoute(
   iconSourceResolverName: string | undefined,
 ): string {
   const properties = [
-    `    name: ${serializeJavaScriptLiteral(resolveExpoRouterRoutePath(route))},`,
     `    href: ${serializeJavaScriptLiteral(route.path)},`,
-    `    label: ${serializeJavaScriptLiteral(route.label ?? route.name)},`,
     renderHeadlessTabIcon(route.icon, iconSourceResolverName),
+    `    label: ${serializeJavaScriptLiteral(route.label ?? route.name)},`,
+    `    name: ${serializeJavaScriptLiteral(resolveExpoRouterRoutePath(route))},`,
     `    visible: ${serializeJavaScriptLiteral(route.showInPrimaryNavigation !== false)},`,
   ].filter((property): property is string => property !== undefined);
   return `  {

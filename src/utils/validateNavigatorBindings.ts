@@ -9,6 +9,7 @@ import type {
 import { assertStaticImportBinding } from '@ankhorage/utility/validation';
 
 import { resolveExpoRouterRoutePath } from '../features/routing/domain/resolveExpoRouterRoutePath.js';
+
 import { isNavigatorGenerationBindings } from './isNavigatorGenerationBindings.js';
 
 /*** Validate only the narrow generated-module bindings required by a resolved navigator plan. */
@@ -91,8 +92,8 @@ function validateRootGenerationOptions(
 
 /*** Temporary local projection of the released Contracts option shape. */
 type NavigatorGenerationOptionsWithRootShell = NavigatorGenerationOptions & {
-  readonly rootRedirect?: true;
   readonly rootLayoutWrapper?: NavigatorScreenModule;
+  readonly rootRedirect?: true;
 };
 
 /*** Validate every supplied module record, including currently unreferenced bindings. */

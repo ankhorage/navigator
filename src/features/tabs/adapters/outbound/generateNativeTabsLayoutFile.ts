@@ -41,11 +41,19 @@ export function generateNativeTabsLayoutFile(
     contents: createNativeTabsContents(
       node,
       componentName,
-      imports.sort().join('\n'),
+      renderSortedImports(imports),
       accessoryName,
       rootLayoutWrapper !== undefined,
     ),
   };
+}
+
+/*** Separate third-party imports from Ankhorage package imports, keeping each group sorted. */
+function renderSortedImports(imports: readonly string[]): string {
+  const isAnkhorageImport = (statement: string): boolean => statement.includes("from '@ankhorage/");
+  const external = imports.filter((statement) => !isAnkhorageImport(statement)).sort();
+  const ankhorage = imports.filter(isAnkhorageImport).sort();
+  return [external.join('\n'), ankhorage.join('\n')].filter((group) => group !== '').join('\n\n');
 }
 
 /*** Add the optional Native Tabs bottom accessory import and return its generated local name. */
@@ -109,7 +117,7 @@ function nativeIconFamily(provider: NativeIconProvider): string {
 }
 
 type NativeIconProvider =
-  'FontAwesome' | 'FontAwesome5' | 'FontAwesome6' | 'Ionicons' | 'MaterialDesignIcons';
+  'FontAwesome5' | 'FontAwesome6' | 'FontAwesome' | 'Ionicons' | 'MaterialDesignIcons';
 
 /*** Resolve and validate the native vector-icon provider for one planned route icon. */
 function nativeIconProvider(icon: NavigatorRoutePlan['icon']): NativeIconProvider {

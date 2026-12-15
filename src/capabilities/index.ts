@@ -15,7 +15,7 @@ export const CAPABILITIES = [
         properties: {
           route: { type: ['string', 'null'] },
           path: { type: 'string' },
-          params: { type: 'object', additionalProperties: true },
+          params: { additionalProperties: true, type: 'object' },
         },
       },
     },
@@ -32,7 +32,7 @@ export const CAPABILITIES = [
         required: ['route'],
         properties: {
           route: { type: 'string' },
-          params: { type: 'object', additionalProperties: true },
+          params: { additionalProperties: true, type: 'object' },
         },
       },
     },

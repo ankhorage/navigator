@@ -10,6 +10,7 @@ import type {
 import { createNavigatorExamplePlan } from '../../../utils/createNavigatorExamplePlan.js';
 import { verifyNavigator } from '../../../utils/verifyNavigator.js';
 import { createNavigatorExampleDefinitions } from '../domain/createNavigatorExampleDefinitions.js';
+
 import { getNavigatorCatalog } from './getNavigatorCatalog.js';
 
 /*** Return the standalone composition catalog with target truth derived from Navigator policy. */
