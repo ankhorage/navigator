@@ -1,5 +1,11 @@
 # @ankhorage/navigator
 
+## 3.10.3
+
+### Patch Changes
+
+- 0ea8894: Update dependencies: `@ankhorage/contracts`.
+
 ## 3.10.2
 
 ### Patch Changes
