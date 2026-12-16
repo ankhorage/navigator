@@ -268,7 +268,7 @@
   "dependencies": {
     "@ankhorage/capability": "^0.2.3",
     "@ankhorage/contracts": "^29.2.0",
-    "@ankhorage/utility": "^1.12.0"
+    "@ankhorage/utility": "^1.14.0"
   },
   "peerDependencies": {
     "@react-native-vector-icons/fontawesome": "^13.1.4 || ^14.0.0",
@@ -310,7 +310,7 @@
   "devDependencies": {
     "@ankhorage/ankh": "^0.13.15",
     "@ankhorage/devtools": "^2.19.3",
-    "@ankhorage/paradox": "^0.7.5",
+    "@ankhorage/paradox": "^0.7.8",
     "@playwright/test": "^1.65.2",
     "@react-native-vector-icons/fontawesome": "^14.0.0",
     "@react-native-vector-icons/fontawesome5": "^14.0.0",
