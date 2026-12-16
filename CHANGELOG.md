@@ -1,5 +1,12 @@
 # @ankhorage/navigator
 
+## 3.10.2
+
+### Patch Changes
+
+- 5c5b5ad: Update dependencies: `@ankhorage/paradox`, `@ankhorage/utility`.
+- e701e33: Update dependencies: `@ankhorage/contracts`.
+
 ## 3.10.1
 
 ### Patch Changes
