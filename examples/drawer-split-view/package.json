@@ -20,7 +20,7 @@
     "react-native-web": "~0.21.4"
   },
   "devDependencies": {
-    "@ankhorage/ankh": "^0.13.18",
+    "@ankhorage/ankh": "^0.13.19",
     "@types/react": "^19.3.3",
     "typescript": "~6.0.3"
   }
