@@ -1,5 +1,11 @@
 # @ankhorage/navigator
 
+## 3.10.10
+
+### Patch Changes
+
+- cd7f707: Update dependencies: `@ankhorage/contracts`.
+
 ## 3.10.9
 
 ### Patch Changes
