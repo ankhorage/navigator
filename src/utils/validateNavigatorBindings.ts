@@ -8,7 +8,8 @@ import type {
 } from '@ankhorage/contracts/navigator';
 import { assertStaticImportBinding } from '@ankhorage/utility/validation';
 
-import { resolveExpoRouterRoutePath } from '../features/routing/domain/resolveExpoRouterRoutePath.js';
+import { resolveRootEntry } from '../features/routing/domain/resolveRootEntry.js';
+import type { RootEntry } from '../types/routing.js';
 
 import { isNavigatorGenerationBindings } from './isNavigatorGenerationBindings.js';
 
@@ -40,6 +41,32 @@ export function validateNavigatorBindings(
   );
 }
 
+/*** Temporary local projection of the released Contracts option shape. */
+type NavigatorGenerationOptionsWithRootShell = NavigatorGenerationOptions & {
+  readonly rootLayoutWrapper?: NavigatorScreenModule;
+  readonly rootRedirect?: true;
+};
+
+/*** Portable diagnostics for each root entry that cannot be generated. */
+const ROOT_ENTRY_DIAGNOSTICS: Readonly<
+  Partial<Record<RootEntry['kind'], { readonly code: string; readonly message: string }>>
+> = {
+  'missing-initial-route': {
+    code: 'missing-root-redirect-target',
+    message: 'Root redirect generation requires the root navigator to declare initialRouteName.',
+  },
+  'missing-public-path': {
+    code: 'missing-root-redirect-public-path',
+    message:
+      'Root redirect generation requires the root initial route to declare a public route path.',
+  },
+  'index-conflict': {
+    code: 'root-redirect-index-conflict',
+    message:
+      'Root redirect generation cannot replace an authored Expo Router index route; choose one canonical root entry.',
+  },
+};
+
 /*** Validate optional root-only output before it can add imports or replace an index module. */
 function validateRootGenerationOptions(
   diagnostics: NavigatorDiagnostic[],
@@ -55,46 +82,11 @@ function validateRootGenerationOptions(
     );
   }
   if (options.rootRedirect !== true) return;
-  if (root.initialRouteName === undefined) {
-    diagnostics.push({
-      code: 'missing-root-redirect-target',
-      severity: 'error',
-      path: '/rootRedirect',
-      message: 'Root redirect generation requires the root navigator to declare initialRouteName.',
-    });
-    return;
-  }
-  const initialRoute = root.routes.find((route) => route.name === root.initialRouteName);
-  if (initialRoute === undefined) return;
-  const initialRoutePath = resolveExpoRouterRoutePath(initialRoute);
-  if (initialRoutePath === 'index') return;
-  if (initialRoute.path === undefined) {
-    diagnostics.push({
-      code: 'missing-root-redirect-public-path',
-      severity: 'error',
-      path: '/rootRedirect',
-      message:
-        'Root redirect generation requires the root initial route to declare a public route path.',
-    });
-    return;
-  }
-  const indexRoute = root.routes.find((route) => resolveExpoRouterRoutePath(route) === 'index');
-  if (indexRoute !== undefined) {
-    diagnostics.push({
-      code: 'root-redirect-index-conflict',
-      severity: 'error',
-      path: '/rootRedirect',
-      message:
-        'Root redirect generation cannot replace an authored Expo Router index route; choose one canonical root entry.',
-    });
-  }
+  const entry = resolveRootEntry(root);
+  const failure = ROOT_ENTRY_DIAGNOSTICS[entry.kind];
+  if (failure === undefined) return;
+  diagnostics.push({ ...failure, severity: 'error', path: '/rootRedirect' });
 }
-
-/*** Temporary local projection of the released Contracts option shape. */
-type NavigatorGenerationOptionsWithRootShell = NavigatorGenerationOptions & {
-  readonly rootLayoutWrapper?: NavigatorScreenModule;
-  readonly rootRedirect?: true;
-};
 
 /*** Validate every supplied module record, including currently unreferenced bindings. */
 function validateSuppliedBindings(
