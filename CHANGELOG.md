@@ -1,5 +1,12 @@
 # @ankhorage/navigator
 
+## 3.10.15
+
+### Patch Changes
+
+- d5009ea: Update dependencies: `@ankhorage/contracts`.
+- 579450f: Update dependencies: `@ankhorage/contracts`.
+
 ## 3.10.14
 
 ### Patch Changes
