@@ -525,7 +525,7 @@ Structurally and semantically validate standalone navigator input without writin
 
 Kind: `function`
 Module: `src/utils/validateNavigatorBindings.ts`
-Source: `src/utils/validateNavigatorBindings.ts:16:1`
+Source: `src/utils/validateNavigatorBindings.ts:17:1`
 
 Validate only the narrow generated-module bindings required by a resolved navigator plan.
 

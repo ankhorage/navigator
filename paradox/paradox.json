@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v3.10.12",
+      "value": "v3.10.13",
       "color": "cb3837"
     },
     {
@@ -558,7 +558,7 @@
       "path": "src/features/routing/adapters/outbound/generateRootRedirectFile.ts",
       "isEntrypoint": false,
       "dependencies": [
-        "src/features/routing/domain/resolveExpoRouterRoutePath.ts"
+        "src/features/routing/domain/resolveRootEntry.ts"
       ],
       "exports": [
         "generateRootRedirectFile"
@@ -587,7 +587,9 @@
     {
       "path": "src/features/routing/domain/createRootOutputPlan.ts",
       "isEntrypoint": false,
-      "dependencies": [],
+      "dependencies": [
+        "src/features/routing/domain/resolveRootEntry.ts"
+      ],
       "exports": [
         "createRootOutputPlan"
       ]
@@ -608,6 +610,17 @@
       ],
       "exports": [
         "resolveNavigatorInitialRouteName"
+      ]
+    },
+    {
+      "path": "src/features/routing/domain/resolveRootEntry.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/routing/domain/resolveExpoRouterRoutePath.ts",
+        "src/types/routing.ts"
+      ],
+      "exports": [
+        "resolveRootEntry"
       ]
     },
     {
@@ -1136,6 +1149,14 @@
       ]
     },
     {
+      "path": "src/types/routing.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "RootEntry"
+      ]
+    },
+    {
       "path": "src/types/workspaceNavigation.ts",
       "isEntrypoint": false,
       "dependencies": [],
@@ -1415,7 +1436,8 @@
       "path": "src/utils/validateNavigatorBindings.ts",
       "isEntrypoint": false,
       "dependencies": [
-        "src/features/routing/domain/resolveExpoRouterRoutePath.ts",
+        "src/features/routing/domain/resolveRootEntry.ts",
+        "src/types/routing.ts",
         "src/utils/isNavigatorGenerationBindings.ts"
       ],
       "exports": [
@@ -1671,6 +1693,15 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/navigator.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "tests/rootEntry.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/navigator.ts",
+        "tests/routerPolicy.ts"
       ],
       "exports": []
     },
@@ -3300,7 +3331,7 @@
       "modulePath": "src/utils/validateNavigatorBindings.ts",
       "sourceLocation": {
         "filePath": "src/utils/validateNavigatorBindings.ts",
-        "line": 16,
+        "line": 17,
         "column": 1
       },
       "exportPaths": [
@@ -4928,7 +4959,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/routing/domain/createRootOutputPlan.ts",
-        "line": 4,
+        "line": 6,
+        "column": 1
+      }
+    },
+    {
+      "name": "withIndexRoute",
+      "description": "Rebuild only the route chain that leads to the public root so it materializes as an `index` module.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/routing/domain/createRootOutputPlan.ts",
+        "line": 16,
         "column": 1
       }
     },
@@ -4951,6 +4993,61 @@
       "sourceLocation": {
         "filePath": "src/features/routing/domain/resolveNavigatorInitialRouteName.ts",
         "line": 6,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveRootEntry",
+      "description": "Resolve the one public root entry that validation and generation both derive from the initial route.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/routing/domain/resolveRootEntry.ts",
+        "line": 8,
+        "column": 1
+      }
+    },
+    {
+      "name": "followPathlessGroups",
+      "description": "Descend through pathless groups via their initial routes until a route with a public path or index module.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/routing/domain/resolveRootEntry.ts",
+        "line": 36,
+        "column": 1
+      }
+    },
+    {
+      "name": "isPathlessGroup",
+      "description": "A pathless group contributes only parenthesized Expo Router segments and no public URL segment.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/routing/domain/resolveRootEntry.ts",
+        "line": 53,
+        "column": 1
+      }
+    },
+    {
+      "name": "isRootIndexRoute",
+      "description": "A route is the public root when it is already the index module or declares the public path `/`.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/routing/domain/resolveRootEntry.ts",
+        "line": 60,
+        "column": 1
+      }
+    },
+    {
+      "name": "hasCompetingIndexRoute",
+      "description": "Detect another authored index module that would compete with a root entry reached through a group.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/routing/domain/resolveRootEntry.ts",
+        "line": 65,
         "column": 1
       }
     },
@@ -7040,7 +7137,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/utils/validateNavigatorBindings.ts",
-        "line": 16,
+        "line": 17,
         "column": 1
       }
     },
@@ -7051,7 +7148,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/utils/validateNavigatorBindings.ts",
-        "line": 44,
+        "line": 71,
         "column": 1
       }
     },
@@ -7062,7 +7159,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/utils/validateNavigatorBindings.ts",
-        "line": 100,
+        "line": 92,
         "column": 1
       }
     },
@@ -7073,7 +7170,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/utils/validateNavigatorBindings.ts",
-        "line": 136,
+        "line": 128,
         "column": 1
       }
     },
@@ -7084,7 +7181,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/utils/validateNavigatorBindings.ts",
-        "line": 171,
+        "line": 163,
         "column": 1
       }
     },
@@ -7095,7 +7192,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/utils/validateNavigatorBindings.ts",
-        "line": 214,
+        "line": 206,
         "column": 1
       }
     },
@@ -7106,7 +7203,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/utils/validateNavigatorBindings.ts",
-        "line": 237,
+        "line": 229,
         "column": 1
       }
     },
@@ -7117,7 +7214,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/utils/validateNavigatorBindings.ts",
-        "line": 255,
+        "line": 247,
         "column": 1
       }
     },
@@ -7785,6 +7882,16 @@
         "sourcePath": "tests/resolveNavigatorHeaderOwnership.test.ts"
       },
       {
+        "fromPath": "tests/rootEntry.test.ts",
+        "toPath": "src/navigator.ts",
+        "sourcePath": "tests/rootEntry.test.ts"
+      },
+      {
+        "fromPath": "tests/rootEntry.test.ts",
+        "toPath": "tests/routerPolicy.ts",
+        "sourcePath": "tests/rootEntry.test.ts"
+      },
+      {
         "fromPath": "tests/sourceStructure.test.ts",
         "toPath": "package.json",
         "sourcePath": "tests/sourceStructure.test.ts"
@@ -8171,7 +8278,12 @@
       },
       {
         "fromPath": "src/utils/validateNavigatorBindings.ts",
-        "toPath": "src/features/routing/domain/resolveExpoRouterRoutePath.ts",
+        "toPath": "src/features/routing/domain/resolveRootEntry.ts",
+        "sourcePath": "src/utils/validateNavigatorBindings.ts"
+      },
+      {
+        "fromPath": "src/utils/validateNavigatorBindings.ts",
+        "toPath": "src/types/routing.ts",
         "sourcePath": "src/utils/validateNavigatorBindings.ts"
       },
       {
@@ -8775,9 +8887,24 @@
         "sourcePath": "src/features/embedded/domain/resolveEmbeddedScreenOptions.test.ts"
       },
       {
+        "fromPath": "src/features/routing/domain/createRootOutputPlan.ts",
+        "toPath": "src/features/routing/domain/resolveRootEntry.ts",
+        "sourcePath": "src/features/routing/domain/createRootOutputPlan.ts"
+      },
+      {
         "fromPath": "src/features/routing/domain/resolveNavigatorInitialRouteName.ts",
         "toPath": "src/features/routing/domain/resolveExpoRouterRoutePath.ts",
         "sourcePath": "src/features/routing/domain/resolveNavigatorInitialRouteName.ts"
+      },
+      {
+        "fromPath": "src/features/routing/domain/resolveRootEntry.ts",
+        "toPath": "src/types/routing.ts",
+        "sourcePath": "src/features/routing/domain/resolveRootEntry.ts"
+      },
+      {
+        "fromPath": "src/features/routing/domain/resolveRootEntry.ts",
+        "toPath": "src/features/routing/domain/resolveExpoRouterRoutePath.ts",
+        "sourcePath": "src/features/routing/domain/resolveRootEntry.ts"
       },
       {
         "fromPath": "src/features/split-view/application/resolveSplitViewAdapterPlan.ts",
@@ -8876,7 +9003,7 @@
       },
       {
         "fromPath": "src/features/routing/adapters/outbound/generateRootRedirectFile.ts",
-        "toPath": "src/features/routing/domain/resolveExpoRouterRoutePath.ts",
+        "toPath": "src/features/routing/domain/resolveRootEntry.ts",
         "sourcePath": "src/features/routing/adapters/outbound/generateRootRedirectFile.ts"
       },
       {
@@ -9959,6 +10086,48 @@
         "sourcePath": "tests/resolveNavigatorHeaderOwnership.test.ts"
       },
       {
+        "fromSymbol": "generate",
+        "toSymbol": "generateNavigator",
+        "callExpression": "generateNavigator",
+        "sourcePath": "tests/rootEntry.test.ts"
+      },
+      {
+        "fromSymbol": "generate",
+        "toSymbol": "createNavigatorPlan",
+        "callExpression": "createNavigatorPlan",
+        "sourcePath": "tests/rootEntry.test.ts"
+      },
+      {
+        "fromSymbol": "tests/rootEntry.test.ts",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "tests/rootEntry.test.ts"
+      },
+      {
+        "fromSymbol": "tests/rootEntry.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "tests/rootEntry.test.ts"
+      },
+      {
+        "fromSymbol": "tests/rootEntry.test.ts",
+        "toSymbol": "generate",
+        "callExpression": "generate",
+        "sourcePath": "tests/rootEntry.test.ts"
+      },
+      {
+        "fromSymbol": "tests/rootEntry.test.ts",
+        "toSymbol": "groupedManifest",
+        "callExpression": "groupedManifest",
+        "sourcePath": "tests/rootEntry.test.ts"
+      },
+      {
+        "fromSymbol": "tests/rootEntry.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "tests/rootEntry.test.ts"
+      },
+      {
         "fromSymbol": "tests/sourceStructure.test.ts",
         "toSymbol": "resolve",
         "callExpression": "resolve",
@@ -11028,14 +11197,8 @@
       },
       {
         "fromSymbol": "validateRootGenerationOptions",
-        "toSymbol": "resolveExpoRouterRoutePath",
-        "callExpression": "resolveExpoRouterRoutePath",
-        "sourcePath": "src/utils/validateNavigatorBindings.ts"
-      },
-      {
-        "fromSymbol": "src/utils/validateNavigatorBindings.ts",
-        "toSymbol": "resolveExpoRouterRoutePath",
-        "callExpression": "resolveExpoRouterRoutePath",
+        "toSymbol": "resolveRootEntry",
+        "callExpression": "resolveRootEntry",
         "sourcePath": "src/utils/validateNavigatorBindings.ts"
       },
       {
@@ -12275,10 +12438,82 @@
         "sourcePath": "src/features/embedded/domain/resolveEmbeddedScreenOptions.ts"
       },
       {
+        "fromSymbol": "createRootOutputPlan",
+        "toSymbol": "resolveRootEntry",
+        "callExpression": "resolveRootEntry",
+        "sourcePath": "src/features/routing/domain/createRootOutputPlan.ts"
+      },
+      {
+        "fromSymbol": "createRootOutputPlan",
+        "toSymbol": "withIndexRoute",
+        "callExpression": "withIndexRoute",
+        "sourcePath": "src/features/routing/domain/createRootOutputPlan.ts"
+      },
+      {
+        "fromSymbol": "src/features/routing/domain/createRootOutputPlan.ts",
+        "toSymbol": "withIndexRoute",
+        "callExpression": "withIndexRoute",
+        "sourcePath": "src/features/routing/domain/createRootOutputPlan.ts"
+      },
+      {
         "fromSymbol": "resolveNavigatorInitialRouteName",
         "toSymbol": "resolveExpoRouterRoutePath",
         "callExpression": "resolveExpoRouterRoutePath",
         "sourcePath": "src/features/routing/domain/resolveNavigatorInitialRouteName.ts"
+      },
+      {
+        "fromSymbol": "resolveRootEntry",
+        "toSymbol": "followPathlessGroups",
+        "callExpression": "followPathlessGroups",
+        "sourcePath": "src/features/routing/domain/resolveRootEntry.ts"
+      },
+      {
+        "fromSymbol": "resolveRootEntry",
+        "toSymbol": "isRootIndexRoute",
+        "callExpression": "isRootIndexRoute",
+        "sourcePath": "src/features/routing/domain/resolveRootEntry.ts"
+      },
+      {
+        "fromSymbol": "resolveRootEntry",
+        "toSymbol": "hasCompetingIndexRoute",
+        "callExpression": "hasCompetingIndexRoute",
+        "sourcePath": "src/features/routing/domain/resolveRootEntry.ts"
+      },
+      {
+        "fromSymbol": "src/features/routing/domain/resolveRootEntry.ts",
+        "toSymbol": "resolveExpoRouterRoutePath",
+        "callExpression": "resolveExpoRouterRoutePath",
+        "sourcePath": "src/features/routing/domain/resolveRootEntry.ts"
+      },
+      {
+        "fromSymbol": "followPathlessGroups",
+        "toSymbol": "resolveExpoRouterRoutePath",
+        "callExpression": "resolveExpoRouterRoutePath",
+        "sourcePath": "src/features/routing/domain/resolveRootEntry.ts"
+      },
+      {
+        "fromSymbol": "followPathlessGroups",
+        "toSymbol": "isPathlessGroup",
+        "callExpression": "isPathlessGroup",
+        "sourcePath": "src/features/routing/domain/resolveRootEntry.ts"
+      },
+      {
+        "fromSymbol": "followPathlessGroups",
+        "toSymbol": "followPathlessGroups",
+        "callExpression": "followPathlessGroups",
+        "sourcePath": "src/features/routing/domain/resolveRootEntry.ts"
+      },
+      {
+        "fromSymbol": "isPathlessGroup",
+        "toSymbol": "resolveExpoRouterRoutePath",
+        "callExpression": "resolveExpoRouterRoutePath",
+        "sourcePath": "src/features/routing/domain/resolveRootEntry.ts"
+      },
+      {
+        "fromSymbol": "isRootIndexRoute",
+        "toSymbol": "resolveExpoRouterRoutePath",
+        "callExpression": "resolveExpoRouterRoutePath",
+        "sourcePath": "src/features/routing/domain/resolveRootEntry.ts"
       },
       {
         "fromSymbol": "addSplitViewDiagnostics",
@@ -12624,8 +12859,8 @@
       },
       {
         "fromSymbol": "generateRootRedirectFile",
-        "toSymbol": "resolveExpoRouterRoutePath",
-        "callExpression": "resolveExpoRouterRoutePath",
+        "toSymbol": "resolveRootEntry",
+        "callExpression": "resolveRootEntry",
         "sourcePath": "src/features/routing/adapters/outbound/generateRootRedirectFile.ts"
       },
       {

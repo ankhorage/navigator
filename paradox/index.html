@@ -315,7 +315,7 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/routing/domain/createRootOutputPlan.ts">
       src/features/routing/domain/createRootOutputPlan.ts
-      <small>1 function</small>
+      <small>2 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/routing/domain/resolveExpoRouterRoutePath.ts">
@@ -326,6 +326,11 @@
     <button class="nav-button" type="button" data-target="src/features/routing/domain/resolveNavigatorInitialRouteName.ts">
       src/features/routing/domain/resolveNavigatorInitialRouteName.ts
       <small>1 function</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/features/routing/domain/resolveRootEntry.ts">
+      src/features/routing/domain/resolveRootEntry.ts
+      <small>5 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/slot/adapters/outbound/generateSlotLayoutFile.ts">
@@ -644,7 +649,7 @@
       <div class="summary">
         <div><strong>50</strong><span class="muted">public exports</span></div>
         <div><strong>3</strong><span class="muted">components</span></div>
-        <div><strong>152</strong><span class="muted">modules</span></div>
+        <div><strong>155</strong><span class="muted">modules</span></div>
         <div><strong>8</strong><span class="muted">entrypoints</span></div>
       </div>
       <h3>Entrypoints</h3>
@@ -876,10 +881,10 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
     <p><strong>Exports:</strong> <code>createNavigatorLayoutImports</code></p>
-  </article><article class="item" data-search="src/features/routing/adapters/outbound/generateRootRedirectFile.ts src/features/routing/domain/resolveExpoRouterRoutePath.ts generateRootRedirectFile">
+  </article><article class="item" data-search="src/features/routing/adapters/outbound/generateRootRedirectFile.ts src/features/routing/domain/resolveRootEntry.ts generateRootRedirectFile">
     <h3>src/features/routing/adapters/outbound/generateRootRedirectFile.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/features/routing/domain/resolveExpoRouterRoutePath.ts</code></p>
+    <p><strong>Dependencies:</strong> <code>src/features/routing/domain/resolveRootEntry.ts</code></p>
     <p><strong>Exports:</strong> <code>generateRootRedirectFile</code></p>
   </article><article class="item" data-search="src/features/routing/adapters/outbound/generateScreenFile.ts src/features/routing/domain/resolveExpoRouterRoutePath.ts generateScreenFile">
     <h3>src/features/routing/adapters/outbound/generateScreenFile.ts</h3>
@@ -891,10 +896,10 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/features/routing/domain/resolveNavigatorInitialRouteName.ts</code></p>
     <p><strong>Exports:</strong> <code>renderNavigatorLayoutAnchor</code></p>
-  </article><article class="item" data-search="src/features/routing/domain/createRootOutputPlan.ts createRootOutputPlan">
+  </article><article class="item" data-search="src/features/routing/domain/createRootOutputPlan.ts src/features/routing/domain/resolveRootEntry.ts createRootOutputPlan">
     <h3>src/features/routing/domain/createRootOutputPlan.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
+    <p><strong>Dependencies:</strong> <code>src/features/routing/domain/resolveRootEntry.ts</code></p>
     <p><strong>Exports:</strong> <code>createRootOutputPlan</code></p>
   </article><article class="item" data-search="src/features/routing/domain/resolveExpoRouterRoutePath.ts resolveExpoRouterRoutePath">
     <h3>src/features/routing/domain/resolveExpoRouterRoutePath.ts</h3>
@@ -906,6 +911,11 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/features/routing/domain/resolveExpoRouterRoutePath.ts</code></p>
     <p><strong>Exports:</strong> <code>resolveNavigatorInitialRouteName</code></p>
+  </article><article class="item" data-search="src/features/routing/domain/resolveRootEntry.ts src/features/routing/domain/resolveExpoRouterRoutePath.ts src/types/routing.ts resolveRootEntry">
+    <h3>src/features/routing/domain/resolveRootEntry.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/features/routing/domain/resolveExpoRouterRoutePath.ts</code>, <code>src/types/routing.ts</code></p>
+    <p><strong>Exports:</strong> <code>resolveRootEntry</code></p>
   </article><article class="item" data-search="src/features/slot/adapters/outbound/generateSlotLayoutFile.ts generateSlotLayoutFile">
     <h3>src/features/slot/adapters/outbound/generateSlotLayoutFile.ts</h3>
     <p class="muted">Referenced module</p>
@@ -1156,6 +1166,11 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
     <p><strong>Exports:</strong> <code>NavigatorVerificationResult</code></p>
+  </article><article class="item" data-search="src/types/routing.ts RootEntry">
+    <h3>src/types/routing.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
+    <p><strong>Exports:</strong> <code>RootEntry</code></p>
   </article><article class="item" data-search="src/types/workspaceNavigation.ts ResolvedWorkspaceNavigationRoute WorkspaceExitDestination WorkspaceNavigationRoute WorkspaceNavigatorProps">
     <h3>src/types/workspaceNavigation.ts</h3>
     <p class="muted">Referenced module</p>
@@ -1281,10 +1296,10 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/utils/createNavigatorPlan.ts</code>, <code>src/utils/validateNavigatorBindings.ts</code></p>
     <p><strong>Exports:</strong> <code>validateNavigator</code></p>
-  </article><article class="item" data-search="src/utils/validateNavigatorBindings.ts src/features/routing/domain/resolveExpoRouterRoutePath.ts src/utils/isNavigatorGenerationBindings.ts validateNavigatorBindings">
+  </article><article class="item" data-search="src/utils/validateNavigatorBindings.ts src/features/routing/domain/resolveRootEntry.ts src/types/routing.ts src/utils/isNavigatorGenerationBindings.ts validateNavigatorBindings">
     <h3>src/utils/validateNavigatorBindings.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/features/routing/domain/resolveExpoRouterRoutePath.ts</code>, <code>src/utils/isNavigatorGenerationBindings.ts</code></p>
+    <p><strong>Dependencies:</strong> <code>src/features/routing/domain/resolveRootEntry.ts</code>, <code>src/types/routing.ts</code>, <code>src/utils/isNavigatorGenerationBindings.ts</code></p>
     <p><strong>Exports:</strong> <code>validateNavigatorBindings</code></p>
   </article><article class="item" data-search="src/utils/validateNavigatorManifest.ts src/features/custom/domain/addCustomNavigatorDiagnostics.ts src/features/routing/domain/resolveExpoRouterRoutePath.ts src/features/slot/domain/addSlotDiagnostics.ts src/features/split-view/domain/addSplitViewDiagnostics.ts src/features/stack/domain/addExperimentalStackDiagnostics.ts src/features/stack/domain/addStackAdapterDiagnostics.ts src/features/stack/domain/resolveEffectiveStackConfig.ts src/features/stack/domain/validateStackRouteOptions.ts src/features/tabs/domain/addTabsAdapterDiagnostics.ts src/utils/parseExpoRouterMajor.ts src/utils/validatePresetTopology.ts validateNavigatorManifest">
     <h3>src/utils/validateNavigatorManifest.ts</h3>
@@ -1410,6 +1425,11 @@
     <h3>tests/resolveNavigatorHeaderOwnership.test.ts</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/navigator.ts</code></p>
+    <p><strong>Exports:</strong> <span class="empty">None</span></p>
+  </article><article class="item" data-search="tests/rootEntry.test.ts src/navigator.ts tests/routerPolicy.ts">
+    <h3>tests/rootEntry.test.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/navigator.ts</code>, <code>tests/routerPolicy.ts</code></p>
     <p><strong>Exports:</strong> <span class="empty">None</span></p>
   </article><article class="item" data-search="tests/routerPolicy.ts EXPO_ROUTER_VERSION expoRouterVersionBefore">
     <h3>tests/routerPolicy.ts</h3>
@@ -2806,7 +2826,7 @@
               <article class="item" id="symbol-validatenavigatorbindings" data-search="validateNavigatorBindings  function src/utils/validateNavigatorBindings.ts Validate only the narrow generated-module bindings required by a resolved navigator plan. (plan: NavigatorPlan, bindings: unknown, options?: NavigatorGenerationOptionsWithRootShell) =&gt; readonly NavigatorDiagnostic[]">
     <h4>validateNavigatorBindings</h4>
     
-    <p class="muted">function • <code>src/utils/validateNavigatorBindings.ts:16:1</code></p>
+    <p class="muted">function • <code>src/utils/validateNavigatorBindings.ts:17:1</code></p>
     <p>Validate only the narrow generated-module bindings required by a resolved navigator plan.</p>
     
     <p><strong>Export paths:</strong> <code>src/navigator.ts</code></p>
@@ -3248,7 +3268,7 @@
   package__ankhorage_navigator -.-&gt; module_src_features_routing_adapters_outbound_createNavigatorLayoutImports_ts
   module_src_features_routing_adapters_outbound_generateRootRedirectFile_ts[&quot;src/features/routing/adapters/outbound/generateRootRedirectFile.ts&quot;]
   package__ankhorage_navigator -.-&gt; module_src_features_routing_adapters_outbound_generateRootRedirectFile_ts
-  module_src_features_routing_adapters_outbound_generateRootRedirectFile_ts --&gt; module_src_features_routing_domain_resolveExpoRouterRoutePath_ts
+  module_src_features_routing_adapters_outbound_generateRootRedirectFile_ts --&gt; module_src_features_routing_domain_resolveRootEntry_ts
   module_src_features_routing_adapters_outbound_generateScreenFile_ts[&quot;src/features/routing/adapters/outbound/generateScreenFile.ts&quot;]
   package__ankhorage_navigator -.-&gt; module_src_features_routing_adapters_outbound_generateScreenFile_ts
   module_src_features_routing_adapters_outbound_generateScreenFile_ts --&gt; module_src_features_routing_domain_resolveExpoRouterRoutePath_ts
@@ -3257,11 +3277,16 @@
   module_src_features_routing_adapters_outbound_renderNavigatorLayoutAnchor_ts --&gt; module_src_features_routing_domain_resolveNavigatorInitialRouteName_ts
   module_src_features_routing_domain_createRootOutputPlan_ts[&quot;src/features/routing/domain/createRootOutputPlan.ts&quot;]
   package__ankhorage_navigator -.-&gt; module_src_features_routing_domain_createRootOutputPlan_ts
+  module_src_features_routing_domain_createRootOutputPlan_ts --&gt; module_src_features_routing_domain_resolveRootEntry_ts
   module_src_features_routing_domain_resolveExpoRouterRoutePath_ts[&quot;src/features/routing/domain/resolveExpoRouterRoutePath.ts&quot;]
   package__ankhorage_navigator -.-&gt; module_src_features_routing_domain_resolveExpoRouterRoutePath_ts
   module_src_features_routing_domain_resolveNavigatorInitialRouteName_ts[&quot;src/features/routing/domain/resolveNavigatorInitialRouteName.ts&quot;]
   package__ankhorage_navigator -.-&gt; module_src_features_routing_domain_resolveNavigatorInitialRouteName_ts
   module_src_features_routing_domain_resolveNavigatorInitialRouteName_ts --&gt; module_src_features_routing_domain_resolveExpoRouterRoutePath_ts
+  module_src_features_routing_domain_resolveRootEntry_ts[&quot;src/features/routing/domain/resolveRootEntry.ts&quot;]
+  package__ankhorage_navigator -.-&gt; module_src_features_routing_domain_resolveRootEntry_ts
+  module_src_features_routing_domain_resolveRootEntry_ts --&gt; module_src_features_routing_domain_resolveExpoRouterRoutePath_ts
+  module_src_features_routing_domain_resolveRootEntry_ts --&gt; module_src_types_routing_ts
   module_src_features_slot_adapters_outbound_generateSlotLayoutFile_ts[&quot;src/features/slot/adapters/outbound/generateSlotLayoutFile.ts&quot;]
   package__ankhorage_navigator -.-&gt; module_src_features_slot_adapters_outbound_generateSlotLayoutFile_ts
   module_src_features_slot_application_createSlotAdapter_ts[&quot;src/features/slot/application/createSlotAdapter.ts&quot;]
@@ -3404,6 +3429,8 @@
   package__ankhorage_navigator -.-&gt; module_src_types_navigatorExamples_ts
   module_src_types_navigatorVerification_ts[&quot;src/types/navigatorVerification.ts&quot;]
   package__ankhorage_navigator -.-&gt; module_src_types_navigatorVerification_ts
+  module_src_types_routing_ts[&quot;src/types/routing.ts&quot;]
+  package__ankhorage_navigator -.-&gt; module_src_types_routing_ts
   module_src_types_workspaceNavigation_ts[&quot;src/types/workspaceNavigation.ts&quot;]
   package__ankhorage_navigator -.-&gt; module_src_types_workspaceNavigation_ts
   module_src_utils_assertNavigatorCliOptions_ts[&quot;src/utils/assertNavigatorCliOptions.ts&quot;]
@@ -3513,7 +3540,8 @@
   module_src_utils_validateNavigator_ts --&gt; module_src_utils_validateNavigatorBindings_ts
   module_src_utils_validateNavigatorBindings_ts[&quot;src/utils/validateNavigatorBindings.ts&quot;]
   package__ankhorage_navigator -.-&gt; module_src_utils_validateNavigatorBindings_ts
-  module_src_utils_validateNavigatorBindings_ts --&gt; module_src_features_routing_domain_resolveExpoRouterRoutePath_ts
+  module_src_utils_validateNavigatorBindings_ts --&gt; module_src_features_routing_domain_resolveRootEntry_ts
+  module_src_utils_validateNavigatorBindings_ts --&gt; module_src_types_routing_ts
   module_src_utils_validateNavigatorBindings_ts --&gt; module_src_utils_isNavigatorGenerationBindings_ts
   module_src_utils_validateNavigatorManifest_ts[&quot;src/utils/validateNavigatorManifest.ts&quot;]
   package__ankhorage_navigator -.-&gt; module_src_utils_validateNavigatorManifest_ts
@@ -3628,6 +3656,10 @@
   module_tests_resolveNavigatorHeaderOwnership_test_ts[&quot;tests/resolveNavigatorHeaderOwnership.test.ts&quot;]
   package__ankhorage_navigator -.-&gt; module_tests_resolveNavigatorHeaderOwnership_test_ts
   module_tests_resolveNavigatorHeaderOwnership_test_ts --&gt; module_src_navigator_ts
+  module_tests_rootEntry_test_ts[&quot;tests/rootEntry.test.ts&quot;]
+  package__ankhorage_navigator -.-&gt; module_tests_rootEntry_test_ts
+  module_tests_rootEntry_test_ts --&gt; module_src_navigator_ts
+  module_tests_rootEntry_test_ts --&gt; module_tests_routerPolicy_ts
   module_tests_routerPolicy_ts[&quot;tests/routerPolicy.ts&quot;]
   package__ankhorage_navigator -.-&gt; module_tests_routerPolicy_ts
   module_tests_sourceStructure_test_ts[&quot;tests/sourceStructure.test.ts&quot;]
@@ -3857,7 +3889,7 @@
   package__ankhorage_navigator -.-&gt; module_src_features_routing_adapters_outbound_createNavigatorLayoutImports_ts
   module_src_features_routing_adapters_outbound_generateRootRedirectFile_ts[&quot;src/features/routing/adapters/outbound/generateRootRedirectFile.ts&quot;]
   package__ankhorage_navigator -.-&gt; module_src_features_routing_adapters_outbound_generateRootRedirectFile_ts
-  module_src_features_routing_adapters_outbound_generateRootRedirectFile_ts --&gt; module_src_features_routing_domain_resolveExpoRouterRoutePath_ts
+  module_src_features_routing_adapters_outbound_generateRootRedirectFile_ts --&gt; module_src_features_routing_domain_resolveRootEntry_ts
   module_src_features_routing_adapters_outbound_generateScreenFile_ts[&quot;src/features/routing/adapters/outbound/generateScreenFile.ts&quot;]
   package__ankhorage_navigator -.-&gt; module_src_features_routing_adapters_outbound_generateScreenFile_ts
   module_src_features_routing_adapters_outbound_generateScreenFile_ts --&gt; module_src_features_routing_domain_resolveExpoRouterRoutePath_ts
@@ -3866,11 +3898,16 @@
   module_src_features_routing_adapters_outbound_renderNavigatorLayoutAnchor_ts --&gt; module_src_features_routing_domain_resolveNavigatorInitialRouteName_ts
   module_src_features_routing_domain_createRootOutputPlan_ts[&quot;src/features/routing/domain/createRootOutputPlan.ts&quot;]
   package__ankhorage_navigator -.-&gt; module_src_features_routing_domain_createRootOutputPlan_ts
+  module_src_features_routing_domain_createRootOutputPlan_ts --&gt; module_src_features_routing_domain_resolveRootEntry_ts
   module_src_features_routing_domain_resolveExpoRouterRoutePath_ts[&quot;src/features/routing/domain/resolveExpoRouterRoutePath.ts&quot;]
   package__ankhorage_navigator -.-&gt; module_src_features_routing_domain_resolveExpoRouterRoutePath_ts
   module_src_features_routing_domain_resolveNavigatorInitialRouteName_ts[&quot;src/features/routing/domain/resolveNavigatorInitialRouteName.ts&quot;]
   package__ankhorage_navigator -.-&gt; module_src_features_routing_domain_resolveNavigatorInitialRouteName_ts
   module_src_features_routing_domain_resolveNavigatorInitialRouteName_ts --&gt; module_src_features_routing_domain_resolveExpoRouterRoutePath_ts
+  module_src_features_routing_domain_resolveRootEntry_ts[&quot;src/features/routing/domain/resolveRootEntry.ts&quot;]
+  package__ankhorage_navigator -.-&gt; module_src_features_routing_domain_resolveRootEntry_ts
+  module_src_features_routing_domain_resolveRootEntry_ts --&gt; module_src_features_routing_domain_resolveExpoRouterRoutePath_ts
+  module_src_features_routing_domain_resolveRootEntry_ts --&gt; module_src_types_routing_ts
   module_src_features_slot_adapters_outbound_generateSlotLayoutFile_ts[&quot;src/features/slot/adapters/outbound/generateSlotLayoutFile.ts&quot;]
   package__ankhorage_navigator -.-&gt; module_src_features_slot_adapters_outbound_generateSlotLayoutFile_ts
   module_src_features_slot_application_createSlotAdapter_ts[&quot;src/features/slot/application/createSlotAdapter.ts&quot;]
@@ -4013,6 +4050,8 @@
   package__ankhorage_navigator -.-&gt; module_src_types_navigatorExamples_ts
   module_src_types_navigatorVerification_ts[&quot;src/types/navigatorVerification.ts&quot;]
   package__ankhorage_navigator -.-&gt; module_src_types_navigatorVerification_ts
+  module_src_types_routing_ts[&quot;src/types/routing.ts&quot;]
+  package__ankhorage_navigator -.-&gt; module_src_types_routing_ts
   module_src_types_workspaceNavigation_ts[&quot;src/types/workspaceNavigation.ts&quot;]
   package__ankhorage_navigator -.-&gt; module_src_types_workspaceNavigation_ts
   module_src_utils_assertNavigatorCliOptions_ts[&quot;src/utils/assertNavigatorCliOptions.ts&quot;]
@@ -4122,7 +4161,8 @@
   module_src_utils_validateNavigator_ts --&gt; module_src_utils_validateNavigatorBindings_ts
   module_src_utils_validateNavigatorBindings_ts[&quot;src/utils/validateNavigatorBindings.ts&quot;]
   package__ankhorage_navigator -.-&gt; module_src_utils_validateNavigatorBindings_ts
-  module_src_utils_validateNavigatorBindings_ts --&gt; module_src_features_routing_domain_resolveExpoRouterRoutePath_ts
+  module_src_utils_validateNavigatorBindings_ts --&gt; module_src_features_routing_domain_resolveRootEntry_ts
+  module_src_utils_validateNavigatorBindings_ts --&gt; module_src_types_routing_ts
   module_src_utils_validateNavigatorBindings_ts --&gt; module_src_utils_isNavigatorGenerationBindings_ts
   module_src_utils_validateNavigatorManifest_ts[&quot;src/utils/validateNavigatorManifest.ts&quot;]
   package__ankhorage_navigator -.-&gt; module_src_utils_validateNavigatorManifest_ts
@@ -4237,6 +4277,10 @@
   module_tests_resolveNavigatorHeaderOwnership_test_ts[&quot;tests/resolveNavigatorHeaderOwnership.test.ts&quot;]
   package__ankhorage_navigator -.-&gt; module_tests_resolveNavigatorHeaderOwnership_test_ts
   module_tests_resolveNavigatorHeaderOwnership_test_ts --&gt; module_src_navigator_ts
+  module_tests_rootEntry_test_ts[&quot;tests/rootEntry.test.ts&quot;]
+  package__ankhorage_navigator -.-&gt; module_tests_rootEntry_test_ts
+  module_tests_rootEntry_test_ts --&gt; module_src_navigator_ts
+  module_tests_rootEntry_test_ts --&gt; module_tests_routerPolicy_ts
   module_tests_routerPolicy_ts[&quot;tests/routerPolicy.ts&quot;]
   package__ankhorage_navigator -.-&gt; module_tests_routerPolicy_ts
   module_tests_sourceStructure_test_ts[&quot;tests/sourceStructure.test.ts&quot;]
@@ -4307,6 +4351,7 @@
   module_src_features_routing_domain_createRootOutputPlan_ts[&quot;src/features/routing/domain/createRootOutputPlan.ts&quot;]
   module_src_features_routing_domain_resolveExpoRouterRoutePath_ts[&quot;src/features/routing/domain/resolveExpoRouterRoutePath.ts&quot;]
   module_src_features_routing_domain_resolveNavigatorInitialRouteName_ts[&quot;src/features/routing/domain/resolveNavigatorInitialRouteName.ts&quot;]
+  module_src_features_routing_domain_resolveRootEntry_ts[&quot;src/features/routing/domain/resolveRootEntry.ts&quot;]
   module_src_features_slot_adapters_outbound_generateSlotLayoutFile_ts[&quot;src/features/slot/adapters/outbound/generateSlotLayoutFile.ts&quot;]
   module_src_features_slot_application_createSlotAdapter_ts[&quot;src/features/slot/application/createSlotAdapter.ts&quot;]
   module_src_features_slot_domain_addSlotDiagnostics_ts[&quot;src/features/slot/domain/addSlotDiagnostics.ts&quot;]
@@ -4357,6 +4402,7 @@
   module_src_types_navigatorCli_ts[&quot;src/types/navigatorCli.ts&quot;]
   module_src_types_navigatorExamples_ts[&quot;src/types/navigatorExamples.ts&quot;]
   module_src_types_navigatorVerification_ts[&quot;src/types/navigatorVerification.ts&quot;]
+  module_src_types_routing_ts[&quot;src/types/routing.ts&quot;]
   module_src_types_workspaceNavigation_ts[&quot;src/types/workspaceNavigation.ts&quot;]
   module_src_utils_assertNavigatorCliOptions_ts[&quot;src/utils/assertNavigatorCliOptions.ts&quot;]
   module_src_utils_createNavigatorExamplePlan_ts[&quot;src/utils/createNavigatorExamplePlan.ts&quot;]
@@ -4408,6 +4454,7 @@
   module_tests_packageBoundary_test_ts[&quot;tests/packageBoundary.test.ts&quot;]
   module_tests_publicEntrypoints_test_ts[&quot;tests/publicEntrypoints.test.ts&quot;]
   module_tests_resolveNavigatorHeaderOwnership_test_ts[&quot;tests/resolveNavigatorHeaderOwnership.test.ts&quot;]
+  module_tests_rootEntry_test_ts[&quot;tests/rootEntry.test.ts&quot;]
   module_tests_routerPolicy_ts[&quot;tests/routerPolicy.ts&quot;]
   module_tests_sourceStructure_test_ts[&quot;tests/sourceStructure.test.ts&quot;]
   module_tests_splitView_test_ts[&quot;tests/splitView.test.ts&quot;]
@@ -4522,10 +4569,13 @@
   module_src_features_embedded_domain_resolveEmbeddedInitialRoute_test_ts --&gt; module_src_features_embedded_domain_resolveEmbeddedInitialRoute_ts
   module_src_features_embedded_domain_resolveEmbeddedScreenOptions_test_ts --&gt; module_src_features_embedded_domain_resolveEmbeddedScreenOptions_ts
   module_src_features_routing_adapters_outbound_createNavigatorLayoutImports_test_ts --&gt; module_src_features_routing_adapters_outbound_createNavigatorLayoutImports_ts
-  module_src_features_routing_adapters_outbound_generateRootRedirectFile_ts --&gt; module_src_features_routing_domain_resolveExpoRouterRoutePath_ts
+  module_src_features_routing_adapters_outbound_generateRootRedirectFile_ts --&gt; module_src_features_routing_domain_resolveRootEntry_ts
   module_src_features_routing_adapters_outbound_generateScreenFile_ts --&gt; module_src_features_routing_domain_resolveExpoRouterRoutePath_ts
   module_src_features_routing_adapters_outbound_renderNavigatorLayoutAnchor_ts --&gt; module_src_features_routing_domain_resolveNavigatorInitialRouteName_ts
+  module_src_features_routing_domain_createRootOutputPlan_ts --&gt; module_src_features_routing_domain_resolveRootEntry_ts
   module_src_features_routing_domain_resolveNavigatorInitialRouteName_ts --&gt; module_src_features_routing_domain_resolveExpoRouterRoutePath_ts
+  module_src_features_routing_domain_resolveRootEntry_ts --&gt; module_src_features_routing_domain_resolveExpoRouterRoutePath_ts
+  module_src_features_routing_domain_resolveRootEntry_ts --&gt; module_src_types_routing_ts
   module_src_features_split_view_application_resolveSplitViewAdapterPlan_ts --&gt; module_src_constants_navigator_ts
   module_src_features_split_view_domain_addSplitViewDiagnostics_ts --&gt; module_src_constants_navigator_ts
   module_src_features_stack_application_createStackAdapter_ts --&gt; module_src_constants_navigator_ts
@@ -4629,7 +4679,8 @@
   module_src_utils_resolveNavigatorIcon_ts --&gt; module_src_types_headlessTabs_ts
   module_src_utils_validateNavigator_ts --&gt; module_src_utils_createNavigatorPlan_ts
   module_src_utils_validateNavigator_ts --&gt; module_src_utils_validateNavigatorBindings_ts
-  module_src_utils_validateNavigatorBindings_ts --&gt; module_src_features_routing_domain_resolveExpoRouterRoutePath_ts
+  module_src_utils_validateNavigatorBindings_ts --&gt; module_src_features_routing_domain_resolveRootEntry_ts
+  module_src_utils_validateNavigatorBindings_ts --&gt; module_src_types_routing_ts
   module_src_utils_validateNavigatorBindings_ts --&gt; module_src_utils_isNavigatorGenerationBindings_ts
   module_src_utils_validateNavigatorManifest_ts --&gt; module_src_features_custom_domain_addCustomNavigatorDiagnostics_ts
   module_src_utils_validateNavigatorManifest_ts --&gt; module_src_features_routing_domain_resolveExpoRouterRoutePath_ts
@@ -4695,6 +4746,8 @@
   module_tests_packageBoundary_test_ts --&gt; module_src_metadata_ts
   module_tests_publicEntrypoints_test_ts --&gt; module_package_json
   module_tests_resolveNavigatorHeaderOwnership_test_ts --&gt; module_src_navigator_ts
+  module_tests_rootEntry_test_ts --&gt; module_src_navigator_ts
+  module_tests_rootEntry_test_ts --&gt; module_tests_routerPolicy_ts
   module_tests_sourceStructure_test_ts --&gt; module_package_json
   module_tests_splitView_test_ts --&gt; module_src_constants_navigator_ts
   module_tests_splitView_test_ts --&gt; module_src_features_catalog_composition_getNavigatorCatalog_ts
@@ -4755,6 +4808,7 @@
   module_src_features_routing_domain_createRootOutputPlan_ts[&quot;src/features/routing/domain/createRootOutputPlan.ts&quot;]
   module_src_features_routing_domain_resolveExpoRouterRoutePath_ts[&quot;src/features/routing/domain/resolveExpoRouterRoutePath.ts&quot;]
   module_src_features_routing_domain_resolveNavigatorInitialRouteName_ts[&quot;src/features/routing/domain/resolveNavigatorInitialRouteName.ts&quot;]
+  module_src_features_routing_domain_resolveRootEntry_ts[&quot;src/features/routing/domain/resolveRootEntry.ts&quot;]
   module_src_features_slot_adapters_outbound_generateSlotLayoutFile_ts[&quot;src/features/slot/adapters/outbound/generateSlotLayoutFile.ts&quot;]
   module_src_features_slot_application_createSlotAdapter_ts[&quot;src/features/slot/application/createSlotAdapter.ts&quot;]
   module_src_features_slot_domain_addSlotDiagnostics_ts[&quot;src/features/slot/domain/addSlotDiagnostics.ts&quot;]
@@ -4805,6 +4859,7 @@
   module_src_types_navigatorCli_ts[&quot;src/types/navigatorCli.ts&quot;]
   module_src_types_navigatorExamples_ts[&quot;src/types/navigatorExamples.ts&quot;]
   module_src_types_navigatorVerification_ts[&quot;src/types/navigatorVerification.ts&quot;]
+  module_src_types_routing_ts[&quot;src/types/routing.ts&quot;]
   module_src_types_workspaceNavigation_ts[&quot;src/types/workspaceNavigation.ts&quot;]
   module_src_utils_assertNavigatorCliOptions_ts[&quot;src/utils/assertNavigatorCliOptions.ts&quot;]
   module_src_utils_createNavigatorExamplePlan_ts[&quot;src/utils/createNavigatorExamplePlan.ts&quot;]
@@ -4856,6 +4911,7 @@
   module_tests_packageBoundary_test_ts[&quot;tests/packageBoundary.test.ts&quot;]
   module_tests_publicEntrypoints_test_ts[&quot;tests/publicEntrypoints.test.ts&quot;]
   module_tests_resolveNavigatorHeaderOwnership_test_ts[&quot;tests/resolveNavigatorHeaderOwnership.test.ts&quot;]
+  module_tests_rootEntry_test_ts[&quot;tests/rootEntry.test.ts&quot;]
   module_tests_routerPolicy_ts[&quot;tests/routerPolicy.ts&quot;]
   module_tests_sourceStructure_test_ts[&quot;tests/sourceStructure.test.ts&quot;]
   module_tests_splitView_test_ts[&quot;tests/splitView.test.ts&quot;]
@@ -4970,10 +5026,13 @@
   module_src_features_embedded_domain_resolveEmbeddedInitialRoute_test_ts --&gt; module_src_features_embedded_domain_resolveEmbeddedInitialRoute_ts
   module_src_features_embedded_domain_resolveEmbeddedScreenOptions_test_ts --&gt; module_src_features_embedded_domain_resolveEmbeddedScreenOptions_ts
   module_src_features_routing_adapters_outbound_createNavigatorLayoutImports_test_ts --&gt; module_src_features_routing_adapters_outbound_createNavigatorLayoutImports_ts
-  module_src_features_routing_adapters_outbound_generateRootRedirectFile_ts --&gt; module_src_features_routing_domain_resolveExpoRouterRoutePath_ts
+  module_src_features_routing_adapters_outbound_generateRootRedirectFile_ts --&gt; module_src_features_routing_domain_resolveRootEntry_ts
   module_src_features_routing_adapters_outbound_generateScreenFile_ts --&gt; module_src_features_routing_domain_resolveExpoRouterRoutePath_ts
   module_src_features_routing_adapters_outbound_renderNavigatorLayoutAnchor_ts --&gt; module_src_features_routing_domain_resolveNavigatorInitialRouteName_ts
+  module_src_features_routing_domain_createRootOutputPlan_ts --&gt; module_src_features_routing_domain_resolveRootEntry_ts
   module_src_features_routing_domain_resolveNavigatorInitialRouteName_ts --&gt; module_src_features_routing_domain_resolveExpoRouterRoutePath_ts
+  module_src_features_routing_domain_resolveRootEntry_ts --&gt; module_src_features_routing_domain_resolveExpoRouterRoutePath_ts
+  module_src_features_routing_domain_resolveRootEntry_ts --&gt; module_src_types_routing_ts
   module_src_features_split_view_application_resolveSplitViewAdapterPlan_ts --&gt; module_src_constants_navigator_ts
   module_src_features_split_view_domain_addSplitViewDiagnostics_ts --&gt; module_src_constants_navigator_ts
   module_src_features_stack_application_createStackAdapter_ts --&gt; module_src_constants_navigator_ts
@@ -5077,7 +5136,8 @@
   module_src_utils_resolveNavigatorIcon_ts --&gt; module_src_types_headlessTabs_ts
   module_src_utils_validateNavigator_ts --&gt; module_src_utils_createNavigatorPlan_ts
   module_src_utils_validateNavigator_ts --&gt; module_src_utils_validateNavigatorBindings_ts
-  module_src_utils_validateNavigatorBindings_ts --&gt; module_src_features_routing_domain_resolveExpoRouterRoutePath_ts
+  module_src_utils_validateNavigatorBindings_ts --&gt; module_src_features_routing_domain_resolveRootEntry_ts
+  module_src_utils_validateNavigatorBindings_ts --&gt; module_src_types_routing_ts
   module_src_utils_validateNavigatorBindings_ts --&gt; module_src_utils_isNavigatorGenerationBindings_ts
   module_src_utils_validateNavigatorManifest_ts --&gt; module_src_features_custom_domain_addCustomNavigatorDiagnostics_ts
   module_src_utils_validateNavigatorManifest_ts --&gt; module_src_features_routing_domain_resolveExpoRouterRoutePath_ts
@@ -5143,6 +5203,8 @@
   module_tests_packageBoundary_test_ts --&gt; module_src_metadata_ts
   module_tests_publicEntrypoints_test_ts --&gt; module_package_json
   module_tests_resolveNavigatorHeaderOwnership_test_ts --&gt; module_src_navigator_ts
+  module_tests_rootEntry_test_ts --&gt; module_src_navigator_ts
+  module_tests_rootEntry_test_ts --&gt; module_tests_routerPolicy_ts
   module_tests_sourceStructure_test_ts --&gt; module_package_json
   module_tests_splitView_test_ts --&gt; module_src_constants_navigator_ts
   module_tests_splitView_test_ts --&gt; module_src_features_catalog_composition_getNavigatorCatalog_ts
@@ -5205,6 +5267,7 @@
   module_src_features_routing_domain_createRootOutputPlan_ts[&quot;src/features/routing/domain/createRootOutputPlan.ts&quot;]
   module_src_features_routing_domain_resolveExpoRouterRoutePath_ts[&quot;src/features/routing/domain/resolveExpoRouterRoutePath.ts&quot;]
   module_src_features_routing_domain_resolveNavigatorInitialRouteName_ts[&quot;src/features/routing/domain/resolveNavigatorInitialRouteName.ts&quot;]
+  module_src_features_routing_domain_resolveRootEntry_ts[&quot;src/features/routing/domain/resolveRootEntry.ts&quot;]
   module_src_features_slot_adapters_outbound_generateSlotLayoutFile_ts[&quot;src/features/slot/adapters/outbound/generateSlotLayoutFile.ts&quot;]
   module_src_features_slot_application_createSlotAdapter_ts[&quot;src/features/slot/application/createSlotAdapter.ts&quot;]
   module_src_features_slot_domain_addSlotDiagnostics_ts[&quot;src/features/slot/domain/addSlotDiagnostics.ts&quot;]
@@ -5255,6 +5318,7 @@
   module_src_types_navigatorCli_ts[&quot;src/types/navigatorCli.ts&quot;]
   module_src_types_navigatorExamples_ts[&quot;src/types/navigatorExamples.ts&quot;]
   module_src_types_navigatorVerification_ts[&quot;src/types/navigatorVerification.ts&quot;]
+  module_src_types_routing_ts[&quot;src/types/routing.ts&quot;]
   module_src_types_workspaceNavigation_ts[&quot;src/types/workspaceNavigation.ts&quot;]
   module_src_utils_assertNavigatorCliOptions_ts[&quot;src/utils/assertNavigatorCliOptions.ts&quot;]
   module_src_utils_createNavigatorExamplePlan_ts[&quot;src/utils/createNavigatorExamplePlan.ts&quot;]
@@ -5306,6 +5370,7 @@
   module_tests_packageBoundary_test_ts[&quot;tests/packageBoundary.test.ts&quot;]
   module_tests_publicEntrypoints_test_ts[&quot;tests/publicEntrypoints.test.ts&quot;]
   module_tests_resolveNavigatorHeaderOwnership_test_ts[&quot;tests/resolveNavigatorHeaderOwnership.test.ts&quot;]
+  module_tests_rootEntry_test_ts[&quot;tests/rootEntry.test.ts&quot;]
   module_tests_routerPolicy_ts[&quot;tests/routerPolicy.ts&quot;]
   module_tests_sourceStructure_test_ts[&quot;tests/sourceStructure.test.ts&quot;]
   module_tests_splitView_test_ts[&quot;tests/splitView.test.ts&quot;]
@@ -5483,6 +5548,7 @@
   module_src_features_routing_domain_createRootOutputPlan_ts[&quot;src/features/routing/domain/createRootOutputPlan.ts&quot;]
   module_src_features_routing_domain_resolveExpoRouterRoutePath_ts[&quot;src/features/routing/domain/resolveExpoRouterRoutePath.ts&quot;]
   module_src_features_routing_domain_resolveNavigatorInitialRouteName_ts[&quot;src/features/routing/domain/resolveNavigatorInitialRouteName.ts&quot;]
+  module_src_features_routing_domain_resolveRootEntry_ts[&quot;src/features/routing/domain/resolveRootEntry.ts&quot;]
   module_src_features_slot_adapters_outbound_generateSlotLayoutFile_ts[&quot;src/features/slot/adapters/outbound/generateSlotLayoutFile.ts&quot;]
   module_src_features_slot_application_createSlotAdapter_ts[&quot;src/features/slot/application/createSlotAdapter.ts&quot;]
   module_src_features_slot_domain_addSlotDiagnostics_ts[&quot;src/features/slot/domain/addSlotDiagnostics.ts&quot;]
@@ -5533,6 +5599,7 @@
   module_src_types_navigatorCli_ts[&quot;src/types/navigatorCli.ts&quot;]
   module_src_types_navigatorExamples_ts[&quot;src/types/navigatorExamples.ts&quot;]
   module_src_types_navigatorVerification_ts[&quot;src/types/navigatorVerification.ts&quot;]
+  module_src_types_routing_ts[&quot;src/types/routing.ts&quot;]
   module_src_types_workspaceNavigation_ts[&quot;src/types/workspaceNavigation.ts&quot;]
   module_src_utils_assertNavigatorCliOptions_ts[&quot;src/utils/assertNavigatorCliOptions.ts&quot;]
   module_src_utils_createNavigatorExamplePlan_ts[&quot;src/utils/createNavigatorExamplePlan.ts&quot;]
@@ -5584,6 +5651,7 @@
   module_tests_packageBoundary_test_ts[&quot;tests/packageBoundary.test.ts&quot;]
   module_tests_publicEntrypoints_test_ts[&quot;tests/publicEntrypoints.test.ts&quot;]
   module_tests_resolveNavigatorHeaderOwnership_test_ts[&quot;tests/resolveNavigatorHeaderOwnership.test.ts&quot;]
+  module_tests_rootEntry_test_ts[&quot;tests/rootEntry.test.ts&quot;]
   module_tests_routerPolicy_ts[&quot;tests/routerPolicy.ts&quot;]
   module_tests_sourceStructure_test_ts[&quot;tests/sourceStructure.test.ts&quot;]
   module_tests_splitView_test_ts[&quot;tests/splitView.test.ts&quot;]
@@ -6556,8 +6624,12 @@
       <h2>src/features/routing/domain/createRootOutputPlan.ts</h2>
       <article class="item" data-search="createRootOutputPlan src/features/routing/domain/createRootOutputPlan.ts Give an opted-in public root route its matching Expo module without changing nested semantics.">
     <h3>createRootOutputPlan</h3>
-    <p class="muted"><code>src/features/routing/domain/createRootOutputPlan.ts:4:1</code></p>
+    <p class="muted"><code>src/features/routing/domain/createRootOutputPlan.ts:6:1</code></p>
     <p>Give an opted-in public root route its matching Expo module without changing nested semantics.</p>
+</article><article class="item" data-search="withIndexRoute src/features/routing/domain/createRootOutputPlan.ts Rebuild only the route chain that leads to the public root so it materializes as an `index` module.">
+    <h3>withIndexRoute</h3>
+    <p class="muted"><code>src/features/routing/domain/createRootOutputPlan.ts:16:1</code></p>
+    <p>Rebuild only the route chain that leads to the public root so it materializes as an `index` module.</p>
 </article>
     </section>
   </section><section id="view-src-features-routing-domain-resolveexporouterroutepath-ts" class="view" data-view="src/features/routing/domain/resolveExpoRouterRoutePath.ts" hidden>
@@ -6576,6 +6648,31 @@
     <h3>resolveNavigatorInitialRouteName</h3>
     <p class="muted"><code>src/features/routing/domain/resolveNavigatorInitialRouteName.ts:6:1</code></p>
     <p>Map a semantic initial route identity onto Expo Router&#39;s module registration name.</p>
+</article>
+    </section>
+  </section><section id="view-src-features-routing-domain-resolverootentry-ts" class="view" data-view="src/features/routing/domain/resolveRootEntry.ts" hidden>
+    <section class="panel">
+      <h2>src/features/routing/domain/resolveRootEntry.ts</h2>
+      <article class="item" data-search="resolveRootEntry src/features/routing/domain/resolveRootEntry.ts Resolve the one public root entry that validation and generation both derive from the initial route.">
+    <h3>resolveRootEntry</h3>
+    <p class="muted"><code>src/features/routing/domain/resolveRootEntry.ts:8:1</code></p>
+    <p>Resolve the one public root entry that validation and generation both derive from the initial route.</p>
+</article><article class="item" data-search="followPathlessGroups src/features/routing/domain/resolveRootEntry.ts Descend through pathless groups via their initial routes until a route with a public path or index module.">
+    <h3>followPathlessGroups</h3>
+    <p class="muted"><code>src/features/routing/domain/resolveRootEntry.ts:36:1</code></p>
+    <p>Descend through pathless groups via their initial routes until a route with a public path or index module.</p>
+</article><article class="item" data-search="isPathlessGroup src/features/routing/domain/resolveRootEntry.ts A pathless group contributes only parenthesized Expo Router segments and no public URL segment.">
+    <h3>isPathlessGroup</h3>
+    <p class="muted"><code>src/features/routing/domain/resolveRootEntry.ts:53:1</code></p>
+    <p>A pathless group contributes only parenthesized Expo Router segments and no public URL segment.</p>
+</article><article class="item" data-search="isRootIndexRoute src/features/routing/domain/resolveRootEntry.ts A route is the public root when it is already the index module or declares the public path `/`.">
+    <h3>isRootIndexRoute</h3>
+    <p class="muted"><code>src/features/routing/domain/resolveRootEntry.ts:60:1</code></p>
+    <p>A route is the public root when it is already the index module or declares the public path `/`.</p>
+</article><article class="item" data-search="hasCompetingIndexRoute src/features/routing/domain/resolveRootEntry.ts Detect another authored index module that would compete with a root entry reached through a group.">
+    <h3>hasCompetingIndexRoute</h3>
+    <p class="muted"><code>src/features/routing/domain/resolveRootEntry.ts:65:1</code></p>
+    <p>Detect another authored index module that would compete with a root entry reached through a group.</p>
 </article>
     </section>
   </section><section id="view-src-features-slot-adapters-outbound-generateslotlayoutfile-ts" class="view" data-view="src/features/slot/adapters/outbound/generateSlotLayoutFile.ts" hidden>
@@ -7619,35 +7716,35 @@
       <h2>src/utils/validateNavigatorBindings.ts</h2>
       <article class="item" data-search="validateNavigatorBindings src/utils/validateNavigatorBindings.ts Validate only the narrow generated-module bindings required by a resolved navigator plan.">
     <h3>validateNavigatorBindings</h3>
-    <p class="muted"><code>src/utils/validateNavigatorBindings.ts:16:1</code></p>
+    <p class="muted"><code>src/utils/validateNavigatorBindings.ts:17:1</code></p>
     <p>Validate only the narrow generated-module bindings required by a resolved navigator plan.</p>
 </article><article class="item" data-search="validateRootGenerationOptions src/utils/validateNavigatorBindings.ts Validate optional root-only output before it can add imports or replace an index module.">
     <h3>validateRootGenerationOptions</h3>
-    <p class="muted"><code>src/utils/validateNavigatorBindings.ts:44:1</code></p>
+    <p class="muted"><code>src/utils/validateNavigatorBindings.ts:71:1</code></p>
     <p>Validate optional root-only output before it can add imports or replace an index module.</p>
 </article><article class="item" data-search="validateSuppliedBindings src/utils/validateNavigatorBindings.ts Validate every supplied module record, including currently unreferenced bindings.">
     <h3>validateSuppliedBindings</h3>
-    <p class="muted"><code>src/utils/validateNavigatorBindings.ts:100:1</code></p>
+    <p class="muted"><code>src/utils/validateNavigatorBindings.ts:92:1</code></p>
     <p>Validate every supplied module record, including currently unreferenced bindings.</p>
 </article><article class="item" data-search="validateNodeBindings src/utils/validateNavigatorBindings.ts Traverse one node and validate every screen, guard, and presentation module it references.">
     <h3>validateNodeBindings</h3>
-    <p class="muted"><code>src/utils/validateNavigatorBindings.ts:136:1</code></p>
+    <p class="muted"><code>src/utils/validateNavigatorBindings.ts:128:1</code></p>
     <p>Traverse one node and validate every screen, guard, and presentation module it references.</p>
 </article><article class="item" data-search="validateTabsBindings src/utils/validateNavigatorBindings.ts Validate optional Headless and Native Tabs runtime bindings.">
     <h3>validateTabsBindings</h3>
-    <p class="muted"><code>src/utils/validateNavigatorBindings.ts:171:1</code></p>
+    <p class="muted"><code>src/utils/validateNavigatorBindings.ts:163:1</code></p>
     <p>Validate optional Headless and Native Tabs runtime bindings.</p>
 </article><article class="item" data-search="validateSplitViewBindings src/utils/validateNavigatorBindings.ts Validate Split View column and inspector screen bindings.">
     <h3>validateSplitViewBindings</h3>
-    <p class="muted"><code>src/utils/validateNavigatorBindings.ts:214:1</code></p>
+    <p class="muted"><code>src/utils/validateNavigatorBindings.ts:206:1</code></p>
     <p>Validate Split View column and inspector screen bindings.</p>
 </article><article class="item" data-search="validateModuleBinding src/utils/validateNavigatorBindings.ts Validate one required module/symbol pair and emit a portable diagnostic on failure.">
     <h3>validateModuleBinding</h3>
-    <p class="muted"><code>src/utils/validateNavigatorBindings.ts:237:1</code></p>
+    <p class="muted"><code>src/utils/validateNavigatorBindings.ts:229:1</code></p>
     <p>Validate one required module/symbol pair and emit a portable diagnostic on failure.</p>
 </article><article class="item" data-search="validateStaticImport src/utils/validateNavigatorBindings.ts Emit a portable diagnostic for an unsafe supplied module or export name.">
     <h3>validateStaticImport</h3>
-    <p class="muted"><code>src/utils/validateNavigatorBindings.ts:255:1</code></p>
+    <p class="muted"><code>src/utils/validateNavigatorBindings.ts:247:1</code></p>
     <p>Emit a portable diagnostic for an unsafe supplied module or export name.</p>
 </article>
     </section>
