@@ -1,5 +1,11 @@
 # @ankhorage/navigator
 
+## 3.10.18
+
+### Patch Changes
+
+- 0828360: Fix generated responsive Headless Tabs layouts to use canonical JSX property ordering.
+
 ## 3.10.17
 
 ### Patch Changes
