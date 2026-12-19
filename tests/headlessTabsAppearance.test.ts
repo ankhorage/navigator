@@ -134,6 +134,8 @@ describe('@ankhorage/navigator Headless Tabs appearance', () => {
     expect(layout).toContain(`<HeadlessTabsLayout
       appearance={appearance}
       brandingMediaResolver={NavigatorBrandingMediaResolver}
+      presentations={presentations}
+      routes={routes}
       themeRoleResolver={NavigatorThemeRoleResolver}`);
     expect(layout).toContain("themeRole: 'navigation.background'");
     expect(layout).toContain("mediaId: 'brand-logo'");

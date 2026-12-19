@@ -252,7 +252,9 @@ function renderHeadlessTabsLayout(
     customPresentation.trim(),
     'presentations={presentations}',
     'routes={routes}',
-  ].filter((property) => property !== '');
+  ]
+    .filter((property) => property !== '')
+    .sort();
   const inline = `<HeadlessTabsLayout ${properties.join(' ')} />`;
   if (inline.length <= 100) return inline;
   return `<HeadlessTabsLayout\n${properties.map((property) => `      ${property}`).join('\n')}\n    />`;
