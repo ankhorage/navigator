@@ -116,8 +116,25 @@ describe('@ankhorage/navigator Headless Tabs appearance', () => {
     });
     const layout = layoutOf(result);
     expect(layout).toContain('appearance={appearance}');
-    expect(layout).toContain('themeRoleResolver={NavigatorThemeRoleResolver}');
     expect(layout).toContain('brandingMediaResolver={NavigatorBrandingMediaResolver}');
+    expect(layout).toContain('themeRoleResolver={NavigatorThemeRoleResolver}');
+    expect(layout).toContain(`const appearance = {
+  background: { themeRole: 'navigation.background' },
+  foreground: { themeRole: 'navigation.foreground' },
+  divider: { themeRole: 'navigation.divider' },
+  branding: { logo: { mediaId: 'brand-logo' }, label: 'Workspace' },
+  interaction: {
+    selected: { themeRole: 'navigation.selected' },
+    hover: { themeRole: 'navigation.hover' },
+    pressed: { themeRole: 'navigation.pressed' },
+    disabled: { themeRole: 'navigation.disabled' },
+    focus: { themeRole: 'navigation.focus' },
+  },
+} as const;`);
+    expect(layout).toContain(`<HeadlessTabsLayout
+      appearance={appearance}
+      brandingMediaResolver={NavigatorBrandingMediaResolver}
+      themeRoleResolver={NavigatorThemeRoleResolver}`);
     expect(layout).toContain("themeRole: 'navigation.background'");
     expect(layout).toContain("mediaId: 'brand-logo'");
     expect(layout).toContain("from '@/theme/roles'");
