@@ -5949,7 +5949,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts",
-        "line": 262,
+        "line": 264,
         "column": 1
       }
     },
