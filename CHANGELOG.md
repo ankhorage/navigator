@@ -1,5 +1,11 @@
 # @ankhorage/navigator
 
+## 3.10.16
+
+### Patch Changes
+
+- e33f920: Format generated Headless Tabs appearance layouts and order branded resolver props canonically.
+
 ## 3.10.15
 
 ### Patch Changes
