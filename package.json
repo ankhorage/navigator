@@ -25,11 +25,11 @@
     "url": "https://github.com/ankhorage/navigator/issues"
   },
   "type": "module",
-  "packageManager": "bun@1.4.5",
   "publishConfig": {
     "access": "public"
   },
   "sideEffects": false,
+  "packageManager": "bun@1.4.5",
   "main": "./dist/navigator.js",
   "types": "./dist/navigator.d.ts",
   "exports": {
@@ -243,8 +243,15 @@
   },
   "scripts": {
     "build": "rm -rf dist tsconfig.tsbuildinfo && bun x tsc -p tsconfig.build.json",
-    "changeset": "ankhorage-changeset",
-    "changeset:status": "ankhorage-changeset status --since=origin/main",
+    "devtools:changeset:create": "ankh devtools changeset create",
+    "devtools:changeset:status": "ankh devtools changeset status",
+    "devtools:changeset:version": "ankh devtools changeset version",
+    "devtools:fallow:check": "ankh devtools fallow check",
+    "devtools:format:apply": "ankh devtools format apply",
+    "devtools:format:check": "ankh devtools format check",
+    "devtools:knip:check": "ankh devtools knip check",
+    "devtools:lint:apply": "ankh devtools lint apply",
+    "devtools:lint:check": "ankh devtools lint check",
     "docs": "paradox",
     "examples:acceptance": "bun run examples:consumer && bun run examples:validate && bun run examples:exports && bun run examples:browser && bun run examples:local-scroll",
     "examples:browser": "bun scripts/verify-example-browser.ts",
@@ -255,15 +262,9 @@
     "examples:synchronize": "bun run examples:generate && bun scripts/synchronize-example-lockfiles.ts",
     "examples:validate": "bun scripts/validate-example-projects.ts",
     "examples:verify": "bun run build && bun scripts/run-local-example-provider.ts verify --target .",
-    "format": "ankhorage-prettier --write .",
-    "format:check": "ankhorage-prettier --check .",
-    "knip:check": "ankhorage-knip",
-    "lint": "ankhorage-eslint . --max-warnings=0",
-    "lint:fix": "ankhorage-eslint . --fix --max-warnings=0",
     "release:synchronize": "bun run examples:synchronize && bun run docs && bun run format",
     "test": "bun test src tests",
-    "typecheck": "bun x tsc --noEmit -p tsconfig.json && bun x tsc --noEmit -p tsconfig.scripts.json",
-    "version-packages": "ankhorage-changeset version"
+    "typecheck": "bun x tsc --noEmit -p tsconfig.json && bun x tsc --noEmit -p tsconfig.scripts.json"
   },
   "dependencies": {
     "@ankhorage/capability": "^0.2.3",
@@ -317,7 +318,6 @@
     "@react-native-vector-icons/fontawesome6": "^14.0.0",
     "@react-native-vector-icons/ionicons": "^14.0.0",
     "@react-native-vector-icons/material-design-icons": "^14.0.0",
-    "@types/bun": "^1.4.5",
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
     "expo": "58.1.2",
@@ -332,6 +332,7 @@
     "react-native-tab-view": "^4.3.5",
     "react-native-web": "~0.21.4",
     "react-native-worklets": "^0.14.1",
+    "@types/bun": "^1.4.5",
     "typescript": "~6.0.3"
   }
 }
