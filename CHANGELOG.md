@@ -1,5 +1,11 @@
 # @ankhorage/navigator
 
+## 3.10.17
+
+### Patch Changes
+
+- ecd1d81: Update dependencies: `@ankhorage/contracts`.
+
 ## 3.10.16
 
 ### Patch Changes
