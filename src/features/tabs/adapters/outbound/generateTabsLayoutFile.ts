@@ -103,10 +103,10 @@ function createHeadlessAppearanceBindings(
     return {
       imports,
       properties,
-      source: `\nconst appearance = ${serializeJavaScriptLiteral(appearance)} as const;`,
+      source: renderHeadlessTabsAppearanceSource(appearance),
     };
   }
-  return createHeadlessBrandingAppearanceBindings(appearance, bindings, imports, properties);
+  return createHeadlessBrandingAppearanceBindings(appearance, bindings, imports);
 }
 
 /*** Add the consumer branding resolver required by an authored Headless Tabs logo. */
@@ -114,7 +114,6 @@ function createHeadlessBrandingAppearanceBindings(
   appearance: HeadlessTabsAppearance,
   bindings: NavigatorGenerationBindings,
   imports: readonly GeneratedImport[],
-  properties: readonly string[],
 ): HeadlessAppearanceBindings {
   const { brandingMediaResolver } = bindings;
   if (brandingMediaResolver === undefined) {
@@ -134,9 +133,33 @@ function createHeadlessBrandingAppearanceBindings(
         'NavigatorBrandingMediaResolver',
       ),
     ],
-    properties: [...properties, 'brandingMediaResolver={NavigatorBrandingMediaResolver}'],
-    source: `\nconst appearance = ${serializeJavaScriptLiteral(appearance)} as const;`,
+    properties: [
+      'appearance={appearance}',
+      'brandingMediaResolver={NavigatorBrandingMediaResolver}',
+      'themeRoleResolver={NavigatorThemeRoleResolver}',
+    ],
+    source: renderHeadlessTabsAppearanceSource(appearance),
   };
+}
+
+/*** Render the fixed Headless Tabs appearance contract within the generated source print width. */
+function renderHeadlessTabsAppearanceSource(appearance: HeadlessTabsAppearance): string {
+  const branding =
+    appearance.branding === undefined
+      ? ''
+      : `  branding: ${serializeJavaScriptLiteral(appearance.branding)},\n`;
+  return `\nconst appearance = {
+  background: ${serializeJavaScriptLiteral(appearance.background)},
+  foreground: ${serializeJavaScriptLiteral(appearance.foreground)},
+  divider: ${serializeJavaScriptLiteral(appearance.divider)},
+${branding}  interaction: {
+    selected: ${serializeJavaScriptLiteral(appearance.interaction.selected)},
+    hover: ${serializeJavaScriptLiteral(appearance.interaction.hover)},
+    pressed: ${serializeJavaScriptLiteral(appearance.interaction.pressed)},
+    disabled: ${serializeJavaScriptLiteral(appearance.interaction.disabled)},
+    focus: ${serializeJavaScriptLiteral(appearance.interaction.focus)},
+  },
+} as const;`;
 }
 
 type HeadlessAppearanceBindings = Readonly<{
