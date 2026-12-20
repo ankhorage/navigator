@@ -1,5 +1,11 @@
 # @ankhorage/navigator
 
+## 3.10.23
+
+### Patch Changes
+
+- bbc8de3: Update dependencies: `@ankhorage/contracts`.
+
 ## 3.10.22
 
 ### Patch Changes
