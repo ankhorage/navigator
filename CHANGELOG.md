@@ -1,5 +1,11 @@
 # @ankhorage/navigator
 
+## 3.10.21
+
+### Patch Changes
+
+- b4e64fa: Update dependencies: `@ankhorage/contracts`.
+
 ## 3.10.20
 
 ### Patch Changes
