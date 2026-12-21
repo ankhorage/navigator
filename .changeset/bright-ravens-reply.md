@@ -1,5 +1,5 @@
 ---
-'@ankhorage/navigator': patch
+'@ankhorage/navigator': minor
 ---
 
-Adopt the published primary-navigation contract dependency.
+Resolve responsive Headless Tabs visibility and selected-item proxies from the published primary-navigation contract.

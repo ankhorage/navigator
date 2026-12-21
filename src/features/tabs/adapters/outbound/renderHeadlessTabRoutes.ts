@@ -23,6 +23,9 @@ function renderHeadlessTabRoute(
     renderHeadlessTabIcon(route.icon, iconSourceResolverName),
     `    label: ${serializeJavaScriptLiteral(route.label ?? route.name)},`,
     `    name: ${serializeJavaScriptLiteral(resolveExpoRouterRoutePath(route))},`,
+    ...(route.primaryNavigation === undefined
+      ? []
+      : [`    primaryNavigation: ${serializeJavaScriptLiteral(route.primaryNavigation)},`]),
     `    visible: ${serializeJavaScriptLiteral(route.showInPrimaryNavigation !== false)},`,
   ].filter((property): property is string => property !== undefined);
   return `  {

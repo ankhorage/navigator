@@ -15,6 +15,7 @@ export interface HeadlessTabsRoute {
   badge?: ReactNode;
   disabled?: boolean;
   icon?: HeadlessTabsIcon;
+  primaryNavigation?: RouteDefinition['primaryNavigation'];
 }
 
 /** A route binding resolved from the active Expo Router headless tab context. */
