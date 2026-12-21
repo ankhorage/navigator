@@ -89,6 +89,23 @@ Kind: `unknown`
 Module: `src/types/embeddedNavigation.ts`
 Source: `src/types/embeddedNavigation.ts:12:1`
 
+## ExpoRouterRoute
+
+Kind: `type`
+Module: `src/types/routing.ts`
+Source: `src/types/routing.ts:33:1`
+
+Represent one declared route in the form consumed by Expo Router navigation and file delivery.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| expoRouterPath | property | `string` | yes |  |
+| id | property | `string` | yes |  |
+| parameters | property | `{ readonly path: readonly NavigatorRouteParameter[]; readonly query: readonly NavigatorRouteParameter[]; }` | yes |  |
+| pathname | property | `string` | yes |  |
+
 ## generateNavigator
 
 Kind: `function`
@@ -430,6 +447,37 @@ Source: `src/types/navigatorExamples.ts:70:1`
 | examples | property | `readonly { readonly changedFiles: readonly string[]; readonly current: boolean; readonly id: NavigatorExampleId; readonly missingFiles: readonly string[]; }[]` | yes |  |
 | verified | property | `boolean` | yes |  |
 
+## NavigatorRouteParameter
+
+Kind: `type`
+Module: `src/types/routing.ts`
+Source: `src/types/routing.ts:20:1`
+
+Declare one named parameter accepted by a canonical Navigator route.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| location | property | `"path" \| "query"` | yes |  |
+| name | property | `string` | yes |  |
+
+## NavigatorRouteReference
+
+Kind: `type`
+Module: `src/types/routing.ts`
+Source: `src/types/routing.ts:26:1`
+
+Declare one host-owned route independently from generated application files.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| id | property | `string` | yes |  |
+| parameters | property | `readonly NavigatorRouteParameter[]` | yes |  |
+| pathname | property | `string` | yes |  |
+
 ## NavigatorVerificationResult
 
 Kind: `type`
@@ -445,6 +493,20 @@ Source: `src/types/navigatorVerification.ts:9:1`
 | deterministic | property | `boolean` | yes |  |
 | diagnostics | property | `readonly NavigatorDiagnostic[]` | yes |  |
 | support | property | `NavigatorSupportStatus` | yes |  |
+
+## resolveExpoRouterRoute
+
+Kind: `function`
+Module: `src/features/routing/domain/resolveExpoRouterRoute.ts`
+Source: `src/features/routing/domain/resolveExpoRouterRoute.ts:6:1`
+
+Resolve a declared route identity and its parameters into the canonical Expo Router representation.
+
+### Signatures
+
+- `(route: NavigatorRouteReference) => ExpoRouterRoute`
+  - route: `NavigatorRouteReference`
+  - returns: `ExpoRouterRoute`
 
 ## resolveHeadlessTabsPresentation
 

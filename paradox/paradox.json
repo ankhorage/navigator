@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v3.11.1",
+      "value": "v3.12.0",
       "color": "cb3837"
     },
     {
@@ -595,6 +595,25 @@
       ]
     },
     {
+      "path": "src/features/routing/domain/resolveExpoRouterRoute.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/navigator.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/routing/domain/resolveExpoRouterRoute.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/routing/domain/resolveExpoRouterRoutePath.ts",
+        "src/types/routing.ts"
+      ],
+      "exports": [
+        "resolveExpoRouterRoute"
+      ]
+    },
+    {
       "path": "src/features/routing/domain/resolveExpoRouterRoutePath.ts",
       "isEntrypoint": false,
       "dependencies": [],
@@ -1068,6 +1087,7 @@
       "exports": [
         "createNavigatorPlan",
         "defineCustomNavigatorRegistry",
+        "ExpoRouterRoute",
         "generateNavigator",
         "generateNavigatorExamples",
         "generateWorkspaceLayout",
@@ -1079,7 +1099,10 @@
         "NavigatorExampleId",
         "NavigatorExampleTarget",
         "NavigatorExampleVerificationResult",
+        "NavigatorRouteParameter",
+        "NavigatorRouteReference",
         "NavigatorVerificationResult",
+        "resolveExpoRouterRoute",
         "resolveHeadlessTabsPresentation",
         "resolveNavigatorHeaderOwnership",
         "resolveNavigatorPreset",
@@ -1162,6 +1185,9 @@
       "isEntrypoint": false,
       "dependencies": [],
       "exports": [
+        "ExpoRouterRoute",
+        "NavigatorRouteParameter",
+        "NavigatorRouteReference",
         "RootEntry"
       ]
     },
@@ -2011,6 +2037,59 @@
       "relatedSymbols": [],
       "signatures": [],
       "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "ExpoRouterRoute",
+      "title": null,
+      "description": "Represent one declared route in the form consumed by Expo Router navigation and file delivery.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/routing.ts",
+      "sourceLocation": {
+        "filePath": "src/types/routing.ts",
+        "line": 33,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/navigator.ts"
+      ],
+      "relatedSymbols": [
+        "NavigatorRouteParameter"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "expoRouterPath",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "id",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "parameters",
+          "kind": "property",
+          "type": "{ readonly path: readonly NavigatorRouteParameter[]; readonly query: readonly NavigatorRouteParameter[]; }",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "pathname",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
       "structuredRows": []
     },
     {
@@ -3051,6 +3130,89 @@
       "structuredRows": []
     },
     {
+      "name": "NavigatorRouteParameter",
+      "title": null,
+      "description": "Declare one named parameter accepted by a canonical Navigator route.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/routing.ts",
+      "sourceLocation": {
+        "filePath": "src/types/routing.ts",
+        "line": 20,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/navigator.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "location",
+          "kind": "property",
+          "type": "\"path\" | \"query\"",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "name",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "NavigatorRouteReference",
+      "title": null,
+      "description": "Declare one host-owned route independently from generated application files.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/routing.ts",
+      "sourceLocation": {
+        "filePath": "src/types/routing.ts",
+        "line": 26,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/navigator.ts"
+      ],
+      "relatedSymbols": [
+        "NavigatorRouteParameter"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "id",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "parameters",
+          "kind": "property",
+          "type": "readonly NavigatorRouteParameter[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "pathname",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
       "name": "NavigatorVerificationResult",
       "title": null,
       "description": null,
@@ -3106,6 +3268,45 @@
           "description": null
         }
       ],
+      "structuredRows": []
+    },
+    {
+      "name": "resolveExpoRouterRoute",
+      "title": null,
+      "description": "Resolve a declared route identity and its parameters into the canonical Expo Router representation.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/routing/domain/resolveExpoRouterRoute.ts",
+      "sourceLocation": {
+        "filePath": "src/features/routing/domain/resolveExpoRouterRoute.ts",
+        "line": 6,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/navigator.ts"
+      ],
+      "relatedSymbols": [
+        "ExpoRouterRoute",
+        "NavigatorRouteReference"
+      ],
+      "signatures": [
+        {
+          "label": "(route: NavigatorRouteReference) => ExpoRouterRoute",
+          "parameters": [
+            {
+              "name": "route",
+              "type": "NavigatorRouteReference",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "ExpoRouterRoute",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
       "structuredRows": []
     },
     {
@@ -4987,6 +5188,94 @@
       "sourceLocation": {
         "filePath": "src/features/routing/domain/createRootOutputPlan.ts",
         "line": 16,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveExpoRouterRoute",
+      "description": "Resolve a declared route identity and its parameters into the canonical Expo Router representation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/routing/domain/resolveExpoRouterRoute.ts",
+        "line": 6,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveRouteParameters",
+      "description": "Partition and validate each declared parameter before matching pathname placeholders.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/routing/domain/resolveExpoRouterRoute.ts",
+        "line": 20,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolvePathnameSegments",
+      "description": "Translate declared colon parameters to Expo Router segments while rejecting unclaimed or unsafe path syntax.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/routing/domain/resolveExpoRouterRoute.ts",
+        "line": 44,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolvePathnameSegment",
+      "description": "Resolve one static or declared dynamic pathname segment to its Expo Router equivalent.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/routing/domain/resolveExpoRouterRoute.ts",
+        "line": 66,
+        "column": 1
+      }
+    },
+    {
+      "name": "assertNoMissingPathParameters",
+      "description": "Require every declared pathname parameter to appear exactly once in the pathname.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/routing/domain/resolveExpoRouterRoute.ts",
+        "line": 85,
+        "column": 1
+      }
+    },
+    {
+      "name": "assertSafeRouteId",
+      "description": "Limit route identities to stable package-neutral identifiers.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/routing/domain/resolveExpoRouterRoute.ts",
+        "line": 94,
+        "column": 1
+      }
+    },
+    {
+      "name": "assertSafeParameterLocation",
+      "description": "Reject malformed runtime parameter locations before resolving a route.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/routing/domain/resolveExpoRouterRoute.ts",
+        "line": 101,
+        "column": 1
+      }
+    },
+    {
+      "name": "isSafeParameterName",
+      "description": "Accept a JavaScript-style identifier that remains safe in Expo Router bracket segments.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/routing/domain/resolveExpoRouterRoute.ts",
+        "line": 108,
         "column": 1
       }
     },
@@ -7483,6 +7772,14 @@
     },
     {
       "kind": "export",
+      "name": "resolveExpoRouterRoute",
+      "sourcePath": "src/features/routing/domain/resolveExpoRouterRoute.ts",
+      "symbolName": "resolveExpoRouterRoute",
+      "description": "Resolve a declared route identity and its parameters into the canonical Expo Router representation.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
       "name": "resolveHeadlessTabsPresentation",
       "sourcePath": "src/features/tabs/domain/resolveHeadlessTabsPresentation.ts",
       "symbolName": "resolveHeadlessTabsPresentation",
@@ -7611,6 +7908,11 @@
       },
       {
         "fromPath": "src/navigator.ts",
+        "toPath": "src/features/routing/domain/resolveExpoRouterRoute.ts",
+        "sourcePath": "src/navigator.ts"
+      },
+      {
+        "fromPath": "src/navigator.ts",
         "toPath": "src/features/stack/domain/resolveNavigatorHeaderOwnership.ts",
         "sourcePath": "src/navigator.ts"
       },
@@ -7637,6 +7939,11 @@
       {
         "fromPath": "src/navigator.ts",
         "toPath": "src/types/navigatorVerification.ts",
+        "sourcePath": "src/navigator.ts"
+      },
+      {
+        "fromPath": "src/navigator.ts",
+        "toPath": "src/types/routing.ts",
         "sourcePath": "src/navigator.ts"
       },
       {
@@ -8928,6 +9235,21 @@
         "fromPath": "src/features/routing/domain/createRootOutputPlan.ts",
         "toPath": "src/features/routing/domain/resolveRootEntry.ts",
         "sourcePath": "src/features/routing/domain/createRootOutputPlan.ts"
+      },
+      {
+        "fromPath": "src/features/routing/domain/resolveExpoRouterRoute.test.ts",
+        "toPath": "src/navigator.ts",
+        "sourcePath": "src/features/routing/domain/resolveExpoRouterRoute.test.ts"
+      },
+      {
+        "fromPath": "src/features/routing/domain/resolveExpoRouterRoute.ts",
+        "toPath": "src/types/routing.ts",
+        "sourcePath": "src/features/routing/domain/resolveExpoRouterRoute.ts"
+      },
+      {
+        "fromPath": "src/features/routing/domain/resolveExpoRouterRoute.ts",
+        "toPath": "src/features/routing/domain/resolveExpoRouterRoutePath.ts",
+        "sourcePath": "src/features/routing/domain/resolveExpoRouterRoute.ts"
       },
       {
         "fromPath": "src/features/routing/domain/resolveNavigatorInitialRouteName.ts",
@@ -12499,6 +12821,72 @@
         "sourcePath": "src/features/routing/domain/createRootOutputPlan.ts"
       },
       {
+        "fromSymbol": "src/features/routing/domain/resolveExpoRouterRoute.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/routing/domain/resolveExpoRouterRoute.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/routing/domain/resolveExpoRouterRoute.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/routing/domain/resolveExpoRouterRoute.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/routing/domain/resolveExpoRouterRoute.test.ts",
+        "toSymbol": "resolveExpoRouterRoute",
+        "callExpression": "resolveExpoRouterRoute",
+        "sourcePath": "src/features/routing/domain/resolveExpoRouterRoute.test.ts"
+      },
+      {
+        "fromSymbol": "resolveExpoRouterRoute",
+        "toSymbol": "assertSafeRouteId",
+        "callExpression": "assertSafeRouteId",
+        "sourcePath": "src/features/routing/domain/resolveExpoRouterRoute.ts"
+      },
+      {
+        "fromSymbol": "resolveExpoRouterRoute",
+        "toSymbol": "resolveRouteParameters",
+        "callExpression": "resolveRouteParameters",
+        "sourcePath": "src/features/routing/domain/resolveExpoRouterRoute.ts"
+      },
+      {
+        "fromSymbol": "resolveExpoRouterRoute",
+        "toSymbol": "resolvePathnameSegments",
+        "callExpression": "resolvePathnameSegments",
+        "sourcePath": "src/features/routing/domain/resolveExpoRouterRoute.ts"
+      },
+      {
+        "fromSymbol": "resolveExpoRouterRoute",
+        "toSymbol": "resolveExpoRouterRoutePath",
+        "callExpression": "resolveExpoRouterRoutePath",
+        "sourcePath": "src/features/routing/domain/resolveExpoRouterRoute.ts"
+      },
+      {
+        "fromSymbol": "resolveRouteParameters",
+        "toSymbol": "assertSafeParameterLocation",
+        "callExpression": "assertSafeParameterLocation",
+        "sourcePath": "src/features/routing/domain/resolveExpoRouterRoute.ts"
+      },
+      {
+        "fromSymbol": "resolveRouteParameters",
+        "toSymbol": "isSafeParameterName",
+        "callExpression": "isSafeParameterName",
+        "sourcePath": "src/features/routing/domain/resolveExpoRouterRoute.ts"
+      },
+      {
+        "fromSymbol": "src/features/routing/domain/resolveExpoRouterRoute.ts",
+        "toSymbol": "resolvePathnameSegment",
+        "callExpression": "resolvePathnameSegment",
+        "sourcePath": "src/features/routing/domain/resolveExpoRouterRoute.ts"
+      },
+      {
+        "fromSymbol": "resolvePathnameSegments",
+        "toSymbol": "assertNoMissingPathParameters",
+        "callExpression": "assertNoMissingPathParameters",
+        "sourcePath": "src/features/routing/domain/resolveExpoRouterRoute.ts"
+      },
+      {
         "fromSymbol": "resolveNavigatorInitialRouteName",
         "toSymbol": "resolveExpoRouterRoutePath",
         "callExpression": "resolveExpoRouterRoutePath",
@@ -13609,6 +13997,16 @@
         "sourcePath": "src/features/custom/domain/defineCustomNavigatorRegistry.ts"
       },
       {
+        "fromSymbol": "resolveExpoRouterRoute",
+        "toType": "ExpoRouterRoute",
+        "sourcePath": "src/features/routing/domain/resolveExpoRouterRoute.ts"
+      },
+      {
+        "fromSymbol": "resolveExpoRouterRoute",
+        "toType": "NavigatorRouteReference",
+        "sourcePath": "src/features/routing/domain/resolveExpoRouterRoute.ts"
+      },
+      {
         "fromSymbol": "resolveNavigatorHeaderOwnership",
         "toType": "NavigatorHeaderOwnership",
         "sourcePath": "src/features/stack/domain/resolveNavigatorHeaderOwnership.ts"
@@ -13742,6 +14140,16 @@
         "fromSymbol": "NavigatorVerificationResult",
         "toType": "NavigatorVerificationStatus",
         "sourcePath": "src/types/navigatorVerification.ts"
+      },
+      {
+        "fromSymbol": "ExpoRouterRoute",
+        "toType": "NavigatorRouteParameter",
+        "sourcePath": "src/types/routing.ts"
+      },
+      {
+        "fromSymbol": "NavigatorRouteReference",
+        "toType": "NavigatorRouteParameter",
+        "sourcePath": "src/types/routing.ts"
       },
       {
         "fromSymbol": "createNavigatorPlan",

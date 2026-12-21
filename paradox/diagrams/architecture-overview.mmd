@@ -217,6 +217,13 @@ graph TD
   module_src_features_routing_domain_createRootOutputPlan_ts["src/features/routing/domain/createRootOutputPlan.ts"]
   package__ankhorage_navigator -.-> module_src_features_routing_domain_createRootOutputPlan_ts
   module_src_features_routing_domain_createRootOutputPlan_ts --> module_src_features_routing_domain_resolveRootEntry_ts
+  module_src_features_routing_domain_resolveExpoRouterRoute_test_ts["src/features/routing/domain/resolveExpoRouterRoute.test.ts"]
+  package__ankhorage_navigator -.-> module_src_features_routing_domain_resolveExpoRouterRoute_test_ts
+  module_src_features_routing_domain_resolveExpoRouterRoute_test_ts --> module_src_navigator_ts
+  module_src_features_routing_domain_resolveExpoRouterRoute_ts["src/features/routing/domain/resolveExpoRouterRoute.ts"]
+  package__ankhorage_navigator -.-> module_src_features_routing_domain_resolveExpoRouterRoute_ts
+  module_src_features_routing_domain_resolveExpoRouterRoute_ts --> module_src_features_routing_domain_resolveExpoRouterRoutePath_ts
+  module_src_features_routing_domain_resolveExpoRouterRoute_ts --> module_src_types_routing_ts
   module_src_features_routing_domain_resolveExpoRouterRoutePath_ts["src/features/routing/domain/resolveExpoRouterRoutePath.ts"]
   package__ankhorage_navigator -.-> module_src_features_routing_domain_resolveExpoRouterRoutePath_ts
   module_src_features_routing_domain_resolveNavigatorInitialRouteName_ts["src/features/routing/domain/resolveNavigatorInitialRouteName.ts"]

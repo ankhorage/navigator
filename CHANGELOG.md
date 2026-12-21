@@ -1,5 +1,11 @@
 # @ankhorage/navigator
 
+## 3.12.0
+
+### Minor Changes
+
+- 9a61281: Publish `resolveExpoRouterRoute` for deterministic owner-declared Expo Router route and parameter resolution.
+
 ## 3.11.1
 
 ### Patch Changes

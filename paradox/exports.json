@@ -258,6 +258,59 @@
     "structuredRows": []
   },
   {
+    "name": "ExpoRouterRoute",
+    "title": null,
+    "description": "Represent one declared route in the form consumed by Expo Router navigation and file delivery.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/routing.ts",
+    "sourceLocation": {
+      "filePath": "src/types/routing.ts",
+      "line": 33,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/navigator.ts"
+    ],
+    "relatedSymbols": [
+      "NavigatorRouteParameter"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "expoRouterPath",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "id",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "parameters",
+        "kind": "property",
+        "type": "{ readonly path: readonly NavigatorRouteParameter[]; readonly query: readonly NavigatorRouteParameter[]; }",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "pathname",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
     "name": "generateNavigator",
     "title": null,
     "description": "Generate a structured deterministic Expo Router result from one resolved plan and narrow bindings.",
@@ -1295,6 +1348,89 @@
     "structuredRows": []
   },
   {
+    "name": "NavigatorRouteParameter",
+    "title": null,
+    "description": "Declare one named parameter accepted by a canonical Navigator route.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/routing.ts",
+    "sourceLocation": {
+      "filePath": "src/types/routing.ts",
+      "line": 20,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/navigator.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "location",
+        "kind": "property",
+        "type": "\"path\" | \"query\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "name",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "NavigatorRouteReference",
+    "title": null,
+    "description": "Declare one host-owned route independently from generated application files.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/routing.ts",
+    "sourceLocation": {
+      "filePath": "src/types/routing.ts",
+      "line": 26,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/navigator.ts"
+    ],
+    "relatedSymbols": [
+      "NavigatorRouteParameter"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "id",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "parameters",
+        "kind": "property",
+        "type": "readonly NavigatorRouteParameter[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "pathname",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
     "name": "NavigatorVerificationResult",
     "title": null,
     "description": null,
@@ -1350,6 +1486,45 @@
         "description": null
       }
     ],
+    "structuredRows": []
+  },
+  {
+    "name": "resolveExpoRouterRoute",
+    "title": null,
+    "description": "Resolve a declared route identity and its parameters into the canonical Expo Router representation.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/routing/domain/resolveExpoRouterRoute.ts",
+    "sourceLocation": {
+      "filePath": "src/features/routing/domain/resolveExpoRouterRoute.ts",
+      "line": 6,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/navigator.ts"
+    ],
+    "relatedSymbols": [
+      "ExpoRouterRoute",
+      "NavigatorRouteReference"
+    ],
+    "signatures": [
+      {
+        "label": "(route: NavigatorRouteReference) => ExpoRouterRoute",
+        "parameters": [
+          {
+            "name": "route",
+            "type": "NavigatorRouteReference",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "ExpoRouterRoute",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
     "structuredRows": []
   },
   {

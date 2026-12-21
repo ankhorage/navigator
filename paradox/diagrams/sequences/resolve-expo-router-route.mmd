@@ -1,0 +1,23 @@
+sequenceDiagram
+  participant participant_assertNoMissingPathParameters as assertNoMissingPathParameters
+  participant participant_assertSafeParameterLocation as assertSafeParameterLocation
+  participant participant_assertSafeRouteId as assertSafeRouteId
+  participant participant_isSafeParameterName as isSafeParameterName
+  participant participant_resolveExpoRouterRoute as resolveExpoRouterRoute
+  participant participant_resolveExpoRouterRoutePath as resolveExpoRouterRoutePath
+  participant participant_resolvePathnameSegments as resolvePathnameSegments
+  participant participant_resolveRouteParameters as resolveRouteParameters
+  participant_resolveExpoRouterRoute->>participant_assertSafeRouteId: assertSafeRouteId()
+  participant_assertSafeRouteId-->>participant_resolveExpoRouterRoute: return
+  participant_resolveExpoRouterRoute->>participant_resolveRouteParameters: resolveRouteParameters()
+  participant_resolveRouteParameters->>participant_assertSafeParameterLocation: assertSafeParameterLocation()
+  participant_assertSafeParameterLocation-->>participant_resolveRouteParameters: return
+  participant_resolveRouteParameters->>participant_isSafeParameterName: isSafeParameterName()
+  participant_isSafeParameterName-->>participant_resolveRouteParameters: return
+  participant_resolveRouteParameters-->>participant_resolveExpoRouterRoute: return
+  participant_resolveExpoRouterRoute->>participant_resolvePathnameSegments: resolvePathnameSegments()
+  participant_resolvePathnameSegments->>participant_assertNoMissingPathParameters: assertNoMissingPathParameters()
+  participant_assertNoMissingPathParameters-->>participant_resolvePathnameSegments: return
+  participant_resolvePathnameSegments-->>participant_resolveExpoRouterRoute: return
+  participant_resolveExpoRouterRoute->>participant_resolveExpoRouterRoutePath: resolveExpoRouterRoutePath()
+  participant_resolveExpoRouterRoutePath-->>participant_resolveExpoRouterRoute: return
