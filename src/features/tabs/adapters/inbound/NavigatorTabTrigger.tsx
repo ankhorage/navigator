@@ -5,13 +5,14 @@ import type { HeadlessTabsItem, HeadlessTabsRoute } from '../../../../types/head
 import { resolveNavigatorIcon } from '../../../../utils/resolveNavigatorIcon.js';
 
 /*** Bind one visible route to an Expo Router headless tab trigger and fallback route item. */
-export function NavigatorTabTrigger({ render, route }: NavigatorTabTriggerProps) {
+export function NavigatorTabTrigger({ render, route, selected }: NavigatorTabTriggerProps) {
   const { switchTab, trigger } = useTabTrigger({ name: route.name });
-  return render(createHeadlessTabsItem(route, trigger?.isFocused ?? false, switchTab));
+  return render(createHeadlessTabsItem(route, selected ?? trigger?.isFocused ?? false, switchTab));
 }
 
 interface NavigatorTabTriggerProps {
   route: HeadlessTabsRoute;
+  selected?: boolean;
   render: (item: HeadlessTabsItem) => ReactNode;
 }
 

@@ -149,6 +149,9 @@ function createRoutePlan(
     ...(route.expoRouterPath === undefined ? {} : { expoRouterPath: route.expoRouterPath }),
     ...(route.label === undefined ? {} : { label: route.label }),
     ...(route.icon === undefined ? {} : { icon: route.icon }),
+    ...(route.primaryNavigation === undefined
+      ? {}
+      : { primaryNavigation: route.primaryNavigation }),
     ...(route.showInPrimaryNavigation === undefined
       ? {}
       : { showInPrimaryNavigation: route.showInPrimaryNavigation }),

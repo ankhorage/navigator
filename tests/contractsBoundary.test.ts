@@ -38,3 +38,28 @@ test('derives adapter props from its public component without exporting private 
   };
   expect(props.routes[0]?.name).toBe('home');
 });
+
+test('propagates route primary-navigation metadata through the published plan contract', () => {
+  const plan = createNavigatorPlan(
+    {
+      type: 'tabs',
+      implementation: 'headless',
+      presentation: 'bottom',
+      routes: [
+        { name: 'home', path: '/', screenId: 'home' },
+        {
+          name: 'channels',
+          path: '/channels',
+          primaryNavigation: { activeRouteName: 'home', visibility: { compact: false } },
+          screenId: 'home',
+        },
+      ],
+    },
+    { platform: 'web', expoRouterVersion: expoRouterPackage.version },
+  );
+
+  expect(plan.root.routes[1]?.primaryNavigation).toEqual({
+    activeRouteName: 'home',
+    visibility: { compact: false },
+  });
+});

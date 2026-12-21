@@ -1,4 +1,4 @@
-import type { Href } from 'expo-router';
+import { type Href, usePathname } from 'expo-router';
 import { TabList, Tabs, TabTrigger } from 'expo-router/ui';
 import { type ComponentType, useCallback, useState } from 'react';
 import { type StyleProp, StyleSheet, type ViewStyle } from 'react-native';
@@ -19,6 +19,7 @@ import type {
   HeadlessTabsThemeRoleResolver,
 } from '../../../../types/headlessTabs.js';
 import { useHydrationSafeSize } from '../../../../utils/useHydrationSafeSize.js';
+import { resolveHeadlessTabsPrimaryNavigation } from '../../domain/resolveHeadlessTabsPrimaryNavigation.js';
 
 import { BuiltInTabsPresentation } from './BuiltInTabsPresentation.js';
 import { HeadlessTabsBody } from './HeadlessTabsBody.js';
@@ -47,6 +48,7 @@ export function HeadlessTabsLayout({
     presentation,
     routes,
     sidebarCollapse,
+    size,
     themeRoleResolver,
   });
   return (
@@ -91,18 +93,9 @@ function createHeadlessTabsLayoutModel({
   presentation,
   routes,
   sidebarCollapse,
+  size,
   themeRoleResolver,
-}: {
-  authoredAppearance: HeadlessTabsAppearance | undefined;
-  brandingMediaResolver: HeadlessTabsBrandingMediaResolver | undefined;
-  CustomPresentation: ComponentType<HeadlessTabsPresentationProps> | undefined;
-  customPresentationOrientation: HeadlessTabsPresentationOrientation;
-  insets: EdgeInsets;
-  presentation: ResolvedTabsPresentation;
-  routes: readonly HeadlessTabsRoute[];
-  sidebarCollapse: HeadlessTabsPresentationProps['sidebarCollapse'];
-  themeRoleResolver: HeadlessTabsThemeRoleResolver | undefined;
-}) {
+}: HeadlessTabsLayoutModelInput) {
   const orientation = resolveHeadlessTabsPresentationOrientation(
     presentation,
     customPresentationOrientation,
@@ -121,20 +114,31 @@ function createHeadlessTabsLayoutModel({
   return {
     appearance,
     layout,
-    navigation: createTabsNavigation({
-      appearance,
-      CustomPresentation,
-      orientation,
-      presentation,
-      routes,
-      sidebarCollapse,
-    }),
+    navigation: (
+      <TabsNavigation
+        appearance={appearance}
+        CustomPresentation={CustomPresentation}
+        orientation={orientation}
+        presentation={presentation}
+        routes={routes}
+        sidebarCollapse={sidebarCollapse}
+        size={size}
+      />
+    ),
   };
 }
 
-/*** Construct the current Navigator presentation without changing the headless Expo Router topology. */
-function createTabsNavigation(props: Parameters<typeof TabsNavigation>[0]) {
-  return <TabsNavigation {...props} />;
+interface HeadlessTabsLayoutModelInput {
+  authoredAppearance: HeadlessTabsAppearance | undefined;
+  brandingMediaResolver: HeadlessTabsBrandingMediaResolver | undefined;
+  CustomPresentation: ComponentType<HeadlessTabsPresentationProps> | undefined;
+  customPresentationOrientation: HeadlessTabsPresentationOrientation;
+  insets: EdgeInsets;
+  presentation: ResolvedTabsPresentation;
+  routes: readonly HeadlessTabsRoute[];
+  sidebarCollapse: HeadlessTabsPresentationProps['sidebarCollapse'];
+  size: NavigatorResponsiveSize;
+  themeRoleResolver: HeadlessTabsThemeRoleResolver | undefined;
 }
 
 /**
@@ -266,18 +270,22 @@ function TabsNavigation({
   presentation,
   routes,
   sidebarCollapse,
-}: {
-  appearance: HeadlessTabsResolvedAppearance | undefined;
-  CustomPresentation: ComponentType<HeadlessTabsPresentationProps> | undefined;
-  orientation: HeadlessTabsPresentationOrientation;
-  presentation: ResolvedTabsPresentation;
-  routes: readonly HeadlessTabsRoute[];
-  sidebarCollapse: HeadlessTabsPresentationProps['sidebarCollapse'];
-}) {
-  const visibleRoutes = routes.filter((route) => route.visible);
+  size,
+}: TabsNavigationProps) {
+  const pathname = usePathname();
+  const { selectedRouteName, visibleRoutes } = resolveHeadlessTabsPrimaryNavigation(
+    routes,
+    pathname,
+    size,
+  );
   /*** Bind a custom renderer to the active Expo Router tab context for one visible route. */
   const renderItem: HeadlessTabsPresentationProps['renderItem'] = (route, render) => (
-    <NavigatorTabTrigger key={route.name} render={render} route={route} />
+    <NavigatorTabTrigger
+      key={route.name}
+      render={render}
+      route={route}
+      selected={selectedRouteName === undefined ? undefined : selectedRouteName === route.name}
+    />
   );
   if (CustomPresentation !== undefined) {
     return (
@@ -298,6 +306,16 @@ function TabsNavigation({
       routes={visibleRoutes}
     />
   );
+}
+
+interface TabsNavigationProps {
+  appearance: HeadlessTabsResolvedAppearance | undefined;
+  CustomPresentation: ComponentType<HeadlessTabsPresentationProps> | undefined;
+  orientation: HeadlessTabsPresentationOrientation;
+  presentation: ResolvedTabsPresentation;
+  routes: readonly HeadlessTabsRoute[];
+  sidebarCollapse: HeadlessTabsPresentationProps['sidebarCollapse'];
+  size: NavigatorResponsiveSize;
 }
 
 const styles = StyleSheet.create({

@@ -5,6 +5,8 @@ import type { HeadlessTabsItem } from '../src/types/headlessTabs';
 
 const switchTab = mock(() => undefined);
 const react = await import('react');
+let pathname = '/settings';
+let responsiveSize: 'compact' | 'expanded' | 'medium' = 'compact';
 const setSidebarCollapsed = mock((update: boolean | ((collapsed: boolean) => boolean)) => {
   sidebarCollapsed = typeof update === 'function' ? update(sidebarCollapsed) : update;
 });
@@ -23,6 +25,7 @@ mock.module('expo-router/ui', () => ({
   Tabs: ({ children }: { children: ReactNode }) => children,
   useTabTrigger: () => ({ switchTab, trigger: { isFocused: true } }),
 }));
+mock.module('expo-router', () => ({ usePathname: () => pathname }));
 mock.module('react-native-safe-area-context', () => ({
   useSafeAreaInsets: () => ({ bottom: 0, left: 0, right: 0, top: 0 }),
 }));
@@ -46,7 +49,7 @@ mock.module('../src/features/tabs/adapters/inbound/BuiltInTabsPresentation', () 
   BuiltInTabsPresentation: () => null,
 }));
 mock.module('../src/utils/useHydrationSafeSize', () => ({
-  useHydrationSafeSize: () => 'compact',
+  useHydrationSafeSize: () => responsiveSize,
 }));
 
 const { NavigatorTabTrigger } =
@@ -104,6 +107,8 @@ test('keeps disabled presentation items from navigating', () => {
 });
 
 test('binds a supplied custom presentation to every selected responsive mode', () => {
+  pathname = '/settings';
+  responsiveSize = 'compact';
   const route = {
     href: '/settings',
     icon: { name: 'settings', provider: 'Ionicons' },
@@ -196,6 +201,55 @@ test('binds a supplied custom presentation to every selected responsive mode', (
         requestToggle: expect.any(Function),
       });
       expect(restoredPanel.props.style[0]).toMatchObject({ width: 280 });
+    }
+  }
+});
+
+test('resolves responsive visibility and selected-item proxies without changing route navigability', () => {
+  const routes = [
+    { href: '/', label: 'Home', name: 'home', visible: true },
+    {
+      href: '/channels',
+      label: 'Channels',
+      name: 'channels',
+      primaryNavigation: {
+        activeRouteName: 'more',
+        visibility: { compact: false, medium: false },
+      },
+      visible: true,
+    },
+    { href: '/more', label: 'More', name: 'more', visible: true },
+  ] as const;
+  const CustomPresentation = () => null;
+  pathname = '/channels';
+
+  for (const [size, expectedRoutes, selectedName] of [
+    ['compact', ['home', 'more'], 'more'],
+    ['expanded', ['home', 'channels', 'more'], 'channels'],
+  ] as const) {
+    responsiveSize = size;
+    const layout = HeadlessTabsLayout({
+      customPresentation: CustomPresentation,
+      presentations: { compact: 'bottom', expanded: 'sidebar', medium: 'rail' },
+      routes,
+    });
+    const body = layout.props.children[0];
+    const bodyView = body.type(body.props);
+    const navigationPanel = bodyView.props.children[size === 'compact' ? 3 : 0];
+    const presentation = navigationPanel.props.children.type(navigationPanel.props.children.props);
+
+    expect(presentation.props.routes.map((route: HeadlessTabsItem) => route.name)).toEqual(
+      expectedRoutes,
+    );
+
+    for (const route of presentation.props.routes) {
+      let item: HeadlessTabsItem | undefined;
+      const trigger = presentation.props.renderItem(route, (current: HeadlessTabsItem) => {
+        item = current;
+        return null;
+      });
+      trigger.type(trigger.props);
+      expect(item?.active).toBe(route.name === selectedName);
     }
   }
 });

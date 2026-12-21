@@ -151,6 +151,7 @@ describe('@ankhorage/navigator responsive tabs generation', () => {
             name: 'settings',
             path: '/settings',
             expoRouterPath: '(account)/settings/index',
+            primaryNavigation: { activeRouteName: 'home', visibility: { compact: false } },
             showInPrimaryNavigation: false,
             screenId: 'settings',
           },
@@ -171,6 +172,9 @@ describe('@ankhorage/navigator responsive tabs generation', () => {
     expect(layout).toContain('<HeadlessTabsLayout');
     expect(layout).toContain("name: '(account)/settings/index'");
     expect(layout).toContain("href: '/settings'");
+    expect(layout).toContain(
+      "primaryNavigation: { activeRouteName: 'home', visibility: { compact: false } }",
+    );
     expect(layout).toContain('visible: false');
   });
 
