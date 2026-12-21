@@ -15,3 +15,27 @@ export type RootEntry =
   | { readonly kind: 'missing-initial-route' }
   | { readonly kind: 'missing-public-path' }
   | { readonly kind: 'unknown-initial-route' };
+
+/*** Declare one named parameter accepted by a canonical Navigator route. */
+export interface NavigatorRouteParameter {
+  readonly location: 'path' | 'query';
+  readonly name: string;
+}
+
+/*** Declare one host-owned route independently from generated application files. */
+export interface NavigatorRouteReference {
+  readonly id: string;
+  readonly parameters: readonly NavigatorRouteParameter[];
+  readonly pathname: string;
+}
+
+/*** Represent one declared route in the form consumed by Expo Router navigation and file delivery. */
+export interface ExpoRouterRoute {
+  readonly expoRouterPath: string;
+  readonly id: string;
+  readonly parameters: {
+    readonly path: readonly NavigatorRouteParameter[];
+    readonly query: readonly NavigatorRouteParameter[];
+  };
+  readonly pathname: string;
+}
