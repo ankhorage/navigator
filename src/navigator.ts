@@ -4,6 +4,7 @@ export { getNavigatorExampleCatalog } from './features/catalog/composition/getNa
 export { verifyNavigatorExamplesAsync } from './features/catalog/composition/verifyNavigatorExamplesAsync.js';
 export { resolveNavigatorPreset } from './features/catalog/domain/resolveNavigatorPreset.js';
 export { defineCustomNavigatorRegistry } from './features/custom/domain/defineCustomNavigatorRegistry.js';
+export { resolveExpoRouterRoute } from './features/routing/domain/resolveExpoRouterRoute.js';
 export { resolveNavigatorHeaderOwnership } from './features/stack/domain/resolveNavigatorHeaderOwnership.js';
 export { resolveTabsNavigatorPlan } from './features/tabs/application/resolveTabsNavigatorPlan.js';
 export { resolveHeadlessTabsPresentation } from './features/tabs/domain/resolveHeadlessTabsPresentation.js';
@@ -16,6 +17,11 @@ export type {
   NavigatorExampleVerificationResult,
 } from './types/navigatorExamples.js';
 export type { NavigatorVerificationResult } from './types/navigatorVerification.js';
+export type {
+  ExpoRouterRoute,
+  NavigatorRouteParameter,
+  NavigatorRouteReference,
+} from './types/routing.js';
 export { createNavigatorPlan } from './utils/createNavigatorPlan.js';
 export { generateNavigator } from './utils/generateNavigator.js';
 export { isNavigatorGenerationBindings } from './utils/isNavigatorGenerationBindings.js';
