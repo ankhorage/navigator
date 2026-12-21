@@ -15,7 +15,7 @@ Export paths: `src/embedded.ts`
 
 ## HeadlessTabsLayout
 
-Source: `src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx:28:1`
+Source: `src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx:29:1`
 
 Render one stable headless Expo Router tab topology with Navigator-owned presentations.
 

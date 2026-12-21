@@ -163,13 +163,13 @@ Return the standalone composition catalog with target truth derived from Navigat
 
 Kind: `unknown`
 Module: `src/types/headlessTabs.ts`
-Source: `src/types/headlessTabs.ts:68:1`
+Source: `src/types/headlessTabs.ts:69:1`
 
 ## HeadlessTabsIcon
 
 Kind: `unknown`
 Module: `src/types/headlessTabs.ts`
-Source: `src/types/headlessTabs.ts:34:1`
+Source: `src/types/headlessTabs.ts:35:1`
 
 Preserve named icons while allowing generated consumers to resolve media references at runtime.
 
@@ -177,7 +177,7 @@ Preserve named icons while allowing generated consumers to resolve media referen
 
 Kind: `type`
 Module: `src/types/headlessTabs.ts`
-Source: `src/types/headlessTabs.ts:21:1`
+Source: `src/types/headlessTabs.ts:22:1`
 
 ### Members
 
@@ -197,7 +197,7 @@ Source: `src/types/headlessTabs.ts:21:1`
 
 Kind: `function`
 Module: `src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx`
-Source: `src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx:28:1`
+Source: `src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx:29:1`
 
 Render one stable headless Expo Router tab topology with Navigator-owned presentations.
 
@@ -227,19 +227,19 @@ Render one stable headless Expo Router tab topology with Navigator-owned present
 
 Kind: `unknown`
 Module: `src/types/headlessTabs.ts`
-Source: `src/types/headlessTabs.ts:59:1`
+Source: `src/types/headlessTabs.ts:60:1`
 
 ## HeadlessTabsPresentationOrientation
 
 Kind: `unknown`
 Module: `src/types/headlessTabs.ts`
-Source: `src/types/headlessTabs.ts:62:1`
+Source: `src/types/headlessTabs.ts:63:1`
 
 ## HeadlessTabsPresentationProps
 
 Kind: `type`
 Module: `src/types/headlessTabs.ts`
-Source: `src/types/headlessTabs.ts:40:1`
+Source: `src/types/headlessTabs.ts:41:1`
 
 ### Members
 
@@ -255,7 +255,7 @@ Source: `src/types/headlessTabs.ts:40:1`
 
 Kind: `type`
 Module: `src/types/headlessTabs.ts`
-Source: `src/types/headlessTabs.ts:73:1`
+Source: `src/types/headlessTabs.ts:74:1`
 
 ### Members
 
@@ -283,13 +283,14 @@ Source: `src/types/headlessTabs.ts:10:1`
 | icon | property | `HeadlessTabsIcon` | no |  |
 | label | property | `string` | yes |  |
 | name | property | `string` | yes |  |
+| primaryNavigation | property | `import("@ankhorage/contracts/navigator").RoutePrimaryNavigation \| undefined` | no |  |
 | visible | property | `boolean` | yes |  |
 
 ## HeadlessTabsSidebarCollapse
 
 Kind: `type`
 Module: `src/types/headlessTabs.ts`
-Source: `src/types/headlessTabs.ts:53:1`
+Source: `src/types/headlessTabs.ts:54:1`
 
 ### Members
 
@@ -302,7 +303,7 @@ Source: `src/types/headlessTabs.ts:53:1`
 
 Kind: `unknown`
 Module: `src/types/headlessTabs.ts`
-Source: `src/types/headlessTabs.ts:65:1`
+Source: `src/types/headlessTabs.ts:66:1`
 
 ## isNavigatorGenerationBindings
 

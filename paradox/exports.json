@@ -451,7 +451,7 @@
     "modulePath": "src/types/headlessTabs.ts",
     "sourceLocation": {
       "filePath": "src/types/headlessTabs.ts",
-      "line": 68,
+      "line": 69,
       "column": 1
     },
     "exportPaths": [
@@ -473,7 +473,7 @@
     "modulePath": "src/types/headlessTabs.ts",
     "sourceLocation": {
       "filePath": "src/types/headlessTabs.ts",
-      "line": 34,
+      "line": 35,
       "column": 1
     },
     "exportPaths": [
@@ -495,7 +495,7 @@
     "modulePath": "src/types/headlessTabs.ts",
     "sourceLocation": {
       "filePath": "src/types/headlessTabs.ts",
-      "line": 21,
+      "line": 22,
       "column": 1
     },
     "exportPaths": [
@@ -583,7 +583,7 @@
     "modulePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx",
     "sourceLocation": {
       "filePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx",
-      "line": 28,
+      "line": 29,
       "column": 1
     },
     "exportPaths": [
@@ -619,7 +619,7 @@
     "modulePath": "src/types/headlessTabs.ts",
     "sourceLocation": {
       "filePath": "src/types/headlessTabs.ts",
-      "line": 59,
+      "line": 60,
       "column": 1
     },
     "exportPaths": [
@@ -641,7 +641,7 @@
     "modulePath": "src/types/headlessTabs.ts",
     "sourceLocation": {
       "filePath": "src/types/headlessTabs.ts",
-      "line": 62,
+      "line": 63,
       "column": 1
     },
     "exportPaths": [
@@ -663,7 +663,7 @@
     "modulePath": "src/types/headlessTabs.ts",
     "sourceLocation": {
       "filePath": "src/types/headlessTabs.ts",
-      "line": 40,
+      "line": 41,
       "column": 1
     },
     "exportPaths": [
@@ -727,7 +727,7 @@
     "modulePath": "src/types/headlessTabs.ts",
     "sourceLocation": {
       "filePath": "src/types/headlessTabs.ts",
-      "line": 73,
+      "line": 74,
       "column": 1
     },
     "exportPaths": [
@@ -839,6 +839,13 @@
         "description": null
       },
       {
+        "name": "primaryNavigation",
+        "kind": "property",
+        "type": "import(\"@ankhorage/contracts/navigator\").RoutePrimaryNavigation | undefined",
+        "required": false,
+        "description": null
+      },
+      {
         "name": "visible",
         "kind": "property",
         "type": "boolean",
@@ -859,7 +866,7 @@
     "modulePath": "src/types/headlessTabs.ts",
     "sourceLocation": {
       "filePath": "src/types/headlessTabs.ts",
-      "line": 53,
+      "line": 54,
       "column": 1
     },
     "exportPaths": [
@@ -896,7 +903,7 @@
     "modulePath": "src/types/headlessTabs.ts",
     "sourceLocation": {
       "filePath": "src/types/headlessTabs.ts",
-      "line": 65,
+      "line": 66,
       "column": 1
     },
     "exportPaths": [

@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v3.10.28",
+      "value": "v3.11.0",
       "color": "cb3837"
     },
     {
@@ -779,6 +779,7 @@
         "src/features/tabs/adapters/inbound/BuiltInTabsPresentation.tsx",
         "src/features/tabs/adapters/inbound/HeadlessTabsBody.tsx",
         "src/features/tabs/adapters/inbound/NavigatorTabTrigger.tsx",
+        "src/features/tabs/domain/resolveHeadlessTabsPrimaryNavigation.ts",
         "src/types/headlessTabs.ts",
         "src/utils/useHydrationSafeSize.ts"
       ],
@@ -964,6 +965,14 @@
       "dependencies": [],
       "exports": [
         "resolveHeadlessTabsPresentation"
+      ]
+    },
+    {
+      "path": "src/features/tabs/domain/resolveHeadlessTabsPrimaryNavigation.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "resolveHeadlessTabsPrimaryNavigation"
       ]
     },
     {
@@ -2198,7 +2207,7 @@
       "modulePath": "src/types/headlessTabs.ts",
       "sourceLocation": {
         "filePath": "src/types/headlessTabs.ts",
-        "line": 68,
+        "line": 69,
         "column": 1
       },
       "exportPaths": [
@@ -2220,7 +2229,7 @@
       "modulePath": "src/types/headlessTabs.ts",
       "sourceLocation": {
         "filePath": "src/types/headlessTabs.ts",
-        "line": 34,
+        "line": 35,
         "column": 1
       },
       "exportPaths": [
@@ -2242,7 +2251,7 @@
       "modulePath": "src/types/headlessTabs.ts",
       "sourceLocation": {
         "filePath": "src/types/headlessTabs.ts",
-        "line": 21,
+        "line": 22,
         "column": 1
       },
       "exportPaths": [
@@ -2330,7 +2339,7 @@
       "modulePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx",
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx",
-        "line": 28,
+        "line": 29,
         "column": 1
       },
       "exportPaths": [
@@ -2366,7 +2375,7 @@
       "modulePath": "src/types/headlessTabs.ts",
       "sourceLocation": {
         "filePath": "src/types/headlessTabs.ts",
-        "line": 59,
+        "line": 60,
         "column": 1
       },
       "exportPaths": [
@@ -2388,7 +2397,7 @@
       "modulePath": "src/types/headlessTabs.ts",
       "sourceLocation": {
         "filePath": "src/types/headlessTabs.ts",
-        "line": 62,
+        "line": 63,
         "column": 1
       },
       "exportPaths": [
@@ -2410,7 +2419,7 @@
       "modulePath": "src/types/headlessTabs.ts",
       "sourceLocation": {
         "filePath": "src/types/headlessTabs.ts",
-        "line": 40,
+        "line": 41,
         "column": 1
       },
       "exportPaths": [
@@ -2474,7 +2483,7 @@
       "modulePath": "src/types/headlessTabs.ts",
       "sourceLocation": {
         "filePath": "src/types/headlessTabs.ts",
-        "line": 73,
+        "line": 74,
         "column": 1
       },
       "exportPaths": [
@@ -2586,6 +2595,13 @@
           "description": null
         },
         {
+          "name": "primaryNavigation",
+          "kind": "property",
+          "type": "import(\"@ankhorage/contracts/navigator\").RoutePrimaryNavigation | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "visible",
           "kind": "property",
           "type": "boolean",
@@ -2606,7 +2622,7 @@
       "modulePath": "src/types/headlessTabs.ts",
       "sourceLocation": {
         "filePath": "src/types/headlessTabs.ts",
-        "line": 53,
+        "line": 54,
         "column": 1
       },
       "exportPaths": [
@@ -2643,7 +2659,7 @@
       "modulePath": "src/types/headlessTabs.ts",
       "sourceLocation": {
         "filePath": "src/types/headlessTabs.ts",
-        "line": 65,
+        "line": 66,
         "column": 1
       },
       "exportPaths": [
@@ -3766,7 +3782,7 @@
       "modulePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx",
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx",
-        "line": 28,
+        "line": 29,
         "column": 1
       },
       "exportPaths": [
@@ -5487,7 +5503,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx",
-        "line": 28,
+        "line": 29,
         "column": 1
       }
     },
@@ -5498,7 +5514,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx",
-        "line": 74,
+        "line": 76,
         "column": 1
       }
     },
@@ -5509,18 +5525,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx",
-        "line": 85,
-        "column": 1
-      }
-    },
-    {
-      "name": "createTabsNavigation",
-      "description": "Construct the current Navigator presentation without changing the headless Expo Router topology.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx",
-        "line": 136,
+        "line": 87,
         "column": 1
       }
     },
@@ -5531,7 +5536,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx",
-        "line": 156,
+        "line": 160,
         "column": 1
       }
     },
@@ -5542,7 +5547,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx",
-        "line": 187,
+        "line": 191,
         "column": 1
       }
     },
@@ -5553,7 +5558,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx",
-        "line": 228,
+        "line": 232,
         "column": 1
       }
     },
@@ -5564,7 +5569,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx",
-        "line": 247,
+        "line": 251,
         "column": 1
       }
     },
@@ -5575,7 +5580,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx",
-        "line": 262,
+        "line": 266,
         "column": 1
       }
     },
@@ -5586,7 +5591,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx",
-        "line": 279,
+        "line": 282,
         "column": 9
       }
     },
@@ -5663,7 +5668,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/inbound/NavigatorTabTrigger.tsx",
-        "line": 19,
+        "line": 20,
         "column": 1
       }
     },
@@ -5982,7 +5987,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/outbound/renderHeadlessTabRoutes.ts",
-        "line": 34,
+        "line": 37,
         "column": 1
       }
     },
@@ -5993,7 +5998,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/outbound/renderHeadlessTabRoutes.ts",
-        "line": 48,
+        "line": 51,
         "column": 1
       }
     },
@@ -6192,6 +6197,28 @@
       "sourceLocation": {
         "filePath": "src/features/tabs/domain/resolveHeadlessTabsPresentation.ts",
         "line": 38,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveHeadlessTabsPrimaryNavigation",
+      "description": "Resolve the visible primary routes and selected item for one responsive Headless Tabs presentation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/tabs/domain/resolveHeadlessTabsPrimaryNavigation.ts",
+        "line": 4,
+        "column": 1
+      }
+    },
+    {
+      "name": "isRouteVisible",
+      "description": "Apply global visibility before any responsive primary-navigation override.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/tabs/domain/resolveHeadlessTabsPrimaryNavigation.ts",
+        "line": 18,
         "column": 1
       }
     },
@@ -6642,7 +6669,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/utils/createNavigatorPlan.ts",
-        "line": 173,
+        "line": 176,
         "column": 1
       }
     },
@@ -6653,7 +6680,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/utils/createNavigatorPlan.ts",
-        "line": 199,
+        "line": 202,
         "column": 1
       }
     },
@@ -9060,6 +9087,11 @@
       {
         "fromPath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx",
         "toPath": "src/utils/useHydrationSafeSize.ts",
+        "sourcePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx"
+      },
+      {
+        "fromPath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx",
+        "toPath": "src/features/tabs/domain/resolveHeadlessTabsPrimaryNavigation.ts",
         "sourcePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx"
       },
       {
@@ -12761,6 +12793,18 @@
         "sourcePath": "src/features/tabs/domain/resolveHeadlessTabsPresentation.ts"
       },
       {
+        "fromSymbol": "resolveHeadlessTabsPrimaryNavigation",
+        "toSymbol": "isRouteVisible",
+        "callExpression": "isRouteVisible",
+        "sourcePath": "src/features/tabs/domain/resolveHeadlessTabsPrimaryNavigation.ts"
+      },
+      {
+        "fromSymbol": "src/features/tabs/domain/resolveHeadlessTabsPrimaryNavigation.ts",
+        "toSymbol": "isRouteVisible",
+        "callExpression": "isRouteVisible",
+        "sourcePath": "src/features/tabs/domain/resolveHeadlessTabsPrimaryNavigation.ts"
+      },
+      {
         "fromSymbol": "src/features/workspace/domain/resolveWorkspaceNavigation.test.ts",
         "toSymbol": "test",
         "callExpression": "test",
@@ -13019,12 +13063,6 @@
         "sourcePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx"
       },
       {
-        "fromSymbol": "createHeadlessTabsLayoutModel",
-        "toSymbol": "createTabsNavigation",
-        "callExpression": "createTabsNavigation",
-        "sourcePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx"
-      },
-      {
         "fromSymbol": "resolveHeadlessTabsAppearance",
         "toSymbol": "themeRoleResolver",
         "callExpression": "themeRoleResolver",
@@ -13034,6 +13072,18 @@
         "fromSymbol": "resolveHeadlessTabsAppearance",
         "toSymbol": "brandingMediaResolver",
         "callExpression": "brandingMediaResolver",
+        "sourcePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx"
+      },
+      {
+        "fromSymbol": "TabsNavigation",
+        "toSymbol": "usePathname",
+        "callExpression": "usePathname",
+        "sourcePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx"
+      },
+      {
+        "fromSymbol": "TabsNavigation",
+        "toSymbol": "resolveHeadlessTabsPrimaryNavigation",
+        "callExpression": "resolveHeadlessTabsPrimaryNavigation",
         "sourcePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx"
       },
       {
@@ -13881,6 +13931,11 @@
       {
         "fromSymbol": "HeadlessTabsRoute",
         "toType": "ReactNode",
+        "sourcePath": "src/types/headlessTabs.ts"
+      },
+      {
+        "fromSymbol": "HeadlessTabsRoute",
+        "toType": "RoutePrimaryNavigation",
         "sourcePath": "src/types/headlessTabs.ts"
       },
       {

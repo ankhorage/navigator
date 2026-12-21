@@ -1,5 +1,11 @@
 # @ankhorage/navigator
 
+## 3.11.0
+
+### Minor Changes
+
+- df31241: Resolve responsive Headless Tabs visibility and selected-item proxies from the published primary-navigation contract.
+
 ## 3.10.28
 
 ### Patch Changes
