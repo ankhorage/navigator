@@ -99,7 +99,7 @@ function createHeadlessAppearanceBindings(
     ),
   ];
   const properties = ['appearance={appearance}', 'themeRoleResolver={NavigatorThemeRoleResolver}'];
-  if (appearance.branding === undefined) {
+  if (appearance.branding === undefined && appearance.sidebarBackground === undefined) {
     return {
       imports,
       properties,
@@ -109,7 +109,7 @@ function createHeadlessAppearanceBindings(
   return createHeadlessBrandingAppearanceBindings(appearance, bindings, imports);
 }
 
-/*** Add the consumer branding resolver required by an authored Headless Tabs logo. */
+/*** Add the consumer media resolver required by authored Headless Tabs navigation artwork. */
 function createHeadlessBrandingAppearanceBindings(
   appearance: HeadlessTabsAppearance,
   bindings: NavigatorGenerationBindings,
@@ -148,11 +148,15 @@ function renderHeadlessTabsAppearanceSource(appearance: HeadlessTabsAppearance):
     appearance.branding === undefined
       ? ''
       : `  branding: ${serializeJavaScriptLiteral(appearance.branding)},\n`;
+  const sidebarBackground =
+    appearance.sidebarBackground === undefined
+      ? ''
+      : `  sidebarBackground: ${serializeJavaScriptLiteral(appearance.sidebarBackground)},\n`;
   return `\nconst appearance = {
   background: ${serializeJavaScriptLiteral(appearance.background)},
   foreground: ${serializeJavaScriptLiteral(appearance.foreground)},
   divider: ${serializeJavaScriptLiteral(appearance.divider)},
-${branding}  interaction: {
+${branding}${sidebarBackground}  interaction: {
     selected: ${serializeJavaScriptLiteral(appearance.interaction.selected)},
     hover: ${serializeJavaScriptLiteral(appearance.interaction.hover)},
     pressed: ${serializeJavaScriptLiteral(appearance.interaction.pressed)},
