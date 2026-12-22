@@ -420,7 +420,7 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx">
       src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx
-      <small>9 functions</small>
+      <small>8 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/tabs/adapters/inbound/HeadlessTabsViewport.tsx">
@@ -441,6 +441,11 @@
     <button class="nav-button" type="button" data-target="src/features/tabs/adapters/inbound/NavigatorTabTrigger.tsx">
       src/features/tabs/adapters/inbound/NavigatorTabTrigger.tsx
       <small>2 functions</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/features/tabs/adapters/inbound/resolveHeadlessTabsAppearance.ts">
+      src/features/tabs/adapters/inbound/resolveHeadlessTabsAppearance.ts
+      <small>1 function</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/tabs/adapters/outbound/generateNativeTabsLayoutFile.ts">
@@ -659,7 +664,7 @@
       <div class="summary">
         <div><strong>54</strong><span class="muted">public exports</span></div>
         <div><strong>3</strong><span class="muted">components</span></div>
-        <div><strong>158</strong><span class="muted">modules</span></div>
+        <div><strong>159</strong><span class="muted">modules</span></div>
         <div><strong>8</strong><span class="muted">entrypoints</span></div>
       </div>
       <h3>Entrypoints</h3>
@@ -1016,10 +1021,10 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/features/tabs/adapters/inbound/HeadlessTabsViewport.tsx</code>, <code>src/types/headlessTabs.ts</code></p>
     <p><strong>Exports:</strong> <code>HeadlessTabsBody</code></p>
-  </article><article class="item" data-search="src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx src/features/tabs/adapters/inbound/BuiltInTabsPresentation.tsx src/features/tabs/adapters/inbound/HeadlessTabsBody.tsx src/features/tabs/adapters/inbound/NavigatorTabTrigger.tsx src/features/tabs/domain/resolveHeadlessTabsPrimaryNavigation.ts src/types/headlessTabs.ts src/utils/useHydrationSafeSize.ts HeadlessTabsLayout">
+  </article><article class="item" data-search="src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx src/features/tabs/adapters/inbound/BuiltInTabsPresentation.tsx src/features/tabs/adapters/inbound/HeadlessTabsBody.tsx src/features/tabs/adapters/inbound/NavigatorTabTrigger.tsx src/features/tabs/adapters/inbound/resolveHeadlessTabsAppearance.ts src/features/tabs/domain/resolveHeadlessTabsPrimaryNavigation.ts src/types/headlessTabs.ts src/utils/useHydrationSafeSize.ts HeadlessTabsLayout">
     <h3>src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/features/tabs/adapters/inbound/BuiltInTabsPresentation.tsx</code>, <code>src/features/tabs/adapters/inbound/HeadlessTabsBody.tsx</code>, <code>src/features/tabs/adapters/inbound/NavigatorTabTrigger.tsx</code>, <code>src/features/tabs/domain/resolveHeadlessTabsPrimaryNavigation.ts</code>, <code>src/types/headlessTabs.ts</code>, <code>src/utils/useHydrationSafeSize.ts</code></p>
+    <p><strong>Dependencies:</strong> <code>src/features/tabs/adapters/inbound/BuiltInTabsPresentation.tsx</code>, <code>src/features/tabs/adapters/inbound/HeadlessTabsBody.tsx</code>, <code>src/features/tabs/adapters/inbound/NavigatorTabTrigger.tsx</code>, <code>src/features/tabs/adapters/inbound/resolveHeadlessTabsAppearance.ts</code>, <code>src/features/tabs/domain/resolveHeadlessTabsPrimaryNavigation.ts</code>, <code>src/types/headlessTabs.ts</code>, <code>src/utils/useHydrationSafeSize.ts</code></p>
     <p><strong>Exports:</strong> <code>HeadlessTabsLayout</code></p>
   </article><article class="item" data-search="src/features/tabs/adapters/inbound/HeadlessTabsViewport.tsx HeadlessTabsViewport">
     <h3>src/features/tabs/adapters/inbound/HeadlessTabsViewport.tsx</h3>
@@ -1066,6 +1071,11 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/types/headlessTabs.ts</code>, <code>src/utils/resolveNavigatorIcon.ts</code></p>
     <p><strong>Exports:</strong> <code>NavigatorTabTrigger</code></p>
+  </article><article class="item" data-search="src/features/tabs/adapters/inbound/resolveHeadlessTabsAppearance.ts src/types/headlessTabs.ts resolveHeadlessTabsAppearance">
+    <h3>src/features/tabs/adapters/inbound/resolveHeadlessTabsAppearance.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/types/headlessTabs.ts</code></p>
+    <p><strong>Exports:</strong> <code>resolveHeadlessTabsAppearance</code></p>
   </article><article class="item" data-search="src/features/tabs/adapters/outbound/generateNativeTabsLayoutFile.ts src/features/routing/adapters/outbound/renderNavigatorLayoutAnchor.ts src/features/routing/domain/resolveExpoRouterRoutePath.ts generateNativeTabsLayoutFile">
     <h3>src/features/tabs/adapters/outbound/generateNativeTabsLayoutFile.ts</h3>
     <p class="muted">Referenced module</p>
@@ -1789,7 +1799,7 @@
               <article class="item" id="symbol-headlesstabslayout" data-search="HeadlessTabsLayout  function src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx Render one stable headless Expo Router tab topology with Navigator-owned presentations. ({&#10;  appearance: authoredAppearance,&#10;  brandingMediaResolver,&#10;  routes,&#10;  presentations,&#10;  customPresentation: CustomPresentation,&#10;  customPresentationOrientation = &#39;horizontal&#39;,&#10;  themeRoleResolver,&#10;}: HeadlessTabsLayoutProps) =&gt; import(&quot;react&quot;).JSX.Element">
     <h4>HeadlessTabsLayout</h4>
     
-    <p class="muted">function • <code>src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx:29:1</code></p>
+    <p class="muted">function • <code>src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx:30:1</code></p>
     <p>Render one stable headless Expo Router tab topology with Navigator-owned presentations.</p>
     
     <p><strong>Export paths:</strong> <code>src/features/tabs/tabs.ts</code></p>
@@ -2275,7 +2285,7 @@
           </tr><tr>
             <td><code>branding</code></td>
             <td>property</td>
-            <td><code>Readonly&lt;{ readonly source: ImageSourcePropType; readonly label?: string; }&gt; | undefined</code></td>
+            <td><code>Readonly&lt;{ readonly source: ImageSourcePropType; readonly inline?: boolean; readonly label?: string; }&gt; | undefined</code></td>
             <td>no</td>
             <td></td>
           </tr><tr>
@@ -2295,6 +2305,12 @@
             <td>property</td>
             <td><code>Readonly&lt;{ readonly disabled: ColorValue; readonly focus: ColorValue; readonly hover: ColorValue; readonly pressed: ColorValue; readonly selected: ColorValue; }&gt;</code></td>
             <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>sidebarBackground</code></td>
+            <td>property</td>
+            <td><code>import(&quot;react-native&quot;).ImageSource | undefined</code></td>
+            <td>no</td>
             <td></td>
           </tr>
     </tbody>
@@ -3128,7 +3144,7 @@
     </table>
   </article><article class="item" id="component-headlesstabslayout" data-search="HeadlessTabsLayout src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx Render one stable headless Expo Router tab topology with Navigator-owned presentations. appearance HeadlessTabsAppearance | undefined brandingMediaResolver HeadlessTabsBrandingMediaResolver | undefined customPresentation ComponentType&lt;HeadlessTabsPresentationProps&gt; | undefined customPresentationOrientation HeadlessTabsPresentationOrientation | undefined initialRouteName string | undefined presentations Readonly&lt;Record&lt;NavigatorResponsiveSize, ResolvedTabsPresentation&gt;&gt; routes readonly HeadlessTabsRoute[] themeRoleResolver HeadlessTabsThemeRoleResolver | undefined">
     <h3>HeadlessTabsLayout</h3>
-    <p class="muted"><code>src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx:29:1</code></p>
+    <p class="muted"><code>src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx:30:1</code></p>
     <p>Render one stable headless Expo Router tab topology with Navigator-owned presentations.</p>
     
     <p><strong>Export paths:</strong> <code>src/features/tabs/tabs.ts</code></p>
@@ -3507,6 +3523,7 @@
   module_src_features_tabs_adapters_inbound_HeadlessTabsLayout_tsx --&gt; module_src_features_tabs_adapters_inbound_BuiltInTabsPresentation_tsx
   module_src_features_tabs_adapters_inbound_HeadlessTabsLayout_tsx --&gt; module_src_features_tabs_adapters_inbound_HeadlessTabsBody_tsx
   module_src_features_tabs_adapters_inbound_HeadlessTabsLayout_tsx --&gt; module_src_features_tabs_adapters_inbound_NavigatorTabTrigger_tsx
+  module_src_features_tabs_adapters_inbound_HeadlessTabsLayout_tsx --&gt; module_src_features_tabs_adapters_inbound_resolveHeadlessTabsAppearance_ts
   module_src_features_tabs_adapters_inbound_HeadlessTabsLayout_tsx --&gt; module_src_features_tabs_domain_resolveHeadlessTabsPrimaryNavigation_ts
   module_src_features_tabs_adapters_inbound_HeadlessTabsLayout_tsx --&gt; module_src_types_headlessTabs_ts
   module_src_features_tabs_adapters_inbound_HeadlessTabsLayout_tsx --&gt; module_src_utils_useHydrationSafeSize_ts
@@ -3538,6 +3555,9 @@
   package__ankhorage_navigator -.-&gt; module_src_features_tabs_adapters_inbound_NavigatorTabTrigger_tsx
   module_src_features_tabs_adapters_inbound_NavigatorTabTrigger_tsx --&gt; module_src_types_headlessTabs_ts
   module_src_features_tabs_adapters_inbound_NavigatorTabTrigger_tsx --&gt; module_src_utils_resolveNavigatorIcon_ts
+  module_src_features_tabs_adapters_inbound_resolveHeadlessTabsAppearance_ts[&quot;src/features/tabs/adapters/inbound/resolveHeadlessTabsAppearance.ts&quot;]
+  package__ankhorage_navigator -.-&gt; module_src_features_tabs_adapters_inbound_resolveHeadlessTabsAppearance_ts
+  module_src_features_tabs_adapters_inbound_resolveHeadlessTabsAppearance_ts --&gt; module_src_types_headlessTabs_ts
   module_src_features_tabs_adapters_outbound_generateNativeTabsLayoutFile_ts[&quot;src/features/tabs/adapters/outbound/generateNativeTabsLayoutFile.ts&quot;]
   package__ankhorage_navigator -.-&gt; module_src_features_tabs_adapters_outbound_generateNativeTabsLayoutFile_ts
   module_src_features_tabs_adapters_outbound_generateNativeTabsLayoutFile_ts --&gt; module_src_features_routing_adapters_outbound_renderNavigatorLayoutAnchor_ts
@@ -4138,6 +4158,7 @@
   module_src_features_tabs_adapters_inbound_HeadlessTabsLayout_tsx --&gt; module_src_features_tabs_adapters_inbound_BuiltInTabsPresentation_tsx
   module_src_features_tabs_adapters_inbound_HeadlessTabsLayout_tsx --&gt; module_src_features_tabs_adapters_inbound_HeadlessTabsBody_tsx
   module_src_features_tabs_adapters_inbound_HeadlessTabsLayout_tsx --&gt; module_src_features_tabs_adapters_inbound_NavigatorTabTrigger_tsx
+  module_src_features_tabs_adapters_inbound_HeadlessTabsLayout_tsx --&gt; module_src_features_tabs_adapters_inbound_resolveHeadlessTabsAppearance_ts
   module_src_features_tabs_adapters_inbound_HeadlessTabsLayout_tsx --&gt; module_src_features_tabs_domain_resolveHeadlessTabsPrimaryNavigation_ts
   module_src_features_tabs_adapters_inbound_HeadlessTabsLayout_tsx --&gt; module_src_types_headlessTabs_ts
   module_src_features_tabs_adapters_inbound_HeadlessTabsLayout_tsx --&gt; module_src_utils_useHydrationSafeSize_ts
@@ -4169,6 +4190,9 @@
   package__ankhorage_navigator -.-&gt; module_src_features_tabs_adapters_inbound_NavigatorTabTrigger_tsx
   module_src_features_tabs_adapters_inbound_NavigatorTabTrigger_tsx --&gt; module_src_types_headlessTabs_ts
   module_src_features_tabs_adapters_inbound_NavigatorTabTrigger_tsx --&gt; module_src_utils_resolveNavigatorIcon_ts
+  module_src_features_tabs_adapters_inbound_resolveHeadlessTabsAppearance_ts[&quot;src/features/tabs/adapters/inbound/resolveHeadlessTabsAppearance.ts&quot;]
+  package__ankhorage_navigator -.-&gt; module_src_features_tabs_adapters_inbound_resolveHeadlessTabsAppearance_ts
+  module_src_features_tabs_adapters_inbound_resolveHeadlessTabsAppearance_ts --&gt; module_src_types_headlessTabs_ts
   module_src_features_tabs_adapters_outbound_generateNativeTabsLayoutFile_ts[&quot;src/features/tabs/adapters/outbound/generateNativeTabsLayoutFile.ts&quot;]
   package__ankhorage_navigator -.-&gt; module_src_features_tabs_adapters_outbound_generateNativeTabsLayoutFile_ts
   module_src_features_tabs_adapters_outbound_generateNativeTabsLayoutFile_ts --&gt; module_src_features_routing_adapters_outbound_renderNavigatorLayoutAnchor_ts
@@ -4563,6 +4587,7 @@
   module_src_features_tabs_adapters_inbound_NavigatorTabIcon_tsx[&quot;src/features/tabs/adapters/inbound/NavigatorTabIcon.tsx&quot;]
   module_src_features_tabs_adapters_inbound_NavigatorTabItem_tsx[&quot;src/features/tabs/adapters/inbound/NavigatorTabItem.tsx&quot;]
   module_src_features_tabs_adapters_inbound_NavigatorTabTrigger_tsx[&quot;src/features/tabs/adapters/inbound/NavigatorTabTrigger.tsx&quot;]
+  module_src_features_tabs_adapters_inbound_resolveHeadlessTabsAppearance_ts[&quot;src/features/tabs/adapters/inbound/resolveHeadlessTabsAppearance.ts&quot;]
   module_src_features_tabs_adapters_outbound_generateNativeTabsLayoutFile_ts[&quot;src/features/tabs/adapters/outbound/generateNativeTabsLayoutFile.ts&quot;]
   module_src_features_tabs_adapters_outbound_generateTabsLayoutFile_ts[&quot;src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts&quot;]
   module_src_features_tabs_adapters_outbound_renderHeadlessTabRoutes_ts[&quot;src/features/tabs/adapters/outbound/renderHeadlessTabRoutes.ts&quot;]
@@ -4781,6 +4806,7 @@
   module_src_features_tabs_adapters_inbound_HeadlessTabsLayout_tsx --&gt; module_src_features_tabs_adapters_inbound_BuiltInTabsPresentation_tsx
   module_src_features_tabs_adapters_inbound_HeadlessTabsLayout_tsx --&gt; module_src_features_tabs_adapters_inbound_HeadlessTabsBody_tsx
   module_src_features_tabs_adapters_inbound_HeadlessTabsLayout_tsx --&gt; module_src_features_tabs_adapters_inbound_NavigatorTabTrigger_tsx
+  module_src_features_tabs_adapters_inbound_HeadlessTabsLayout_tsx --&gt; module_src_features_tabs_adapters_inbound_resolveHeadlessTabsAppearance_ts
   module_src_features_tabs_adapters_inbound_HeadlessTabsLayout_tsx --&gt; module_src_features_tabs_domain_resolveHeadlessTabsPrimaryNavigation_ts
   module_src_features_tabs_adapters_inbound_HeadlessTabsLayout_tsx --&gt; module_src_types_headlessTabs_ts
   module_src_features_tabs_adapters_inbound_HeadlessTabsLayout_tsx --&gt; module_src_utils_useHydrationSafeSize_ts
@@ -4794,6 +4820,7 @@
   module_src_features_tabs_adapters_inbound_NavigatorTabItem_tsx --&gt; module_src_types_headlessTabs_ts
   module_src_features_tabs_adapters_inbound_NavigatorTabTrigger_tsx --&gt; module_src_types_headlessTabs_ts
   module_src_features_tabs_adapters_inbound_NavigatorTabTrigger_tsx --&gt; module_src_utils_resolveNavigatorIcon_ts
+  module_src_features_tabs_adapters_inbound_resolveHeadlessTabsAppearance_ts --&gt; module_src_types_headlessTabs_ts
   module_src_features_tabs_adapters_outbound_generateNativeTabsLayoutFile_ts --&gt; module_src_features_routing_adapters_outbound_renderNavigatorLayoutAnchor_ts
   module_src_features_tabs_adapters_outbound_generateNativeTabsLayoutFile_ts --&gt; module_src_features_routing_domain_resolveExpoRouterRoutePath_ts
   module_src_features_tabs_adapters_outbound_generateTabsLayoutFile_ts --&gt; module_src_features_routing_adapters_outbound_renderNavigatorLayoutAnchor_ts
@@ -5027,6 +5054,7 @@
   module_src_features_tabs_adapters_inbound_NavigatorTabIcon_tsx[&quot;src/features/tabs/adapters/inbound/NavigatorTabIcon.tsx&quot;]
   module_src_features_tabs_adapters_inbound_NavigatorTabItem_tsx[&quot;src/features/tabs/adapters/inbound/NavigatorTabItem.tsx&quot;]
   module_src_features_tabs_adapters_inbound_NavigatorTabTrigger_tsx[&quot;src/features/tabs/adapters/inbound/NavigatorTabTrigger.tsx&quot;]
+  module_src_features_tabs_adapters_inbound_resolveHeadlessTabsAppearance_ts[&quot;src/features/tabs/adapters/inbound/resolveHeadlessTabsAppearance.ts&quot;]
   module_src_features_tabs_adapters_outbound_generateNativeTabsLayoutFile_ts[&quot;src/features/tabs/adapters/outbound/generateNativeTabsLayoutFile.ts&quot;]
   module_src_features_tabs_adapters_outbound_generateTabsLayoutFile_ts[&quot;src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts&quot;]
   module_src_features_tabs_adapters_outbound_renderHeadlessTabRoutes_ts[&quot;src/features/tabs/adapters/outbound/renderHeadlessTabRoutes.ts&quot;]
@@ -5245,6 +5273,7 @@
   module_src_features_tabs_adapters_inbound_HeadlessTabsLayout_tsx --&gt; module_src_features_tabs_adapters_inbound_BuiltInTabsPresentation_tsx
   module_src_features_tabs_adapters_inbound_HeadlessTabsLayout_tsx --&gt; module_src_features_tabs_adapters_inbound_HeadlessTabsBody_tsx
   module_src_features_tabs_adapters_inbound_HeadlessTabsLayout_tsx --&gt; module_src_features_tabs_adapters_inbound_NavigatorTabTrigger_tsx
+  module_src_features_tabs_adapters_inbound_HeadlessTabsLayout_tsx --&gt; module_src_features_tabs_adapters_inbound_resolveHeadlessTabsAppearance_ts
   module_src_features_tabs_adapters_inbound_HeadlessTabsLayout_tsx --&gt; module_src_features_tabs_domain_resolveHeadlessTabsPrimaryNavigation_ts
   module_src_features_tabs_adapters_inbound_HeadlessTabsLayout_tsx --&gt; module_src_types_headlessTabs_ts
   module_src_features_tabs_adapters_inbound_HeadlessTabsLayout_tsx --&gt; module_src_utils_useHydrationSafeSize_ts
@@ -5258,6 +5287,7 @@
   module_src_features_tabs_adapters_inbound_NavigatorTabItem_tsx --&gt; module_src_types_headlessTabs_ts
   module_src_features_tabs_adapters_inbound_NavigatorTabTrigger_tsx --&gt; module_src_types_headlessTabs_ts
   module_src_features_tabs_adapters_inbound_NavigatorTabTrigger_tsx --&gt; module_src_utils_resolveNavigatorIcon_ts
+  module_src_features_tabs_adapters_inbound_resolveHeadlessTabsAppearance_ts --&gt; module_src_types_headlessTabs_ts
   module_src_features_tabs_adapters_outbound_generateNativeTabsLayoutFile_ts --&gt; module_src_features_routing_adapters_outbound_renderNavigatorLayoutAnchor_ts
   module_src_features_tabs_adapters_outbound_generateNativeTabsLayoutFile_ts --&gt; module_src_features_routing_domain_resolveExpoRouterRoutePath_ts
   module_src_features_tabs_adapters_outbound_generateTabsLayoutFile_ts --&gt; module_src_features_routing_adapters_outbound_renderNavigatorLayoutAnchor_ts
@@ -5493,6 +5523,7 @@
   module_src_features_tabs_adapters_inbound_NavigatorTabIcon_tsx[&quot;src/features/tabs/adapters/inbound/NavigatorTabIcon.tsx&quot;]
   module_src_features_tabs_adapters_inbound_NavigatorTabItem_tsx[&quot;src/features/tabs/adapters/inbound/NavigatorTabItem.tsx&quot;]
   module_src_features_tabs_adapters_inbound_NavigatorTabTrigger_tsx[&quot;src/features/tabs/adapters/inbound/NavigatorTabTrigger.tsx&quot;]
+  module_src_features_tabs_adapters_inbound_resolveHeadlessTabsAppearance_ts[&quot;src/features/tabs/adapters/inbound/resolveHeadlessTabsAppearance.ts&quot;]
   module_src_features_tabs_adapters_outbound_generateNativeTabsLayoutFile_ts[&quot;src/features/tabs/adapters/outbound/generateNativeTabsLayoutFile.ts&quot;]
   module_src_features_tabs_adapters_outbound_generateTabsLayoutFile_ts[&quot;src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts&quot;]
   module_src_features_tabs_adapters_outbound_renderHeadlessTabRoutes_ts[&quot;src/features/tabs/adapters/outbound/renderHeadlessTabRoutes.ts&quot;]
@@ -5789,6 +5820,7 @@
   module_src_features_tabs_adapters_inbound_NavigatorTabIcon_tsx[&quot;src/features/tabs/adapters/inbound/NavigatorTabIcon.tsx&quot;]
   module_src_features_tabs_adapters_inbound_NavigatorTabItem_tsx[&quot;src/features/tabs/adapters/inbound/NavigatorTabItem.tsx&quot;]
   module_src_features_tabs_adapters_inbound_NavigatorTabTrigger_tsx[&quot;src/features/tabs/adapters/inbound/NavigatorTabTrigger.tsx&quot;]
+  module_src_features_tabs_adapters_inbound_resolveHeadlessTabsAppearance_ts[&quot;src/features/tabs/adapters/inbound/resolveHeadlessTabsAppearance.ts&quot;]
   module_src_features_tabs_adapters_outbound_generateNativeTabsLayoutFile_ts[&quot;src/features/tabs/adapters/outbound/generateNativeTabsLayoutFile.ts&quot;]
   module_src_features_tabs_adapters_outbound_generateTabsLayoutFile_ts[&quot;src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts&quot;]
   module_src_features_tabs_adapters_outbound_renderHeadlessTabRoutes_ts[&quot;src/features/tabs/adapters/outbound/renderHeadlessTabRoutes.ts&quot;]
@@ -7212,11 +7244,11 @@
     <p>Render the scrollable Navigator rail or sidebar, including sidebar-only branding.</p>
 </article><article class="item" data-search="BuiltInTabsBranding src/features/tabs/adapters/inbound/BuiltInTabsPresentation.tsx Render branding only in the Sidebar presentation when the authored appearance supplies it.">
     <h3>BuiltInTabsBranding</h3>
-    <p class="muted"><code>src/features/tabs/adapters/inbound/BuiltInTabsPresentation.tsx:82:1</code></p>
+    <p class="muted"><code>src/features/tabs/adapters/inbound/BuiltInTabsPresentation.tsx:91:1</code></p>
     <p>Render branding only in the Sidebar presentation when the authored appearance supplies it.</p>
 </article><article class="item" data-search="createItemRenderer src/features/tabs/adapters/inbound/BuiltInTabsPresentation.tsx Adapt the shared item binding to Navigator&#39;s minimal standalone item chrome.">
     <h3>createItemRenderer</h3>
-    <p class="muted"><code>src/features/tabs/adapters/inbound/BuiltInTabsPresentation.tsx:100:1</code></p>
+    <p class="muted"><code>src/features/tabs/adapters/inbound/BuiltInTabsPresentation.tsx:112:1</code></p>
     <p>Adapt the shared item binding to Navigator&#39;s minimal standalone item chrome.</p>
 </article>
     </section>
@@ -7234,39 +7266,35 @@
       <h2>src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx</h2>
       <article class="item" data-search="HeadlessTabsLayout src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx Render one stable headless Expo Router tab topology with Navigator-owned presentations.">
     <h3>HeadlessTabsLayout</h3>
-    <p class="muted"><code>src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx:29:1</code></p>
+    <p class="muted"><code>src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx:30:1</code></p>
     <p>Render one stable headless Expo Router tab topology with Navigator-owned presentations.</p>
 </article><article class="item" data-search="useSidebarCollapse src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx Keep sidebar collapse state and its layout request within Navigator&#39;s presentation owner.">
     <h3>useSidebarCollapse</h3>
-    <p class="muted"><code>src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx:76:1</code></p>
+    <p class="muted"><code>src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx:77:1</code></p>
     <p>Keep sidebar collapse state and its layout request within Navigator&#39;s presentation owner.</p>
 </article><article class="item" data-search="createHeadlessTabsLayoutModel src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx Assemble the current presentation model while retaining layout ownership in Navigator.">
     <h3>createHeadlessTabsLayoutModel</h3>
-    <p class="muted"><code>src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx:87:1</code></p>
+    <p class="muted"><code>src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx:88:1</code></p>
     <p>Assemble the current presentation model while retaining layout ownership in Navigator.</p>
-</article><article class="item" data-search="resolveHeadlessTabsAppearance src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx ">
-    <h3>resolveHeadlessTabsAppearance</h3>
-    <p class="muted"><code>src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx:160:1</code></p>
-    <p class="empty">No description available.</p>
 </article><article class="item" data-search="resolveHeadlessTabsLayout src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx Resolve shell geometry and safe areas for the current built-in presentation.">
     <h3>resolveHeadlessTabsLayout</h3>
-    <p class="muted"><code>src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx:191:1</code></p>
+    <p class="muted"><code>src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx:161:1</code></p>
     <p>Resolve shell geometry and safe areas for the current built-in presentation.</p>
 </article><article class="item" data-search="resolveHeadlessTabsPresentationOrientation src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx Resolve the actual selected presentation direction without changing Navigator-owned geometry.">
     <h3>resolveHeadlessTabsPresentationOrientation</h3>
-    <p class="muted"><code>src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx:232:1</code></p>
+    <p class="muted"><code>src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx:202:1</code></p>
     <p>Resolve the actual selected presentation direction without changing Navigator-owned geometry.</p>
 </article><article class="item" data-search="selectPresentation src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx Select one fixed presentation without altering the Router-owned topology.">
     <h3>selectPresentation</h3>
-    <p class="muted"><code>src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx:251:1</code></p>
+    <p class="muted"><code>src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx:221:1</code></p>
     <p>Select one fixed presentation without altering the Router-owned topology.</p>
 </article><article class="item" data-search="TabsNavigation src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx Select built-in or registered custom chrome for the currently visible routes.">
     <h3>TabsNavigation</h3>
-    <p class="muted"><code>src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx:266:1</code></p>
+    <p class="muted"><code>src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx:236:1</code></p>
     <p>Select built-in or registered custom chrome for the currently visible routes.</p>
 </article><article class="item" data-search="renderItem src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx Bind a custom renderer to the active Expo Router tab context for one visible route.">
     <h3>renderItem</h3>
-    <p class="muted"><code>src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx:282:9</code></p>
+    <p class="muted"><code>src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx:252:9</code></p>
     <p>Bind a custom renderer to the active Expo Router tab context for one visible route.</p>
 </article>
     </section>
@@ -7316,6 +7344,15 @@
     <h3>createHeadlessTabsItem</h3>
     <p class="muted"><code>src/features/tabs/adapters/inbound/NavigatorTabTrigger.tsx:20:1</code></p>
     <p>Expose one active Expo Router tab as a presentation-neutral item binding.</p>
+</article>
+    </section>
+  </section><section id="view-src-features-tabs-adapters-inbound-resolveheadlesstabsappearance-ts" class="view" data-view="src/features/tabs/adapters/inbound/resolveHeadlessTabsAppearance.ts" hidden>
+    <section class="panel">
+      <h2>src/features/tabs/adapters/inbound/resolveHeadlessTabsAppearance.ts</h2>
+      <article class="item" data-search="resolveHeadlessTabsAppearance src/features/tabs/adapters/inbound/resolveHeadlessTabsAppearance.ts Resolve serializable appearance references at the application boundary before rendering.">
+    <h3>resolveHeadlessTabsAppearance</h3>
+    <p class="muted"><code>src/features/tabs/adapters/inbound/resolveHeadlessTabsAppearance.ts:10:1</code></p>
+    <p>Resolve serializable appearance references at the application boundary before rendering.</p>
 </article>
     </section>
   </section><section id="view-src-features-tabs-adapters-outbound-generatenativetabslayoutfile-ts" class="view" data-view="src/features/tabs/adapters/outbound/generateNativeTabsLayoutFile.ts" hidden>
@@ -7382,53 +7419,53 @@
     <h3>createHeadlessAppearanceBindings</h3>
     <p class="muted"><code>src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts:80:1</code></p>
     <p>Bind the consumer-owned semantic resolvers required by an authored Tabs appearance.</p>
-</article><article class="item" data-search="createHeadlessBrandingAppearanceBindings src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts Add the consumer branding resolver required by an authored Headless Tabs logo.">
+</article><article class="item" data-search="createHeadlessBrandingAppearanceBindings src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts Add the consumer media resolver required by authored Headless Tabs navigation artwork.">
     <h3>createHeadlessBrandingAppearanceBindings</h3>
     <p class="muted"><code>src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts:113:1</code></p>
-    <p>Add the consumer branding resolver required by an authored Headless Tabs logo.</p>
+    <p>Add the consumer media resolver required by authored Headless Tabs navigation artwork.</p>
 </article><article class="item" data-search="renderHeadlessTabsAppearanceSource src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts Render the fixed Headless Tabs appearance contract within the generated source print width.">
     <h3>renderHeadlessTabsAppearanceSource</h3>
     <p class="muted"><code>src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts:146:1</code></p>
     <p>Render the fixed Headless Tabs appearance contract within the generated source print width.</p>
 </article><article class="item" data-search="createHeadlessIconSourceResolverImport src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts Create a generated resolver import only for Headless Tabs media-backed icons.">
     <h3>createHeadlessIconSourceResolverImport</h3>
-    <p class="muted"><code>src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts:172:1</code></p>
+    <p class="muted"><code>src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts:176:1</code></p>
     <p>Create a generated resolver import only for Headless Tabs media-backed icons.</p>
 </article><article class="item" data-search="hasMediaIconSource src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts Detect whether a Headless Tabs layout has authored media icons to resolve.">
     <h3>hasMediaIconSource</h3>
-    <p class="muted"><code>src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts:184:1</code></p>
+    <p class="muted"><code>src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts:188:1</code></p>
     <p>Detect whether a Headless Tabs layout has authored media icons to resolve.</p>
 </article><article class="item" data-search="createRootLayoutWrapperImport src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts Render the validated root-only provider import consistently across specialized layouts.">
     <h3>createRootLayoutWrapperImport</h3>
-    <p class="muted"><code>src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts:191:1</code></p>
+    <p class="muted"><code>src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts:195:1</code></p>
     <p>Render the validated root-only provider import consistently across specialized layouts.</p>
 </article><article class="item" data-search="createGeneratedImport src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts Create one generated named import with its source available for canonical ordering.">
     <h3>createGeneratedImport</h3>
-    <p class="muted"><code>src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts:203:1</code></p>
+    <p class="muted"><code>src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts:207:1</code></p>
     <p>Create one generated named import with its source available for canonical ordering.</p>
 </article><article class="item" data-search="sortGeneratedImports src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts Sort generated imports with package imports before absolute application imports.">
     <h3>sortGeneratedImports</h3>
-    <p class="muted"><code>src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts:215:1</code></p>
+    <p class="muted"><code>src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts:219:1</code></p>
     <p>Sort generated imports with package imports before absolute application imports.</p>
 </article><article class="item" data-search="generatedImportSortKey src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts Create the simple-import-sort-compatible ordering key for one generated module source.">
     <h3>generatedImportSortKey</h3>
-    <p class="muted"><code>src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts:228:1</code></p>
+    <p class="muted"><code>src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts:232:1</code></p>
     <p>Create the simple-import-sort-compatible ordering key for one generated module source.</p>
 </article><article class="item" data-search="generatedImportGroup src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts Resolve the simple-import-sort group for one generated module source.">
     <h3>generatedImportGroup</h3>
-    <p class="muted"><code>src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts:233:1</code></p>
+    <p class="muted"><code>src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts:237:1</code></p>
     <p>Resolve the simple-import-sort group for one generated module source.</p>
 </article><article class="item" data-search="createHeadlessTabsComponent src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts Create one generated Headless Tabs runtime component without presentation dependencies.">
     <h3>createHeadlessTabsComponent</h3>
-    <p class="muted"><code>src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts:238:1</code></p>
+    <p class="muted"><code>src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts:242:1</code></p>
     <p>Create one generated Headless Tabs runtime component without presentation dependencies.</p>
 </article><article class="item" data-search="renderHeadlessTabsLayout src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts Render the Headless Tabs runtime component without requiring a consumer formatter pass.">
     <h3>renderHeadlessTabsLayout</h3>
-    <p class="muted"><code>src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts:246:1</code></p>
+    <p class="muted"><code>src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts:250:1</code></p>
     <p>Render the Headless Tabs runtime component without requiring a consumer formatter pass.</p>
 </article><article class="item" data-search="renderHeadlessTabsReturn src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts Render the Headless Tabs return statement without exceeding the canonical print width.">
     <h3>renderHeadlessTabsReturn</h3>
-    <p class="muted"><code>src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts:264:1</code></p>
+    <p class="muted"><code>src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts:268:1</code></p>
     <p>Render the Headless Tabs return statement without exceeding the canonical print width.</p>
 </article>
     </section>
@@ -8067,15 +8104,15 @@
     <p>Validate optional Headless and Native Tabs runtime bindings.</p>
 </article><article class="item" data-search="validateSplitViewBindings src/utils/validateNavigatorBindings.ts Validate Split View column and inspector screen bindings.">
     <h3>validateSplitViewBindings</h3>
-    <p class="muted"><code>src/utils/validateNavigatorBindings.ts:206:1</code></p>
+    <p class="muted"><code>src/utils/validateNavigatorBindings.ts:209:1</code></p>
     <p>Validate Split View column and inspector screen bindings.</p>
 </article><article class="item" data-search="validateModuleBinding src/utils/validateNavigatorBindings.ts Validate one required module/symbol pair and emit a portable diagnostic on failure.">
     <h3>validateModuleBinding</h3>
-    <p class="muted"><code>src/utils/validateNavigatorBindings.ts:229:1</code></p>
+    <p class="muted"><code>src/utils/validateNavigatorBindings.ts:232:1</code></p>
     <p>Validate one required module/symbol pair and emit a portable diagnostic on failure.</p>
 </article><article class="item" data-search="validateStaticImport src/utils/validateNavigatorBindings.ts Emit a portable diagnostic for an unsafe supplied module or export name.">
     <h3>validateStaticImport</h3>
-    <p class="muted"><code>src/utils/validateNavigatorBindings.ts:247:1</code></p>
+    <p class="muted"><code>src/utils/validateNavigatorBindings.ts:250:1</code></p>
     <p>Emit a portable diagnostic for an unsafe supplied module or export name.</p>
 </article>
     </section>

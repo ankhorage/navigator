@@ -636,7 +636,7 @@
     "modulePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx",
     "sourceLocation": {
       "filePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx",
-      "line": 29,
+      "line": 30,
       "column": 1
     },
     "exportPaths": [
@@ -799,7 +799,7 @@
       {
         "name": "branding",
         "kind": "property",
-        "type": "Readonly<{ readonly source: ImageSourcePropType; readonly label?: string; }> | undefined",
+        "type": "Readonly<{ readonly source: ImageSourcePropType; readonly inline?: boolean; readonly label?: string; }> | undefined",
         "required": false,
         "description": null
       },
@@ -822,6 +822,13 @@
         "kind": "property",
         "type": "Readonly<{ readonly disabled: ColorValue; readonly focus: ColorValue; readonly hover: ColorValue; readonly pressed: ColorValue; readonly selected: ColorValue; }>",
         "required": true,
+        "description": null
+      },
+      {
+        "name": "sidebarBackground",
+        "kind": "property",
+        "type": "import(\"react-native\").ImageSource | undefined",
+        "required": false,
         "description": null
       }
     ],

@@ -1,5 +1,11 @@
 # @ankhorage/navigator
 
+## 3.13.0
+
+### Minor Changes
+
+- 2d9d34e: Render declared Headless Tabs sidebar artwork and inline navigation branding through existing consumer media and theme resolvers.
+
 ## 3.12.1
 
 ### Patch Changes

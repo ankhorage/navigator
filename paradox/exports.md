@@ -214,7 +214,7 @@ Source: `src/types/headlessTabs.ts:22:1`
 
 Kind: `function`
 Module: `src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx`
-Source: `src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx:29:1`
+Source: `src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx:30:1`
 
 Render one stable headless Expo Router tab topology with Navigator-owned presentations.
 
@@ -279,10 +279,11 @@ Source: `src/types/headlessTabs.ts:74:1`
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | background | property | `import("react-native/types_generated/Libraries/StyleSheet/StyleSheetTypes").____ColorValue_Internal` | yes |  |
-| branding | property | `Readonly<{ readonly source: ImageSourcePropType; readonly label?: string; }> \| undefined` | no |  |
+| branding | property | `Readonly<{ readonly source: ImageSourcePropType; readonly inline?: boolean; readonly label?: string; }> \| undefined` | no |  |
 | divider | property | `import("react-native/types_generated/Libraries/StyleSheet/StyleSheetTypes").____ColorValue_Internal` | yes |  |
 | foreground | property | `import("react-native/types_generated/Libraries/StyleSheet/StyleSheetTypes").____ColorValue_Internal` | yes |  |
 | interaction | property | `Readonly<{ readonly disabled: ColorValue; readonly focus: ColorValue; readonly hover: ColorValue; readonly pressed: ColorValue; readonly selected: ColorValue; }>` | yes |  |
+| sidebarBackground | property | `import("react-native").ImageSource \| undefined` | no |  |
 
 ## HeadlessTabsRoute
 

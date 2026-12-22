@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v3.12.1",
+      "value": "v3.13.0",
       "color": "cb3837"
     },
     {
@@ -798,6 +798,7 @@
         "src/features/tabs/adapters/inbound/BuiltInTabsPresentation.tsx",
         "src/features/tabs/adapters/inbound/HeadlessTabsBody.tsx",
         "src/features/tabs/adapters/inbound/NavigatorTabTrigger.tsx",
+        "src/features/tabs/adapters/inbound/resolveHeadlessTabsAppearance.ts",
         "src/features/tabs/domain/resolveHeadlessTabsPrimaryNavigation.ts",
         "src/types/headlessTabs.ts",
         "src/utils/useHydrationSafeSize.ts"
@@ -894,6 +895,16 @@
       ],
       "exports": [
         "NavigatorTabTrigger"
+      ]
+    },
+    {
+      "path": "src/features/tabs/adapters/inbound/resolveHeadlessTabsAppearance.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/headlessTabs.ts"
+      ],
+      "exports": [
+        "resolveHeadlessTabsAppearance"
       ]
     },
     {
@@ -2418,7 +2429,7 @@
       "modulePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx",
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx",
-        "line": 29,
+        "line": 30,
         "column": 1
       },
       "exportPaths": [
@@ -2581,7 +2592,7 @@
         {
           "name": "branding",
           "kind": "property",
-          "type": "Readonly<{ readonly source: ImageSourcePropType; readonly label?: string; }> | undefined",
+          "type": "Readonly<{ readonly source: ImageSourcePropType; readonly inline?: boolean; readonly label?: string; }> | undefined",
           "required": false,
           "description": null
         },
@@ -2604,6 +2615,13 @@
           "kind": "property",
           "type": "Readonly<{ readonly disabled: ColorValue; readonly focus: ColorValue; readonly hover: ColorValue; readonly pressed: ColorValue; readonly selected: ColorValue; }>",
           "required": true,
+          "description": null
+        },
+        {
+          "name": "sidebarBackground",
+          "kind": "property",
+          "type": "import(\"react-native\").ImageSource | undefined",
+          "required": false,
           "description": null
         }
       ],
@@ -3983,7 +4001,7 @@
       "modulePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx",
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx",
-        "line": 29,
+        "line": 30,
         "column": 1
       },
       "exportPaths": [
@@ -5759,7 +5777,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/inbound/BuiltInTabsPresentation.tsx",
-        "line": 82,
+        "line": 91,
         "column": 1
       }
     },
@@ -5770,7 +5788,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/inbound/BuiltInTabsPresentation.tsx",
-        "line": 100,
+        "line": 112,
         "column": 1
       }
     },
@@ -5792,7 +5810,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx",
-        "line": 29,
+        "line": 30,
         "column": 1
       }
     },
@@ -5803,7 +5821,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx",
-        "line": 76,
+        "line": 77,
         "column": 1
       }
     },
@@ -5814,18 +5832,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx",
-        "line": 87,
-        "column": 1
-      }
-    },
-    {
-      "name": "resolveHeadlessTabsAppearance",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx",
-        "line": 160,
+        "line": 88,
         "column": 1
       }
     },
@@ -5836,7 +5843,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx",
-        "line": 191,
+        "line": 161,
         "column": 1
       }
     },
@@ -5847,7 +5854,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx",
-        "line": 232,
+        "line": 202,
         "column": 1
       }
     },
@@ -5858,7 +5865,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx",
-        "line": 251,
+        "line": 221,
         "column": 1
       }
     },
@@ -5869,7 +5876,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx",
-        "line": 266,
+        "line": 236,
         "column": 1
       }
     },
@@ -5880,7 +5887,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx",
-        "line": 282,
+        "line": 252,
         "column": 9
       }
     },
@@ -5958,6 +5965,17 @@
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/inbound/NavigatorTabTrigger.tsx",
         "line": 20,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveHeadlessTabsAppearance",
+      "description": "Resolve serializable appearance references at the application boundary before rendering.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/tabs/adapters/inbound/resolveHeadlessTabsAppearance.ts",
+        "line": 10,
         "column": 1
       }
     },
@@ -6117,7 +6135,7 @@
     },
     {
       "name": "createHeadlessBrandingAppearanceBindings",
-      "description": "Add the consumer branding resolver required by an authored Headless Tabs logo.",
+      "description": "Add the consumer media resolver required by authored Headless Tabs navigation artwork.",
       "see": [],
       "security": [],
       "sourceLocation": {
@@ -6144,7 +6162,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts",
-        "line": 172,
+        "line": 176,
         "column": 1
       }
     },
@@ -6155,7 +6173,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts",
-        "line": 184,
+        "line": 188,
         "column": 1
       }
     },
@@ -6166,7 +6184,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts",
-        "line": 191,
+        "line": 195,
         "column": 1
       }
     },
@@ -6177,7 +6195,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts",
-        "line": 203,
+        "line": 207,
         "column": 1
       }
     },
@@ -6188,7 +6206,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts",
-        "line": 215,
+        "line": 219,
         "column": 1
       }
     },
@@ -6199,7 +6217,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts",
-        "line": 228,
+        "line": 232,
         "column": 1
       }
     },
@@ -6210,7 +6228,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts",
-        "line": 233,
+        "line": 237,
         "column": 1
       }
     },
@@ -6221,7 +6239,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts",
-        "line": 238,
+        "line": 242,
         "column": 1
       }
     },
@@ -6232,7 +6250,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts",
-        "line": 246,
+        "line": 250,
         "column": 1
       }
     },
@@ -6243,7 +6261,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts",
-        "line": 264,
+        "line": 268,
         "column": 1
       }
     },
@@ -7519,7 +7537,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/utils/validateNavigatorBindings.ts",
-        "line": 206,
+        "line": 209,
         "column": 1
       }
     },
@@ -7530,7 +7548,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/utils/validateNavigatorBindings.ts",
-        "line": 229,
+        "line": 232,
         "column": 1
       }
     },
@@ -7541,7 +7559,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/utils/validateNavigatorBindings.ts",
-        "line": 247,
+        "line": 250,
         "column": 1
       }
     },
@@ -9432,6 +9450,11 @@
         "sourcePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx"
       },
       {
+        "fromPath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx",
+        "toPath": "src/features/tabs/adapters/inbound/resolveHeadlessTabsAppearance.ts",
+        "sourcePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx"
+      },
+      {
         "fromPath": "src/features/tabs/adapters/inbound/NativeFontAwesome5Family.ts",
         "toPath": "src/types/nativeIcons.ts",
         "sourcePath": "src/features/tabs/adapters/inbound/NativeFontAwesome5Family.ts"
@@ -9480,6 +9503,11 @@
         "fromPath": "src/features/tabs/adapters/inbound/NavigatorTabTrigger.tsx",
         "toPath": "src/utils/resolveNavigatorIcon.ts",
         "sourcePath": "src/features/tabs/adapters/inbound/NavigatorTabTrigger.tsx"
+      },
+      {
+        "fromPath": "src/features/tabs/adapters/inbound/resolveHeadlessTabsAppearance.ts",
+        "toPath": "src/types/headlessTabs.ts",
+        "sourcePath": "src/features/tabs/adapters/inbound/resolveHeadlessTabsAppearance.ts"
       },
       {
         "fromPath": "src/features/tabs/adapters/outbound/generateNativeTabsLayoutFile.ts",
@@ -10236,6 +10264,18 @@
       },
       {
         "fromSymbol": "tests/headlessTabsPresentation.test.ts",
+        "toSymbol": "HeadlessTabsLayout",
+        "callExpression": "HeadlessTabsLayout",
+        "sourcePath": "tests/headlessTabsPresentation.test.ts"
+      },
+      {
+        "fromSymbol": "tests/headlessTabsPresentation.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "tests/headlessTabsPresentation.test.ts"
+      },
+      {
+        "fromSymbol": "tests/headlessTabsPresentation.test.ts",
         "toSymbol": "NavigatorTabTrigger",
         "callExpression": "NavigatorTabTrigger",
         "sourcePath": "tests/headlessTabsPresentation.test.ts"
@@ -10254,12 +10294,6 @@
       },
       {
         "fromSymbol": "tests/headlessTabsPresentation.test.ts",
-        "toSymbol": "expect",
-        "callExpression": "expect",
-        "sourcePath": "tests/headlessTabsPresentation.test.ts"
-      },
-      {
-        "fromSymbol": "tests/headlessTabsPresentation.test.ts",
         "toSymbol": "onClick",
         "callExpression": "onClick",
         "sourcePath": "tests/headlessTabsPresentation.test.ts"
@@ -10268,12 +10302,6 @@
         "fromSymbol": "render",
         "toSymbol": "onPress",
         "callExpression": "item.onPress",
-        "sourcePath": "tests/headlessTabsPresentation.test.ts"
-      },
-      {
-        "fromSymbol": "tests/headlessTabsPresentation.test.ts",
-        "toSymbol": "HeadlessTabsLayout",
-        "callExpression": "HeadlessTabsLayout",
         "sourcePath": "tests/headlessTabsPresentation.test.ts"
       },
       {
@@ -13451,18 +13479,6 @@
         "sourcePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx"
       },
       {
-        "fromSymbol": "resolveHeadlessTabsAppearance",
-        "toSymbol": "themeRoleResolver",
-        "callExpression": "themeRoleResolver",
-        "sourcePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx"
-      },
-      {
-        "fromSymbol": "resolveHeadlessTabsAppearance",
-        "toSymbol": "brandingMediaResolver",
-        "callExpression": "brandingMediaResolver",
-        "sourcePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx"
-      },
-      {
         "fromSymbol": "TabsNavigation",
         "toSymbol": "usePathname",
         "callExpression": "usePathname",
@@ -13533,6 +13549,18 @@
         "toSymbol": "switchTab",
         "callExpression": "switchTab",
         "sourcePath": "src/features/tabs/adapters/inbound/NavigatorTabTrigger.tsx"
+      },
+      {
+        "fromSymbol": "resolveHeadlessTabsAppearance",
+        "toSymbol": "themeRoleResolver",
+        "callExpression": "themeRoleResolver",
+        "sourcePath": "src/features/tabs/adapters/inbound/resolveHeadlessTabsAppearance.ts"
+      },
+      {
+        "fromSymbol": "resolveHeadlessTabsAppearance",
+        "toSymbol": "brandingMediaResolver",
+        "callExpression": "brandingMediaResolver",
+        "sourcePath": "src/features/tabs/adapters/inbound/resolveHeadlessTabsAppearance.ts"
       },
       {
         "fromSymbol": "generateNativeTabsLayoutFile",
@@ -14304,6 +14332,11 @@
       {
         "fromSymbol": "HeadlessTabsResolvedAppearance",
         "toType": "ColorValue",
+        "sourcePath": "src/types/headlessTabs.ts"
+      },
+      {
+        "fromSymbol": "HeadlessTabsResolvedAppearance",
+        "toType": "ImageSource",
         "sourcePath": "src/types/headlessTabs.ts"
       },
       {
