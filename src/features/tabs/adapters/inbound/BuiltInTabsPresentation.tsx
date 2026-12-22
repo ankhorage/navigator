@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Image, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Image, ImageBackground, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import type { ResolvedTabsPresentation } from '@ankhorage/contracts/navigator';
 
@@ -51,6 +51,18 @@ function BuiltInTabsVerticalNavigation({
   presentation,
   routes,
 }: BuiltInTabsVerticalNavigationProps) {
+  const items = (
+    <View style={presentation === 'rail' ? styles.railItems : styles.sidebarItems}>
+      <BuiltInTabsBranding appearance={appearance} presentation={presentation} />
+      {routes.map((route) => (
+        <NavigatorTabTrigger
+          key={route.name}
+          render={createItemRenderer(appearance, presentation)}
+          route={route}
+        />
+      ))}
+    </View>
+  );
   return (
     <ScrollView
       accessibilityRole="tablist"
@@ -58,16 +70,13 @@ function BuiltInTabsVerticalNavigation({
       style={styles.verticalNavigation}
       testID={`navigator-tabs-${presentation}`}
     >
-      <View style={presentation === 'rail' ? styles.railItems : styles.sidebarItems}>
-        <BuiltInTabsBranding appearance={appearance} presentation={presentation} />
-        {routes.map((route) => (
-          <NavigatorTabTrigger
-            key={route.name}
-            render={createItemRenderer(appearance, presentation)}
-            route={route}
-          />
-        ))}
-      </View>
+      {presentation === 'sidebar' && appearance?.sidebarBackground !== undefined ? (
+        <ImageBackground source={appearance.sidebarBackground} style={styles.sidebarBackground}>
+          {items}
+        </ImageBackground>
+      ) : (
+        items
+      )}
     </ScrollView>
   );
 }
@@ -85,7 +94,10 @@ function BuiltInTabsBranding({
 }: Pick<BuiltInTabsPresentationProps, 'appearance' | 'presentation'>) {
   if (presentation !== 'sidebar' || appearance?.branding === undefined) return null;
   return (
-    <View style={styles.branding} testID="navigator-tabs-branding">
+    <View
+      style={appearance.branding.inline ? styles.brandingInline : styles.branding}
+      testID="navigator-tabs-branding"
+    >
       <Image source={appearance.branding.source} style={styles.brandingLogo} />
       {appearance.branding.label === undefined ? null : (
         <Text numberOfLines={1} style={{ color: appearance.foreground }}>
@@ -114,9 +126,11 @@ interface BuiltInTabsPresentationProps {
 
 const styles = StyleSheet.create({
   branding: { alignItems: 'center', gap: 8, paddingBottom: 8 },
+  brandingInline: { alignItems: 'center', flexDirection: 'row', gap: 8, paddingBottom: 8 },
   brandingLogo: { height: 32, width: 32 },
   horizontalNavigation: { flexDirection: 'row' },
   railItems: { gap: 8, padding: 8, width: '100%' },
   sidebarItems: { gap: 8, padding: 16, width: '100%' },
+  sidebarBackground: { width: '100%' },
   verticalNavigation: { flex: 1, minHeight: 0, width: '100%' },
 });

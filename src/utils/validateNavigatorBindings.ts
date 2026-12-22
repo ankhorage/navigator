@@ -192,11 +192,14 @@ function validateTabsBindings(
     'missing-theme-role-resolver-binding',
     'Headless Tabs theme-role resolver',
   );
-  if (node.tabs.appearance.branding === undefined) return;
+  const hasMedia =
+    node.tabs.appearance.branding !== undefined ||
+    node.tabs.appearance.sidebarBackground !== undefined;
+  if (!hasMedia) return;
   validateModuleBinding(
     diagnostics,
     bindings.brandingMediaResolver,
-    `${node.pointer}/tabs/appearance/branding`,
+    `${node.pointer}/tabs/appearance/${node.tabs.appearance.branding === undefined ? 'sidebarBackground' : 'branding'}`,
     'missing-branding-media-resolver-binding',
     'Headless Tabs branding-media resolver',
   );

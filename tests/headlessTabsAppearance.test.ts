@@ -37,7 +37,11 @@ function manifest(withBranding: boolean, withAppearance = true): AppNavigatorMan
     ...(withAppearance
       ? {
           appearance: withBranding
-            ? { ...appearance, branding: { logo: { mediaId: 'brand-logo' }, label: 'Workspace' } }
+            ? {
+                ...appearance,
+                branding: { inline: true, logo: { mediaId: 'brand-logo' }, label: 'Workspace' },
+                sidebarBackground: { mediaId: 'sidebar-artwork' },
+              }
             : appearance,
         }
       : {}),
@@ -68,7 +72,8 @@ describe('@ankhorage/navigator Headless Tabs appearance', () => {
     const root: NavigatorNodePlan = plan(manifest(true)).root;
     expect(root.tabs?.appearance).toEqual({
       ...appearance,
-      branding: { logo: { mediaId: 'brand-logo' }, label: 'Workspace' },
+      branding: { inline: true, logo: { mediaId: 'brand-logo' }, label: 'Workspace' },
+      sidebarBackground: { mediaId: 'sidebar-artwork' },
     });
     expect(root.tabs?.presentations).toEqual({
       compact: 'bottom',
@@ -107,6 +112,32 @@ describe('@ankhorage/navigator Headless Tabs appearance', () => {
     );
   });
 
+  test('requires the existing media resolver when only sidebar artwork is authored', () => {
+    const input: AppNavigatorManifest = {
+      type: 'tabs',
+      implementation: 'headless',
+      presentation: 'responsive',
+      responsive: { compact: 'bottom', medium: 'rail', expanded: 'sidebar' },
+      appearance: { ...appearance, sidebarBackground: { mediaId: 'sidebar-artwork' } },
+      routes: [
+        { name: 'home', path: '/', label: 'Home', screenId: 'home' },
+        { name: 'settings', path: '/settings', label: 'Settings', screenId: 'settings' },
+      ],
+    };
+    const result = generateNavigator(plan(input), {
+      guards: {},
+      screens,
+      themeRoleResolver,
+    });
+    expect(result.files).toEqual([]);
+    expect(result.diagnostics).toContainEqual(
+      expect.objectContaining({
+        code: 'missing-branding-media-resolver-binding',
+        path: '/tabs/appearance/sidebarBackground',
+      }),
+    );
+  });
+
   test('generates the appearance through consumer resolvers without raw colors or Surface imports', () => {
     const result = generateNavigator(plan(manifest(true)), {
       guards: {},
@@ -122,7 +153,8 @@ describe('@ankhorage/navigator Headless Tabs appearance', () => {
   background: { themeRole: 'navigation.background' },
   foreground: { themeRole: 'navigation.foreground' },
   divider: { themeRole: 'navigation.divider' },
-  branding: { logo: { mediaId: 'brand-logo' }, label: 'Workspace' },
+  branding: { inline: true, logo: { mediaId: 'brand-logo' }, label: 'Workspace' },
+  sidebarBackground: { mediaId: 'sidebar-artwork' },
   interaction: {
     selected: { themeRole: 'navigation.selected' },
     hover: { themeRole: 'navigation.hover' },
@@ -139,6 +171,7 @@ describe('@ankhorage/navigator Headless Tabs appearance', () => {
       themeRoleResolver={NavigatorThemeRoleResolver}`);
     expect(layout).toContain("themeRole: 'navigation.background'");
     expect(layout).toContain("mediaId: 'brand-logo'");
+    expect(layout).toContain("mediaId: 'sidebar-artwork'");
     expect(layout).toContain("from '@/theme/roles'");
     expect(layout).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);
     expect(layout).not.toContain('@ankhorage/surface');

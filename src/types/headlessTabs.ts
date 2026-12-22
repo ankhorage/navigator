@@ -65,9 +65,9 @@ export type HeadlessTabsPresentationOrientation = 'horizontal' | 'vertical';
 /** Resolve one portable navigation theme role through the consuming application's active theme. */
 export type HeadlessTabsThemeRoleResolver = (reference: NavigationThemeRoleReference) => ColorValue;
 
-/** Resolve one portable branding-media reference through the consuming application's asset boundary. */
+/** Resolve one portable navigation-media reference through the consuming application's asset boundary. */
 export type HeadlessTabsBrandingMediaResolver = (
-  branding: NonNullable<HeadlessTabsAppearance['branding']>['logo'],
+  media: NonNullable<HeadlessTabsAppearance['sidebarBackground']>,
 ) => ImageSourcePropType;
 
 /** Runtime-ready appearance values resolved without adding application theme ownership to Navigator. */
@@ -84,6 +84,8 @@ export interface HeadlessTabsResolvedAppearance {
   }>;
   readonly branding?: Readonly<{
     readonly source: ImageSourcePropType;
+    readonly inline?: boolean;
     readonly label?: string;
   }>;
+  readonly sidebarBackground?: ImageSourcePropType;
 }

@@ -7,6 +7,7 @@ const switchTab = mock(() => undefined);
 const react = await import('react');
 let pathname = '/settings';
 let responsiveSize: 'compact' | 'expanded' | 'medium' = 'compact';
+let builtInPresentationProps: Record<string, unknown> | undefined;
 const setSidebarCollapsed = mock((update: boolean | ((collapsed: boolean) => boolean)) => {
   sidebarCollapsed = typeof update === 'function' ? update(sidebarCollapsed) : update;
 });
@@ -46,7 +47,10 @@ mock.module('react-native', () => ({
   View: () => null,
 }));
 mock.module('../src/features/tabs/adapters/inbound/BuiltInTabsPresentation', () => ({
-  BuiltInTabsPresentation: () => null,
+  BuiltInTabsPresentation: (props: Record<string, unknown>) => {
+    builtInPresentationProps = props;
+    return null;
+  },
 }));
 mock.module('../src/utils/useHydrationSafeSize', () => ({
   useHydrationSafeSize: () => responsiveSize,
@@ -56,6 +60,46 @@ const { NavigatorTabTrigger } =
   await import('../src/features/tabs/adapters/inbound/NavigatorTabTrigger');
 const { HeadlessTabsLayout } =
   await import('../src/features/tabs/adapters/inbound/HeadlessTabsLayout');
+
+test('resolves optional sidebar artwork and inline branding through the existing media resolver', () => {
+  responsiveSize = 'expanded';
+  const resolver = mock((media: { mediaId: string }) => ({ uri: media.mediaId }));
+  const layout = HeadlessTabsLayout({
+    appearance: {
+      background: { themeRole: 'navigation.background' },
+      branding: { inline: true, label: 'Workspace', logo: { mediaId: 'brand-logo' } },
+      divider: { themeRole: 'navigation.divider' },
+      interaction: {
+        disabled: { themeRole: 'navigation.disabled' },
+        focus: { themeRole: 'navigation.focus' },
+        hover: { themeRole: 'navigation.hover' },
+        pressed: { themeRole: 'navigation.pressed' },
+        selected: { themeRole: 'navigation.selected' },
+      },
+      foreground: { themeRole: 'navigation.foreground' },
+      sidebarBackground: { mediaId: 'sidebar-artwork' },
+    },
+    brandingMediaResolver: resolver,
+    presentations: { compact: 'bottom', expanded: 'sidebar', medium: 'rail' },
+    routes: [{ href: '/', label: 'Home', name: 'home', visible: true }],
+    themeRoleResolver: ({ themeRole }) => themeRole,
+  });
+  const body = layout.props.children[0];
+  const bodyView = body.type(body.props);
+  const navigation = bodyView.props.children[0].props.children;
+  const builtInPresentation = navigation.type(navigation.props);
+  builtInPresentation.type(builtInPresentation.props);
+
+  expect(resolver).toHaveBeenCalledWith({ mediaId: 'brand-logo' });
+  expect(resolver).toHaveBeenCalledWith({ mediaId: 'sidebar-artwork' });
+  expect(builtInPresentationProps).toMatchObject({
+    appearance: {
+      branding: { inline: true, label: 'Workspace', source: { uri: 'brand-logo' } },
+      sidebarBackground: { uri: 'sidebar-artwork' },
+    },
+    presentation: 'sidebar',
+  });
+});
 
 test('binds active Expo Router state and navigation action for a custom presentation item', () => {
   let rendered: ReturnType<typeof createElement> | undefined;
