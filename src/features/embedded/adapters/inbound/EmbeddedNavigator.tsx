@@ -14,11 +14,15 @@ import { resolveEmbeddedInitialRoute } from '../../domain/resolveEmbeddedInitial
 import { resolveEmbeddedScreenOptions } from '../../domain/resolveEmbeddedScreenOptions.js';
 
 /*** Mount an AppNavigatorManifest in navigation state isolated from its Expo Router host. */
-export function EmbeddedNavigator(props: EmbeddedNavigatorProps) {
+export function EmbeddedNavigator({
+  manifest,
+  renderScreen,
+  navigationRef,
+}: EmbeddedNavigatorProps) {
   return (
     <NavigationIndependentTree>
-      <NavigationContainer>
-        <EmbeddedNavigatorNode node={props.manifest} renderScreen={props.renderScreen} />
+      <NavigationContainer ref={navigationRef}>
+        <EmbeddedNavigatorNode node={manifest} renderScreen={renderScreen} />
       </NavigationContainer>
     </NavigationIndependentTree>
   );
