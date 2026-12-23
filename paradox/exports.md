@@ -53,28 +53,37 @@ Mount an AppNavigatorManifest in navigation state isolated from its Expo Router 
 
 ### Signatures
 
-- `(props: EmbeddedNavigatorProps) => import("react").JSX.Element`
-  - props: `EmbeddedNavigatorProps`
+- `({
+  manifest,
+  renderScreen,
+  navigationRef,
+}: EmbeddedNavigatorProps) => import("react").JSX.Element`
+  - {
+  manifest,
+  renderScreen,
+  navigationRef,
+}: `EmbeddedNavigatorProps`
   - returns: `import("react").JSX.Element`
 
 ## EmbeddedNavigatorProps
 
 Kind: `type`
 Module: `src/types/embeddedNavigation.ts`
-Source: `src/types/embeddedNavigation.ts:15:1`
+Source: `src/types/embeddedNavigation.ts:16:1`
 
 ### Members
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | manifest | property | `AppNavigatorManifest` | yes |  |
+| navigationRef | property | `Ref<NavigationContainerRef<ParamListBase>> \| undefined` | no |  |
 | renderScreen | property | `EmbeddedNavigatorScreenRenderer` | yes |  |
 
 ## EmbeddedNavigatorScreenInput
 
 Kind: `type`
 Module: `src/types/embeddedNavigation.ts`
-Source: `src/types/embeddedNavigation.ts:6:1`
+Source: `src/types/embeddedNavigation.ts:7:1`
 
 ### Members
 
@@ -87,7 +96,7 @@ Source: `src/types/embeddedNavigation.ts:6:1`
 
 Kind: `unknown`
 Module: `src/types/embeddedNavigation.ts`
-Source: `src/types/embeddedNavigation.ts:12:1`
+Source: `src/types/embeddedNavigation.ts:13:1`
 
 ## ExpoRouterRoute
 

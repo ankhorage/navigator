@@ -143,10 +143,10 @@
     ],
     "signatures": [
       {
-        "label": "(props: EmbeddedNavigatorProps) => import(\"react\").JSX.Element",
+        "label": "({\n  manifest,\n  renderScreen,\n  navigationRef,\n}: EmbeddedNavigatorProps) => import(\"react\").JSX.Element",
         "parameters": [
           {
-            "name": "props",
+            "name": "{\n  manifest,\n  renderScreen,\n  navigationRef,\n}",
             "type": "EmbeddedNavigatorProps",
             "required": true,
             "description": null
@@ -170,7 +170,7 @@
     "modulePath": "src/types/embeddedNavigation.ts",
     "sourceLocation": {
       "filePath": "src/types/embeddedNavigation.ts",
-      "line": 15,
+      "line": 16,
       "column": 1
     },
     "exportPaths": [
@@ -186,6 +186,13 @@
         "kind": "property",
         "type": "AppNavigatorManifest",
         "required": true,
+        "description": null
+      },
+      {
+        "name": "navigationRef",
+        "kind": "property",
+        "type": "Ref<NavigationContainerRef<ParamListBase>> | undefined",
+        "required": false,
         "description": null
       },
       {
@@ -209,7 +216,7 @@
     "modulePath": "src/types/embeddedNavigation.ts",
     "sourceLocation": {
       "filePath": "src/types/embeddedNavigation.ts",
-      "line": 6,
+      "line": 7,
       "column": 1
     },
     "exportPaths": [
@@ -246,7 +253,7 @@
     "modulePath": "src/types/embeddedNavigation.ts",
     "sourceLocation": {
       "filePath": "src/types/embeddedNavigation.ts",
-      "line": 12,
+      "line": 13,
       "column": 1
     },
     "exportPaths": [
