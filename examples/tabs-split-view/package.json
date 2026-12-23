@@ -11,7 +11,7 @@
     "web": "expo start --web"
   },
   "dependencies": {
-    "@ankhorage/navigator": "3.14.0",
+    "@ankhorage/navigator": "3.14.1",
     "expo": "58.1.2",
     "expo-router": "58.0.35",
     "react": "19.3.0",
