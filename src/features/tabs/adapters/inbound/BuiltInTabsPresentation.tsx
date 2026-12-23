@@ -63,21 +63,21 @@ function BuiltInTabsVerticalNavigation({
       ))}
     </View>
   );
-  return (
+  const navigation = (
     <ScrollView
       accessibilityRole="tablist"
       showsVerticalScrollIndicator={false}
       style={styles.verticalNavigation}
       testID={`navigator-tabs-${presentation}`}
     >
-      {presentation === 'sidebar' && appearance?.sidebarBackground !== undefined ? (
-        <ImageBackground source={appearance.sidebarBackground} style={styles.sidebarBackground}>
-          {items}
-        </ImageBackground>
-      ) : (
-        items
-      )}
+      {items}
     </ScrollView>
+  );
+  if (presentation !== 'sidebar' || appearance?.sidebarBackground === undefined) return navigation;
+  return (
+    <ImageBackground source={appearance.sidebarBackground} style={styles.sidebarBackground}>
+      {navigation}
+    </ImageBackground>
   );
 }
 
@@ -129,8 +129,8 @@ const styles = StyleSheet.create({
   brandingInline: { alignItems: 'center', flexDirection: 'row', gap: 8, paddingBottom: 8 },
   brandingLogo: { height: 32, width: 32 },
   horizontalNavigation: { flexDirection: 'row' },
-  railItems: { gap: 8, padding: 8, width: '100%' },
+  railItems: { gap: 8, paddingHorizontal: 4, paddingVertical: 8, width: '100%' },
   sidebarItems: { gap: 8, padding: 16, width: '100%' },
-  sidebarBackground: { width: '100%' },
+  sidebarBackground: { flex: 1, minHeight: 0, width: '100%' },
   verticalNavigation: { flex: 1, minHeight: 0, width: '100%' },
 });

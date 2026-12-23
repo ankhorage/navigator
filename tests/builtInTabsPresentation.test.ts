@@ -1,0 +1,134 @@
+import { expect, mock, test } from 'bun:test';
+import { isValidElement, type ReactNode } from 'react';
+
+import type { BuiltInTabsPresentation as Presentation } from '../src/features/tabs/adapters/inbound/BuiltInTabsPresentation';
+
+const react = await import('react');
+const Image = () => null;
+const ImageBackground = () => null;
+const Pressable = () => null;
+const ScrollView = () => null;
+const Text = () => null;
+const View = () => null;
+const Host = () => null;
+
+void mock.module('react', () => ({ ...react, useState: () => [false, () => undefined] }));
+void mock.module('expo-router/ui', () => ({
+  TabList: Host,
+  TabSlot: Host,
+  TabTrigger: Host,
+  Tabs: Host,
+  useTabTrigger: () => ({}),
+}));
+void mock.module('react-native', () => ({
+  Image,
+  ImageBackground,
+  Platform: { OS: 'web', select: (values: Record<string, unknown>) => values.web },
+  Pressable,
+  ScrollView,
+  StyleSheet: {
+    compose: (left: unknown, right: unknown) => [left, right],
+    create: (styles: unknown) => styles,
+    hairlineWidth: 1,
+  },
+  Text,
+  View,
+}));
+void mock.module('@react-native-vector-icons/fontawesome', () => ({ FontAwesome: Host }));
+void mock.module('@react-native-vector-icons/fontawesome5', () => ({ FontAwesome5: Host }));
+void mock.module('@react-native-vector-icons/fontawesome6', () => ({ FontAwesome6: Host }));
+void mock.module('@react-native-vector-icons/ionicons', () => ({ Ionicons: Host }));
+void mock.module('@react-native-vector-icons/material-design-icons', () => ({
+  MaterialDesignIcons: Host,
+}));
+
+// Another test file mocks this module for the whole process; the query loads the real one.
+const specifier = '../src/features/tabs/adapters/inbound/BuiltInTabsPresentation.tsx?real';
+const { BuiltInTabsPresentation } = (await import(specifier)) as {
+  BuiltInTabsPresentation: typeof Presentation;
+};
+const { NavigatorTabItem } = await import('../src/features/tabs/adapters/inbound/NavigatorTabItem');
+
+const appearance = {
+  background: 'background',
+  divider: 'divider',
+  foreground: 'foreground',
+  interaction: {
+    disabled: 'disabled',
+    focus: 'focus',
+    hover: 'hover',
+    pressed: 'pressed',
+    selected: 'selected',
+  },
+  sidebarBackground: { uri: 'artwork' },
+};
+
+test('fills the sidebar panel with artwork behind the scrollable items', () => {
+  const background = renderVerticalNavigation('sidebar');
+
+  expect(background.type).toBe(ImageBackground);
+  expect(background.props).toMatchObject({
+    source: { uri: 'artwork' },
+    style: { flex: 1, minHeight: 0, width: '100%' },
+  });
+  expect(findElement(background, ScrollView)?.props).toMatchObject({
+    accessibilityRole: 'tablist',
+    testID: 'navigator-tabs-sidebar',
+  });
+});
+
+test('omits sidebar artwork from the rail', () => {
+  expect(renderVerticalNavigation('rail').type).toBe(ScrollView);
+});
+
+test.each([
+  ['rail', 'Calendar', 2],
+  ['rail', 'Approvals', 2],
+  ['sidebar', 'Approvals', 1],
+  ['horizontal', 'Approvals', 1],
+] as const)('renders the canonical %s label %s', (orientation, label, lines) => {
+  const item = NavigatorTabItem({
+    appearance,
+    orientation,
+    item: {
+      accessibilityState: { disabled: false, selected: false },
+      active: false,
+      disabled: false,
+      href: '/',
+      label,
+      name: label.toLowerCase(),
+      onPress: () => undefined,
+    },
+  });
+
+  expect(findElement(item, Text)?.props).toMatchObject({ children: label, numberOfLines: lines });
+});
+
+/*** Unwrap the vertical presentation down to its outermost host element. */
+function renderVerticalNavigation(presentation: 'rail' | 'sidebar') {
+  const element = BuiltInTabsPresentation({ appearance, presentation, routes: [] });
+  if (!isValidElement(element) || typeof element.type !== 'function') {
+    throw new Error('Expected the vertical navigation component.');
+  }
+  const render = element.type as (props: unknown) => unknown;
+  const host = render(element.props);
+  if (!isValidElement<Record<string, unknown>>(host)) throw new Error('Expected a host element.');
+  return host;
+}
+
+/*** Find the first element of one host type in a rendered tree. */
+function findElement(
+  node: ReactNode,
+  type: unknown,
+): undefined | { props: Record<string, unknown> } {
+  if (Array.isArray(node)) {
+    for (const child of node) {
+      const match = findElement(child as ReactNode, type);
+      if (match !== undefined) return match;
+    }
+    return undefined;
+  }
+  if (!isValidElement<{ children?: ReactNode }>(node)) return undefined;
+  if (node.type === type) return node;
+  return findElement(node.props.children, type);
+}

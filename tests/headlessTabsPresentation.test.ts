@@ -32,6 +32,7 @@ mock.module('react-native-safe-area-context', () => ({
 }));
 mock.module('react-native', () => ({
   Image: () => null,
+  ImageBackground: () => null,
   Platform: {
     OS: 'web',
     select: (values: Record<string, unknown>) => values.web ?? values.default,
