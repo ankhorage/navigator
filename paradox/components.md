@@ -11,6 +11,7 @@ Export paths: `src/embedded.ts`
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
 | manifest | `AppNavigatorManifest` | yes | — |  |
+| navigationRef | `Ref<NavigationContainerRef<ParamListBase>> \| undefined` | no | — |  |
 | renderScreen | `EmbeddedNavigatorScreenRenderer` | yes | — |  |
 
 ## HeadlessTabsLayout

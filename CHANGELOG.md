@@ -1,5 +1,11 @@
 # @ankhorage/navigator
 
+## 3.14.0
+
+### Minor Changes
+
+- a9a4b73: Add an optional `navigationRef` prop to `EmbeddedNavigator`, so a surrounding host can navigate the isolated embedded navigator.
+
 ## 3.13.1
 
 ### Patch Changes
