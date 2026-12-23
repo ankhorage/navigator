@@ -1,4 +1,5 @@
-import type { ReactNode } from 'react';
+import type { NavigationContainerRef, ParamListBase } from '@react-navigation/native';
+import type { ReactNode, Ref } from 'react';
 
 import type { AppNavigatorManifest, RouteDefinition } from '@ankhorage/contracts/navigator';
 
@@ -15,4 +16,10 @@ export type EmbeddedNavigatorScreenRenderer = (input: EmbeddedNavigatorScreenInp
 export interface EmbeddedNavigatorProps {
   readonly manifest: AppNavigatorManifest;
   readonly renderScreen: EmbeddedNavigatorScreenRenderer;
+  /**
+   * Optional handle to the isolated navigation container, so a surrounding host can navigate
+   * registered routes. Pass the value of React Navigation's `createNavigationContainerRef` or a
+   * React ref, and wait until the container is ready before dispatching.
+   */
+  readonly navigationRef?: Ref<NavigationContainerRef<ParamListBase>>;
 }
