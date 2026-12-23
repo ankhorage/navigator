@@ -17,6 +17,7 @@ function createFamily(family: string) {
 
 mock.module('react-native', () => ({
   Image: 'image',
+  ImageBackground: 'image-background',
   Platform: {
     OS: 'web',
     select: (values: Record<string, unknown>) => values.web ?? values.default,

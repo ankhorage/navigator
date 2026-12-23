@@ -44,14 +44,15 @@ export function NavigatorTabItem({ appearance, item, orientation }: NavigatorTab
           <NavigatorTabIcon color={appearance?.foreground} icon={item.icon} />
         )}
         <Text
-          numberOfLines={1}
-          style={
+          numberOfLines={rail ? 2 : 1}
+          style={[
+            rail ? styles.railLabel : undefined,
             appearance === undefined
               ? item.active
                 ? styles.activeLabel
                 : undefined
-              : { color: appearance.foreground }
-          }
+              : { color: appearance.foreground },
+          ]}
         >
           {item.label}
         </Text>
@@ -105,7 +106,8 @@ const styles = StyleSheet.create({
   },
   horizontalButton: { flex: 1 },
   railBadge: { position: 'absolute', right: 2, top: 2 },
-  railContent: { minHeight: 64 },
+  railContent: { minHeight: 64, paddingHorizontal: 2 },
+  railLabel: { textAlign: 'center' },
   sidebarContent: { flexDirection: 'row', gap: 12, justifyContent: 'flex-start', minHeight: 48 },
   verticalButton: { width: '100%' },
 });
