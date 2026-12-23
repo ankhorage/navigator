@@ -524,6 +524,9 @@ graph TD
   module_src_utils_writeNavigatorGeneratedFilesAsync_ts["src/utils/writeNavigatorGeneratedFilesAsync.ts"]
   package__ankhorage_navigator -.-> module_src_utils_writeNavigatorGeneratedFilesAsync_ts
   module_src_workspace_ts["src/workspace.ts"]
+  module_tests_builtInTabsPresentation_test_ts["tests/builtInTabsPresentation.test.ts"]
+  package__ankhorage_navigator -.-> module_tests_builtInTabsPresentation_test_ts
+  module_tests_builtInTabsPresentation_test_ts --> module_src_features_tabs_adapters_inbound_BuiltInTabsPresentation_tsx
   module_tests_capabilities_test_ts["tests/capabilities.test.ts"]
   package__ankhorage_navigator -.-> module_tests_capabilities_test_ts
   module_tests_capabilities_test_ts --> module_package_json

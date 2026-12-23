@@ -1,5 +1,11 @@
 # @ankhorage/navigator
 
+## 3.14.1
+
+### Patch Changes
+
+- 0f19fdb: Keep built-in rail labels readable without renaming routes, and render `sidebarBackground` artwork across the full sidebar height, independently of the number of navigation items.
+
 ## 3.14.0
 
 ### Minor Changes

@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v3.14.0",
+      "value": "v3.14.1",
       "color": "cb3837"
     },
     {
@@ -1558,6 +1558,14 @@
         "WorkspaceNavigator",
         "WorkspaceNavigatorProps"
       ]
+    },
+    {
+      "path": "tests/builtInTabsPresentation.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/tabs/adapters/inbound/BuiltInTabsPresentation.tsx"
+      ],
+      "exports": []
     },
     {
       "path": "tests/capabilities.test.ts",
@@ -6005,7 +6013,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/inbound/NavigatorTabItem.tsx",
-        "line": 71,
+        "line": 72,
         "column": 1
       }
     },
@@ -8073,6 +8081,11 @@
         "sourcePath": "src/workspace.ts"
       },
       {
+        "fromPath": "tests/builtInTabsPresentation.test.ts",
+        "toPath": "src/features/tabs/adapters/inbound/BuiltInTabsPresentation.tsx",
+        "sourcePath": "tests/builtInTabsPresentation.test.ts"
+      },
+      {
         "fromPath": "tests/capabilities.test.ts",
         "toPath": "package.json",
         "sourcePath": "tests/capabilities.test.ts"
@@ -9629,6 +9642,66 @@
       }
     ],
     "calls": [
+      {
+        "fromSymbol": "tests/builtInTabsPresentation.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "tests/builtInTabsPresentation.test.ts"
+      },
+      {
+        "fromSymbol": "tests/builtInTabsPresentation.test.ts",
+        "toSymbol": "renderVerticalNavigation",
+        "callExpression": "renderVerticalNavigation",
+        "sourcePath": "tests/builtInTabsPresentation.test.ts"
+      },
+      {
+        "fromSymbol": "tests/builtInTabsPresentation.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "tests/builtInTabsPresentation.test.ts"
+      },
+      {
+        "fromSymbol": "tests/builtInTabsPresentation.test.ts",
+        "toSymbol": "findElement",
+        "callExpression": "findElement",
+        "sourcePath": "tests/builtInTabsPresentation.test.ts"
+      },
+      {
+        "fromSymbol": "tests/builtInTabsPresentation.test.ts",
+        "toSymbol": "NavigatorTabItem",
+        "callExpression": "NavigatorTabItem",
+        "sourcePath": "tests/builtInTabsPresentation.test.ts"
+      },
+      {
+        "fromSymbol": "renderVerticalNavigation",
+        "toSymbol": "BuiltInTabsPresentation",
+        "callExpression": "BuiltInTabsPresentation",
+        "sourcePath": "tests/builtInTabsPresentation.test.ts"
+      },
+      {
+        "fromSymbol": "renderVerticalNavigation",
+        "toSymbol": "isValidElement",
+        "callExpression": "isValidElement",
+        "sourcePath": "tests/builtInTabsPresentation.test.ts"
+      },
+      {
+        "fromSymbol": "renderVerticalNavigation",
+        "toSymbol": "render",
+        "callExpression": "render",
+        "sourcePath": "tests/builtInTabsPresentation.test.ts"
+      },
+      {
+        "fromSymbol": "findElement",
+        "toSymbol": "findElement",
+        "callExpression": "findElement",
+        "sourcePath": "tests/builtInTabsPresentation.test.ts"
+      },
+      {
+        "fromSymbol": "findElement",
+        "toSymbol": "isValidElement",
+        "callExpression": "isValidElement",
+        "sourcePath": "tests/builtInTabsPresentation.test.ts"
+      },
       {
         "fromSymbol": "tests/capabilities.test.ts",
         "toSymbol": "describe",
