@@ -22,7 +22,7 @@
     "react-native": "0.88.2"
   },
   "devDependencies": {
-    "@ankhorage/ankh": "^0.13.45",
+    "@ankhorage/ankh": "^0.13.46",
     "@types/react": "^19.3.3",
     "typescript": "~6.0.3"
   }
