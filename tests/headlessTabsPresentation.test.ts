@@ -26,8 +26,14 @@ mock.module('expo-router/ui', () => ({
   Tabs: ({ children }: { children: ReactNode }) => children,
   useTabTrigger: () => ({ switchTab, trigger: { isFocused: true } }),
 }));
-mock.module('expo-router', () => ({ usePathname: () => pathname }));
+// Bun keeps the first mock's export names for the whole process, so declare the ones peers use.
+mock.module('expo-router', () => ({
+  Slot: () => null,
+  usePathname: () => pathname,
+  useRouter: () => undefined,
+}));
 mock.module('react-native-safe-area-context', () => ({
+  SafeAreaView: () => null,
   useSafeAreaInsets: () => ({ bottom: 0, left: 0, right: 0, top: 0 }),
 }));
 mock.module('react-native', () => ({

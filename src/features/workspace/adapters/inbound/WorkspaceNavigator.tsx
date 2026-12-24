@@ -1,88 +1,98 @@
-import { Slot, useRouter } from 'expo-router';
-import { useState } from 'react';
+import { Slot } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import type { ResolvedWorkspaceNavigationRoute } from '../../../../types/workspaceNavigation.js';
 import type {
-  ResolvedWorkspaceNavigationRoute,
+  WorkspaceNavigationAppearance,
   WorkspaceNavigatorProps,
-} from '../../../../types/workspaceNavigation.js';
+} from '../../../../types/workspacePresentation.js';
 import { useHydrationSafeSize } from '../../../../utils/useHydrationSafeSize.js';
 import { resolveWorkspaceNavigation } from '../../domain/resolveWorkspaceNavigation.js';
 
-/*** Render accessible unthemed workspace navigation around Expo Router page content. */
+import { useWorkspaceActions } from './useWorkspaceActions.js';
+import { WorkspaceBottomInset } from './WorkspaceBottomInset.js';
+import { WorkspaceHeader } from './WorkspaceHeader.js';
+import { WorkspaceNavigationItem } from './WorkspaceNavigationItem.js';
+
+/*** Render accessible, consumer-themeable workspace navigation around Expo Router page content. */
 export function WorkspaceNavigator(props: WorkspaceNavigatorProps) {
-  const { routes, activeRouteId, title, exit, onNavigate } = props;
-  const router = useRouter();
+  const { routes, activeRouteId, title, exit, presentation = {} } = props;
+  const { background, sidebar, topBar, showSidebarIcons = false } = presentation;
   const size = useHydrationSafeSize();
-  const [menuOpen, setMenuOpen] = useState(false);
+  const { menuOpen, setMenuOpen, navigate, leave } = useWorkspaceActions(props);
   const compact = size === 'compact';
+  const bottom = compact && presentation.compactNavigation === 'bottom';
   const navigation = resolveWorkspaceNavigation(routes, activeRouteId);
-  const active = routes.find((route) => route.id === activeRouteId);
-
-  /*** Change one workspace destination through Expo Router and dismiss compact navigation. */
-  const navigate = (route: ResolvedWorkspaceNavigationRoute) => {
-    if (route.href === null) return;
-    onNavigate?.(route.id);
-    router.push(route.href);
-    setMenuOpen(false);
-  };
-
-  /*** Leave the workspace through the consumer-provided external destination. */
-  const leave = () => {
-    if (exit === undefined) return;
-    router.replace(exit.href);
-    setMenuOpen(false);
-  };
+  // A separately colored bottom inset is needed only when the chrome above or below it is themed.
+  const splitInset = bottom || topBar?.background !== undefined;
+  const destinations = { navigation, title, onNavigate: navigate };
+  const list = { ...destinations, appearance: sidebar, showIcons: showSidebarIcons };
 
   return (
-    <SafeAreaView style={styles.root}>
-      <WorkspaceHeader
-        active={active}
-        compact={compact}
-        exitLabel={exit?.label}
-        title={title}
-        onExit={leave}
-        onOpenMenu={() => setMenuOpen(true)}
-      />
-      <WorkspaceBody
-        compact={compact}
-        medium={size === 'medium'}
-        navigation={navigation}
-        title={title}
-        onNavigate={navigate}
-      />
-      {compact && menuOpen ? (
-        <WorkspaceNavigationOverlay
-          navigation={navigation}
+    <View style={styles.frame}>
+      <SafeAreaView
+        edges={splitInset ? ['top', 'left', 'right'] : undefined}
+        style={[styles.root, tint(topBar?.background ?? background)]}
+      >
+        <WorkspaceHeader
+          active={routes.find((route) => route.id === activeRouteId)}
+          appearance={topBar}
+          exitLabel={exit?.label}
+          menu={compact && !bottom}
           title={title}
-          onClose={() => setMenuOpen(false)}
-          onNavigate={navigate}
+          onExit={leave}
+          onOpenMenu={() => setMenuOpen(true)}
+        />
+        <WorkspaceBody
+          {...list}
+          background={background}
+          compact={compact}
+          medium={size === 'medium'}
+        />
+        {compact && !bottom && menuOpen ? (
+          <WorkspaceNavigationOverlay {...list} onClose={() => setMenuOpen(false)} />
+        ) : null}
+      </SafeAreaView>
+      {splitInset ? (
+        <WorkspaceBottomInset
+          {...destinations}
+          appearance={presentation.bottomNavigation}
+          background={background}
+          bar={bottom}
         />
       ) : null}
-    </SafeAreaView>
+    </View>
   );
 }
 
 /*** Keep routed page content bounded beside the permanent medium or expanded navigation. */
 function WorkspaceBody({
+  appearance,
+  background,
   compact,
   medium,
   navigation,
   onNavigate,
+  showIcons,
   title,
 }: {
+  appearance: undefined | WorkspaceNavigationAppearance;
+  background: WorkspaceNavigationAppearance['background'];
   compact: boolean;
   medium: boolean;
   navigation: readonly ResolvedWorkspaceNavigationRoute[];
+  showIcons: boolean;
   title: string;
   onNavigate: (route: ResolvedWorkspaceNavigationRoute) => void;
 }) {
   return (
-    <View style={styles.body}>
+    <View style={[styles.body, tint(background ?? '#fff')]}>
       {!compact ? (
         <WorkspaceNavigationList
+          appearance={appearance}
           navigation={navigation}
+          showIcons={showIcons}
           title={title}
           width={medium ? 220 : 280}
           onNavigate={onNavigate}
@@ -95,61 +105,18 @@ function WorkspaceBody({
   );
 }
 
-/*** Present the current page title, external exit, and compact menu action. */
-function WorkspaceHeader({
-  active,
-  compact,
-  exitLabel,
-  onExit,
-  onOpenMenu,
-  title,
-}: {
-  active: undefined | WorkspaceNavigatorProps['routes'][number];
-  compact: boolean;
-  exitLabel: string | undefined;
-  title: string;
-  onExit: () => void;
-  onOpenMenu: () => void;
-}) {
-  return (
-    <View style={styles.header}>
-      {exitLabel ? (
-        <Pressable accessibilityRole="button" style={styles.headerAction} onPress={onExit}>
-          <Text style={styles.headerActionText}>{exitLabel}</Text>
-        </Pressable>
-      ) : null}
-      <View style={styles.headerTitle}>
-        <Text numberOfLines={1} style={styles.title}>
-          {active?.label ?? title}
-        </Text>
-        {active?.description ? (
-          <Text numberOfLines={1} style={styles.description}>
-            {active.description}
-          </Text>
-        ) : null}
-      </View>
-      {compact ? (
-        <Pressable
-          accessibilityLabel={`Open ${title} navigation`}
-          accessibilityRole="button"
-          style={styles.headerAction}
-          onPress={onOpenMenu}
-        >
-          <Text style={styles.headerActionText}>Menu</Text>
-        </Pressable>
-      ) : null}
-    </View>
-  );
-}
-
 /*** Overlay the same navigation list above routed content on compact viewports. */
 function WorkspaceNavigationOverlay({
+  appearance,
   navigation,
   onClose,
   onNavigate,
+  showIcons,
   title,
 }: {
+  appearance: undefined | WorkspaceNavigationAppearance;
   navigation: readonly ResolvedWorkspaceNavigationRoute[];
+  showIcons: boolean;
   title: string;
   onClose: () => void;
   onNavigate: (route: ResolvedWorkspaceNavigationRoute) => void;
@@ -163,7 +130,9 @@ function WorkspaceNavigationOverlay({
         onPress={onClose}
       />
       <WorkspaceNavigationList
+        appearance={appearance}
         navigation={navigation}
+        showIcons={showIcons}
         title={title}
         width={280}
         onNavigate={onNavigate}
@@ -174,12 +143,16 @@ function WorkspaceNavigationOverlay({
 
 /*** Present the same hierarchy in a permanent panel or compact overlay. */
 function WorkspaceNavigationList({
+  appearance,
   navigation,
   onNavigate,
+  showIcons,
   title,
   width,
 }: {
+  appearance: undefined | WorkspaceNavigationAppearance;
   navigation: readonly ResolvedWorkspaceNavigationRoute[];
+  showIcons: boolean;
   title: string;
   width: number;
   onNavigate: (route: ResolvedWorkspaceNavigationRoute) => void;
@@ -188,76 +161,50 @@ function WorkspaceNavigationList({
     <ScrollView
       accessibilityLabel={`${title} navigation`}
       contentContainerStyle={styles.navigationContent}
-      style={[styles.navigation, { width }]}
+      style={[
+        styles.navigation,
+        { width },
+        tint(appearance?.background),
+        appearance?.divider === undefined
+          ? null
+          : { borderRightColor: appearance.divider, borderRightWidth: StyleSheet.hairlineWidth },
+      ]}
     >
-      <Text style={styles.navigationTitle}>{title}</Text>
+      <Text
+        style={[
+          styles.navigationTitle,
+          appearance?.mutedForeground === undefined ? null : { color: appearance.mutedForeground },
+        ]}
+      >
+        {title}
+      </Text>
       {navigation.map((route) => (
-        <WorkspaceNavigationItem key={route.id} route={route} onNavigate={onNavigate} />
+        <WorkspaceNavigationItem
+          appearance={appearance}
+          key={route.id}
+          orientation="vertical"
+          route={route}
+          showIcon={showIcons}
+          onNavigate={onNavigate}
+        />
       ))}
     </ScrollView>
   );
 }
 
-/*** Render one destination with its availability, icon, and active state. */
-function WorkspaceNavigationItem({
-  onNavigate,
-  route,
-}: {
-  route: ResolvedWorkspaceNavigationRoute;
-  onNavigate: (route: ResolvedWorkspaceNavigationRoute) => void;
-}) {
-  return (
-    <Pressable
-      accessibilityLabel={route.label}
-      accessibilityRole="link"
-      accessibilityState={{ disabled: route.href === null, selected: route.selected }}
-      disabled={route.href === null}
-      style={[
-        styles.navigationItem,
-        { marginLeft: route.depth * 16 },
-        route.active ? styles.activeNavigationItem : null,
-        route.href === null ? styles.disabled : null,
-      ]}
-      onPress={() => onNavigate(route)}
-    >
-      <Text style={route.selected ? styles.selectedText : undefined}>{route.label}</Text>
-    </Pressable>
-  );
+/*** Apply a consumer background only when one is supplied, preserving the default style. */
+function tint(backgroundColor: WorkspaceNavigationAppearance['background']) {
+  return backgroundColor === undefined ? null : { backgroundColor };
 }
 
 const styles = StyleSheet.create({
+  frame: { flex: 1, minHeight: 0 },
   root: { backgroundColor: '#fff', flex: 1, minHeight: 0 },
-  activeNavigationItem: { backgroundColor: '#e5e7eb' },
-  header: {
-    alignItems: 'center',
-    borderBottomColor: '#d1d5db',
-    borderBottomWidth: StyleSheet.hairlineWidth,
-    flexDirection: 'row',
-    gap: 12,
-    minHeight: 60,
-    paddingHorizontal: 16,
-  },
-  headerAction: { justifyContent: 'center', minHeight: 44 },
-  headerActionText: { fontSize: 14, fontWeight: '600' },
-  headerTitle: { flex: 1, minWidth: 0 },
-  title: { fontSize: 17, fontWeight: '700' },
   body: { flex: 1, flexDirection: 'row', minHeight: 0 },
   content: { flex: 1, minHeight: 0 },
-  description: { color: '#4b5563' },
   navigation: { backgroundColor: '#f9fafb', flexGrow: 0, flexShrink: 0 },
   navigationContent: { gap: 4, padding: 12 },
   navigationTitle: { color: '#4b5563', fontSize: 12, fontWeight: '700', padding: 8 },
-  navigationItem: {
-    alignItems: 'center',
-    borderRadius: 8,
-    flexDirection: 'row',
-    gap: 8,
-    justifyContent: 'flex-start',
-    minHeight: 44,
-    paddingHorizontal: 12,
-  },
-  disabled: { opacity: 0.45 },
-  selectedText: { fontWeight: '700' },
   overlay: {
     bottom: 0,
     flexDirection: 'row',

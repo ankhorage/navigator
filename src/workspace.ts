@@ -1,6 +1,9 @@
 export { WorkspaceNavigator } from './features/workspace/adapters/inbound/WorkspaceNavigator.js';
+export type { WorkspaceNavigationRoute } from './types/workspaceNavigation.js';
 export type {
   WorkspaceExitDestination,
-  WorkspaceNavigationRoute,
+  WorkspaceNavigationAppearance,
   WorkspaceNavigatorProps,
-} from './types/workspaceNavigation.js';
+  WorkspacePresentation,
+  WorkspaceTopBarAppearance,
+} from './types/workspacePresentation.js';

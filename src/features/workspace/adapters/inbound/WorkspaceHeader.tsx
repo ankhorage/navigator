@@ -1,0 +1,97 @@
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+
+import type { WorkspaceNavigationRoute } from '../../../../types/workspaceNavigation.js';
+import type { WorkspaceTopBarAppearance } from '../../../../types/workspacePresentation.js';
+
+/*** Present the current page title, external exit, and compact menu action. */
+export function WorkspaceHeader({
+  active,
+  appearance,
+  exitLabel,
+  menu,
+  onExit,
+  onOpenMenu,
+  title,
+}: {
+  active: undefined | WorkspaceNavigationRoute;
+  appearance: undefined | WorkspaceTopBarAppearance;
+  exitLabel: string | undefined;
+  menu: boolean;
+  title: string;
+  onExit: () => void;
+  onOpenMenu: () => void;
+}) {
+  const text = appearance?.foreground === undefined ? null : { color: appearance.foreground };
+
+  return (
+    <View
+      style={[
+        styles.header,
+        appearance?.background === undefined ? null : { backgroundColor: appearance.background },
+        appearance?.divider === undefined ? null : { borderBottomColor: appearance.divider },
+      ]}
+    >
+      {exitLabel ? (
+        <Pressable accessibilityRole="button" style={styles.headerAction} onPress={onExit}>
+          <Text style={[styles.headerActionText, text]}>{exitLabel}</Text>
+        </Pressable>
+      ) : null}
+      <WorkspaceHeading appearance={appearance} route={active} title={title} />
+      {menu ? (
+        <Pressable
+          accessibilityLabel={`Open ${title} navigation`}
+          accessibilityRole="button"
+          style={styles.headerAction}
+          onPress={onOpenMenu}
+        >
+          <Text style={[styles.headerActionText, text]}>Menu</Text>
+        </Pressable>
+      ) : null}
+    </View>
+  );
+}
+
+/*** Present the active destination's title and optional description. */
+function WorkspaceHeading({
+  appearance,
+  route,
+  title,
+}: {
+  appearance: undefined | WorkspaceTopBarAppearance;
+  route: undefined | WorkspaceNavigationRoute;
+  title: string;
+}) {
+  const text = appearance?.foreground === undefined ? null : { color: appearance.foreground };
+  const muted =
+    appearance?.mutedForeground === undefined ? null : { color: appearance.mutedForeground };
+
+  return (
+    <View style={styles.headerTitle}>
+      <Text numberOfLines={1} style={[styles.title, text]}>
+        {route?.label ?? title}
+      </Text>
+      {route?.description ? (
+        <Text numberOfLines={1} style={[styles.description, muted]}>
+          {route.description}
+        </Text>
+      ) : null}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  header: {
+    alignItems: 'center',
+    borderBottomColor: '#d1d5db',
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    flexDirection: 'row',
+    gap: 12,
+    minHeight: 60,
+    paddingHorizontal: 16,
+  },
+  headerAction: { justifyContent: 'center', minHeight: 44 },
+  headerActionText: { fontSize: 14, fontWeight: '600' },
+  headerTitle: { flex: 1, minWidth: 0 },
+  title: { fontSize: 17, fontWeight: '700' },
+  description: { color: '#4b5563' },
+});
