@@ -1,0 +1,157 @@
+import { beforeEach, expect, mock, test } from 'bun:test';
+import { isValidElement, type ReactNode } from 'react';
+
+import type { WorkspaceNavigatorProps } from '../../../../types/workspacePresentation.js';
+
+const react = await import('react');
+const Image = () => null;
+const Pressable = () => null;
+const SafeAreaView = () => null;
+const ScrollView = () => null;
+const Slot = () => null;
+const Text = () => null;
+const View = () => null;
+const Glyph = () => null;
+
+let size = 'compact';
+const pushed: string[] = [];
+
+void mock.module('react', () => ({ ...react, useState: () => [false, () => undefined] }));
+void mock.module('expo-router', () => ({
+  Slot,
+  usePathname: () => '/',
+  useRouter: () => ({ push: (href: string) => pushed.push(href), replace: () => undefined }),
+}));
+void mock.module('react-native-safe-area-context', () => ({ SafeAreaView }));
+void mock.module('react-native', () => ({
+  Image,
+  Pressable,
+  ScrollView,
+  StyleSheet: { create: (styles: unknown) => styles, hairlineWidth: 1 },
+  Text,
+  View,
+}));
+void mock.module('../../../../utils/useHydrationSafeSize.js', () => ({
+  useHydrationSafeSize: () => size,
+}));
+void mock.module('@react-native-vector-icons/fontawesome', () => ({ FontAwesome: Glyph }));
+void mock.module('@react-native-vector-icons/fontawesome5', () => ({ FontAwesome5: Glyph }));
+void mock.module('@react-native-vector-icons/fontawesome6', () => ({ FontAwesome6: Glyph }));
+void mock.module('@react-native-vector-icons/ionicons', () => ({ Ionicons: Glyph }));
+void mock.module('@react-native-vector-icons/material-design-icons', () => ({
+  MaterialDesignIcons: Glyph,
+}));
+
+const { WorkspaceNavigator } = await import('./WorkspaceNavigator.js');
+
+// Peer tests may load the icon module first, so observe the element rather than its vector glyph.
+const { NavigatorTabIcon } = await import('../../../tabs/adapters/inbound/NavigatorTabIcon.js');
+
+const props: WorkspaceNavigatorProps = {
+  activeRouteId: 'build',
+  title: 'Workspace',
+  routes: [
+    { href: '/', id: 'home', label: 'Home', icon: { name: 'home' } },
+    { href: '/build', id: 'build', label: 'Build', parentId: 'home' },
+    { href: null, id: 'release', label: 'Release' },
+  ],
+};
+
+beforeEach(() => {
+  size = 'compact';
+  pushed.length = 0;
+});
+
+test('keeps the compact menu, default colors and no icons without a presentation', () => {
+  const tree = render(props);
+
+  expect(findText(tree, 'Menu')).toHaveLength(1);
+  expect(findAll(tree, SafeAreaView).map((node) => node.edges)).toEqual([undefined]);
+  expect(findAll(tree, Pressable).filter((node) => node.accessibilityRole === 'link')).toEqual([]);
+  expect(findAll(tree, NavigatorTabIcon)).toEqual([]);
+});
+
+test('shows every visible destination with icons and states in the compact bottom bar', () => {
+  const tree = render({
+    ...props,
+    presentation: {
+      compactNavigation: 'bottom',
+      bottomNavigation: { activeForeground: 'on-active', foreground: 'on-bar' },
+    },
+  });
+  const links = findAll(tree, Pressable).filter((node) => node.accessibilityRole === 'link');
+
+  expect(findText(tree, 'Menu')).toEqual([]);
+  expect(links.map((link) => link.accessibilityState)).toEqual([
+    { disabled: false, selected: false },
+    { disabled: false, selected: true },
+    { disabled: true, selected: false },
+  ]);
+  expect(findAll(tree, NavigatorTabIcon)).toEqual([{ color: 'on-active', icon: { name: 'home' } }]);
+
+  (links[1]?.onPress as () => void)();
+  (links[2]?.onPress as () => void)();
+  expect(pushed).toEqual(['/build']);
+});
+
+test('applies application colors and opt-in icons to the sidebar and top bar', () => {
+  size = 'expanded';
+  const tree = render({
+    ...props,
+    presentation: {
+      compactNavigation: 'bottom',
+      showSidebarIcons: true,
+      sidebar: { background: 'side' },
+      topBar: { background: 'bar', foreground: 'on-top' },
+    },
+  });
+  const styles = JSON.stringify(
+    [...findAll(tree, View), ...findAll(tree, ScrollView), ...findAll(tree, Text)].map(
+      (node) => node.style,
+    ),
+  );
+
+  expect(findAll(tree, ScrollView)).toHaveLength(1);
+  expect(findAll(tree, NavigatorTabIcon)).toHaveLength(1);
+  expect(styles).toContain('"backgroundColor":"side"');
+  expect(styles).toContain('"backgroundColor":"bar"');
+  expect(styles).toContain('"color":"on-top"');
+});
+
+/*** Render the navigator and its function components down to host elements. */
+function render(input: WorkspaceNavigatorProps): ReactNode {
+  return expand(WorkspaceNavigator(input));
+}
+
+/*** Invoke non-host function components so the whole tree can be inspected. */
+function expand(node: ReactNode): ReactNode {
+  if (Array.isArray(node)) return node.map((child) => expand(child as ReactNode));
+  if (!isValidElement<{ children?: ReactNode }>(node)) return node;
+  const hosts: unknown[] = [
+    Image,
+    Pressable,
+    SafeAreaView,
+    ScrollView,
+    Slot,
+    Text,
+    View,
+    NavigatorTabIcon,
+  ];
+  if (typeof node.type === 'function' && !hosts.includes(node.type)) {
+    return expand((node.type as (props: unknown) => ReactNode)(node.props));
+  }
+  return { ...node, props: { ...node.props, children: expand(node.props.children) } };
+}
+
+/*** Collect the props of every element of one host type. */
+function findAll(node: ReactNode, type: unknown): Record<string, unknown>[] {
+  if (Array.isArray(node)) return node.flatMap((child) => findAll(child as ReactNode, type));
+  if (!isValidElement<Record<string, unknown>>(node)) return [];
+  const own = node.type === type ? [node.props] : [];
+  return [...own, ...findAll(node.props.children as ReactNode, type)];
+}
+
+/*** Collect host text elements carrying exactly one string. */
+function findText(node: ReactNode, text: string) {
+  return findAll(node, Text).filter((props) => props.children === text);
+}

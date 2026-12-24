@@ -12,21 +12,6 @@ export interface WorkspaceNavigationRoute {
   readonly visible?: boolean;
 }
 
-/** A destination outside the workspace, such as the most recent application route. */
-export interface WorkspaceExitDestination {
-  readonly href: string;
-  readonly label: string;
-}
-
-/** Runtime inputs for a workspace whose page and route semantics belong to its consumer. */
-export interface WorkspaceNavigatorProps {
-  readonly activeRouteId: string;
-  readonly routes: readonly WorkspaceNavigationRoute[];
-  readonly title: string;
-  readonly exit?: WorkspaceExitDestination;
-  readonly onNavigate?: (routeId: string) => void;
-}
-
 /** A navigation entry with Navigator-owned ancestor and selection state. */
 export interface ResolvedWorkspaceNavigationRoute extends WorkspaceNavigationRoute {
   readonly active: boolean;
