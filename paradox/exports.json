@@ -1974,10 +1974,10 @@
     "see": [],
     "security": [],
     "kind": "type",
-    "modulePath": "src/types/workspaceNavigation.ts",
+    "modulePath": "src/types/workspacePresentation.ts",
     "sourceLocation": {
-      "filePath": "src/types/workspaceNavigation.ts",
-      "line": 16,
+      "filePath": "src/types/workspacePresentation.ts",
+      "line": 6,
       "column": 1
     },
     "exportPaths": [
@@ -1998,6 +1998,71 @@
         "kind": "property",
         "type": "string",
         "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "WorkspaceNavigationAppearance",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/workspacePresentation.ts",
+    "sourceLocation": {
+      "filePath": "src/types/workspacePresentation.ts",
+      "line": 20,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/workspace.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "activeBackground",
+        "kind": "property",
+        "type": "import(\"react-native/types_generated/Libraries/StyleSheet/StyleSheetTypes.js\").____ColorValue_Internal | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "activeForeground",
+        "kind": "property",
+        "type": "import(\"react-native/types_generated/Libraries/StyleSheet/StyleSheetTypes.js\").____ColorValue_Internal | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "background",
+        "kind": "property",
+        "type": "import(\"react-native/types_generated/Libraries/StyleSheet/StyleSheetTypes.js\").____ColorValue_Internal | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "divider",
+        "kind": "property",
+        "type": "import(\"react-native/types_generated/Libraries/StyleSheet/StyleSheetTypes.js\").____ColorValue_Internal | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "foreground",
+        "kind": "property",
+        "type": "import(\"react-native/types_generated/Libraries/StyleSheet/StyleSheetTypes.js\").____ColorValue_Internal | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "mutedForeground",
+        "kind": "property",
+        "type": "import(\"react-native/types_generated/Libraries/StyleSheet/StyleSheetTypes.js\").____ColorValue_Internal | undefined",
+        "required": false,
         "description": null
       }
     ],
@@ -2078,7 +2143,7 @@
   {
     "name": "WorkspaceNavigator",
     "title": null,
-    "description": "Render accessible unthemed workspace navigation around Expo Router page content.",
+    "description": "Render accessible, consumer-themeable workspace navigation around Expo Router page content.",
     "isReadme": false,
     "see": [],
     "security": [],
@@ -2086,7 +2151,7 @@
     "modulePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx",
     "sourceLocation": {
       "filePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx",
-      "line": 14,
+      "line": 19,
       "column": 1
     },
     "exportPaths": [
@@ -2121,10 +2186,10 @@
     "see": [],
     "security": [],
     "kind": "type",
-    "modulePath": "src/types/workspaceNavigation.ts",
+    "modulePath": "src/types/workspacePresentation.ts",
     "sourceLocation": {
-      "filePath": "src/types/workspaceNavigation.ts",
-      "line": 22,
+      "filePath": "src/types/workspacePresentation.ts",
+      "line": 47,
       "column": 1
     },
     "exportPaths": [
@@ -2132,7 +2197,8 @@
     ],
     "relatedSymbols": [
       "WorkspaceExitDestination",
-      "WorkspaceNavigationRoute"
+      "WorkspaceNavigationRoute",
+      "WorkspacePresentation"
     ],
     "signatures": [],
     "members": [
@@ -2158,6 +2224,13 @@
         "description": null
       },
       {
+        "name": "presentation",
+        "kind": "property",
+        "type": "WorkspacePresentation | undefined",
+        "required": false,
+        "description": null
+      },
+      {
         "name": "routes",
         "kind": "property",
         "type": "readonly WorkspaceNavigationRoute[]",
@@ -2169,6 +2242,125 @@
         "kind": "property",
         "type": "string",
         "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "WorkspacePresentation",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/workspacePresentation.ts",
+    "sourceLocation": {
+      "filePath": "src/types/workspacePresentation.ts",
+      "line": 33,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/workspace.ts"
+    ],
+    "relatedSymbols": [
+      "WorkspaceNavigationAppearance",
+      "WorkspaceTopBarAppearance"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "background",
+        "kind": "property",
+        "type": "import(\"react-native/types_generated/Libraries/StyleSheet/StyleSheetTypes.js\").____ColorValue_Internal | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "bottomNavigation",
+        "kind": "property",
+        "type": "WorkspaceNavigationAppearance | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "compactNavigation",
+        "kind": "property",
+        "type": "\"bottom\" | \"menu\" | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "showSidebarIcons",
+        "kind": "property",
+        "type": "boolean | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "sidebar",
+        "kind": "property",
+        "type": "WorkspaceNavigationAppearance | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "topBar",
+        "kind": "property",
+        "type": "WorkspaceTopBarAppearance | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "WorkspaceTopBarAppearance",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/workspacePresentation.ts",
+    "sourceLocation": {
+      "filePath": "src/types/workspacePresentation.ts",
+      "line": 12,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/workspace.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "background",
+        "kind": "property",
+        "type": "import(\"react-native/types_generated/Libraries/StyleSheet/StyleSheetTypes.js\").____ColorValue_Internal | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "divider",
+        "kind": "property",
+        "type": "import(\"react-native/types_generated/Libraries/StyleSheet/StyleSheetTypes.js\").____ColorValue_Internal | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "foreground",
+        "kind": "property",
+        "type": "import(\"react-native/types_generated/Libraries/StyleSheet/StyleSheetTypes.js\").____ColorValue_Internal | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "mutedForeground",
+        "kind": "property",
+        "type": "import(\"react-native/types_generated/Libraries/StyleSheet/StyleSheetTypes.js\").____ColorValue_Internal | undefined",
+        "required": false,
         "description": null
       }
     ],

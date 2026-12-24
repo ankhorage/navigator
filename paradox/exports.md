@@ -661,8 +661,8 @@ Verify checked-in example bytes and app-owned lockfiles against deterministic ge
 ## WorkspaceExitDestination
 
 Kind: `type`
-Module: `src/types/workspaceNavigation.ts`
-Source: `src/types/workspaceNavigation.ts:16:1`
+Module: `src/types/workspacePresentation.ts`
+Source: `src/types/workspacePresentation.ts:6:1`
 
 ### Members
 
@@ -670,6 +670,23 @@ Source: `src/types/workspaceNavigation.ts:16:1`
 | --- | --- | --- | --- | --- |
 | href | property | `string` | yes |  |
 | label | property | `string` | yes |  |
+
+## WorkspaceNavigationAppearance
+
+Kind: `type`
+Module: `src/types/workspacePresentation.ts`
+Source: `src/types/workspacePresentation.ts:20:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| activeBackground | property | `import("react-native/types_generated/Libraries/StyleSheet/StyleSheetTypes.js").____ColorValue_Internal \| undefined` | no |  |
+| activeForeground | property | `import("react-native/types_generated/Libraries/StyleSheet/StyleSheetTypes.js").____ColorValue_Internal \| undefined` | no |  |
+| background | property | `import("react-native/types_generated/Libraries/StyleSheet/StyleSheetTypes.js").____ColorValue_Internal \| undefined` | no |  |
+| divider | property | `import("react-native/types_generated/Libraries/StyleSheet/StyleSheetTypes.js").____ColorValue_Internal \| undefined` | no |  |
+| foreground | property | `import("react-native/types_generated/Libraries/StyleSheet/StyleSheetTypes.js").____ColorValue_Internal \| undefined` | no |  |
+| mutedForeground | property | `import("react-native/types_generated/Libraries/StyleSheet/StyleSheetTypes.js").____ColorValue_Internal \| undefined` | no |  |
 
 ## WorkspaceNavigationRoute
 
@@ -693,9 +710,9 @@ Source: `src/types/workspaceNavigation.ts:4:1`
 
 Kind: `function`
 Module: `src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx`
-Source: `src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx:14:1`
+Source: `src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx:19:1`
 
-Render accessible unthemed workspace navigation around Expo Router page content.
+Render accessible, consumer-themeable workspace navigation around Expo Router page content.
 
 ### Signatures
 
@@ -706,8 +723,8 @@ Render accessible unthemed workspace navigation around Expo Router page content.
 ## WorkspaceNavigatorProps
 
 Kind: `type`
-Module: `src/types/workspaceNavigation.ts`
-Source: `src/types/workspaceNavigation.ts:22:1`
+Module: `src/types/workspacePresentation.ts`
+Source: `src/types/workspacePresentation.ts:47:1`
 
 ### Members
 
@@ -716,5 +733,38 @@ Source: `src/types/workspaceNavigation.ts:22:1`
 | activeRouteId | property | `string` | yes |  |
 | exit | property | `WorkspaceExitDestination \| undefined` | no |  |
 | onNavigate | property | `((routeId: string) => void) \| undefined` | no |  |
+| presentation | property | `WorkspacePresentation \| undefined` | no |  |
 | routes | property | `readonly WorkspaceNavigationRoute[]` | yes |  |
 | title | property | `string` | yes |  |
+
+## WorkspacePresentation
+
+Kind: `type`
+Module: `src/types/workspacePresentation.ts`
+Source: `src/types/workspacePresentation.ts:33:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| background | property | `import("react-native/types_generated/Libraries/StyleSheet/StyleSheetTypes.js").____ColorValue_Internal \| undefined` | no |  |
+| bottomNavigation | property | `WorkspaceNavigationAppearance \| undefined` | no |  |
+| compactNavigation | property | `"bottom" \| "menu" \| undefined` | no |  |
+| showSidebarIcons | property | `boolean \| undefined` | no |  |
+| sidebar | property | `WorkspaceNavigationAppearance \| undefined` | no |  |
+| topBar | property | `WorkspaceTopBarAppearance \| undefined` | no |  |
+
+## WorkspaceTopBarAppearance
+
+Kind: `type`
+Module: `src/types/workspacePresentation.ts`
+Source: `src/types/workspacePresentation.ts:12:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| background | property | `import("react-native/types_generated/Libraries/StyleSheet/StyleSheetTypes.js").____ColorValue_Internal \| undefined` | no |  |
+| divider | property | `import("react-native/types_generated/Libraries/StyleSheet/StyleSheetTypes.js").____ColorValue_Internal \| undefined` | no |  |
+| foreground | property | `import("react-native/types_generated/Libraries/StyleSheet/StyleSheetTypes.js").____ColorValue_Internal \| undefined` | no |  |
+| mutedForeground | property | `import("react-native/types_generated/Libraries/StyleSheet/StyleSheetTypes.js").____ColorValue_Internal \| undefined` | no |  |

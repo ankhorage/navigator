@@ -35,9 +35,9 @@ Export paths: `src/features/tabs/tabs.ts`
 
 ## WorkspaceNavigator
 
-Source: `src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx:14:1`
+Source: `src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx:19:1`
 
-Render accessible unthemed workspace navigation around Expo Router page content.
+Render accessible, consumer-themeable workspace navigation around Expo Router page content.
 
 Export paths: `src/workspace.ts`
 
@@ -46,5 +46,6 @@ Export paths: `src/workspace.ts`
 | activeRouteId | `string` | yes | — |  |
 | exit | `WorkspaceExitDestination \| undefined` | no | — |  |
 | onNavigate | `(routeId: string) => void \| undefined` | no | — |  |
+| presentation | `WorkspacePresentation \| undefined` | no | — |  |
 | routes | `readonly WorkspaceNavigationRoute[]` | yes | — |  |
 | title | `string` | yes | — |  |

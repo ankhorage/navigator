@@ -89,6 +89,11 @@ graph LR
   module_src_features_tabs_domain_resolveHeadlessTabsPrimaryNavigation_ts["src/features/tabs/domain/resolveHeadlessTabsPrimaryNavigation.ts"]
   module_src_features_tabs_nativeIcons_ts["src/features/tabs/nativeIcons.ts"]
   module_src_features_tabs_tabs_ts["src/features/tabs/tabs.ts"]
+  module_src_features_workspace_adapters_inbound_useWorkspaceActions_ts["src/features/workspace/adapters/inbound/useWorkspaceActions.ts"]
+  module_src_features_workspace_adapters_inbound_WorkspaceBottomInset_tsx["src/features/workspace/adapters/inbound/WorkspaceBottomInset.tsx"]
+  module_src_features_workspace_adapters_inbound_WorkspaceHeader_tsx["src/features/workspace/adapters/inbound/WorkspaceHeader.tsx"]
+  module_src_features_workspace_adapters_inbound_WorkspaceNavigationItem_tsx["src/features/workspace/adapters/inbound/WorkspaceNavigationItem.tsx"]
+  module_src_features_workspace_adapters_inbound_WorkspaceNavigator_test_ts["src/features/workspace/adapters/inbound/WorkspaceNavigator.test.ts"]
   module_src_features_workspace_adapters_inbound_WorkspaceNavigator_tsx["src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx"]
   module_src_features_workspace_adapters_outbound_generateWorkspaceLayout_test_ts["src/features/workspace/adapters/outbound/generateWorkspaceLayout.test.ts"]
   module_src_features_workspace_adapters_outbound_generateWorkspaceLayout_ts["src/features/workspace/adapters/outbound/generateWorkspaceLayout.ts"]
@@ -104,6 +109,7 @@ graph LR
   module_src_types_navigatorVerification_ts["src/types/navigatorVerification.ts"]
   module_src_types_routing_ts["src/types/routing.ts"]
   module_src_types_workspaceNavigation_ts["src/types/workspaceNavigation.ts"]
+  module_src_types_workspacePresentation_ts["src/types/workspacePresentation.ts"]
   module_src_utils_assertNavigatorCliOptions_ts["src/utils/assertNavigatorCliOptions.ts"]
   module_src_utils_createNavigatorExamplePlan_ts["src/utils/createNavigatorExamplePlan.ts"]
   module_src_utils_createNavigatorExampleScaffold_ts["src/utils/createNavigatorExampleScaffold.ts"]
@@ -284,13 +290,22 @@ graph LR
   export_verifyNavigatorExamplesAsync -.-> export_NavigatorExampleId
   export_verifyNavigatorExamplesAsync -.-> export_NavigatorExampleVerificationResult
   export_WorkspaceExitDestination["WorkspaceExitDestination"]
-  module_src_types_workspaceNavigation_ts --> export_WorkspaceExitDestination
+  module_src_types_workspacePresentation_ts --> export_WorkspaceExitDestination
+  export_WorkspaceNavigationAppearance["WorkspaceNavigationAppearance"]
+  module_src_types_workspacePresentation_ts --> export_WorkspaceNavigationAppearance
   export_WorkspaceNavigationRoute["WorkspaceNavigationRoute"]
   module_src_types_workspaceNavigation_ts --> export_WorkspaceNavigationRoute
   export_WorkspaceNavigator["WorkspaceNavigator"]
   module_src_features_workspace_adapters_inbound_WorkspaceNavigator_tsx --> export_WorkspaceNavigator
   export_WorkspaceNavigator -.-> export_WorkspaceNavigatorProps
   export_WorkspaceNavigatorProps["WorkspaceNavigatorProps"]
-  module_src_types_workspaceNavigation_ts --> export_WorkspaceNavigatorProps
+  module_src_types_workspacePresentation_ts --> export_WorkspaceNavigatorProps
   export_WorkspaceNavigatorProps -.-> export_WorkspaceExitDestination
   export_WorkspaceNavigatorProps -.-> export_WorkspaceNavigationRoute
+  export_WorkspaceNavigatorProps -.-> export_WorkspacePresentation
+  export_WorkspacePresentation["WorkspacePresentation"]
+  module_src_types_workspacePresentation_ts --> export_WorkspacePresentation
+  export_WorkspacePresentation -.-> export_WorkspaceNavigationAppearance
+  export_WorkspacePresentation -.-> export_WorkspaceTopBarAppearance
+  export_WorkspaceTopBarAppearance["WorkspaceTopBarAppearance"]
+  module_src_types_workspacePresentation_ts --> export_WorkspaceTopBarAppearance

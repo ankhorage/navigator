@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v3.14.7",
+      "value": "v3.15.0",
       "color": "cb3837"
     },
     {
@@ -1042,11 +1042,70 @@
       ]
     },
     {
+      "path": "src/features/workspace/adapters/inbound/useWorkspaceActions.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/workspaceNavigation.ts",
+        "src/types/workspacePresentation.ts"
+      ],
+      "exports": [
+        "useWorkspaceActions"
+      ]
+    },
+    {
+      "path": "src/features/workspace/adapters/inbound/WorkspaceBottomInset.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/workspace/adapters/inbound/WorkspaceNavigationItem.tsx",
+        "src/types/workspaceNavigation.ts",
+        "src/types/workspacePresentation.ts"
+      ],
+      "exports": [
+        "WorkspaceBottomInset"
+      ]
+    },
+    {
+      "path": "src/features/workspace/adapters/inbound/WorkspaceHeader.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/workspaceNavigation.ts",
+        "src/types/workspacePresentation.ts"
+      ],
+      "exports": [
+        "WorkspaceHeader"
+      ]
+    },
+    {
+      "path": "src/features/workspace/adapters/inbound/WorkspaceNavigationItem.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/tabs/adapters/inbound/NavigatorTabIcon.tsx",
+        "src/types/workspaceNavigation.ts",
+        "src/types/workspacePresentation.ts"
+      ],
+      "exports": [
+        "WorkspaceNavigationItem"
+      ]
+    },
+    {
+      "path": "src/features/workspace/adapters/inbound/WorkspaceNavigator.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/workspacePresentation.ts"
+      ],
+      "exports": []
+    },
+    {
       "path": "src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/workspace/adapters/inbound/useWorkspaceActions.ts",
+        "src/features/workspace/adapters/inbound/WorkspaceBottomInset.tsx",
+        "src/features/workspace/adapters/inbound/WorkspaceHeader.tsx",
+        "src/features/workspace/adapters/inbound/WorkspaceNavigationItem.tsx",
         "src/features/workspace/domain/resolveWorkspaceNavigation.ts",
         "src/types/workspaceNavigation.ts",
+        "src/types/workspacePresentation.ts",
         "src/utils/useHydrationSafeSize.ts"
       ],
       "exports": [
@@ -1214,9 +1273,21 @@
       "dependencies": [],
       "exports": [
         "ResolvedWorkspaceNavigationRoute",
+        "WorkspaceNavigationRoute"
+      ]
+    },
+    {
+      "path": "src/types/workspacePresentation.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/workspaceNavigation.ts"
+      ],
+      "exports": [
         "WorkspaceExitDestination",
-        "WorkspaceNavigationRoute",
-        "WorkspaceNavigatorProps"
+        "WorkspaceNavigationAppearance",
+        "WorkspaceNavigatorProps",
+        "WorkspacePresentation",
+        "WorkspaceTopBarAppearance"
       ]
     },
     {
@@ -1554,9 +1625,12 @@
       "dependencies": [],
       "exports": [
         "WorkspaceExitDestination",
+        "WorkspaceNavigationAppearance",
         "WorkspaceNavigationRoute",
         "WorkspaceNavigator",
-        "WorkspaceNavigatorProps"
+        "WorkspaceNavigatorProps",
+        "WorkspacePresentation",
+        "WorkspaceTopBarAppearance"
       ]
     },
     {
@@ -3781,10 +3855,10 @@
       "see": [],
       "security": [],
       "kind": "type",
-      "modulePath": "src/types/workspaceNavigation.ts",
+      "modulePath": "src/types/workspacePresentation.ts",
       "sourceLocation": {
-        "filePath": "src/types/workspaceNavigation.ts",
-        "line": 16,
+        "filePath": "src/types/workspacePresentation.ts",
+        "line": 6,
         "column": 1
       },
       "exportPaths": [
@@ -3805,6 +3879,71 @@
           "kind": "property",
           "type": "string",
           "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "WorkspaceNavigationAppearance",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/workspacePresentation.ts",
+      "sourceLocation": {
+        "filePath": "src/types/workspacePresentation.ts",
+        "line": 20,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/workspace.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "activeBackground",
+          "kind": "property",
+          "type": "import(\"react-native/types_generated/Libraries/StyleSheet/StyleSheetTypes.js\").____ColorValue_Internal | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "activeForeground",
+          "kind": "property",
+          "type": "import(\"react-native/types_generated/Libraries/StyleSheet/StyleSheetTypes.js\").____ColorValue_Internal | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "background",
+          "kind": "property",
+          "type": "import(\"react-native/types_generated/Libraries/StyleSheet/StyleSheetTypes.js\").____ColorValue_Internal | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "divider",
+          "kind": "property",
+          "type": "import(\"react-native/types_generated/Libraries/StyleSheet/StyleSheetTypes.js\").____ColorValue_Internal | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "foreground",
+          "kind": "property",
+          "type": "import(\"react-native/types_generated/Libraries/StyleSheet/StyleSheetTypes.js\").____ColorValue_Internal | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "mutedForeground",
+          "kind": "property",
+          "type": "import(\"react-native/types_generated/Libraries/StyleSheet/StyleSheetTypes.js\").____ColorValue_Internal | undefined",
+          "required": false,
           "description": null
         }
       ],
@@ -3885,7 +4024,7 @@
     {
       "name": "WorkspaceNavigator",
       "title": null,
-      "description": "Render accessible unthemed workspace navigation around Expo Router page content.",
+      "description": "Render accessible, consumer-themeable workspace navigation around Expo Router page content.",
       "isReadme": false,
       "see": [],
       "security": [],
@@ -3893,7 +4032,7 @@
       "modulePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx",
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx",
-        "line": 14,
+        "line": 19,
         "column": 1
       },
       "exportPaths": [
@@ -3928,10 +4067,10 @@
       "see": [],
       "security": [],
       "kind": "type",
-      "modulePath": "src/types/workspaceNavigation.ts",
+      "modulePath": "src/types/workspacePresentation.ts",
       "sourceLocation": {
-        "filePath": "src/types/workspaceNavigation.ts",
-        "line": 22,
+        "filePath": "src/types/workspacePresentation.ts",
+        "line": 47,
         "column": 1
       },
       "exportPaths": [
@@ -3939,7 +4078,8 @@
       ],
       "relatedSymbols": [
         "WorkspaceExitDestination",
-        "WorkspaceNavigationRoute"
+        "WorkspaceNavigationRoute",
+        "WorkspacePresentation"
       ],
       "signatures": [],
       "members": [
@@ -3965,6 +4105,13 @@
           "description": null
         },
         {
+          "name": "presentation",
+          "kind": "property",
+          "type": "WorkspacePresentation | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "routes",
           "kind": "property",
           "type": "readonly WorkspaceNavigationRoute[]",
@@ -3976,6 +4123,125 @@
           "kind": "property",
           "type": "string",
           "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "WorkspacePresentation",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/workspacePresentation.ts",
+      "sourceLocation": {
+        "filePath": "src/types/workspacePresentation.ts",
+        "line": 33,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/workspace.ts"
+      ],
+      "relatedSymbols": [
+        "WorkspaceNavigationAppearance",
+        "WorkspaceTopBarAppearance"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "background",
+          "kind": "property",
+          "type": "import(\"react-native/types_generated/Libraries/StyleSheet/StyleSheetTypes.js\").____ColorValue_Internal | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "bottomNavigation",
+          "kind": "property",
+          "type": "WorkspaceNavigationAppearance | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "compactNavigation",
+          "kind": "property",
+          "type": "\"bottom\" | \"menu\" | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "showSidebarIcons",
+          "kind": "property",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "sidebar",
+          "kind": "property",
+          "type": "WorkspaceNavigationAppearance | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "topBar",
+          "kind": "property",
+          "type": "WorkspaceTopBarAppearance | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "WorkspaceTopBarAppearance",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/workspacePresentation.ts",
+      "sourceLocation": {
+        "filePath": "src/types/workspacePresentation.ts",
+        "line": 12,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/workspace.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "background",
+          "kind": "property",
+          "type": "import(\"react-native/types_generated/Libraries/StyleSheet/StyleSheetTypes.js\").____ColorValue_Internal | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "divider",
+          "kind": "property",
+          "type": "import(\"react-native/types_generated/Libraries/StyleSheet/StyleSheetTypes.js\").____ColorValue_Internal | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "foreground",
+          "kind": "property",
+          "type": "import(\"react-native/types_generated/Libraries/StyleSheet/StyleSheetTypes.js\").____ColorValue_Internal | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "mutedForeground",
+          "kind": "property",
+          "type": "import(\"react-native/types_generated/Libraries/StyleSheet/StyleSheetTypes.js\").____ColorValue_Internal | undefined",
+          "required": false,
           "description": null
         }
       ],
@@ -4088,14 +4354,14 @@
     },
     {
       "name": "WorkspaceNavigator",
-      "description": "Render accessible unthemed workspace navigation around Expo Router page content.",
+      "description": "Render accessible, consumer-themeable workspace navigation around Expo Router page content.",
       "isReadme": false,
       "see": [],
       "security": [],
       "modulePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx",
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx",
-        "line": 14,
+        "line": 19,
         "column": 1
       },
       "exportPaths": [
@@ -4117,6 +4383,12 @@
         {
           "name": "onNavigate",
           "type": "(routeId: string) => void | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "presentation",
+          "type": "WorkspacePresentation | undefined",
           "required": false,
           "description": null
         },
@@ -6601,13 +6873,13 @@
       }
     },
     {
-      "name": "WorkspaceNavigator",
-      "description": "Render accessible unthemed workspace navigation around Expo Router page content.",
+      "name": "useWorkspaceActions",
+      "description": "Own compact menu state and the Expo Router transitions shared by every destination surface.",
       "see": [],
       "security": [],
       "sourceLocation": {
-        "filePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx",
-        "line": 14,
+        "filePath": "src/features/workspace/adapters/inbound/useWorkspaceActions.ts",
+        "line": 8,
         "column": 1
       }
     },
@@ -6617,8 +6889,8 @@
       "see": [],
       "security": [],
       "sourceLocation": {
-        "filePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx",
-        "line": 24,
+        "filePath": "src/features/workspace/adapters/inbound/useWorkspaceActions.ts",
+        "line": 13,
         "column": 9
       }
     },
@@ -6628,19 +6900,19 @@
       "see": [],
       "security": [],
       "sourceLocation": {
-        "filePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx",
-        "line": 32,
+        "filePath": "src/features/workspace/adapters/inbound/useWorkspaceActions.ts",
+        "line": 21,
         "column": 9
       }
     },
     {
-      "name": "WorkspaceBody",
-      "description": "Keep routed page content bounded beside the permanent medium or expanded navigation.",
+      "name": "WorkspaceBottomInset",
+      "description": "Own the bottom safe area and, when requested, keep every visible workspace destination reachable\nin one scrollable compact bar.",
       "see": [],
       "security": [],
       "sourceLocation": {
-        "filePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx",
-        "line": 68,
+        "filePath": "src/features/workspace/adapters/inbound/WorkspaceBottomInset.tsx",
+        "line": 13,
         "column": 1
       }
     },
@@ -6650,8 +6922,195 @@
       "see": [],
       "security": [],
       "sourceLocation": {
+        "filePath": "src/features/workspace/adapters/inbound/WorkspaceHeader.tsx",
+        "line": 7,
+        "column": 1
+      }
+    },
+    {
+      "name": "WorkspaceHeading",
+      "description": "Present the active destination's title and optional description.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/adapters/inbound/WorkspaceHeader.tsx",
+        "line": 55,
+        "column": 1
+      }
+    },
+    {
+      "name": "WorkspaceNavigationItem",
+      "description": "Render one sidebar or bottom-bar destination with its availability, icon, and active state.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/adapters/inbound/WorkspaceNavigationItem.tsx",
+        "line": 8,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveForeground",
+      "description": "Prefer the active foreground for the selected branch, otherwise the surface foreground.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/adapters/inbound/WorkspaceNavigationItem.tsx",
+        "line": 56,
+        "column": 1
+      }
+    },
+    {
+      "name": "Image",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.test.ts",
+        "line": 7,
+        "column": 7
+      }
+    },
+    {
+      "name": "Pressable",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.test.ts",
+        "line": 8,
+        "column": 7
+      }
+    },
+    {
+      "name": "SafeAreaView",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.test.ts",
+        "line": 9,
+        "column": 7
+      }
+    },
+    {
+      "name": "ScrollView",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.test.ts",
+        "line": 10,
+        "column": 7
+      }
+    },
+    {
+      "name": "Slot",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.test.ts",
+        "line": 11,
+        "column": 7
+      }
+    },
+    {
+      "name": "Text",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.test.ts",
+        "line": 12,
+        "column": 7
+      }
+    },
+    {
+      "name": "View",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.test.ts",
+        "line": 13,
+        "column": 7
+      }
+    },
+    {
+      "name": "Glyph",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.test.ts",
+        "line": 14,
+        "column": 7
+      }
+    },
+    {
+      "name": "render",
+      "description": "Render the navigator and its function components down to host elements.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.test.ts",
+        "line": 122,
+        "column": 1
+      }
+    },
+    {
+      "name": "expand",
+      "description": "Invoke non-host function components so the whole tree can be inspected.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.test.ts",
+        "line": 127,
+        "column": 1
+      }
+    },
+    {
+      "name": "findAll",
+      "description": "Collect the props of every element of one host type.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.test.ts",
+        "line": 147,
+        "column": 1
+      }
+    },
+    {
+      "name": "findText",
+      "description": "Collect host text elements carrying exactly one string.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.test.ts",
+        "line": 155,
+        "column": 1
+      }
+    },
+    {
+      "name": "WorkspaceNavigator",
+      "description": "Render accessible, consumer-themeable workspace navigation around Expo Router page content.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx",
-        "line": 99,
+        "line": 19,
+        "column": 1
+      }
+    },
+    {
+      "name": "WorkspaceBody",
+      "description": "Keep routed page content bounded beside the permanent medium or expanded navigation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx",
+        "line": 70,
         "column": 1
       }
     },
@@ -6662,7 +7121,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx",
-        "line": 146,
+        "line": 109,
         "column": 1
       }
     },
@@ -6673,18 +7132,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx",
-        "line": 176,
+        "line": 145,
         "column": 1
       }
     },
     {
-      "name": "WorkspaceNavigationItem",
-      "description": "Render one destination with its availability, icon, and active state.",
+      "name": "tint",
+      "description": "Apply a consumer background only when one is supplied, preserving the default style.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx",
-        "line": 202,
+        "line": 196,
         "column": 1
       }
     },
@@ -7944,7 +8403,7 @@
       "name": "WorkspaceNavigator",
       "sourcePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx",
       "symbolName": "WorkspaceNavigator",
-      "description": "Render accessible unthemed workspace navigation around Expo Router page content.",
+      "description": "Render accessible, consumer-themeable workspace navigation around Expo Router page content.",
       "isReadme": false
     }
   ],
@@ -8078,6 +8537,11 @@
       {
         "fromPath": "src/workspace.ts",
         "toPath": "src/types/workspaceNavigation.ts",
+        "sourcePath": "src/workspace.ts"
+      },
+      {
+        "fromPath": "src/workspace.ts",
+        "toPath": "src/types/workspacePresentation.ts",
         "sourcePath": "src/workspace.ts"
       },
       {
@@ -8429,6 +8893,11 @@
         "fromPath": "src/constants/navigator.ts",
         "toPath": "package.json",
         "sourcePath": "src/constants/navigator.ts"
+      },
+      {
+        "fromPath": "src/types/workspacePresentation.ts",
+        "toPath": "src/types/workspaceNavigation.ts",
+        "sourcePath": "src/types/workspacePresentation.ts"
       },
       {
         "fromPath": "src/utils/assertNavigatorCliOptions.ts",
@@ -9616,8 +10085,68 @@
         "sourcePath": "src/features/tabs/adapters/outbound/renderHeadlessTabRoutes.ts"
       },
       {
+        "fromPath": "src/features/workspace/adapters/inbound/useWorkspaceActions.ts",
+        "toPath": "src/types/workspaceNavigation.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/useWorkspaceActions.ts"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/useWorkspaceActions.ts",
+        "toPath": "src/types/workspacePresentation.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/useWorkspaceActions.ts"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/WorkspaceBottomInset.tsx",
+        "toPath": "src/types/workspaceNavigation.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/WorkspaceBottomInset.tsx"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/WorkspaceBottomInset.tsx",
+        "toPath": "src/types/workspacePresentation.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/WorkspaceBottomInset.tsx"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/WorkspaceBottomInset.tsx",
+        "toPath": "src/features/workspace/adapters/inbound/WorkspaceNavigationItem.tsx",
+        "sourcePath": "src/features/workspace/adapters/inbound/WorkspaceBottomInset.tsx"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/WorkspaceHeader.tsx",
+        "toPath": "src/types/workspaceNavigation.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/WorkspaceHeader.tsx"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/WorkspaceHeader.tsx",
+        "toPath": "src/types/workspacePresentation.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/WorkspaceHeader.tsx"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/WorkspaceNavigationItem.tsx",
+        "toPath": "src/types/workspaceNavigation.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/WorkspaceNavigationItem.tsx"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/WorkspaceNavigationItem.tsx",
+        "toPath": "src/types/workspacePresentation.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/WorkspaceNavigationItem.tsx"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/WorkspaceNavigationItem.tsx",
+        "toPath": "src/features/tabs/adapters/inbound/NavigatorTabIcon.tsx",
+        "sourcePath": "src/features/workspace/adapters/inbound/WorkspaceNavigationItem.tsx"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.test.ts",
+        "toPath": "src/types/workspacePresentation.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.test.ts"
+      },
+      {
         "fromPath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx",
         "toPath": "src/types/workspaceNavigation.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx",
+        "toPath": "src/types/workspacePresentation.ts",
         "sourcePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx"
       },
       {
@@ -9628,6 +10157,26 @@
       {
         "fromPath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx",
         "toPath": "src/features/workspace/domain/resolveWorkspaceNavigation.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx",
+        "toPath": "src/features/workspace/adapters/inbound/useWorkspaceActions.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx",
+        "toPath": "src/features/workspace/adapters/inbound/WorkspaceBottomInset.tsx",
+        "sourcePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx",
+        "toPath": "src/features/workspace/adapters/inbound/WorkspaceHeader.tsx",
+        "sourcePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx",
+        "toPath": "src/features/workspace/adapters/inbound/WorkspaceNavigationItem.tsx",
         "sourcePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx"
       },
       {
@@ -14059,10 +14608,148 @@
         "sourcePath": "src/features/tabs/adapters/outbound/renderHeadlessTabRoutes.ts"
       },
       {
-        "fromSymbol": "WorkspaceNavigator",
+        "fromSymbol": "useWorkspaceActions",
         "toSymbol": "useRouter",
         "callExpression": "useRouter",
-        "sourcePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx"
+        "sourcePath": "src/features/workspace/adapters/inbound/useWorkspaceActions.ts"
+      },
+      {
+        "fromSymbol": "useWorkspaceActions",
+        "toSymbol": "useState",
+        "callExpression": "useState",
+        "sourcePath": "src/features/workspace/adapters/inbound/useWorkspaceActions.ts"
+      },
+      {
+        "fromSymbol": "navigate",
+        "toSymbol": "onNavigate",
+        "callExpression": "onNavigate",
+        "sourcePath": "src/features/workspace/adapters/inbound/useWorkspaceActions.ts"
+      },
+      {
+        "fromSymbol": "navigate",
+        "toSymbol": "setMenuOpen",
+        "callExpression": "setMenuOpen",
+        "sourcePath": "src/features/workspace/adapters/inbound/useWorkspaceActions.ts"
+      },
+      {
+        "fromSymbol": "leave",
+        "toSymbol": "setMenuOpen",
+        "callExpression": "setMenuOpen",
+        "sourcePath": "src/features/workspace/adapters/inbound/useWorkspaceActions.ts"
+      },
+      {
+        "fromSymbol": "WorkspaceNavigationItem",
+        "toSymbol": "resolveForeground",
+        "callExpression": "resolveForeground",
+        "sourcePath": "src/features/workspace/adapters/inbound/WorkspaceNavigationItem.tsx"
+      },
+      {
+        "fromSymbol": "src/features/workspace/adapters/inbound/WorkspaceNavigationItem.tsx",
+        "toSymbol": "onNavigate",
+        "callExpression": "onNavigate",
+        "sourcePath": "src/features/workspace/adapters/inbound/WorkspaceNavigationItem.tsx"
+      },
+      {
+        "fromSymbol": "src/features/workspace/adapters/inbound/WorkspaceNavigator.test.ts",
+        "toSymbol": "beforeEach",
+        "callExpression": "beforeEach",
+        "sourcePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/workspace/adapters/inbound/WorkspaceNavigator.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/workspace/adapters/inbound/WorkspaceNavigator.test.ts",
+        "toSymbol": "render",
+        "callExpression": "render",
+        "sourcePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/workspace/adapters/inbound/WorkspaceNavigator.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/workspace/adapters/inbound/WorkspaceNavigator.test.ts",
+        "toSymbol": "findText",
+        "callExpression": "findText",
+        "sourcePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/workspace/adapters/inbound/WorkspaceNavigator.test.ts",
+        "toSymbol": "findAll",
+        "callExpression": "findAll",
+        "sourcePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/workspace/adapters/inbound/WorkspaceNavigator.test.ts",
+        "toSymbol": "__type",
+        "callExpression": "(links[1]?.onPress as () => void)",
+        "sourcePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/workspace/adapters/inbound/WorkspaceNavigator.test.ts",
+        "toSymbol": "__type",
+        "callExpression": "(links[2]?.onPress as () => void)",
+        "sourcePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.test.ts"
+      },
+      {
+        "fromSymbol": "render",
+        "toSymbol": "expand",
+        "callExpression": "expand",
+        "sourcePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.test.ts"
+      },
+      {
+        "fromSymbol": "render",
+        "toSymbol": "WorkspaceNavigator",
+        "callExpression": "WorkspaceNavigator",
+        "sourcePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/workspace/adapters/inbound/WorkspaceNavigator.test.ts",
+        "toSymbol": "expand",
+        "callExpression": "expand",
+        "sourcePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.test.ts"
+      },
+      {
+        "fromSymbol": "expand",
+        "toSymbol": "isValidElement",
+        "callExpression": "isValidElement",
+        "sourcePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.test.ts"
+      },
+      {
+        "fromSymbol": "expand",
+        "toSymbol": "expand",
+        "callExpression": "expand",
+        "sourcePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.test.ts"
+      },
+      {
+        "fromSymbol": "expand",
+        "toSymbol": "__type",
+        "callExpression": "(node.type as (props: unknown) => ReactNode)",
+        "sourcePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.test.ts"
+      },
+      {
+        "fromSymbol": "findAll",
+        "toSymbol": "isValidElement",
+        "callExpression": "isValidElement",
+        "sourcePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.test.ts"
+      },
+      {
+        "fromSymbol": "findAll",
+        "toSymbol": "findAll",
+        "callExpression": "findAll",
+        "sourcePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.test.ts"
+      },
+      {
+        "fromSymbol": "findText",
+        "toSymbol": "findAll",
+        "callExpression": "findAll",
+        "sourcePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.test.ts"
       },
       {
         "fromSymbol": "WorkspaceNavigator",
@@ -14072,8 +14759,8 @@
       },
       {
         "fromSymbol": "WorkspaceNavigator",
-        "toSymbol": "useState",
-        "callExpression": "useState",
+        "toSymbol": "useWorkspaceActions",
+        "callExpression": "useWorkspaceActions",
         "sourcePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx"
       },
       {
@@ -14083,21 +14770,9 @@
         "sourcePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx"
       },
       {
-        "fromSymbol": "navigate",
-        "toSymbol": "onNavigate",
-        "callExpression": "onNavigate",
-        "sourcePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx"
-      },
-      {
-        "fromSymbol": "navigate",
-        "toSymbol": "setMenuOpen",
-        "callExpression": "setMenuOpen",
-        "sourcePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx"
-      },
-      {
-        "fromSymbol": "leave",
-        "toSymbol": "setMenuOpen",
-        "callExpression": "setMenuOpen",
+        "fromSymbol": "WorkspaceNavigator",
+        "toSymbol": "tint",
+        "callExpression": "tint",
         "sourcePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx"
       },
       {
@@ -14107,9 +14782,15 @@
         "sourcePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx"
       },
       {
-        "fromSymbol": "src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx",
-        "toSymbol": "onNavigate",
-        "callExpression": "onNavigate",
+        "fromSymbol": "WorkspaceBody",
+        "toSymbol": "tint",
+        "callExpression": "tint",
+        "sourcePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx"
+      },
+      {
+        "fromSymbol": "WorkspaceNavigationList",
+        "toSymbol": "tint",
+        "callExpression": "tint",
         "sourcePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx"
       },
       {
@@ -14561,14 +15242,74 @@
         "sourcePath": "src/types/workspaceNavigation.ts"
       },
       {
+        "fromSymbol": "WorkspaceNavigationAppearance",
+        "toType": "Libraries",
+        "sourcePath": "src/types/workspacePresentation.ts"
+      },
+      {
+        "fromSymbol": "WorkspaceNavigationAppearance",
+        "toType": "StyleSheet",
+        "sourcePath": "src/types/workspacePresentation.ts"
+      },
+      {
+        "fromSymbol": "WorkspaceNavigationAppearance",
+        "toType": "StyleSheetTypes",
+        "sourcePath": "src/types/workspacePresentation.ts"
+      },
+      {
         "fromSymbol": "WorkspaceNavigatorProps",
         "toType": "WorkspaceExitDestination",
-        "sourcePath": "src/types/workspaceNavigation.ts"
+        "sourcePath": "src/types/workspacePresentation.ts"
       },
       {
         "fromSymbol": "WorkspaceNavigatorProps",
         "toType": "WorkspaceNavigationRoute",
-        "sourcePath": "src/types/workspaceNavigation.ts"
+        "sourcePath": "src/types/workspacePresentation.ts"
+      },
+      {
+        "fromSymbol": "WorkspaceNavigatorProps",
+        "toType": "WorkspacePresentation",
+        "sourcePath": "src/types/workspacePresentation.ts"
+      },
+      {
+        "fromSymbol": "WorkspacePresentation",
+        "toType": "Libraries",
+        "sourcePath": "src/types/workspacePresentation.ts"
+      },
+      {
+        "fromSymbol": "WorkspacePresentation",
+        "toType": "StyleSheet",
+        "sourcePath": "src/types/workspacePresentation.ts"
+      },
+      {
+        "fromSymbol": "WorkspacePresentation",
+        "toType": "StyleSheetTypes",
+        "sourcePath": "src/types/workspacePresentation.ts"
+      },
+      {
+        "fromSymbol": "WorkspacePresentation",
+        "toType": "WorkspaceNavigationAppearance",
+        "sourcePath": "src/types/workspacePresentation.ts"
+      },
+      {
+        "fromSymbol": "WorkspacePresentation",
+        "toType": "WorkspaceTopBarAppearance",
+        "sourcePath": "src/types/workspacePresentation.ts"
+      },
+      {
+        "fromSymbol": "WorkspaceTopBarAppearance",
+        "toType": "Libraries",
+        "sourcePath": "src/types/workspacePresentation.ts"
+      },
+      {
+        "fromSymbol": "WorkspaceTopBarAppearance",
+        "toType": "StyleSheet",
+        "sourcePath": "src/types/workspacePresentation.ts"
+      },
+      {
+        "fromSymbol": "WorkspaceTopBarAppearance",
+        "toType": "StyleSheetTypes",
+        "sourcePath": "src/types/workspacePresentation.ts"
       },
       {
         "fromSymbol": "EmbeddedNavigator",
@@ -14651,26 +15392,38 @@
       },
       {
         "fromComponent": "WorkspaceNavigator",
+        "toComponent": "View",
+        "jsxElement": "<View style={styles.frame}>",
+        "sourcePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx"
+      },
+      {
+        "fromComponent": "WorkspaceNavigator",
         "toComponent": "SafeAreaView",
-        "jsxElement": "<SafeAreaView style={styles.root}>",
+        "jsxElement": "<SafeAreaView\n        edges={splitInset ? ['top', 'left', 'right'] : undefined}\n        style={[styles.root, tint(topBar?.background ?? background)]}\n      >",
         "sourcePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx"
       },
       {
         "fromComponent": "WorkspaceNavigator",
         "toComponent": "WorkspaceHeader",
-        "jsxElement": "<WorkspaceHeader\n        active={active}\n        compact={compact}\n        exitLabel={exit?.label}\n        title={title}\n        onExit={leave}\n        onOpenMenu={() => setMenuOpen(true)}\n      />",
+        "jsxElement": "<WorkspaceHeader\n          active={routes.find((route) => route.id === activeRouteId)}\n          appearance={topBar}\n          exitLabel={exit?.label}\n          menu={compact && !bottom}\n          title={title}\n          onExit={leave}\n          onOpenMenu={() => setMenuOpen(true)}\n        />",
         "sourcePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx"
       },
       {
         "fromComponent": "WorkspaceNavigator",
         "toComponent": "WorkspaceBody",
-        "jsxElement": "<WorkspaceBody\n        compact={compact}\n        medium={size === 'medium'}\n        navigation={navigation}\n        title={title}\n        onNavigate={navigate}\n      />",
+        "jsxElement": "<WorkspaceBody\n          {...list}\n          background={background}\n          compact={compact}\n          medium={size === 'medium'}\n        />",
         "sourcePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx"
       },
       {
         "fromComponent": "WorkspaceNavigator",
         "toComponent": "WorkspaceNavigationOverlay",
-        "jsxElement": "<WorkspaceNavigationOverlay\n          navigation={navigation}\n          title={title}\n          onClose={() => setMenuOpen(false)}\n          onNavigate={navigate}\n        />",
+        "jsxElement": "<WorkspaceNavigationOverlay {...list} onClose={() => setMenuOpen(false)} />",
+        "sourcePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx"
+      },
+      {
+        "fromComponent": "WorkspaceNavigator",
+        "toComponent": "WorkspaceBottomInset",
+        "jsxElement": "<WorkspaceBottomInset\n          {...destinations}\n          appearance={presentation.bottomNavigation}\n          background={background}\n          bar={bottom}\n        />",
         "sourcePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx"
       }
     ]
