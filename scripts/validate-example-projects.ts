@@ -60,10 +60,9 @@ function validateExample(id: string, acceptanceRoot: string, packageArchive: str
   run(
     [
       resolve(REPOSITORY_ROOT, 'node_modules', '.bin', 'ankhorage-eslint'),
-      '.',
+      'check',
       '--config',
       eslintConfigPath,
-      '--max-warnings=0',
     ],
     projectRoot,
   );

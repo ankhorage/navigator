@@ -23,7 +23,7 @@ const EXPO_ROUTER_VERSION = expoRouterPackage.version;
 async function formatGeneratedLayout(layout: string) {
   const formatter = Bun.spawn(
     [
-      resolve(process.cwd(), 'node_modules/.bin/ankhorage-prettier'),
+      resolve(process.cwd(), 'node_modules/.bin/prettier'),
       '--stdin-filepath',
       'src/app/_layout.tsx',
     ],
@@ -305,12 +305,8 @@ async function expectConsumerChecksPass(id: string, layout: string): Promise<voi
   );
   try {
     for (const command of [
-      [resolve(process.cwd(), 'node_modules/.bin/ankhorage-prettier'), '--check', layoutPath],
-      [
-        resolve(process.cwd(), 'node_modules/.bin/ankhorage-eslint'),
-        layoutPath,
-        '--max-warnings=0',
-      ],
+      [resolve(process.cwd(), 'node_modules/.bin/prettier'), '--check', layoutPath],
+      [resolve(process.cwd(), 'node_modules/.bin/eslint'), layoutPath, '--max-warnings=0'],
     ]) {
       const result = Bun.spawn(command, { cwd: process.cwd(), stderr: 'pipe', stdout: 'pipe' });
       const [exitCode, stdout, stderr] = await Promise.all([
