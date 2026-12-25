@@ -35,7 +35,7 @@ Export paths: `src/features/tabs/tabs.ts`
 
 ## WorkspaceNavigator
 
-Source: `src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx:19:1`
+Source: `src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx:21:1`
 
 Render accessible, consumer-themeable workspace navigation around Expo Router page content.
 

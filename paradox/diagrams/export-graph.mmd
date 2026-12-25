@@ -91,6 +91,7 @@ graph LR
   module_src_features_tabs_tabs_ts["src/features/tabs/tabs.ts"]
   module_src_features_workspace_adapters_inbound_useWorkspaceActions_ts["src/features/workspace/adapters/inbound/useWorkspaceActions.ts"]
   module_src_features_workspace_adapters_inbound_WorkspaceBottomInset_tsx["src/features/workspace/adapters/inbound/WorkspaceBottomInset.tsx"]
+  module_src_features_workspace_adapters_inbound_WorkspaceBrand_tsx["src/features/workspace/adapters/inbound/WorkspaceBrand.tsx"]
   module_src_features_workspace_adapters_inbound_WorkspaceHeader_tsx["src/features/workspace/adapters/inbound/WorkspaceHeader.tsx"]
   module_src_features_workspace_adapters_inbound_WorkspaceNavigationItem_tsx["src/features/workspace/adapters/inbound/WorkspaceNavigationItem.tsx"]
   module_src_features_workspace_adapters_inbound_WorkspaceNavigator_test_ts["src/features/workspace/adapters/inbound/WorkspaceNavigator.test.ts"]
@@ -289,6 +290,8 @@ graph LR
   module_src_features_catalog_composition_verifyNavigatorExamplesAsync_ts --> export_verifyNavigatorExamplesAsync
   export_verifyNavigatorExamplesAsync -.-> export_NavigatorExampleId
   export_verifyNavigatorExamplesAsync -.-> export_NavigatorExampleVerificationResult
+  export_WorkspaceBranding["WorkspaceBranding"]
+  module_src_types_workspacePresentation_ts --> export_WorkspaceBranding
   export_WorkspaceExitDestination["WorkspaceExitDestination"]
   module_src_types_workspacePresentation_ts --> export_WorkspaceExitDestination
   export_WorkspaceNavigationAppearance["WorkspaceNavigationAppearance"]
@@ -305,6 +308,7 @@ graph LR
   export_WorkspaceNavigatorProps -.-> export_WorkspacePresentation
   export_WorkspacePresentation["WorkspacePresentation"]
   module_src_types_workspacePresentation_ts --> export_WorkspacePresentation
+  export_WorkspacePresentation -.-> export_WorkspaceBranding
   export_WorkspacePresentation -.-> export_WorkspaceNavigationAppearance
   export_WorkspacePresentation -.-> export_WorkspaceTopBarAppearance
   export_WorkspaceTopBarAppearance["WorkspaceTopBarAppearance"]

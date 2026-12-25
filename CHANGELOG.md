@@ -1,5 +1,12 @@
 # @ankhorage/navigator
 
+## 3.16.0
+
+### Minor Changes
+
+- 3adac98: Add optional `presentation.branding` to `WorkspaceNavigator`: a consumer-supplied logo and wordmark
+  that replace the title in the sidebar and compact menu and appear in the compact header.
+
 ## 3.15.1
 
 ### Patch Changes

@@ -658,11 +658,24 @@ Verify checked-in example bytes and app-owned lockfiles against deterministic ge
   - targetDirectory: `string`
   - returns: `Promise<NavigatorExampleVerificationResult>`
 
+## WorkspaceBranding
+
+Kind: `type`
+Module: `src/types/workspacePresentation.ts`
+Source: `src/types/workspacePresentation.ts:34:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| logo | property | `ReactNode` | yes |  |
+| wordmark | property | `ReactNode` | yes |  |
+
 ## WorkspaceExitDestination
 
 Kind: `type`
 Module: `src/types/workspacePresentation.ts`
-Source: `src/types/workspacePresentation.ts:6:1`
+Source: `src/types/workspacePresentation.ts:7:1`
 
 ### Members
 
@@ -675,7 +688,7 @@ Source: `src/types/workspacePresentation.ts:6:1`
 
 Kind: `type`
 Module: `src/types/workspacePresentation.ts`
-Source: `src/types/workspacePresentation.ts:20:1`
+Source: `src/types/workspacePresentation.ts:21:1`
 
 ### Members
 
@@ -710,7 +723,7 @@ Source: `src/types/workspaceNavigation.ts:4:1`
 
 Kind: `function`
 Module: `src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx`
-Source: `src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx:19:1`
+Source: `src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx:21:1`
 
 Render accessible, consumer-themeable workspace navigation around Expo Router page content.
 
@@ -724,7 +737,7 @@ Render accessible, consumer-themeable workspace navigation around Expo Router pa
 
 Kind: `type`
 Module: `src/types/workspacePresentation.ts`
-Source: `src/types/workspacePresentation.ts:47:1`
+Source: `src/types/workspacePresentation.ts:59:1`
 
 ### Members
 
@@ -741,7 +754,7 @@ Source: `src/types/workspacePresentation.ts:47:1`
 
 Kind: `type`
 Module: `src/types/workspacePresentation.ts`
-Source: `src/types/workspacePresentation.ts:33:1`
+Source: `src/types/workspacePresentation.ts:43:1`
 
 ### Members
 
@@ -749,6 +762,7 @@ Source: `src/types/workspacePresentation.ts:33:1`
 | --- | --- | --- | --- | --- |
 | background | property | `import("react-native/types_generated/Libraries/StyleSheet/StyleSheetTypes.js").____ColorValue_Internal \| undefined` | no |  |
 | bottomNavigation | property | `WorkspaceNavigationAppearance \| undefined` | no |  |
+| branding | property | `WorkspaceBranding \| undefined` | no |  |
 | compactNavigation | property | `"bottom" \| "menu" \| undefined` | no |  |
 | showSidebarIcons | property | `boolean \| undefined` | no |  |
 | sidebar | property | `WorkspaceNavigationAppearance \| undefined` | no |  |
@@ -758,7 +772,7 @@ Source: `src/types/workspacePresentation.ts:33:1`
 
 Kind: `type`
 Module: `src/types/workspacePresentation.ts`
-Source: `src/types/workspacePresentation.ts:12:1`
+Source: `src/types/workspacePresentation.ts:13:1`
 
 ### Members
 

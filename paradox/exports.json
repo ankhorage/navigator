@@ -1967,6 +1967,43 @@
     "structuredRows": []
   },
   {
+    "name": "WorkspaceBranding",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/workspacePresentation.ts",
+    "sourceLocation": {
+      "filePath": "src/types/workspacePresentation.ts",
+      "line": 34,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/workspace.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "logo",
+        "kind": "property",
+        "type": "ReactNode",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "wordmark",
+        "kind": "property",
+        "type": "ReactNode",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
     "name": "WorkspaceExitDestination",
     "title": null,
     "description": null,
@@ -1977,7 +2014,7 @@
     "modulePath": "src/types/workspacePresentation.ts",
     "sourceLocation": {
       "filePath": "src/types/workspacePresentation.ts",
-      "line": 6,
+      "line": 7,
       "column": 1
     },
     "exportPaths": [
@@ -2014,7 +2051,7 @@
     "modulePath": "src/types/workspacePresentation.ts",
     "sourceLocation": {
       "filePath": "src/types/workspacePresentation.ts",
-      "line": 20,
+      "line": 21,
       "column": 1
     },
     "exportPaths": [
@@ -2151,7 +2188,7 @@
     "modulePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx",
     "sourceLocation": {
       "filePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx",
-      "line": 19,
+      "line": 21,
       "column": 1
     },
     "exportPaths": [
@@ -2189,7 +2226,7 @@
     "modulePath": "src/types/workspacePresentation.ts",
     "sourceLocation": {
       "filePath": "src/types/workspacePresentation.ts",
-      "line": 47,
+      "line": 59,
       "column": 1
     },
     "exportPaths": [
@@ -2258,13 +2295,14 @@
     "modulePath": "src/types/workspacePresentation.ts",
     "sourceLocation": {
       "filePath": "src/types/workspacePresentation.ts",
-      "line": 33,
+      "line": 43,
       "column": 1
     },
     "exportPaths": [
       "src/workspace.ts"
     ],
     "relatedSymbols": [
+      "WorkspaceBranding",
       "WorkspaceNavigationAppearance",
       "WorkspaceTopBarAppearance"
     ],
@@ -2281,6 +2319,13 @@
         "name": "bottomNavigation",
         "kind": "property",
         "type": "WorkspaceNavigationAppearance | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "branding",
+        "kind": "property",
+        "type": "WorkspaceBranding | undefined",
         "required": false,
         "description": null
       },
@@ -2326,7 +2371,7 @@
     "modulePath": "src/types/workspacePresentation.ts",
     "sourceLocation": {
       "filePath": "src/types/workspacePresentation.ts",
-      "line": 12,
+      "line": 13,
       "column": 1
     },
     "exportPaths": [
