@@ -1,6 +1,6 @@
 {
   "$schema": "https://fallow.tools/schema.json",
-  "duplicates": {
+  "duplication": {
     // Standalone example apps are deterministic outputs of generateNavigatorExamples.
     // Measure duplication in their owning generator, not in independently installable copies.
     "ignore": ["examples/**"],
