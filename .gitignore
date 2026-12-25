@@ -11,3 +11,5 @@ tsconfig.tsbuildinfo
 expo-env.d.ts
 android/
 ios/
+.eslintcache
+node_modules/.cache/prettier/.prettier-cache
