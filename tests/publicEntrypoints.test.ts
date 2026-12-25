@@ -67,6 +67,7 @@ const publicSymbols = {
   ],
   './workspace': [
     'WorkspaceNavigator',
+    'WorkspaceBranding',
     'WorkspaceExitDestination',
     'WorkspaceNavigationAppearance',
     'WorkspaceNavigationRoute',

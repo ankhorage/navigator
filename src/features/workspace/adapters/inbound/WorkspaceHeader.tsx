@@ -1,12 +1,19 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import type { WorkspaceNavigationRoute } from '../../../../types/workspaceNavigation.js';
-import type { WorkspaceTopBarAppearance } from '../../../../types/workspacePresentation.js';
+import type {
+  WorkspaceBranding,
+  WorkspaceTopBarAppearance,
+} from '../../../../types/workspacePresentation.js';
+
+import { WorkspaceBrand } from './WorkspaceBrand.js';
 
 /*** Present the current page title, external exit, and compact menu action. */
 export function WorkspaceHeader({
   active,
   appearance,
+  branding,
+  compact,
   exitLabel,
   menu,
   onExit,
@@ -15,6 +22,8 @@ export function WorkspaceHeader({
 }: {
   active: undefined | WorkspaceNavigationRoute;
   appearance: undefined | WorkspaceTopBarAppearance;
+  branding: undefined | WorkspaceBranding;
+  compact: boolean;
   exitLabel: string | undefined;
   menu: boolean;
   title: string;
@@ -36,6 +45,7 @@ export function WorkspaceHeader({
           <Text style={[styles.headerActionText, text]}>{exitLabel}</Text>
         </Pressable>
       ) : null}
+      {compact && branding ? <WorkspaceBrand branding={branding} title={title} /> : null}
       <WorkspaceHeading appearance={appearance} route={active} title={title} />
       {menu ? (
         <Pressable
