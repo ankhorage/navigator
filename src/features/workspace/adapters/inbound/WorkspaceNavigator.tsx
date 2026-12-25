@@ -4,6 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import type { ResolvedWorkspaceNavigationRoute } from '../../../../types/workspaceNavigation.js';
 import type {
+  WorkspaceBranding,
   WorkspaceNavigationAppearance,
   WorkspaceNavigatorProps,
 } from '../../../../types/workspacePresentation.js';
@@ -12,13 +13,14 @@ import { resolveWorkspaceNavigation } from '../../domain/resolveWorkspaceNavigat
 
 import { useWorkspaceActions } from './useWorkspaceActions.js';
 import { WorkspaceBottomInset } from './WorkspaceBottomInset.js';
+import { WorkspaceBrand } from './WorkspaceBrand.js';
 import { WorkspaceHeader } from './WorkspaceHeader.js';
 import { WorkspaceNavigationItem } from './WorkspaceNavigationItem.js';
 
 /*** Render accessible, consumer-themeable workspace navigation around Expo Router page content. */
 export function WorkspaceNavigator(props: WorkspaceNavigatorProps) {
   const { routes, activeRouteId, title, exit, presentation = {} } = props;
-  const { background, sidebar, topBar, showSidebarIcons = false } = presentation;
+  const { background, branding, sidebar, topBar, showSidebarIcons = false } = presentation;
   const size = useHydrationSafeSize();
   const { menuOpen, setMenuOpen, navigate, leave } = useWorkspaceActions(props);
   const compact = size === 'compact';
@@ -27,7 +29,7 @@ export function WorkspaceNavigator(props: WorkspaceNavigatorProps) {
   // A separately colored bottom inset is needed only when the chrome above or below it is themed.
   const splitInset = bottom || topBar?.background !== undefined;
   const destinations = { navigation, title, onNavigate: navigate };
-  const list = { ...destinations, appearance: sidebar, showIcons: showSidebarIcons };
+  const list = { ...destinations, appearance: sidebar, branding, showIcons: showSidebarIcons };
 
   return (
     <View style={styles.frame}>
@@ -38,6 +40,8 @@ export function WorkspaceNavigator(props: WorkspaceNavigatorProps) {
         <WorkspaceHeader
           active={routes.find((route) => route.id === activeRouteId)}
           appearance={topBar}
+          branding={branding}
+          compact={compact}
           exitLabel={exit?.label}
           menu={compact && !bottom}
           title={title}
@@ -70,6 +74,7 @@ export function WorkspaceNavigator(props: WorkspaceNavigatorProps) {
 function WorkspaceBody({
   appearance,
   background,
+  branding,
   compact,
   medium,
   navigation,
@@ -79,6 +84,7 @@ function WorkspaceBody({
 }: {
   appearance: undefined | WorkspaceNavigationAppearance;
   background: WorkspaceNavigationAppearance['background'];
+  branding: undefined | WorkspaceBranding;
   compact: boolean;
   medium: boolean;
   navigation: readonly ResolvedWorkspaceNavigationRoute[];
@@ -91,6 +97,7 @@ function WorkspaceBody({
       {!compact ? (
         <WorkspaceNavigationList
           appearance={appearance}
+          branding={branding}
           navigation={navigation}
           showIcons={showIcons}
           title={title}
@@ -108,6 +115,7 @@ function WorkspaceBody({
 /*** Overlay the same navigation list above routed content on compact viewports. */
 function WorkspaceNavigationOverlay({
   appearance,
+  branding,
   navigation,
   onClose,
   onNavigate,
@@ -115,6 +123,7 @@ function WorkspaceNavigationOverlay({
   title,
 }: {
   appearance: undefined | WorkspaceNavigationAppearance;
+  branding: undefined | WorkspaceBranding;
   navigation: readonly ResolvedWorkspaceNavigationRoute[];
   showIcons: boolean;
   title: string;
@@ -131,6 +140,7 @@ function WorkspaceNavigationOverlay({
       />
       <WorkspaceNavigationList
         appearance={appearance}
+        branding={branding}
         navigation={navigation}
         showIcons={showIcons}
         title={title}
@@ -144,6 +154,7 @@ function WorkspaceNavigationOverlay({
 /*** Present the same hierarchy in a permanent panel or compact overlay. */
 function WorkspaceNavigationList({
   appearance,
+  branding,
   navigation,
   onNavigate,
   showIcons,
@@ -151,6 +162,7 @@ function WorkspaceNavigationList({
   width,
 }: {
   appearance: undefined | WorkspaceNavigationAppearance;
+  branding: undefined | WorkspaceBranding;
   navigation: readonly ResolvedWorkspaceNavigationRoute[];
   showIcons: boolean;
   title: string;
@@ -170,14 +182,7 @@ function WorkspaceNavigationList({
           : { borderRightColor: appearance.divider, borderRightWidth: StyleSheet.hairlineWidth },
       ]}
     >
-      <Text
-        style={[
-          styles.navigationTitle,
-          appearance?.mutedForeground === undefined ? null : { color: appearance.mutedForeground },
-        ]}
-      >
-        {title}
-      </Text>
+      <WorkspaceNavigationTitle appearance={appearance} branding={branding} title={title} />
       {navigation.map((route) => (
         <WorkspaceNavigationItem
           appearance={appearance}
@@ -189,6 +194,35 @@ function WorkspaceNavigationList({
         />
       ))}
     </ScrollView>
+  );
+}
+
+/*** Head the navigation list with consumer branding, or the workspace title without it. */
+function WorkspaceNavigationTitle({
+  appearance,
+  branding,
+  title,
+}: {
+  appearance: undefined | WorkspaceNavigationAppearance;
+  branding: undefined | WorkspaceBranding;
+  title: string;
+}) {
+  if (branding) {
+    return (
+      <View style={styles.navigationBrand}>
+        <WorkspaceBrand branding={branding} title={title} />
+      </View>
+    );
+  }
+  return (
+    <Text
+      style={[
+        styles.navigationTitle,
+        appearance?.mutedForeground === undefined ? null : { color: appearance.mutedForeground },
+      ]}
+    >
+      {title}
+    </Text>
   );
 }
 
@@ -204,6 +238,7 @@ const styles = StyleSheet.create({
   content: { flex: 1, minHeight: 0 },
   navigation: { backgroundColor: '#f9fafb', flexGrow: 0, flexShrink: 0 },
   navigationContent: { gap: 4, padding: 12 },
+  navigationBrand: { padding: 8 },
   navigationTitle: { color: '#4b5563', fontSize: 12, fontWeight: '700', padding: 8 },
   overlay: {
     bottom: 0,

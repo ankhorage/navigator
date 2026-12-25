@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import type { ColorValue } from 'react-native';
 
 import type { WorkspaceNavigationRoute } from './workspaceNavigation.js';
@@ -27,6 +28,15 @@ export interface WorkspaceNavigationAppearance {
 }
 
 /**
+ * Consumer-owned brand elements. The consumer supplies the assets, their size and their variant for
+ * the active appearance.
+ */
+export interface WorkspaceBranding {
+  readonly logo: ReactNode;
+  readonly wordmark: ReactNode;
+}
+
+/**
  * Optional presentation of the workspace chrome. The consumer owns its theme and light or dark
  * appearance and supplies the colors resolved for the active mode.
  */
@@ -34,6 +44,8 @@ export interface WorkspacePresentation {
   /** Color behind routed page content. */
   readonly background?: ColorValue;
   readonly bottomNavigation?: WorkspaceNavigationAppearance;
+  /** Replaces the sidebar and compact menu title, and leads the compact header. */
+  readonly branding?: WorkspaceBranding;
   /** Compact destinations behind a Menu action (default) or in a persistent bottom bar. */
   readonly compactNavigation?: 'bottom' | 'menu';
   /** Show declared route icons in the sidebar and compact menu. The bottom bar always shows them. */

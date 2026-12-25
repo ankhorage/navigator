@@ -1,5 +1,5 @@
 import { beforeEach, expect, mock, test } from 'bun:test';
-import { isValidElement, type ReactNode } from 'react';
+import { createElement, type FunctionComponent, isValidElement, type ReactNode } from 'react';
 
 import type { WorkspaceNavigatorProps } from '../../../../types/workspacePresentation.js';
 
@@ -55,6 +55,12 @@ const props: WorkspaceNavigatorProps = {
     { href: '/build', id: 'build', label: 'Build', parentId: 'home' },
     { href: null, id: 'release', label: 'Release' },
   ],
+};
+
+const BrandImage: FunctionComponent<{ source: string }> = Image;
+const branding = {
+  logo: createElement(BrandImage, { source: 'logo' }),
+  wordmark: createElement(BrandImage, { source: 'wordmark' }),
 };
 
 beforeEach(() => {
@@ -116,6 +122,29 @@ test('applies application colors and opt-in icons to the sidebar and top bar', (
   expect(styles).toContain('"backgroundColor":"side"');
   expect(styles).toContain('"backgroundColor":"bar"');
   expect(styles).toContain('"color":"on-top"');
+});
+
+test('shows consumer branding in the compact header and keeps the page heading and menu', () => {
+  const tree = render({ ...props, presentation: { branding } });
+
+  expect(findAll(tree, BrandImage).map((node) => node.source)).toEqual(['logo', 'wordmark']);
+  expect(findText(tree, 'Build')).toHaveLength(1);
+  expect(findText(tree, 'Menu')).toHaveLength(1);
+});
+
+test('replaces the sidebar title with consumer branding and leaves the header unbranded', () => {
+  size = 'expanded';
+  expect(findText(render(props), 'Workspace')).toHaveLength(1);
+
+  const tree = render({ ...props, presentation: { branding } });
+
+  expect(findText(tree, 'Workspace')).toEqual([]);
+  expect(findAll(tree, BrandImage).map((node) => node.source)).toEqual(['logo', 'wordmark']);
+  expect(
+    findAll(tree, ScrollView).flatMap((node) =>
+      findAll(node.children as ReactNode, BrandImage).map((image) => image.source),
+    ),
+  ).toEqual(['logo', 'wordmark']);
 });
 
 /*** Render the navigator and its function components down to host elements. */
