@@ -36,14 +36,14 @@
     {
       "id": "eslint",
       "label": "eslint",
-      "value": "checked",
-      "color": "0a7f3f"
+      "value": "configured",
+      "color": "2563eb"
     },
     {
       "id": "prettier",
       "label": "prettier",
-      "value": "checked",
-      "color": "0a7f3f"
+      "value": "configured",
+      "color": "2563eb"
     },
     {
       "id": "build",
@@ -5339,7 +5339,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.test.ts",
-        "line": 4,
+        "line": 5,
         "column": 7
       }
     },
@@ -5350,7 +5350,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.test.ts",
-        "line": 5,
+        "line": 6,
         "column": 7
       }
     },
@@ -5361,7 +5361,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.test.ts",
-        "line": 6,
+        "line": 7,
         "column": 7
       }
     },
@@ -5372,7 +5372,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.test.ts",
-        "line": 24,
+        "line": 25,
         "column": 7
       }
     },
@@ -6967,7 +6967,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.test.ts",
-        "line": 7,
+        "line": 8,
         "column": 7
       }
     },
@@ -6978,7 +6978,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.test.ts",
-        "line": 8,
+        "line": 9,
         "column": 7
       }
     },
@@ -6989,7 +6989,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.test.ts",
-        "line": 9,
+        "line": 10,
         "column": 7
       }
     },
@@ -7000,7 +7000,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.test.ts",
-        "line": 10,
+        "line": 11,
         "column": 7
       }
     },
@@ -7011,7 +7011,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.test.ts",
-        "line": 11,
+        "line": 12,
         "column": 7
       }
     },
@@ -7022,7 +7022,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.test.ts",
-        "line": 12,
+        "line": 13,
         "column": 7
       }
     },
@@ -7033,7 +7033,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.test.ts",
-        "line": 13,
+        "line": 14,
         "column": 7
       }
     },
@@ -7044,7 +7044,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.test.ts",
-        "line": 14,
+        "line": 15,
         "column": 7
       }
     },
@@ -7055,7 +7055,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.test.ts",
-        "line": 122,
+        "line": 123,
         "column": 1
       }
     },
@@ -7066,7 +7066,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.test.ts",
-        "line": 127,
+        "line": 128,
         "column": 1
       }
     },
@@ -7077,7 +7077,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.test.ts",
-        "line": 147,
+        "line": 148,
         "column": 1
       }
     },
@@ -7088,7 +7088,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.test.ts",
-        "line": 155,
+        "line": 156,
         "column": 1
       }
     },

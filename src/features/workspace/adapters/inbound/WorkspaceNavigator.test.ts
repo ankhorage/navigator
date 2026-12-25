@@ -1,4 +1,5 @@
 import { beforeEach, expect, mock, test } from 'bun:test';
+
 import { createElement, type FunctionComponent, isValidElement, type ReactNode } from 'react';
 
 import type { WorkspaceNavigatorProps } from '../../../../types/workspacePresentation.js';
