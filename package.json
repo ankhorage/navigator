@@ -76,6 +76,28 @@
   "ankh": {
     "category": "navigator",
     "provider": "./dist/cli/createCliProvider.js",
+    "ciImpact": {
+      "complete": {
+        "e2e": true
+      },
+      "suites": [
+        {
+          "kind": "e2e",
+          "script": "examples:acceptance",
+          "execution": "external",
+          "paths": [
+            "src/**",
+            "examples/**",
+            "scripts/**",
+            "package.json",
+            "bun.lock",
+            "tsconfig.json",
+            "tsconfig.build.json",
+            "tsconfig.scripts.json"
+          ]
+        }
+      ]
+    },
     "capabilities": [
       {
         "id": "navigator.route",
@@ -310,7 +332,7 @@
   },
   "devDependencies": {
     "@ankhorage/ankh": "^0.13.48",
-    "@ankhorage/devtools": "^3.4.42",
+    "@ankhorage/devtools": "^3.4.46",
     "@ankhorage/paradox": "^0.7.8",
     "@playwright/test": "^1.65.2",
     "@react-native-vector-icons/fontawesome": "^14.0.0",
