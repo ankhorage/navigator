@@ -1,5 +1,11 @@
 # @ankhorage/navigator
 
+## 3.15.1
+
+### Patch Changes
+
+- 6086def: Update dependencies: `@ankhorage/contracts`.
+
 ## 3.15.0
 
 ### Minor Changes
