@@ -309,7 +309,7 @@
   },
   "devDependencies": {
     "@ankhorage/ankh": "^0.13.48",
-    "@ankhorage/devtools": "^2.19.3",
+    "@ankhorage/devtools": "^3.4.35",
     "@ankhorage/paradox": "^0.7.8",
     "@playwright/test": "^1.65.2",
     "@react-native-vector-icons/fontawesome": "^14.0.0",
