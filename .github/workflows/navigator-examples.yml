@@ -6,6 +6,15 @@ on:
     branches:
       - main
   workflow_dispatch:
+    inputs:
+      mode:
+        description: 'synchronize writes published artifacts to main; acceptance only verifies'
+        type: choice
+        options:
+          - synchronize
+          - acceptance
+        default: synchronize
+        required: true
   workflow_run:
     workflows:
       - Release
@@ -16,11 +25,13 @@ permissions:
   contents: read
 
 # Acceptance is the external suite declared in ankh.ciImpact and follows its planner decision.
-# A missing decision runs the suite; pushes to main are full runs.
+# A missing decision runs the suite; pushes to main and manual acceptance runs are full runs.
+# Manual acceptance keeps the read-only workflow token and never reaches the synchronize job.
 jobs:
   acceptance:
     if: >-
-      (github.event_name == 'pull_request' || github.event_name == 'push') &&
+      (github.event_name == 'pull_request' || github.event_name == 'push' ||
+      (github.event_name == 'workflow_dispatch' && inputs.mode == 'acceptance')) &&
       (github.event_name != 'pull_request' ||
       github.event.pull_request.head.repo.full_name != github.repository ||
       !contains(fromJSON('["renovate[bot]","ankhorage-renovate-sync[bot]"]'), github.event.pull_request.user.login) ||
@@ -66,7 +77,7 @@ jobs:
       cancel-in-progress: false
       group: navigator-example-synchronization
     if: >-
-      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'workflow_dispatch' && inputs.mode == 'synchronize') ||
       (github.event_name == 'workflow_run' &&
       github.event.workflow_run.conclusion == 'success' &&
       github.event.workflow_run.head_branch == 'main')
