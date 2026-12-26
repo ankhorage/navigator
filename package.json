@@ -291,7 +291,7 @@
   "dependencies": {
     "@ankhorage/capability": "^0.2.4",
     "@ankhorage/contracts": "^31.3.0",
-    "@ankhorage/utility": "^1.14.0"
+    "@ankhorage/utility": "^1.15.0"
   },
   "peerDependencies": {
     "@react-native-vector-icons/fontawesome": "^13.1.4 || ^14.0.0",
