@@ -1,5 +1,15 @@
 # @ankhorage/navigator
 
+## 3.17.0
+
+### Minor Changes
+
+- dc71278: Publish the portable `navigator.back` action capability. It returns to the previous entry in the host navigation history; without one it replaces the current route with the optional caller-supplied `fallback` route, or does nothing.
+
+### Patch Changes
+
+- d6fc1b4: Update dependencies: `@ankhorage/contracts`.
+
 ## 3.16.5
 
 ### Patch Changes
