@@ -38,6 +38,30 @@ export const CAPABILITIES = [
     },
   },
   {
+    id: 'navigator.back',
+    owner: '@ankhorage/navigator',
+    access: ['invoke'],
+    binding: { kind: 'action', bindableAs: ['target'] },
+    label: 'Go back',
+    description:
+      'Return to the previous entry in the host navigation history. Without a previous entry, replace the current route with the fallback route, or do nothing when no fallback is given.',
+    input: {
+      schema: {
+        type: 'object',
+        properties: {
+          fallback: {
+            type: 'object',
+            required: ['route'],
+            properties: {
+              route: { type: 'string' },
+              params: { additionalProperties: true, type: 'object' },
+            },
+          },
+        },
+      },
+    },
+  },
+  {
     id: 'navigator.catalog',
     owner: '@ankhorage/navigator',
     access: ['invoke'],
