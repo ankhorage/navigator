@@ -69,6 +69,36 @@ describe('Navigator capability catalog', () => {
     expect(navigation).not.toHaveProperty('output');
   });
 
+  test('publishes a route-agnostic back invocation with an optional caller-owned fallback', () => {
+    const back = CAPABILITIES.find(({ id }) => id === 'navigator.back');
+
+    expect(back).toEqual({
+      id: 'navigator.back',
+      owner: '@ankhorage/navigator',
+      access: ['invoke'],
+      binding: { kind: 'action', bindableAs: ['target'] },
+      label: 'Go back',
+      description:
+        'Return to the previous entry in the host navigation history. Without a previous entry, replace the current route with the fallback route, or do nothing when no fallback is given.',
+      input: {
+        schema: {
+          type: 'object',
+          properties: {
+            fallback: {
+              type: 'object',
+              required: ['route'],
+              properties: {
+                route: { type: 'string' },
+                params: { type: 'object', additionalProperties: true },
+              },
+            },
+          },
+        },
+      },
+    });
+    expect(back).not.toHaveProperty('output');
+  });
+
   test('assigns every command to one distinct published Navigator capability', () => {
     const commandIds = createCliProvider.commands.map(({ capability }) => capability).sort();
 
@@ -77,6 +107,7 @@ describe('Navigator capability catalog', () => {
       expect(CAPABILITIES.some(({ id }) => id === command.capability)).toBe(true);
     }
     expect(commandIds).not.toContain('navigator.navigate');
+    expect(commandIds).not.toContain('navigator.back');
   });
 
   test('does not publish obsolete string-only capability metadata', () => {
