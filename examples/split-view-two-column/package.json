@@ -12,7 +12,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@ankhorage/navigator": "3.16.5",
+    "@ankhorage/navigator": "3.17.0",
     "expo": "58.1.2",
     "expo-router": "58.0.35",
     "react": "19.3.0",
