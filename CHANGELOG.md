@@ -1,5 +1,11 @@
 # @ankhorage/navigator
 
+## 3.16.3
+
+### Patch Changes
+
+- d4e6fb3: Update dependencies: `@ankhorage/capability`.
+
 ## 3.16.2
 
 ### Patch Changes
