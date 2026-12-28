@@ -148,21 +148,7 @@ function EmbeddedTabsNavigator({
   }
   return (
     <Tabs.Navigator initialRouteName={node.initialRouteName}>
-      {node.routes.map((route) => (
-        <Tabs.Screen
-          key={route.name}
-          name={route.name}
-          options={resolveEmbeddedTabScreenOptions(node, route, iconSourceResolver)}
-        >
-          {() => (
-            <EmbeddedRoute
-              iconSourceResolver={iconSourceResolver}
-              renderScreen={renderScreen}
-              route={route}
-            />
-          )}
-        </Tabs.Screen>
-      ))}
+      {renderEmbeddedTabScreens(node, renderScreen, iconSourceResolver)}
     </Tabs.Navigator>
   );
 }
@@ -197,23 +183,32 @@ function EmbeddedHeadlessTabsNavigator({
         />
       )}
     >
-      {node.routes.map((route) => (
-        <Tabs.Screen
-          key={route.name}
-          name={route.name}
-          options={resolveEmbeddedTabScreenOptions(node, route, iconSourceResolver)}
-        >
-          {() => (
-            <EmbeddedRoute
-              iconSourceResolver={iconSourceResolver}
-              renderScreen={renderScreen}
-              route={route}
-            />
-          )}
-        </Tabs.Screen>
-      ))}
+      {renderEmbeddedTabScreens(node, renderScreen, iconSourceResolver)}
     </Tabs.Navigator>
   );
+}
+
+/*** Render the shared route screens for both declared and headless tab implementations. */
+function renderEmbeddedTabScreens(
+  node: Extract<NavigatorNode, { type: 'tabs' }>,
+  renderScreen: EmbeddedNavigatorScreenRenderer,
+  iconSourceResolver: EmbeddedNavigatorIconSourceResolver | undefined,
+) {
+  return node.routes.map((route) => (
+    <Tabs.Screen
+      key={route.name}
+      name={route.name}
+      options={resolveEmbeddedTabScreenOptions(node, route, iconSourceResolver)}
+    >
+      {() => (
+        <EmbeddedRoute
+          iconSourceResolver={iconSourceResolver}
+          renderScreen={renderScreen}
+          route={route}
+        />
+      )}
+    </Tabs.Screen>
+  ));
 }
 
 /*** Render one Drawer node through the public React Navigation drawer implementation. */

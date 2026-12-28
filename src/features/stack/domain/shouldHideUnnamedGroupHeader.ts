@@ -1,11 +1,3 @@
-type NavigatorHeaderNode = Readonly<{ type: string }>;
-type NavigatorHeaderRoute = Readonly<{
-  name: string;
-  label?: string;
-  navigator?: unknown;
-  stackOptions?: Readonly<{ headerShown?: boolean }>;
-}>;
-
 /*** Keep Expo Router implementation groups from becoming visible Stack headers by default. */
 export function shouldHideUnnamedGroupHeader(
   node: NavigatorHeaderNode,
@@ -19,3 +11,11 @@ export function shouldHideUnnamedGroupHeader(
     /^\([^/()]+\)$/.test(route.name)
   );
 }
+
+type NavigatorHeaderNode = Readonly<{ type: string }>;
+type NavigatorHeaderRoute = Readonly<{
+  name: string;
+  label?: string;
+  navigator?: unknown;
+  stackOptions?: Readonly<{ headerShown?: boolean }>;
+}>;

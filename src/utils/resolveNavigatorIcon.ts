@@ -2,9 +2,6 @@ import { isMediaAssetReference, type MediaAssetReference } from '@ankhorage/cont
 
 import type { HeadlessTabsIcon } from '../types/headlessTabs.js';
 
-/** Resolve one portable media reference through the consuming application's asset boundary. */
-export type NavigatorIconSourceResolver = (source: MediaAssetReference) => unknown;
-
 /*** Preserve portable route icon metadata for the presentation package that owns icon rendering. */
 export function resolveNavigatorIcon(
   icon: HeadlessTabsIcon | undefined,
@@ -20,3 +17,6 @@ export function resolveNavigatorIcon(
   }
   return icon;
 }
+
+/** Resolve one portable media reference through the consuming application's asset boundary. */
+type NavigatorIconSourceResolver = (source: MediaAssetReference) => unknown;
