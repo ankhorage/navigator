@@ -40,6 +40,7 @@ const publicSymbols = {
   './capabilities': ['CAPABILITIES'],
   './embedded': [
     'EmbeddedNavigator',
+    'EmbeddedNavigatorIconSourceResolver',
     'EmbeddedNavigatorProps',
     'EmbeddedNavigatorScreenInput',
     'EmbeddedNavigatorScreenRenderer',

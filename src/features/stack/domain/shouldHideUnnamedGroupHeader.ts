@@ -1,9 +1,7 @@
-import type { NavigatorNodePlan, NavigatorRoutePlan } from '@ankhorage/contracts/navigator';
-
 /*** Keep Expo Router implementation groups from becoming visible Stack headers by default. */
 export function shouldHideUnnamedGroupHeader(
-  node: NavigatorNodePlan,
-  route: NavigatorRoutePlan,
+  node: NavigatorHeaderNode,
+  route: NavigatorHeaderRoute,
 ): boolean {
   return (
     node.type === 'stack' &&
@@ -13,3 +11,11 @@ export function shouldHideUnnamedGroupHeader(
     /^\([^/()]+\)$/.test(route.name)
   );
 }
+
+type NavigatorHeaderNode = Readonly<{ type: string }>;
+type NavigatorHeaderRoute = Readonly<{
+  name: string;
+  label?: string;
+  navigator?: unknown;
+  stackOptions?: Readonly<{ headerShown?: boolean }>;
+}>;

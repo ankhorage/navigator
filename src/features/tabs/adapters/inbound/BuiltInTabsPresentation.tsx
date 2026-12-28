@@ -16,6 +16,7 @@ import { NavigatorTabTrigger } from './NavigatorTabTrigger.js';
 export function BuiltInTabsPresentation({
   appearance,
   presentation,
+  renderItem,
   routes,
 }: BuiltInTabsPresentationProps) {
   const horizontal = presentation === 'bottom' || presentation === 'top';
@@ -24,6 +25,7 @@ export function BuiltInTabsPresentation({
       <BuiltInTabsVerticalNavigation
         appearance={appearance}
         presentation={presentation === 'rail' ? 'rail' : 'sidebar'}
+        renderItem={renderItem}
         routes={routes}
       />
     );
@@ -34,13 +36,7 @@ export function BuiltInTabsPresentation({
       style={styles.horizontalNavigation}
       testID={`navigator-tabs-${presentation}`}
     >
-      {routes.map((route) => (
-        <NavigatorTabTrigger
-          key={route.name}
-          render={createItemRenderer(appearance, 'horizontal')}
-          route={route}
-        />
-      ))}
+      {routes.map((route) => renderTabItem(route, appearance, 'horizontal', renderItem))}
     </View>
   );
 }
@@ -49,18 +45,13 @@ export function BuiltInTabsPresentation({
 function BuiltInTabsVerticalNavigation({
   appearance,
   presentation,
+  renderItem,
   routes,
 }: BuiltInTabsVerticalNavigationProps) {
   const items = (
     <View style={presentation === 'rail' ? styles.railItems : styles.sidebarItems}>
       <BuiltInTabsBranding appearance={appearance} presentation={presentation} />
-      {routes.map((route) => (
-        <NavigatorTabTrigger
-          key={route.name}
-          render={createItemRenderer(appearance, presentation)}
-          route={route}
-        />
-      ))}
+      {routes.map((route) => renderTabItem(route, appearance, presentation, renderItem))}
     </View>
   );
   const navigation = (
@@ -84,7 +75,25 @@ function BuiltInTabsVerticalNavigation({
 interface BuiltInTabsVerticalNavigationProps {
   appearance: HeadlessTabsResolvedAppearance | undefined;
   presentation: 'rail' | 'sidebar';
+  renderItem: BuiltInTabsPresentationProps['renderItem'];
   routes: readonly HeadlessTabsRoute[];
+}
+
+/** Use a host navigation item binding when supplied, otherwise bind Expo Router's active tab. */
+function renderTabItem(
+  route: HeadlessTabsRoute,
+  appearance: HeadlessTabsResolvedAppearance | undefined,
+  orientation: 'horizontal' | 'rail' | 'sidebar',
+  renderItem: BuiltInTabsPresentationProps['renderItem'],
+) {
+  if (renderItem !== undefined) return renderItem(route, orientation);
+  return (
+    <NavigatorTabTrigger
+      key={route.name}
+      render={createItemRenderer(appearance, orientation)}
+      route={route}
+    />
+  );
 }
 
 /*** Render branding only in the Sidebar presentation when the authored appearance supplies it. */
@@ -122,6 +131,10 @@ interface BuiltInTabsPresentationProps {
   appearance: HeadlessTabsResolvedAppearance | undefined;
   presentation: Exclude<ResolvedTabsPresentation, 'custom'>;
   routes: readonly HeadlessTabsRoute[];
+  renderItem?: (
+    route: HeadlessTabsRoute,
+    orientation: 'horizontal' | 'rail' | 'sidebar',
+  ) => ReactNode;
 }
 
 const styles = StyleSheet.create({
