@@ -1,7 +1,4 @@
-import {
-  type BottomTabNavigationOptions,
-  createBottomTabNavigator,
-} from '@react-navigation/bottom-tabs';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createDrawerNavigator } from '@react-navigation/drawer';
 import { NavigationContainer, NavigationIndependentTree } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
@@ -14,14 +11,18 @@ import type {
   EmbeddedNavigatorProps,
   EmbeddedNavigatorScreenRenderer,
 } from '../../../../types/embeddedNavigation.js';
-import { resolveNavigatorIcon } from '../../../../utils/resolveNavigatorIcon.js';
+import type {
+  HeadlessTabsBrandingMediaResolver,
+  HeadlessTabsThemeRoleResolver,
+} from '../../../../types/headlessTabs.js';
 import { useHydrationSafeSize } from '../../../../utils/useHydrationSafeSize.js';
-import { NavigatorTabIcon } from '../../../tabs/adapters/inbound/NavigatorTabIcon.js';
+import { resolveHeadlessTabsAppearance as resolveAppearance } from '../../../tabs/adapters/inbound/resolveHeadlessTabsAppearance.js';
 import { resolveHeadlessTabsPresentation } from '../../../tabs/domain/resolveHeadlessTabsPresentation.js';
 import { resolveEmbeddedInitialRoute } from '../../domain/resolveEmbeddedInitialRoute.js';
 import { resolveEmbeddedScreenOptions } from '../../domain/resolveEmbeddedScreenOptions.js';
 
 import { EmbeddedTabsPresentation } from './EmbeddedTabsPresentation.js';
+import { resolveEmbeddedTabScreenOptions } from './resolveEmbeddedTabScreenOptions.js';
 
 /*** Mount an AppNavigatorManifest in navigation state isolated from its Expo Router host. */
 export function EmbeddedNavigator({
@@ -29,14 +30,18 @@ export function EmbeddedNavigator({
   renderScreen,
   navigationRef,
   iconSourceResolver,
+  brandingMediaResolver,
+  themeRoleResolver,
 }: EmbeddedNavigatorProps) {
   return (
     <NavigationIndependentTree>
       <NavigationContainer ref={navigationRef}>
         <EmbeddedNavigatorNode
+          brandingMediaResolver={brandingMediaResolver}
           iconSourceResolver={iconSourceResolver}
           node={manifest}
           renderScreen={renderScreen}
+          themeRoleResolver={themeRoleResolver}
         />
       </NavigationContainer>
     </NavigationIndependentTree>
@@ -52,40 +57,27 @@ function EmbeddedNavigatorNode({
   node,
   renderScreen,
   iconSourceResolver,
+  brandingMediaResolver,
+  themeRoleResolver,
 }: {
+  brandingMediaResolver: HeadlessTabsBrandingMediaResolver | undefined;
   iconSourceResolver: EmbeddedNavigatorIconSourceResolver | undefined;
   node: NavigatorNode;
   renderScreen: EmbeddedNavigatorScreenRenderer;
+  themeRoleResolver: HeadlessTabsThemeRoleResolver | undefined;
 }) {
+  const resolvers = { brandingMediaResolver, iconSourceResolver, themeRoleResolver };
   switch (node.type) {
     case 'stack':
-      return (
-        <EmbeddedStackNavigator
-          iconSourceResolver={iconSourceResolver}
-          node={node}
-          renderScreen={renderScreen}
-        />
-      );
+      return <EmbeddedStackNavigator {...resolvers} node={node} renderScreen={renderScreen} />;
     case 'tabs':
-      return (
-        <EmbeddedTabsNavigator
-          iconSourceResolver={iconSourceResolver}
-          node={node}
-          renderScreen={renderScreen}
-        />
-      );
+      return <EmbeddedTabsNavigator {...resolvers} node={node} renderScreen={renderScreen} />;
     case 'drawer':
-      return (
-        <EmbeddedDrawerNavigator
-          iconSourceResolver={iconSourceResolver}
-          node={node}
-          renderScreen={renderScreen}
-        />
-      );
+      return <EmbeddedDrawerNavigator {...resolvers} node={node} renderScreen={renderScreen} />;
     case 'slot':
       return (
         <EmbeddedRoute
-          iconSourceResolver={iconSourceResolver}
+          {...resolvers}
           renderScreen={renderScreen}
           route={resolveEmbeddedInitialRoute(node)}
         />
@@ -101,10 +93,14 @@ function EmbeddedStackNavigator({
   node,
   renderScreen,
   iconSourceResolver,
+  brandingMediaResolver,
+  themeRoleResolver,
 }: {
+  brandingMediaResolver: HeadlessTabsBrandingMediaResolver | undefined;
   iconSourceResolver: EmbeddedNavigatorIconSourceResolver | undefined;
   node: Extract<NavigatorNode, { type: 'stack' }>;
   renderScreen: EmbeddedNavigatorScreenRenderer;
+  themeRoleResolver: HeadlessTabsThemeRoleResolver | undefined;
 }) {
   return (
     <Stack.Navigator initialRouteName={node.initialRouteName} screenOptions={node.options}>
@@ -116,9 +112,11 @@ function EmbeddedStackNavigator({
         >
           {() => (
             <EmbeddedRoute
+              brandingMediaResolver={brandingMediaResolver}
               iconSourceResolver={iconSourceResolver}
               renderScreen={renderScreen}
               route={route}
+              themeRoleResolver={themeRoleResolver}
             />
           )}
         </Stack.Screen>
@@ -132,23 +130,35 @@ function EmbeddedTabsNavigator({
   node,
   renderScreen,
   iconSourceResolver,
+  brandingMediaResolver,
+  themeRoleResolver,
 }: {
+  brandingMediaResolver: HeadlessTabsBrandingMediaResolver | undefined;
   iconSourceResolver: EmbeddedNavigatorIconSourceResolver | undefined;
   node: Extract<NavigatorNode, { type: 'tabs' }>;
   renderScreen: EmbeddedNavigatorScreenRenderer;
+  themeRoleResolver: HeadlessTabsThemeRoleResolver | undefined;
 }) {
   if (node.implementation === 'headless') {
     return (
       <EmbeddedHeadlessTabsNavigator
+        brandingMediaResolver={brandingMediaResolver}
         iconSourceResolver={iconSourceResolver}
         node={node}
         renderScreen={renderScreen}
+        themeRoleResolver={themeRoleResolver}
       />
     );
   }
   return (
     <Tabs.Navigator initialRouteName={node.initialRouteName}>
-      {renderEmbeddedTabScreens(node, renderScreen, iconSourceResolver)}
+      {renderEmbeddedTabScreens(
+        node,
+        renderScreen,
+        iconSourceResolver,
+        brandingMediaResolver,
+        themeRoleResolver,
+      )}
     </Tabs.Navigator>
   );
 }
@@ -158,24 +168,35 @@ function EmbeddedHeadlessTabsNavigator({
   node,
   renderScreen,
   iconSourceResolver,
+  brandingMediaResolver,
+  themeRoleResolver,
 }: {
+  brandingMediaResolver: HeadlessTabsBrandingMediaResolver | undefined;
   iconSourceResolver: EmbeddedNavigatorIconSourceResolver | undefined;
   node: Extract<NavigatorNode, { implementation: 'headless'; type: 'tabs' }>;
   renderScreen: EmbeddedNavigatorScreenRenderer;
+  themeRoleResolver: HeadlessTabsThemeRoleResolver | undefined;
 }) {
-  const { presentation } = resolveHeadlessTabsPresentation(node, useHydrationSafeSize());
-  if (presentation === 'custom') {
+  const { presentation, appearance } = resolveHeadlessTabsPresentation(
+    node,
+    useHydrationSafeSize(),
+  );
+  const resolvedAppearance = resolveAppearance(
+    appearance,
+    brandingMediaResolver,
+    themeRoleResolver,
+  );
+  if (presentation === 'custom')
     throw new Error('Embedded navigator does not support custom Headless Tabs presentations.');
-  }
+  const tabBarPosition =
+    presentation === 'rail' || presentation === 'sidebar' ? 'left' : presentation;
   return (
     <Tabs.Navigator
       initialRouteName={node.initialRouteName}
-      screenOptions={{
-        tabBarPosition:
-          presentation === 'rail' || presentation === 'sidebar' ? 'left' : presentation,
-      }}
+      screenOptions={{ tabBarPosition }}
       tabBar={(props) => (
         <EmbeddedTabsPresentation
+          appearance={resolvedAppearance}
           iconSourceResolver={iconSourceResolver}
           node={node}
           presentation={presentation}
@@ -183,7 +204,13 @@ function EmbeddedHeadlessTabsNavigator({
         />
       )}
     >
-      {renderEmbeddedTabScreens(node, renderScreen, iconSourceResolver)}
+      {renderEmbeddedTabScreens(
+        node,
+        renderScreen,
+        iconSourceResolver,
+        brandingMediaResolver,
+        themeRoleResolver,
+      )}
     </Tabs.Navigator>
   );
 }
@@ -193,6 +220,8 @@ function renderEmbeddedTabScreens(
   node: Extract<NavigatorNode, { type: 'tabs' }>,
   renderScreen: EmbeddedNavigatorScreenRenderer,
   iconSourceResolver: EmbeddedNavigatorIconSourceResolver | undefined,
+  brandingMediaResolver: HeadlessTabsBrandingMediaResolver | undefined,
+  themeRoleResolver: HeadlessTabsThemeRoleResolver | undefined,
 ) {
   return node.routes.map((route) => (
     <Tabs.Screen
@@ -202,9 +231,11 @@ function renderEmbeddedTabScreens(
     >
       {() => (
         <EmbeddedRoute
+          brandingMediaResolver={brandingMediaResolver}
           iconSourceResolver={iconSourceResolver}
           renderScreen={renderScreen}
           route={route}
+          themeRoleResolver={themeRoleResolver}
         />
       )}
     </Tabs.Screen>
@@ -216,10 +247,14 @@ function EmbeddedDrawerNavigator({
   node,
   renderScreen,
   iconSourceResolver,
+  brandingMediaResolver,
+  themeRoleResolver,
 }: {
+  brandingMediaResolver: HeadlessTabsBrandingMediaResolver | undefined;
   iconSourceResolver: EmbeddedNavigatorIconSourceResolver | undefined;
   node: Extract<NavigatorNode, { type: 'drawer' }>;
   renderScreen: EmbeddedNavigatorScreenRenderer;
+  themeRoleResolver: HeadlessTabsThemeRoleResolver | undefined;
 }) {
   return (
     <Drawer.Navigator initialRouteName={node.initialRouteName} screenOptions={node.options}>
@@ -231,9 +266,11 @@ function EmbeddedDrawerNavigator({
         >
           {() => (
             <EmbeddedRoute
+              brandingMediaResolver={brandingMediaResolver}
               iconSourceResolver={iconSourceResolver}
               renderScreen={renderScreen}
               route={route}
+              themeRoleResolver={themeRoleResolver}
             />
           )}
         </Drawer.Screen>
@@ -247,17 +284,23 @@ function EmbeddedRoute({
   route,
   renderScreen,
   iconSourceResolver,
+  brandingMediaResolver,
+  themeRoleResolver,
 }: {
+  brandingMediaResolver: HeadlessTabsBrandingMediaResolver | undefined;
   iconSourceResolver: EmbeddedNavigatorIconSourceResolver | undefined;
   renderScreen: EmbeddedNavigatorScreenRenderer;
   route: RouteDefinition;
+  themeRoleResolver: HeadlessTabsThemeRoleResolver | undefined;
 }): ReactNode {
   if (route.navigator !== undefined) {
     return (
       <EmbeddedNavigatorNode
+        brandingMediaResolver={brandingMediaResolver}
         iconSourceResolver={iconSourceResolver}
         node={route.navigator}
         renderScreen={renderScreen}
+        themeRoleResolver={themeRoleResolver}
       />
     );
   }
@@ -265,23 +308,4 @@ function EmbeddedRoute({
     throw new Error(`Embedded navigator route ${JSON.stringify(route.name)} requires a screenId.`);
   }
   return renderScreen({ route, screenId: route.screenId });
-}
-
-/** Translate canonical route metadata into React Navigation bottom-tab options. */
-function resolveEmbeddedTabScreenOptions(
-  node: Extract<NavigatorNode, { type: 'tabs' }>,
-  route: RouteDefinition,
-  iconSourceResolver: EmbeddedNavigatorIconSourceResolver | undefined,
-): BottomTabNavigationOptions {
-  const icon = resolveNavigatorIcon(route.icon, iconSourceResolver);
-  return {
-    ...resolveEmbeddedScreenOptions(node, route),
-    ...(icon === undefined
-      ? {}
-      : {
-          tabBarIcon: ({ color, size }) => (
-            <NavigatorTabIcon color={color} icon={{ ...icon, size }} />
-          ),
-        }),
-  };
 }

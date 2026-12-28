@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { Fragment, type ReactNode } from 'react';
 import { Image, ImageBackground, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import type { ResolvedTabsPresentation } from '@ankhorage/contracts/navigator';
@@ -36,7 +36,11 @@ export function BuiltInTabsPresentation({
       style={styles.horizontalNavigation}
       testID={`navigator-tabs-${presentation}`}
     >
-      {routes.map((route) => renderTabItem(route, appearance, 'horizontal', renderItem))}
+      {routes.map((route) => (
+        <Fragment key={route.name}>
+          {renderTabItem(route, appearance, 'horizontal', renderItem)}
+        </Fragment>
+      ))}
     </View>
   );
 }
@@ -51,7 +55,11 @@ function BuiltInTabsVerticalNavigation({
   const items = (
     <View style={presentation === 'rail' ? styles.railItems : styles.sidebarItems}>
       <BuiltInTabsBranding appearance={appearance} presentation={presentation} />
-      {routes.map((route) => renderTabItem(route, appearance, presentation, renderItem))}
+      {routes.map((route) => (
+        <Fragment key={route.name}>
+          {renderTabItem(route, appearance, presentation, renderItem)}
+        </Fragment>
+      ))}
     </View>
   );
   const navigation = (

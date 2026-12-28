@@ -5,6 +5,11 @@ import type { ImageSourcePropType } from 'react-native';
 import type { MediaAssetReference } from '@ankhorage/contracts/media';
 import type { AppNavigatorManifest, RouteDefinition } from '@ankhorage/contracts/navigator';
 
+import type {
+  HeadlessTabsBrandingMediaResolver,
+  HeadlessTabsThemeRoleResolver,
+} from './headlessTabs.js';
+
 /** Input supplied to the consumer-owned renderer for a manifest screen route. */
 export interface EmbeddedNavigatorScreenInput {
   readonly route: RouteDefinition;
@@ -23,6 +28,8 @@ export type EmbeddedNavigatorIconSourceResolver = (
 export interface EmbeddedNavigatorProps {
   readonly manifest: AppNavigatorManifest;
   readonly renderScreen: EmbeddedNavigatorScreenRenderer;
+  /** Resolve declared branding media through the embedding application's asset boundary. */
+  readonly brandingMediaResolver?: HeadlessTabsBrandingMediaResolver;
   /** Optional application-owned resolution for media-backed tab icons. */
   readonly iconSourceResolver?: EmbeddedNavigatorIconSourceResolver;
   /**
@@ -31,4 +38,6 @@ export interface EmbeddedNavigatorProps {
    * React ref, and wait until the container is ready before dispatching.
    */
   readonly navigationRef?: Ref<NavigationContainerRef<ParamListBase>>;
+  /** Resolve declared theme roles for embedded headless-tab appearance. */
+  readonly themeRoleResolver?: HeadlessTabsThemeRoleResolver;
 }

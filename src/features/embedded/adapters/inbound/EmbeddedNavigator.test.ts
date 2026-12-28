@@ -136,3 +136,44 @@ test('uses the canonical headless responsive presentation instead of the default
   expect(headlessTabs.props.screenOptions).toEqual({ tabBarPosition: 'top' });
   expect(headlessTabs.props.tabBar).toBeTypeOf('function');
 });
+
+test('resolves declared headless appearance and branding for the embedded tab bar', () => {
+  const role = (themeRole: string) => ({ themeRole });
+  const tree = mountEmbeddedNavigator({
+    ...props,
+    brandingMediaResolver: () => ({ uri: 'brand' }),
+    themeRoleResolver: ({ themeRole }) => themeRole,
+    manifest: {
+      implementation: 'headless',
+      presentation: 'sidebar',
+      appearance: {
+        background: role('background'),
+        divider: role('divider'),
+        foreground: role('foreground'),
+        interaction: {
+          disabled: role('disabled'),
+          focus: role('focus'),
+          hover: role('hover'),
+          pressed: role('pressed'),
+          selected: role('selected'),
+        },
+        branding: { logo: { mediaId: 'brand' }, label: 'Example' },
+      },
+      routes: [{ name: 'home', screenId: 'home' }],
+      type: 'tabs',
+    },
+  });
+  const tabs = renderElement(tree.props.children.props.children);
+  const navigator = renderElement(renderElement(tabs));
+  const tabBar = navigator.props.tabBar as (
+    props: unknown,
+  ) => ReactElement<Record<string, unknown>>;
+  const bar = tabBar({});
+
+  expect(bar.props.presentation).toBe('sidebar');
+  expect(bar.props.appearance).toMatchObject({
+    background: 'background',
+    branding: { label: 'Example', source: { uri: 'brand' } },
+    interaction: { selected: 'selected' },
+  });
+});
