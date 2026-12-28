@@ -132,7 +132,7 @@
     "modulePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx",
     "sourceLocation": {
       "filePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx",
-      "line": 17,
+      "line": 27,
       "column": 1
     },
     "exportPaths": [
@@ -143,10 +143,10 @@
     ],
     "signatures": [
       {
-        "label": "({\n  manifest,\n  renderScreen,\n  navigationRef,\n}: EmbeddedNavigatorProps) => import(\"react\").JSX.Element",
+        "label": "({\n  manifest,\n  renderScreen,\n  navigationRef,\n  iconSourceResolver,\n}: EmbeddedNavigatorProps) => import(\"react\").JSX.Element",
         "parameters": [
           {
-            "name": "{\n  manifest,\n  renderScreen,\n  navigationRef,\n}",
+            "name": "{\n  manifest,\n  renderScreen,\n  navigationRef,\n  iconSourceResolver,\n}",
             "type": "EmbeddedNavigatorProps",
             "required": true,
             "description": null
@@ -156,6 +156,28 @@
         "returnDescription": null
       }
     ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "EmbeddedNavigatorIconSourceResolver",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/embeddedNavigation.ts",
+    "sourceLocation": {
+      "filePath": "src/types/embeddedNavigation.ts",
+      "line": 18,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/embedded.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
     "members": [],
     "structuredRows": []
   },
@@ -170,17 +192,25 @@
     "modulePath": "src/types/embeddedNavigation.ts",
     "sourceLocation": {
       "filePath": "src/types/embeddedNavigation.ts",
-      "line": 16,
+      "line": 23,
       "column": 1
     },
     "exportPaths": [
       "src/embedded.ts"
     ],
     "relatedSymbols": [
+      "EmbeddedNavigatorIconSourceResolver",
       "EmbeddedNavigatorScreenRenderer"
     ],
     "signatures": [],
     "members": [
+      {
+        "name": "iconSourceResolver",
+        "kind": "property",
+        "type": "EmbeddedNavigatorIconSourceResolver | undefined",
+        "required": false,
+        "description": null
+      },
       {
         "name": "manifest",
         "kind": "property",
@@ -216,7 +246,7 @@
     "modulePath": "src/types/embeddedNavigation.ts",
     "sourceLocation": {
       "filePath": "src/types/embeddedNavigation.ts",
-      "line": 7,
+      "line": 9,
       "column": 1
     },
     "exportPaths": [
@@ -253,7 +283,7 @@
     "modulePath": "src/types/embeddedNavigation.ts",
     "sourceLocation": {
       "filePath": "src/types/embeddedNavigation.ts",
-      "line": 13,
+      "line": 15,
       "column": 1
     },
     "exportPaths": [

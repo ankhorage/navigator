@@ -2,7 +2,7 @@
 
 ## EmbeddedNavigator
 
-Source: `src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx:17:1`
+Source: `src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx:27:1`
 
 Mount an AppNavigatorManifest in navigation state isolated from its Expo Router host.
 
@@ -10,6 +10,7 @@ Export paths: `src/embedded.ts`
 
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
+| iconSourceResolver | `EmbeddedNavigatorIconSourceResolver \| undefined` | no | — |  |
 | manifest | `AppNavigatorManifest` | yes | — |  |
 | navigationRef | `Ref<NavigationContainerRef<ParamListBase>> \| undefined` | no | — |  |
 | renderScreen | `EmbeddedNavigatorScreenRenderer` | yes | — |  |

@@ -35,6 +35,7 @@ graph LR
   module_src_features_drawer_application_createDrawerAdapter_ts["src/features/drawer/application/createDrawerAdapter.ts"]
   module_src_features_embedded_adapters_inbound_EmbeddedNavigator_test_ts["src/features/embedded/adapters/inbound/EmbeddedNavigator.test.ts"]
   module_src_features_embedded_adapters_inbound_EmbeddedNavigator_tsx["src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx"]
+  module_src_features_embedded_adapters_inbound_EmbeddedTabsPresentation_tsx["src/features/embedded/adapters/inbound/EmbeddedTabsPresentation.tsx"]
   module_src_features_embedded_domain_resolveEmbeddedInitialRoute_test_ts["src/features/embedded/domain/resolveEmbeddedInitialRoute.test.ts"]
   module_src_features_embedded_domain_resolveEmbeddedInitialRoute_ts["src/features/embedded/domain/resolveEmbeddedInitialRoute.ts"]
   module_src_features_embedded_domain_resolveEmbeddedScreenOptions_test_ts["src/features/embedded/domain/resolveEmbeddedScreenOptions.test.ts"]
@@ -178,8 +179,11 @@ graph LR
   export_EmbeddedNavigator["EmbeddedNavigator"]
   module_src_features_embedded_adapters_inbound_EmbeddedNavigator_tsx --> export_EmbeddedNavigator
   export_EmbeddedNavigator -.-> export_EmbeddedNavigatorProps
+  export_EmbeddedNavigatorIconSourceResolver["EmbeddedNavigatorIconSourceResolver"]
+  module_src_types_embeddedNavigation_ts --> export_EmbeddedNavigatorIconSourceResolver
   export_EmbeddedNavigatorProps["EmbeddedNavigatorProps"]
   module_src_types_embeddedNavigation_ts --> export_EmbeddedNavigatorProps
+  export_EmbeddedNavigatorProps -.-> export_EmbeddedNavigatorIconSourceResolver
   export_EmbeddedNavigatorProps -.-> export_EmbeddedNavigatorScreenRenderer
   export_EmbeddedNavigatorScreenInput["EmbeddedNavigatorScreenInput"]
   module_src_types_embeddedNavigation_ts --> export_EmbeddedNavigatorScreenInput

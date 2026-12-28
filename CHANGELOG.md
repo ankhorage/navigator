@@ -1,5 +1,11 @@
 # @ankhorage/navigator
 
+## 3.17.4
+
+### Patch Changes
+
+- 892f0c5: Preserve manifest stack options, hidden group headers, tab icons, and responsive headless tab presentation in embedded navigation.
+
 ## 3.17.3
 
 ### Patch Changes

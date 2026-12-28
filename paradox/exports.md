@@ -47,7 +47,7 @@ Define an immutable, duplicate-free custom navigator registry for one compositio
 
 Kind: `function`
 Module: `src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx`
-Source: `src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx:17:1`
+Source: `src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx:27:1`
 
 Mount an AppNavigatorManifest in navigation state isolated from its Expo Router host.
 
@@ -57,24 +57,33 @@ Mount an AppNavigatorManifest in navigation state isolated from its Expo Router 
   manifest,
   renderScreen,
   navigationRef,
+  iconSourceResolver,
 }: EmbeddedNavigatorProps) => import("react").JSX.Element`
   - {
   manifest,
   renderScreen,
   navigationRef,
+  iconSourceResolver,
 }: `EmbeddedNavigatorProps`
   - returns: `import("react").JSX.Element`
+
+## EmbeddedNavigatorIconSourceResolver
+
+Kind: `unknown`
+Module: `src/types/embeddedNavigation.ts`
+Source: `src/types/embeddedNavigation.ts:18:1`
 
 ## EmbeddedNavigatorProps
 
 Kind: `type`
 Module: `src/types/embeddedNavigation.ts`
-Source: `src/types/embeddedNavigation.ts:16:1`
+Source: `src/types/embeddedNavigation.ts:23:1`
 
 ### Members
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
+| iconSourceResolver | property | `EmbeddedNavigatorIconSourceResolver \| undefined` | no |  |
 | manifest | property | `AppNavigatorManifest` | yes |  |
 | navigationRef | property | `Ref<NavigationContainerRef<ParamListBase>> \| undefined` | no |  |
 | renderScreen | property | `EmbeddedNavigatorScreenRenderer` | yes |  |
@@ -83,7 +92,7 @@ Source: `src/types/embeddedNavigation.ts:16:1`
 
 Kind: `type`
 Module: `src/types/embeddedNavigation.ts`
-Source: `src/types/embeddedNavigation.ts:7:1`
+Source: `src/types/embeddedNavigation.ts:9:1`
 
 ### Members
 
@@ -96,7 +105,7 @@ Source: `src/types/embeddedNavigation.ts:7:1`
 
 Kind: `unknown`
 Module: `src/types/embeddedNavigation.ts`
-Source: `src/types/embeddedNavigation.ts:13:1`
+Source: `src/types/embeddedNavigation.ts:15:1`
 
 ## ExpoRouterRoute
 
