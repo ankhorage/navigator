@@ -369,7 +369,7 @@
   },
   "devDependencies": {
     "@ankhorage/ankh": "^0.13.58",
-    "@ankhorage/devtools": "^4.0.8",
+    "@ankhorage/devtools": "^4.0.11",
     "@ankhorage/paradox": "^0.7.8",
     "@playwright/test": "^1.65.2",
     "@react-native-vector-icons/fontawesome": "^14.0.0",
