@@ -1,14 +1,17 @@
 import type { NavigatorNode, RouteDefinition } from '@ankhorage/contracts/navigator';
 
+import { shouldHideUnnamedGroupHeader } from '../../stack/domain/shouldHideUnnamedGroupHeader.js';
+
 /** Translate shared manifest route metadata into the public React Navigation screen options. */
 export function resolveEmbeddedScreenOptions(
-  navigatorType: NavigatorNode['type'],
+  node: NavigatorNode,
   route: RouteDefinition,
 ): Record<string, unknown> {
   return {
     ...(route.label === undefined ? {} : { title: route.label ?? undefined }),
-    ...resolvePrimaryNavigationOptions(navigatorType, route),
+    ...resolvePrimaryNavigationOptions(node.type, route),
     ...(route.stackOptions ?? {}),
+    ...(shouldHideUnnamedGroupHeader(node, route) ? { headerShown: false } : {}),
   };
 }
 

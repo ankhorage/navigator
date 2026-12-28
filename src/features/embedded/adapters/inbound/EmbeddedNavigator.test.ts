@@ -19,11 +19,30 @@ void mock.module('@react-navigation/bottom-tabs', () => ({
 void mock.module('@react-navigation/drawer', () => ({
   createDrawerNavigator: createNavigatorStub,
 }));
+void mock.module('../../../../utils/useHydrationSafeSize.js', () => ({
+  useHydrationSafeSize: () => 'compact',
+}));
+void mock.module('../../../tabs/adapters/inbound/BuiltInTabsPresentation.js', () => ({
+  BuiltInTabsPresentation: () => null,
+}));
+void mock.module('../../../tabs/adapters/inbound/NavigatorTabIcon.js', () => ({
+  NavigatorTabIcon: () => null,
+}));
+void mock.module('../../../tabs/adapters/inbound/NavigatorTabItem.js', () => ({
+  NavigatorTabItem: () => null,
+}));
 
 const { EmbeddedNavigator } = await import('./EmbeddedNavigator.js');
 
 const mountEmbeddedNavigator = (input: Parameters<typeof EmbeddedNavigator>[0]) =>
-  EmbeddedNavigator(input) as ReactElement<{ children: ReactElement<{ ref?: unknown }> }>;
+  EmbeddedNavigator(input) as ReactElement<{
+    children: ReactElement<{ children: ReactElement; ref?: unknown }>;
+  }>;
+
+const renderElement = (element: ReactElement) =>
+  (element.type as (input: unknown) => ReactElement)(element.props) as ReactElement<
+    Record<string, unknown>
+  >;
 
 const props = {
   manifest: { type: 'stack' as const, routes: [{ name: 'home', screenId: 'home' }] },
@@ -44,4 +63,76 @@ test('mounts the isolated container without a handle when none is supplied', () 
 
   expect(tree.type).toBe(NavigationIndependentTree);
   expect(tree.props.children.props.ref).toBeUndefined();
+});
+
+test('passes Stack node options and unnamed-group header policy to the native stack', () => {
+  const tree = mountEmbeddedNavigator({
+    ...props,
+    manifest: {
+      options: { headerShown: false },
+      routes: [
+        {
+          name: '(tabs)',
+          navigator: { implementation: 'javascript', routes: [], type: 'tabs' },
+        },
+      ],
+      type: 'stack',
+    },
+  });
+  const node = tree.props.children.props.children;
+  const stack = renderElement(node);
+  const navigator = renderElement(stack);
+  const [screen] = navigator.props.children as ReactElement<Record<string, unknown>>[];
+
+  expect(navigator.props.screenOptions).toEqual({ headerShown: false });
+  expect(screen?.props.options).toMatchObject({ headerShown: false });
+});
+
+test('passes declared tab icons through the consumer media resolver', () => {
+  const iconSourceResolver = () => ({ uri: 'https://example.test/icon.png' });
+  const tree = mountEmbeddedNavigator({
+    ...props,
+    iconSourceResolver,
+    manifest: {
+      implementation: 'javascript',
+      routes: [
+        {
+          icon: { source: { mediaId: 'home-icon' } },
+          name: 'home',
+          screenId: 'home',
+        },
+      ],
+      type: 'tabs',
+    },
+  });
+  const node = tree.props.children.props.children;
+  const tabs = renderElement(node);
+  const navigator = renderElement(tabs);
+  const [screen] = navigator.props.children as ReactElement<Record<string, unknown>>[];
+  const options = screen?.props.options as {
+    tabBarIcon: (input: { color: string; size: number }) => ReactElement<Record<string, unknown>>;
+  };
+  const icon = options.tabBarIcon({ color: 'navy', size: 24 });
+
+  expect(icon.props.icon).toEqual({ source: { uri: 'https://example.test/icon.png' }, size: 24 });
+  expect(icon.props.color).toBe('navy');
+});
+
+test('uses the canonical headless responsive presentation instead of the default bottom tabs', () => {
+  const tree = mountEmbeddedNavigator({
+    ...props,
+    manifest: {
+      implementation: 'headless',
+      presentation: 'responsive',
+      responsive: { compact: 'top', expanded: 'sidebar' },
+      routes: [{ name: 'home', screenId: 'home' }],
+      type: 'tabs',
+    },
+  });
+  const node = tree.props.children.props.children;
+  const tabs = renderElement(node);
+  const headlessTabs = renderElement(renderElement(tabs));
+
+  expect(headlessTabs.props.screenOptions).toEqual({ tabBarPosition: 'top' });
+  expect(headlessTabs.props.tabBar).toBeTypeOf('function');
 });

@@ -1,6 +1,8 @@
 import type { NavigationContainerRef, ParamListBase } from '@react-navigation/native';
 import type { ReactNode, Ref } from 'react';
+import type { ImageSourcePropType } from 'react-native';
 
+import type { MediaAssetReference } from '@ankhorage/contracts/media';
 import type { AppNavigatorManifest, RouteDefinition } from '@ankhorage/contracts/navigator';
 
 /** Input supplied to the consumer-owned renderer for a manifest screen route. */
@@ -12,10 +14,17 @@ export interface EmbeddedNavigatorScreenInput {
 /** Render one manifest screen without coupling the embedded navigator to a consumer runtime. */
 export type EmbeddedNavigatorScreenRenderer = (input: EmbeddedNavigatorScreenInput) => ReactNode;
 
+/** Resolve a portable manifest media reference into an image source available to the embedding app. */
+export type EmbeddedNavigatorIconSourceResolver = (
+  source: MediaAssetReference,
+) => ImageSourcePropType;
+
 /** Props for an isolated manifest-driven navigator with consumer-owned screen rendering. */
 export interface EmbeddedNavigatorProps {
   readonly manifest: AppNavigatorManifest;
   readonly renderScreen: EmbeddedNavigatorScreenRenderer;
+  /** Optional application-owned resolution for media-backed tab icons. */
+  readonly iconSourceResolver?: EmbeddedNavigatorIconSourceResolver;
   /**
    * Optional handle to the isolated navigation container, so a surrounding host can navigate
    * registered routes. Pass the value of React Navigation's `createNavigationContainerRef` or a

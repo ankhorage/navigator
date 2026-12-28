@@ -12,3 +12,10 @@ test('preserves media icon metadata without requiring a Surface resolver', () =>
   const reference = { mediaId: 'brand-mark' };
   expect(resolveNavigatorIcon({ source: reference })).toEqual({ source: reference });
 });
+
+test('resolves media icon metadata through the consumer-owned source resolver', () => {
+  const source = { uri: 'https://example.test/icon.png' };
+  expect(resolveNavigatorIcon({ source: { mediaId: 'brand-mark' } }, () => source)).toEqual({
+    source,
+  });
+});
