@@ -16,6 +16,7 @@ import { createNavigatorLayoutImports } from '../features/routing/adapters/outbo
 import { generateRootRedirectFile } from '../features/routing/adapters/outbound/generateRootRedirectFile.js';
 import { generateScreenFile } from '../features/routing/adapters/outbound/generateScreenFile.js';
 import { renderNavigatorLayoutAnchor } from '../features/routing/adapters/outbound/renderNavigatorLayoutAnchor.js';
+import { renderNavigatorLayoutComponent } from '../features/routing/adapters/outbound/renderNavigatorLayoutComponent.js';
 import { createRootOutputPlan } from '../features/routing/domain/createRootOutputPlan.js';
 import { resolveExpoRouterRoutePath } from '../features/routing/domain/resolveExpoRouterRoutePath.js';
 import { generateSlotLayoutFile } from '../features/slot/adapters/outbound/generateSlotLayoutFile.js';
@@ -242,10 +243,12 @@ function createNavigatorContents(
     .map((route) => renderScreen(componentName, node, route, guardAliases))
     .join('\n');
   const navigator = `${openingTag}\n${screens}\n</${componentName}>`;
-  const content = hasRootLayoutWrapper
-    ? `<NavigatorRootLayoutWrapper>\n${navigator.replace(/^/gmu, '  ')}\n</NavigatorRootLayoutWrapper>`
-    : navigator;
-  return `${imports}${anchor}\n\nexport default function NavigatorLayout() {\n  return (\n${content.replace(/^/gmu, '    ')}\n  );\n}\n`;
+  const body = renderNavigatorLayoutComponent(
+    navigator,
+    hasRootLayoutWrapper,
+    guardAliases.size > 0,
+  );
+  return `${imports}${anchor}\n\n${body}`;
 }
 
 /*** Wrap a generated screen in the conjunction of its registered route guards. */
