@@ -1,5 +1,11 @@
 # @ankhorage/navigator
 
+## 3.17.9
+
+### Patch Changes
+
+- aad56b5: Update dependencies: `@ankhorage/utility`.
+
 ## 3.17.8
 
 ### Patch Changes
