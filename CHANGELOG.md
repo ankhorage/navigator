@@ -1,5 +1,12 @@
 # @ankhorage/navigator
 
+## 3.17.8
+
+### Patch Changes
+
+- 5854e03: Display complete sidebar branding logos at their natural proportions within the existing branding layout.
+- 6506330: Update dependencies: `@ankhorage/contracts`.
+
 ## 3.17.7
 
 ### Patch Changes

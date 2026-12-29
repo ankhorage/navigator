@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v3.17.7",
+      "value": "v3.17.8",
       "color": "cb3837"
     },
     {
@@ -10785,6 +10785,18 @@
       },
       {
         "fromSymbol": "tests/builtInTabsPresentation.test.ts",
+        "toSymbol": "BuiltInTabsPresentation",
+        "callExpression": "BuiltInTabsPresentation",
+        "sourcePath": "tests/builtInTabsPresentation.test.ts"
+      },
+      {
+        "fromSymbol": "tests/builtInTabsPresentation.test.ts",
+        "toSymbol": "findBrandingImage",
+        "callExpression": "findBrandingImage",
+        "sourcePath": "tests/builtInTabsPresentation.test.ts"
+      },
+      {
+        "fromSymbol": "tests/builtInTabsPresentation.test.ts",
         "toSymbol": "NavigatorTabItem",
         "callExpression": "NavigatorTabItem",
         "sourcePath": "tests/builtInTabsPresentation.test.ts"
@@ -10817,6 +10829,30 @@
         "fromSymbol": "findElement",
         "toSymbol": "isValidElement",
         "callExpression": "isValidElement",
+        "sourcePath": "tests/builtInTabsPresentation.test.ts"
+      },
+      {
+        "fromSymbol": "findBrandingImage",
+        "toSymbol": "isValidElement",
+        "callExpression": "isValidElement",
+        "sourcePath": "tests/builtInTabsPresentation.test.ts"
+      },
+      {
+        "fromSymbol": "findBrandingImage",
+        "toSymbol": "findElement",
+        "callExpression": "findElement",
+        "sourcePath": "tests/builtInTabsPresentation.test.ts"
+      },
+      {
+        "fromSymbol": "findBrandingImage",
+        "toSymbol": "__type",
+        "callExpression": "(node.type as (props: unknown) => ReactNode)",
+        "sourcePath": "tests/builtInTabsPresentation.test.ts"
+      },
+      {
+        "fromSymbol": "findBrandingImage",
+        "toSymbol": "findBrandingImage",
+        "callExpression": "findBrandingImage",
         "sourcePath": "tests/builtInTabsPresentation.test.ts"
       },
       {
