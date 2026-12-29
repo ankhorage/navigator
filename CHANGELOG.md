@@ -1,5 +1,12 @@
 # @ankhorage/navigator
 
+## 3.17.7
+
+### Patch Changes
+
+- 8e89e91: Update dependencies: `@ankhorage/contracts`.
+- 098dcd8: Evaluate route guards of a wrapped root layout below the wrapper, so a session change that remounts the wrapper children reads every guard again.
+
 ## 3.17.6
 
 ### Patch Changes

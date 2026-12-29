@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v3.17.6",
+      "value": "v3.17.7",
       "color": "cb3837"
     },
     {
@@ -625,6 +625,14 @@
       ],
       "exports": [
         "renderNavigatorLayoutAnchor"
+      ]
+    },
+    {
+      "path": "src/features/routing/adapters/outbound/renderNavigatorLayoutComponent.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "renderNavigatorLayoutComponent"
       ]
     },
     {
@@ -1419,6 +1427,15 @@
       ]
     },
     {
+      "path": "src/utils/generateNavigator.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/utils/createNavigatorPlan.ts",
+        "src/utils/generateNavigator.ts"
+      ],
+      "exports": []
+    },
+    {
       "path": "src/utils/generateNavigator.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -1427,6 +1444,7 @@
         "src/features/routing/adapters/outbound/generateRootRedirectFile.ts",
         "src/features/routing/adapters/outbound/generateScreenFile.ts",
         "src/features/routing/adapters/outbound/renderNavigatorLayoutAnchor.ts",
+        "src/features/routing/adapters/outbound/renderNavigatorLayoutComponent.ts",
         "src/features/routing/domain/createRootOutputPlan.ts",
         "src/features/routing/domain/resolveExpoRouterRoutePath.ts",
         "src/features/slot/adapters/outbound/generateSlotLayoutFile.ts",
@@ -2317,7 +2335,7 @@
       "modulePath": "src/utils/generateNavigator.ts",
       "sourceLocation": {
         "filePath": "src/utils/generateNavigator.ts",
-        "line": 30,
+        "line": 31,
         "column": 1
       },
       "exportPaths": [
@@ -5790,6 +5808,39 @@
       }
     },
     {
+      "name": "renderNavigatorLayoutComponent",
+      "description": "Render the layout component around one navigator element. Guards of a wrapped root layout live in\ntheir own component below the wrapper, so a wrapper that remounts its children on a session change\nreads every guard again; guards read in the layout itself would stay stale.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/routing/adapters/outbound/renderNavigatorLayoutComponent.ts",
+        "line": 6,
+        "column": 1
+      }
+    },
+    {
+      "name": "wrapRootLayout",
+      "description": "Place one rendered element inside the statically imported root layout wrapper.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/routing/adapters/outbound/renderNavigatorLayoutComponent.ts",
+        "line": 26,
+        "column": 1
+      }
+    },
+    {
+      "name": "renderComponent",
+      "description": "Declare one generated component that returns the element.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/routing/adapters/outbound/renderNavigatorLayoutComponent.ts",
+        "line": 31,
+        "column": 1
+      }
+    },
+    {
       "name": "createRootOutputPlan",
       "description": "Give an opted-in public root route its matching Expo module without changing nested semantics.",
       "see": [],
@@ -7891,13 +7942,24 @@
       }
     },
     {
+      "name": "generateRootLayout",
+      "description": "Generate the root layout of the guarded manifest behind a root layout wrapper.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/utils/generateNavigator.test.ts",
+        "line": 17,
+        "column": 1
+      }
+    },
+    {
       "name": "generateNavigator",
       "description": "Generate a structured deterministic Expo Router result from one resolved plan and narrow bindings.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/utils/generateNavigator.ts",
-        "line": 30,
+        "line": 31,
         "column": 1
       }
     },
@@ -7908,7 +7970,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/utils/generateNavigator.ts",
-        "line": 77,
+        "line": 78,
         "column": 1
       }
     },
@@ -7919,7 +7981,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/utils/generateNavigator.ts",
-        "line": 103,
+        "line": 104,
         "column": 1
       }
     },
@@ -7930,7 +7992,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/utils/generateNavigator.ts",
-        "line": 133,
+        "line": 134,
         "column": 1
       }
     },
@@ -7941,7 +8003,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/utils/generateNavigator.ts",
-        "line": 187,
+        "line": 188,
         "column": 1
       }
     },
@@ -7952,7 +8014,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/utils/generateNavigator.ts",
-        "line": 200,
+        "line": 201,
         "column": 1
       }
     },
@@ -7963,7 +8025,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/utils/generateNavigator.ts",
-        "line": 218,
+        "line": 219,
         "column": 1
       }
     },
@@ -7974,7 +8036,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/utils/generateNavigator.ts",
-        "line": 252,
+        "line": 255,
         "column": 1
       }
     },
@@ -7985,7 +8047,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/utils/generateNavigator.ts",
-        "line": 281,
+        "line": 284,
         "column": 1
       }
     },
@@ -7996,7 +8058,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/utils/generateNavigator.ts",
-        "line": 307,
+        "line": 310,
         "column": 1
       }
     },
@@ -9384,6 +9446,16 @@
         "sourcePath": "src/utils/createNavigatorPlan.ts"
       },
       {
+        "fromPath": "src/utils/generateNavigator.test.ts",
+        "toPath": "src/utils/createNavigatorPlan.ts",
+        "sourcePath": "src/utils/generateNavigator.test.ts"
+      },
+      {
+        "fromPath": "src/utils/generateNavigator.test.ts",
+        "toPath": "src/utils/generateNavigator.ts",
+        "sourcePath": "src/utils/generateNavigator.test.ts"
+      },
+      {
         "fromPath": "src/utils/generateNavigator.ts",
         "toPath": "src/features/drawer/adapters/outbound/resolveDrawerRouteOptions.ts",
         "sourcePath": "src/utils/generateNavigator.ts"
@@ -9406,6 +9478,11 @@
       {
         "fromPath": "src/utils/generateNavigator.ts",
         "toPath": "src/features/routing/adapters/outbound/renderNavigatorLayoutAnchor.ts",
+        "sourcePath": "src/utils/generateNavigator.ts"
+      },
+      {
+        "fromPath": "src/utils/generateNavigator.ts",
+        "toPath": "src/features/routing/adapters/outbound/renderNavigatorLayoutComponent.ts",
         "sourcePath": "src/utils/generateNavigator.ts"
       },
       {
@@ -12315,6 +12392,36 @@
         "sourcePath": "src/utils/createNavigatorPlan.ts"
       },
       {
+        "fromSymbol": "generateRootLayout",
+        "toSymbol": "generateNavigator",
+        "callExpression": "generateNavigator",
+        "sourcePath": "src/utils/generateNavigator.test.ts"
+      },
+      {
+        "fromSymbol": "generateRootLayout",
+        "toSymbol": "createNavigatorPlan",
+        "callExpression": "createNavigatorPlan",
+        "sourcePath": "src/utils/generateNavigator.test.ts"
+      },
+      {
+        "fromSymbol": "src/utils/generateNavigator.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/utils/generateNavigator.test.ts"
+      },
+      {
+        "fromSymbol": "src/utils/generateNavigator.test.ts",
+        "toSymbol": "generateRootLayout",
+        "callExpression": "generateRootLayout",
+        "sourcePath": "src/utils/generateNavigator.test.ts"
+      },
+      {
+        "fromSymbol": "src/utils/generateNavigator.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/utils/generateNavigator.test.ts"
+      },
+      {
         "fromSymbol": "generateNavigator",
         "toSymbol": "validateNavigatorBindings",
         "callExpression": "validateNavigatorBindings",
@@ -12450,6 +12557,12 @@
         "fromSymbol": "src/utils/generateNavigator.ts",
         "toSymbol": "renderScreen",
         "callExpression": "renderScreen",
+        "sourcePath": "src/utils/generateNavigator.ts"
+      },
+      {
+        "fromSymbol": "createNavigatorContents",
+        "toSymbol": "renderNavigatorLayoutComponent",
+        "callExpression": "renderNavigatorLayoutComponent",
         "sourcePath": "src/utils/generateNavigator.ts"
       },
       {
@@ -14683,6 +14796,18 @@
         "toSymbol": "quoteJavaScriptString",
         "callExpression": "quoteJavaScriptString",
         "sourcePath": "src/features/routing/adapters/outbound/renderNavigatorLayoutAnchor.ts"
+      },
+      {
+        "fromSymbol": "renderNavigatorLayoutComponent",
+        "toSymbol": "renderComponent",
+        "callExpression": "renderComponent",
+        "sourcePath": "src/features/routing/adapters/outbound/renderNavigatorLayoutComponent.ts"
+      },
+      {
+        "fromSymbol": "renderNavigatorLayoutComponent",
+        "toSymbol": "wrapRootLayout",
+        "callExpression": "wrapRootLayout",
+        "sourcePath": "src/features/routing/adapters/outbound/renderNavigatorLayoutComponent.ts"
       },
       {
         "fromSymbol": "generateSplitViewLayoutFile",

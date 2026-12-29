@@ -134,7 +134,7 @@ Represent one declared route in the form consumed by Expo Router navigation and 
 
 Kind: `function`
 Module: `src/utils/generateNavigator.ts`
-Source: `src/utils/generateNavigator.ts:30:1`
+Source: `src/utils/generateNavigator.ts:31:1`
 
 Generate a structured deterministic Expo Router result from one resolved plan and narrow bindings.
 
