@@ -46,8 +46,8 @@ export interface WorkspacePresentation {
   readonly bottomNavigation?: WorkspaceNavigationAppearance;
   /** Replaces the sidebar and compact menu title, and leads the compact header. */
   readonly branding?: WorkspaceBranding;
-  /** Compact destinations behind a Menu action (default) or in a persistent bottom bar. */
-  readonly compactNavigation?: 'bottom' | 'menu';
+  /** Compact destinations behind Menu (default), in a scrollable bar, or as fixed roots with Menu. */
+  readonly compactNavigation?: 'bottom' | 'menu' | 'root-bottom';
   /** Show declared route icons in the sidebar and compact menu. The bottom bar always shows them. */
   readonly showSidebarIcons?: boolean;
   /** Permanent sidebar and compact menu panel. */

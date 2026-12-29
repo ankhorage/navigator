@@ -24,12 +24,17 @@ export function WorkspaceNavigator(props: WorkspaceNavigatorProps) {
   const size = useHydrationSafeSize();
   const { menuOpen, setMenuOpen, navigate, leave } = useWorkspaceActions(props);
   const compact = size === 'compact';
-  const bottom = compact && presentation.compactNavigation === 'bottom';
+  const compactMode = compact ? presentation.compactNavigation : undefined;
+  const bottom = compactMode === 'bottom';
+  const rootBottom = compactMode === 'root-bottom';
+  const showMenu = compact && !bottom;
   const navigation = resolveWorkspaceNavigation(routes, activeRouteId);
   // A separately colored bottom inset is needed only when the chrome above or below it is themed.
-  const splitInset = bottom || topBar?.background !== undefined;
+  const splitInset =
+    (compactMode !== undefined && compactMode !== 'menu') || topBar?.background !== undefined;
   const destinations = { navigation, title, onNavigate: navigate };
   const list = { ...destinations, appearance: sidebar, branding, showIcons: showSidebarIcons };
+  const body = { ...list, background, compact, medium: size === 'medium' };
 
   return (
     <View style={styles.frame}>
@@ -43,18 +48,13 @@ export function WorkspaceNavigator(props: WorkspaceNavigatorProps) {
           branding={branding}
           compact={compact}
           exitLabel={exit?.label}
-          menu={compact && !bottom}
+          menu={showMenu}
           title={title}
           onExit={leave}
           onOpenMenu={() => setMenuOpen(true)}
         />
-        <WorkspaceBody
-          {...list}
-          background={background}
-          compact={compact}
-          medium={size === 'medium'}
-        />
-        {compact && !bottom && menuOpen ? (
+        <WorkspaceBody {...body} />
+        {showMenu && menuOpen ? (
           <WorkspaceNavigationOverlay {...list} onClose={() => setMenuOpen(false)} />
         ) : null}
       </SafeAreaView>
@@ -64,6 +64,7 @@ export function WorkspaceNavigator(props: WorkspaceNavigatorProps) {
           appearance={presentation.bottomNavigation}
           background={background}
           bar={bottom}
+          rootBar={rootBottom}
         />
       ) : null}
     </View>

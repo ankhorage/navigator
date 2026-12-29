@@ -3,7 +3,10 @@ import type { BottomTabBarProps } from '@react-navigation/bottom-tabs';
 import type { NavigatorNode, RouteDefinition } from '@ankhorage/contracts/navigator';
 
 import type { EmbeddedNavigatorIconSourceResolver } from '../../../../types/embeddedNavigation.js';
-import type { HeadlessTabsRoute } from '../../../../types/headlessTabs.js';
+import type {
+  HeadlessTabsResolvedAppearance,
+  HeadlessTabsRoute,
+} from '../../../../types/headlessTabs.js';
 import { resolveNavigatorIcon } from '../../../../utils/resolveNavigatorIcon.js';
 import { BuiltInTabsPresentation } from '../../../tabs/adapters/inbound/BuiltInTabsPresentation.js';
 import { NavigatorTabItem } from '../../../tabs/adapters/inbound/NavigatorTabItem.js';
@@ -11,6 +14,7 @@ import type { resolveHeadlessTabsPresentation } from '../../../tabs/domain/resol
 
 /** Adapt Navigator's built-in tab presentation to isolated React Navigation state. */
 export function EmbeddedTabsPresentation({
+  appearance,
   iconSourceResolver,
   node,
   presentation,
@@ -22,13 +26,13 @@ export function EmbeddedTabsPresentation({
     .map((route) => createEmbeddedHeadlessTabsRoute(route, iconSourceResolver));
   return (
     <BuiltInTabsPresentation
-      appearance={undefined}
+      appearance={appearance}
       presentation={presentation}
       renderItem={(route, orientation) => {
         const index = props.state.routes.findIndex((entry) => entry.name === route.name);
         return (
           <NavigatorTabItem
-            appearance={undefined}
+            appearance={appearance}
             item={{
               accessibilityState: { disabled: false, selected: route.name === activeRoute },
               active: route.name === activeRoute,
@@ -51,6 +55,7 @@ export function EmbeddedTabsPresentation({
 }
 
 interface EmbeddedTabsPresentationProps {
+  appearance: HeadlessTabsResolvedAppearance | undefined;
   iconSourceResolver: EmbeddedNavigatorIconSourceResolver | undefined;
   node: Extract<NavigatorNode, { implementation: 'headless'; type: 'tabs' }>;
   presentation: Exclude<

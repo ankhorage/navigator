@@ -15,9 +15,10 @@ const View = () => null;
 const Glyph = () => null;
 
 let size = 'compact';
+let menuOpen = false;
 const pushed: string[] = [];
 
-void mock.module('react', () => ({ ...react, useState: () => [false, () => undefined] }));
+void mock.module('react', () => ({ ...react, useState: () => [menuOpen, () => undefined] }));
 void mock.module('expo-router', () => ({
   Slot,
   usePathname: () => '/',
@@ -66,6 +67,7 @@ const branding = {
 
 beforeEach(() => {
   size = 'compact';
+  menuOpen = false;
   pushed.length = 0;
 });
 
@@ -99,6 +101,31 @@ test('shows every visible destination with icons and states in the compact botto
   (links[1]?.onPress as () => void)();
   (links[2]?.onPress as () => void)();
   expect(pushed).toEqual(['/build']);
+});
+
+test('keeps only root destinations in the fixed compact bar and exposes descendants in Menu', () => {
+  const tree = render({ ...props, presentation: { compactNavigation: 'root-bottom' } });
+  const links = findAll(tree, Pressable).filter((node) => node.accessibilityRole === 'link');
+
+  expect(findText(tree, 'Menu')).toHaveLength(1);
+  expect(findAll(tree, ScrollView)).toHaveLength(0);
+  expect(links.map((link) => link.accessibilityLabel)).toEqual(['Home', 'Release']);
+  expect(links.map((link) => link.accessibilityState)).toEqual([
+    { disabled: false, selected: false },
+    { disabled: true, selected: false },
+  ]);
+  expect(findAll(tree, SafeAreaView).map((node) => node.edges)).toEqual([
+    ['top', 'left', 'right'],
+    ['bottom', 'left', 'right'],
+  ]);
+
+  menuOpen = true;
+  const openTree = render({ ...props, presentation: { compactNavigation: 'root-bottom' } });
+  expect(
+    findAll(openTree, Pressable)
+      .filter((node) => node.accessibilityRole === 'link')
+      .map((link) => link.accessibilityLabel),
+  ).toEqual(['Home', 'Build', 'Release', 'Home', 'Release']);
 });
 
 test('applies application colors and opt-in icons to the sidebar and top bar', () => {
