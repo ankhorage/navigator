@@ -100,6 +100,19 @@ test('omits sidebar artwork from the rail', () => {
   expect(renderVerticalNavigation('rail').type).toBe(ScrollView);
 });
 
+test('contains wide and square branding logos within the sidebar image area', () => {
+  const navigation = BuiltInTabsPresentation({
+    appearance: { ...appearance, branding: { source: { uri: 'logo' } } },
+    presentation: 'sidebar',
+    routes: [],
+  });
+  expect(findBrandingImage(navigation)?.props).toMatchObject({
+    resizeMode: 'contain',
+    source: { uri: 'logo' },
+    style: { height: 32, width: 80 },
+  });
+});
+
 test.each([
   ['rail', 'Calendar', 2],
   ['rail', 'Approvals', 2],
@@ -150,4 +163,21 @@ function findElement(
   if (!isValidElement<{ children?: ReactNode }>(node)) return undefined;
   if (node.type === type) return node;
   return findElement(node.props.children, type);
+}
+
+/*** Render the sidebar branding component and return its image. */
+function findBrandingImage(node: ReactNode): undefined | { props: Record<string, unknown> } {
+  if (Array.isArray(node)) {
+    return node
+      .map((child) => findBrandingImage(child as ReactNode))
+      .find((image) => image !== undefined);
+  }
+  if (!isValidElement<{ children?: ReactNode }>(node)) return undefined;
+  if (typeof node.type === 'function' && node.type.name === 'BuiltInTabsBranding') {
+    return findElement((node.type as (props: unknown) => ReactNode)(node.props), Image);
+  }
+  if (typeof node.type === 'function' && node.type.name === 'BuiltInTabsVerticalNavigation') {
+    return findBrandingImage((node.type as (props: unknown) => ReactNode)(node.props));
+  }
+  return findBrandingImage(node.props.children);
 }

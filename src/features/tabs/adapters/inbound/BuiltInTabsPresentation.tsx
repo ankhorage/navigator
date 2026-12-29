@@ -115,7 +115,7 @@ function BuiltInTabsBranding({
       style={appearance.branding.inline ? styles.brandingInline : styles.branding}
       testID="navigator-tabs-branding"
     >
-      <Image source={appearance.branding.source} style={styles.brandingLogo} />
+      <Image resizeMode="contain" source={appearance.branding.source} style={styles.brandingLogo} />
       {appearance.branding.label === undefined ? null : (
         <Text numberOfLines={1} style={{ color: appearance.foreground }}>
           {appearance.branding.label}
@@ -148,7 +148,7 @@ interface BuiltInTabsPresentationProps {
 const styles = StyleSheet.create({
   branding: { alignItems: 'center', gap: 8, paddingBottom: 8 },
   brandingInline: { alignItems: 'center', flexDirection: 'row', gap: 8, paddingBottom: 8 },
-  brandingLogo: { height: 32, width: 32 },
+  brandingLogo: { height: 32, width: 80 },
   horizontalNavigation: { flexDirection: 'row' },
   railItems: { gap: 8, paddingHorizontal: 4, paddingVertical: 8, width: '100%' },
   sidebarItems: { gap: 8, padding: 16, width: '100%' },
