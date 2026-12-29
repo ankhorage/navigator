@@ -132,7 +132,7 @@
     "modulePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx",
     "sourceLocation": {
       "filePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx",
-      "line": 27,
+      "line": 28,
       "column": 1
     },
     "exportPaths": [
@@ -143,10 +143,10 @@
     ],
     "signatures": [
       {
-        "label": "({\n  manifest,\n  renderScreen,\n  navigationRef,\n  iconSourceResolver,\n}: EmbeddedNavigatorProps) => import(\"react\").JSX.Element",
+        "label": "({\n  manifest,\n  renderScreen,\n  navigationRef,\n  iconSourceResolver,\n  brandingMediaResolver,\n  themeRoleResolver,\n}: EmbeddedNavigatorProps) => import(\"react\").JSX.Element",
         "parameters": [
           {
-            "name": "{\n  manifest,\n  renderScreen,\n  navigationRef,\n  iconSourceResolver,\n}",
+            "name": "{\n  manifest,\n  renderScreen,\n  navigationRef,\n  iconSourceResolver,\n  brandingMediaResolver,\n  themeRoleResolver,\n}",
             "type": "EmbeddedNavigatorProps",
             "required": true,
             "description": null
@@ -170,7 +170,7 @@
     "modulePath": "src/types/embeddedNavigation.ts",
     "sourceLocation": {
       "filePath": "src/types/embeddedNavigation.ts",
-      "line": 18,
+      "line": 23,
       "column": 1
     },
     "exportPaths": [
@@ -192,7 +192,7 @@
     "modulePath": "src/types/embeddedNavigation.ts",
     "sourceLocation": {
       "filePath": "src/types/embeddedNavigation.ts",
-      "line": 23,
+      "line": 28,
       "column": 1
     },
     "exportPaths": [
@@ -200,10 +200,19 @@
     ],
     "relatedSymbols": [
       "EmbeddedNavigatorIconSourceResolver",
-      "EmbeddedNavigatorScreenRenderer"
+      "EmbeddedNavigatorScreenRenderer",
+      "HeadlessTabsBrandingMediaResolver",
+      "HeadlessTabsThemeRoleResolver"
     ],
     "signatures": [],
     "members": [
+      {
+        "name": "brandingMediaResolver",
+        "kind": "property",
+        "type": "HeadlessTabsBrandingMediaResolver | undefined",
+        "required": false,
+        "description": null
+      },
       {
         "name": "iconSourceResolver",
         "kind": "property",
@@ -231,6 +240,13 @@
         "type": "EmbeddedNavigatorScreenRenderer",
         "required": true,
         "description": null
+      },
+      {
+        "name": "themeRoleResolver",
+        "kind": "property",
+        "type": "HeadlessTabsThemeRoleResolver | undefined",
+        "required": false,
+        "description": null
       }
     ],
     "structuredRows": []
@@ -246,7 +262,7 @@
     "modulePath": "src/types/embeddedNavigation.ts",
     "sourceLocation": {
       "filePath": "src/types/embeddedNavigation.ts",
-      "line": 9,
+      "line": 14,
       "column": 1
     },
     "exportPaths": [
@@ -283,7 +299,7 @@
     "modulePath": "src/types/embeddedNavigation.ts",
     "sourceLocation": {
       "filePath": "src/types/embeddedNavigation.ts",
-      "line": 15,
+      "line": 20,
       "column": 1
     },
     "exportPaths": [
@@ -2362,7 +2378,7 @@
       {
         "name": "compactNavigation",
         "kind": "property",
-        "type": "\"bottom\" | \"menu\" | undefined",
+        "type": "\"bottom\" | \"menu\" | \"root-bottom\" | undefined",
         "required": false,
         "description": null
       },

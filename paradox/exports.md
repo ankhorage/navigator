@@ -47,7 +47,7 @@ Define an immutable, duplicate-free custom navigator registry for one compositio
 
 Kind: `function`
 Module: `src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx`
-Source: `src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx:27:1`
+Source: `src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx:28:1`
 
 Mount an AppNavigatorManifest in navigation state isolated from its Expo Router host.
 
@@ -58,12 +58,16 @@ Mount an AppNavigatorManifest in navigation state isolated from its Expo Router 
   renderScreen,
   navigationRef,
   iconSourceResolver,
+  brandingMediaResolver,
+  themeRoleResolver,
 }: EmbeddedNavigatorProps) => import("react").JSX.Element`
   - {
   manifest,
   renderScreen,
   navigationRef,
   iconSourceResolver,
+  brandingMediaResolver,
+  themeRoleResolver,
 }: `EmbeddedNavigatorProps`
   - returns: `import("react").JSX.Element`
 
@@ -71,28 +75,30 @@ Mount an AppNavigatorManifest in navigation state isolated from its Expo Router 
 
 Kind: `unknown`
 Module: `src/types/embeddedNavigation.ts`
-Source: `src/types/embeddedNavigation.ts:18:1`
+Source: `src/types/embeddedNavigation.ts:23:1`
 
 ## EmbeddedNavigatorProps
 
 Kind: `type`
 Module: `src/types/embeddedNavigation.ts`
-Source: `src/types/embeddedNavigation.ts:23:1`
+Source: `src/types/embeddedNavigation.ts:28:1`
 
 ### Members
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
+| brandingMediaResolver | property | `HeadlessTabsBrandingMediaResolver \| undefined` | no |  |
 | iconSourceResolver | property | `EmbeddedNavigatorIconSourceResolver \| undefined` | no |  |
 | manifest | property | `AppNavigatorManifest` | yes |  |
 | navigationRef | property | `Ref<NavigationContainerRef<ParamListBase>> \| undefined` | no |  |
 | renderScreen | property | `EmbeddedNavigatorScreenRenderer` | yes |  |
+| themeRoleResolver | property | `HeadlessTabsThemeRoleResolver \| undefined` | no |  |
 
 ## EmbeddedNavigatorScreenInput
 
 Kind: `type`
 Module: `src/types/embeddedNavigation.ts`
-Source: `src/types/embeddedNavigation.ts:9:1`
+Source: `src/types/embeddedNavigation.ts:14:1`
 
 ### Members
 
@@ -105,7 +111,7 @@ Source: `src/types/embeddedNavigation.ts:9:1`
 
 Kind: `unknown`
 Module: `src/types/embeddedNavigation.ts`
-Source: `src/types/embeddedNavigation.ts:15:1`
+Source: `src/types/embeddedNavigation.ts:20:1`
 
 ## ExpoRouterRoute
 
@@ -772,7 +778,7 @@ Source: `src/types/workspacePresentation.ts:43:1`
 | background | property | `import("react-native/types_generated/Libraries/StyleSheet/StyleSheetTypes.js").____ColorValue_Internal \| undefined` | no |  |
 | bottomNavigation | property | `WorkspaceNavigationAppearance \| undefined` | no |  |
 | branding | property | `WorkspaceBranding \| undefined` | no |  |
-| compactNavigation | property | `"bottom" \| "menu" \| undefined` | no |  |
+| compactNavigation | property | `"bottom" \| "menu" \| "root-bottom" \| undefined` | no |  |
 | showSidebarIcons | property | `boolean \| undefined` | no |  |
 | sidebar | property | `WorkspaceNavigationAppearance \| undefined` | no |  |
 | topBar | property | `WorkspaceTopBarAppearance \| undefined` | no |  |

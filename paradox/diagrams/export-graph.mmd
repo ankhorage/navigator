@@ -36,6 +36,7 @@ graph LR
   module_src_features_embedded_adapters_inbound_EmbeddedNavigator_test_ts["src/features/embedded/adapters/inbound/EmbeddedNavigator.test.ts"]
   module_src_features_embedded_adapters_inbound_EmbeddedNavigator_tsx["src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx"]
   module_src_features_embedded_adapters_inbound_EmbeddedTabsPresentation_tsx["src/features/embedded/adapters/inbound/EmbeddedTabsPresentation.tsx"]
+  module_src_features_embedded_adapters_inbound_resolveEmbeddedTabScreenOptions_tsx["src/features/embedded/adapters/inbound/resolveEmbeddedTabScreenOptions.tsx"]
   module_src_features_embedded_domain_resolveEmbeddedInitialRoute_test_ts["src/features/embedded/domain/resolveEmbeddedInitialRoute.test.ts"]
   module_src_features_embedded_domain_resolveEmbeddedInitialRoute_ts["src/features/embedded/domain/resolveEmbeddedInitialRoute.ts"]
   module_src_features_embedded_domain_resolveEmbeddedScreenOptions_test_ts["src/features/embedded/domain/resolveEmbeddedScreenOptions.test.ts"]
@@ -65,6 +66,7 @@ graph LR
   module_src_features_stack_domain_resolveNavigatorHeaderOwnership_ts["src/features/stack/domain/resolveNavigatorHeaderOwnership.ts"]
   module_src_features_stack_domain_shouldHideUnnamedGroupHeader_ts["src/features/stack/domain/shouldHideUnnamedGroupHeader.ts"]
   module_src_features_stack_domain_validateStackRouteOptions_ts["src/features/stack/domain/validateStackRouteOptions.ts"]
+  module_src_features_tabs_adapters_inbound_BuiltInTabsPresentation_test_tsx["src/features/tabs/adapters/inbound/BuiltInTabsPresentation.test.tsx"]
   module_src_features_tabs_adapters_inbound_BuiltInTabsPresentation_tsx["src/features/tabs/adapters/inbound/BuiltInTabsPresentation.tsx"]
   module_src_features_tabs_adapters_inbound_HeadlessTabsBody_tsx["src/features/tabs/adapters/inbound/HeadlessTabsBody.tsx"]
   module_src_features_tabs_adapters_inbound_HeadlessTabsLayout_tsx["src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx"]
@@ -185,6 +187,8 @@ graph LR
   module_src_types_embeddedNavigation_ts --> export_EmbeddedNavigatorProps
   export_EmbeddedNavigatorProps -.-> export_EmbeddedNavigatorIconSourceResolver
   export_EmbeddedNavigatorProps -.-> export_EmbeddedNavigatorScreenRenderer
+  export_EmbeddedNavigatorProps -.-> export_HeadlessTabsBrandingMediaResolver
+  export_EmbeddedNavigatorProps -.-> export_HeadlessTabsThemeRoleResolver
   export_EmbeddedNavigatorScreenInput["EmbeddedNavigatorScreenInput"]
   module_src_types_embeddedNavigation_ts --> export_EmbeddedNavigatorScreenInput
   export_EmbeddedNavigatorScreenRenderer["EmbeddedNavigatorScreenRenderer"]

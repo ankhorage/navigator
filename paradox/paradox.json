@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v3.17.5",
+      "value": "v3.17.6",
       "color": "cb3837"
     },
     {
@@ -506,12 +506,13 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/features/embedded/adapters/inbound/EmbeddedTabsPresentation.tsx",
+        "src/features/embedded/adapters/inbound/resolveEmbeddedTabScreenOptions.tsx",
         "src/features/embedded/domain/resolveEmbeddedInitialRoute.ts",
         "src/features/embedded/domain/resolveEmbeddedScreenOptions.ts",
-        "src/features/tabs/adapters/inbound/NavigatorTabIcon.tsx",
+        "src/features/tabs/adapters/inbound/resolveHeadlessTabsAppearance.ts",
         "src/features/tabs/domain/resolveHeadlessTabsPresentation.ts",
         "src/types/embeddedNavigation.ts",
-        "src/utils/resolveNavigatorIcon.ts",
+        "src/types/headlessTabs.ts",
         "src/utils/useHydrationSafeSize.ts"
       ],
       "exports": [
@@ -531,6 +532,19 @@
       ],
       "exports": [
         "EmbeddedTabsPresentation"
+      ]
+    },
+    {
+      "path": "src/features/embedded/adapters/inbound/resolveEmbeddedTabScreenOptions.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/embedded/domain/resolveEmbeddedScreenOptions.ts",
+        "src/features/tabs/adapters/inbound/NavigatorTabIcon.tsx",
+        "src/types/embeddedNavigation.ts",
+        "src/utils/resolveNavigatorIcon.ts"
+      ],
+      "exports": [
+        "resolveEmbeddedTabScreenOptions"
       ]
     },
     {
@@ -796,6 +810,14 @@
       "exports": [
         "validateStackRouteOptions"
       ]
+    },
+    {
+      "path": "src/features/tabs/adapters/inbound/BuiltInTabsPresentation.test.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/tabs/adapters/inbound/BuiltInTabsPresentation.tsx"
+      ],
+      "exports": []
     },
     {
       "path": "src/features/tabs/adapters/inbound/BuiltInTabsPresentation.tsx",
@@ -1228,7 +1250,9 @@
     {
       "path": "src/types/embeddedNavigation.ts",
       "isEntrypoint": false,
-      "dependencies": [],
+      "dependencies": [
+        "src/types/headlessTabs.ts"
+      ],
       "exports": [
         "EmbeddedNavigatorIconSourceResolver",
         "EmbeddedNavigatorProps",
@@ -2051,7 +2075,7 @@
       "modulePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx",
       "sourceLocation": {
         "filePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx",
-        "line": 27,
+        "line": 28,
         "column": 1
       },
       "exportPaths": [
@@ -2062,10 +2086,10 @@
       ],
       "signatures": [
         {
-          "label": "({\n  manifest,\n  renderScreen,\n  navigationRef,\n  iconSourceResolver,\n}: EmbeddedNavigatorProps) => import(\"react\").JSX.Element",
+          "label": "({\n  manifest,\n  renderScreen,\n  navigationRef,\n  iconSourceResolver,\n  brandingMediaResolver,\n  themeRoleResolver,\n}: EmbeddedNavigatorProps) => import(\"react\").JSX.Element",
           "parameters": [
             {
-              "name": "{\n  manifest,\n  renderScreen,\n  navigationRef,\n  iconSourceResolver,\n}",
+              "name": "{\n  manifest,\n  renderScreen,\n  navigationRef,\n  iconSourceResolver,\n  brandingMediaResolver,\n  themeRoleResolver,\n}",
               "type": "EmbeddedNavigatorProps",
               "required": true,
               "description": null
@@ -2089,7 +2113,7 @@
       "modulePath": "src/types/embeddedNavigation.ts",
       "sourceLocation": {
         "filePath": "src/types/embeddedNavigation.ts",
-        "line": 18,
+        "line": 23,
         "column": 1
       },
       "exportPaths": [
@@ -2111,7 +2135,7 @@
       "modulePath": "src/types/embeddedNavigation.ts",
       "sourceLocation": {
         "filePath": "src/types/embeddedNavigation.ts",
-        "line": 23,
+        "line": 28,
         "column": 1
       },
       "exportPaths": [
@@ -2119,10 +2143,19 @@
       ],
       "relatedSymbols": [
         "EmbeddedNavigatorIconSourceResolver",
-        "EmbeddedNavigatorScreenRenderer"
+        "EmbeddedNavigatorScreenRenderer",
+        "HeadlessTabsBrandingMediaResolver",
+        "HeadlessTabsThemeRoleResolver"
       ],
       "signatures": [],
       "members": [
+        {
+          "name": "brandingMediaResolver",
+          "kind": "property",
+          "type": "HeadlessTabsBrandingMediaResolver | undefined",
+          "required": false,
+          "description": null
+        },
         {
           "name": "iconSourceResolver",
           "kind": "property",
@@ -2150,6 +2183,13 @@
           "type": "EmbeddedNavigatorScreenRenderer",
           "required": true,
           "description": null
+        },
+        {
+          "name": "themeRoleResolver",
+          "kind": "property",
+          "type": "HeadlessTabsThemeRoleResolver | undefined",
+          "required": false,
+          "description": null
         }
       ],
       "structuredRows": []
@@ -2165,7 +2205,7 @@
       "modulePath": "src/types/embeddedNavigation.ts",
       "sourceLocation": {
         "filePath": "src/types/embeddedNavigation.ts",
-        "line": 9,
+        "line": 14,
         "column": 1
       },
       "exportPaths": [
@@ -2202,7 +2242,7 @@
       "modulePath": "src/types/embeddedNavigation.ts",
       "sourceLocation": {
         "filePath": "src/types/embeddedNavigation.ts",
-        "line": 15,
+        "line": 20,
         "column": 1
       },
       "exportPaths": [
@@ -4281,7 +4321,7 @@
         {
           "name": "compactNavigation",
           "kind": "property",
-          "type": "\"bottom\" | \"menu\" | undefined",
+          "type": "\"bottom\" | \"menu\" | \"root-bottom\" | undefined",
           "required": false,
           "description": null
         },
@@ -4371,13 +4411,19 @@
       "modulePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx",
       "sourceLocation": {
         "filePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx",
-        "line": 27,
+        "line": 28,
         "column": 1
       },
       "exportPaths": [
         "src/embedded.ts"
       ],
       "props": [
+        {
+          "name": "brandingMediaResolver",
+          "type": "HeadlessTabsBrandingMediaResolver | undefined",
+          "required": false,
+          "description": null
+        },
         {
           "name": "iconSourceResolver",
           "type": "EmbeddedNavigatorIconSourceResolver | undefined",
@@ -4400,6 +4446,12 @@
           "name": "renderScreen",
           "type": "EmbeddedNavigatorScreenRenderer",
           "required": true,
+          "description": null
+        },
+        {
+          "name": "themeRoleResolver",
+          "type": "HeadlessTabsThemeRoleResolver | undefined",
+          "required": false,
           "description": null
         }
       ]
@@ -5518,13 +5570,24 @@
       }
     },
     {
+      "name": "role",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.test.ts",
+        "line": 141,
+        "column": 9
+      }
+    },
+    {
       "name": "EmbeddedNavigator",
       "description": "Mount an AppNavigatorManifest in navigation state isolated from its Expo Router host.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx",
-        "line": 27,
+        "line": 28,
         "column": 1
       }
     },
@@ -5535,7 +5598,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx",
-        "line": 51,
+        "line": 56,
         "column": 1
       }
     },
@@ -5546,7 +5609,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx",
-        "line": 100,
+        "line": 92,
         "column": 1
       }
     },
@@ -5557,7 +5620,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx",
-        "line": 131,
+        "line": 129,
         "column": 1
       }
     },
@@ -5568,7 +5631,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx",
-        "line": 157,
+        "line": 167,
         "column": 1
       }
     },
@@ -5579,7 +5642,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx",
-        "line": 192,
+        "line": 219,
         "column": 1
       }
     },
@@ -5590,7 +5653,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx",
-        "line": 215,
+        "line": 246,
         "column": 1
       }
     },
@@ -5601,18 +5664,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx",
-        "line": 246,
-        "column": 1
-      }
-    },
-    {
-      "name": "resolveEmbeddedTabScreenOptions",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx",
-        "line": 271,
+        "line": 283,
         "column": 1
       }
     },
@@ -5623,7 +5675,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/embedded/adapters/inbound/EmbeddedTabsPresentation.tsx",
-        "line": 13,
+        "line": 16,
         "column": 1
       }
     },
@@ -5634,7 +5686,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/embedded/adapters/inbound/EmbeddedTabsPresentation.tsx",
-        "line": 64,
+        "line": 69,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveEmbeddedTabScreenOptions",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/embedded/adapters/inbound/resolveEmbeddedTabScreenOptions.tsx",
+        "line": 11,
         "column": 1
       }
     },
@@ -6288,6 +6351,72 @@
       }
     },
     {
+      "name": "View",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/tabs/adapters/inbound/BuiltInTabsPresentation.test.tsx",
+        "line": 7,
+        "column": 7
+      }
+    },
+    {
+      "name": "ScrollView",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/tabs/adapters/inbound/BuiltInTabsPresentation.test.tsx",
+        "line": 8,
+        "column": 7
+      }
+    },
+    {
+      "name": "Text",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/tabs/adapters/inbound/BuiltInTabsPresentation.test.tsx",
+        "line": 9,
+        "column": 7
+      }
+    },
+    {
+      "name": "Image",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/tabs/adapters/inbound/BuiltInTabsPresentation.test.tsx",
+        "line": 10,
+        "column": 7
+      }
+    },
+    {
+      "name": "ImageBackground",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/tabs/adapters/inbound/BuiltInTabsPresentation.test.tsx",
+        "line": 11,
+        "column": 7
+      }
+    },
+    {
+      "name": "findFragmentKeys",
+      "description": "Collect mapped route identities from a built-in presentation tree.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/tabs/adapters/inbound/BuiltInTabsPresentation.test.tsx",
+        "line": 53,
+        "column": 1
+      }
+    },
+    {
       "name": "BuiltInTabsPresentation",
       "description": "Render the accessible unthemed fallback for a built-in Navigator tab topology.",
       "see": [],
@@ -6305,7 +6434,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/inbound/BuiltInTabsPresentation.tsx",
-        "line": 45,
+        "line": 49,
         "column": 1
       }
     },
@@ -6316,7 +6445,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/inbound/BuiltInTabsPresentation.tsx",
-        "line": 83,
+        "line": 91,
         "column": 1
       }
     },
@@ -6327,7 +6456,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/inbound/BuiltInTabsPresentation.tsx",
-        "line": 100,
+        "line": 108,
         "column": 1
       }
     },
@@ -6338,7 +6467,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/inbound/BuiltInTabsPresentation.tsx",
-        "line": 121,
+        "line": 129,
         "column": 1
       }
     },
@@ -7114,12 +7243,23 @@
     },
     {
       "name": "WorkspaceBottomInset",
-      "description": "Own the bottom safe area and, when requested, keep every visible workspace destination reachable\nin one scrollable compact bar.",
+      "description": "Own the bottom safe area for the existing scrollable bar and the fixed root bar.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/WorkspaceBottomInset.tsx",
-        "line": 13,
+        "line": 12,
+        "column": 1
+      }
+    },
+    {
+      "name": "renderWorkspaceBarItems",
+      "description": "Render stable workspace destinations for the selected compact bar.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/adapters/inbound/WorkspaceBottomInset.tsx",
+        "line": 65,
         "column": 1
       }
     },
@@ -7273,7 +7413,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.test.ts",
-        "line": 152,
+        "line": 179,
         "column": 1
       }
     },
@@ -7284,7 +7424,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.test.ts",
-        "line": 157,
+        "line": 184,
         "column": 1
       }
     },
@@ -7295,7 +7435,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.test.ts",
-        "line": 177,
+        "line": 204,
         "column": 1
       }
     },
@@ -7306,7 +7446,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.test.ts",
-        "line": 185,
+        "line": 212,
         "column": 1
       }
     },
@@ -7328,7 +7468,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx",
-        "line": 74,
+        "line": 75,
         "column": 1
       }
     },
@@ -7339,7 +7479,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx",
-        "line": 116,
+        "line": 117,
         "column": 1
       }
     },
@@ -7350,7 +7490,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx",
-        "line": 155,
+        "line": 156,
         "column": 1
       }
     },
@@ -7361,7 +7501,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx",
-        "line": 201,
+        "line": 202,
         "column": 1
       }
     },
@@ -7372,7 +7512,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx",
-        "line": 230,
+        "line": 231,
         "column": 1
       }
     },
@@ -9124,6 +9264,11 @@
         "sourcePath": "src/constants/navigator.ts"
       },
       {
+        "fromPath": "src/types/embeddedNavigation.ts",
+        "toPath": "src/types/headlessTabs.ts",
+        "sourcePath": "src/types/embeddedNavigation.ts"
+      },
+      {
         "fromPath": "src/types/workspacePresentation.ts",
         "toPath": "src/types/workspaceNavigation.ts",
         "sourcePath": "src/types/workspacePresentation.ts"
@@ -10145,7 +10290,7 @@
       },
       {
         "fromPath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx",
-        "toPath": "src/utils/resolveNavigatorIcon.ts",
+        "toPath": "src/types/headlessTabs.ts",
         "sourcePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx"
       },
       {
@@ -10155,7 +10300,7 @@
       },
       {
         "fromPath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx",
-        "toPath": "src/features/tabs/adapters/inbound/NavigatorTabIcon.tsx",
+        "toPath": "src/features/tabs/adapters/inbound/resolveHeadlessTabsAppearance.ts",
         "sourcePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx"
       },
       {
@@ -10176,6 +10321,11 @@
       {
         "fromPath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx",
         "toPath": "src/features/embedded/adapters/inbound/EmbeddedTabsPresentation.tsx",
+        "sourcePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx"
+      },
+      {
+        "fromPath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx",
+        "toPath": "src/features/embedded/adapters/inbound/resolveEmbeddedTabScreenOptions.tsx",
         "sourcePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx"
       },
       {
@@ -10209,6 +10359,26 @@
         "sourcePath": "src/features/embedded/adapters/inbound/EmbeddedTabsPresentation.tsx"
       },
       {
+        "fromPath": "src/features/embedded/adapters/inbound/resolveEmbeddedTabScreenOptions.tsx",
+        "toPath": "src/types/embeddedNavigation.ts",
+        "sourcePath": "src/features/embedded/adapters/inbound/resolveEmbeddedTabScreenOptions.tsx"
+      },
+      {
+        "fromPath": "src/features/embedded/adapters/inbound/resolveEmbeddedTabScreenOptions.tsx",
+        "toPath": "src/utils/resolveNavigatorIcon.ts",
+        "sourcePath": "src/features/embedded/adapters/inbound/resolveEmbeddedTabScreenOptions.tsx"
+      },
+      {
+        "fromPath": "src/features/embedded/adapters/inbound/resolveEmbeddedTabScreenOptions.tsx",
+        "toPath": "src/features/tabs/adapters/inbound/NavigatorTabIcon.tsx",
+        "sourcePath": "src/features/embedded/adapters/inbound/resolveEmbeddedTabScreenOptions.tsx"
+      },
+      {
+        "fromPath": "src/features/embedded/adapters/inbound/resolveEmbeddedTabScreenOptions.tsx",
+        "toPath": "src/features/embedded/domain/resolveEmbeddedScreenOptions.ts",
+        "sourcePath": "src/features/embedded/adapters/inbound/resolveEmbeddedTabScreenOptions.tsx"
+      },
+      {
         "fromPath": "src/features/routing/adapters/outbound/createNavigatorLayoutImports.test.ts",
         "toPath": "src/features/routing/adapters/outbound/createNavigatorLayoutImports.ts",
         "sourcePath": "src/features/routing/adapters/outbound/createNavigatorLayoutImports.test.ts"
@@ -10227,6 +10397,11 @@
         "fromPath": "src/features/routing/adapters/outbound/renderNavigatorLayoutAnchor.ts",
         "toPath": "src/features/routing/domain/resolveNavigatorInitialRouteName.ts",
         "sourcePath": "src/features/routing/adapters/outbound/renderNavigatorLayoutAnchor.ts"
+      },
+      {
+        "fromPath": "src/features/tabs/adapters/inbound/BuiltInTabsPresentation.test.tsx",
+        "toPath": "src/features/tabs/adapters/inbound/BuiltInTabsPresentation.tsx",
+        "sourcePath": "src/features/tabs/adapters/inbound/BuiltInTabsPresentation.test.tsx"
       },
       {
         "fromPath": "src/features/tabs/adapters/inbound/BuiltInTabsPresentation.tsx",
@@ -10495,6 +10670,18 @@
       }
     ],
     "calls": [
+      {
+        "fromSymbol": "tests/builtInTabsPresentation.test.ts",
+        "toSymbol": "createFamily",
+        "callExpression": "createFamily",
+        "sourcePath": "tests/builtInTabsPresentation.test.ts"
+      },
+      {
+        "fromSymbol": "tests/builtInTabsPresentation.test.ts",
+        "toSymbol": "createElement",
+        "callExpression": "createElement",
+        "sourcePath": "tests/builtInTabsPresentation.test.ts"
+      },
       {
         "fromSymbol": "tests/builtInTabsPresentation.test.ts",
         "toSymbol": "test",
@@ -14312,6 +14499,18 @@
         "sourcePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.test.ts"
       },
       {
+        "fromSymbol": "src/features/embedded/adapters/inbound/EmbeddedNavigator.test.ts",
+        "toSymbol": "role",
+        "callExpression": "role",
+        "sourcePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/embedded/adapters/inbound/EmbeddedNavigator.test.ts",
+        "toSymbol": "tabBar",
+        "callExpression": "tabBar",
+        "sourcePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.test.ts"
+      },
+      {
         "fromSymbol": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx",
         "toSymbol": "createNativeStackNavigator",
         "callExpression": "createNativeStackNavigator",
@@ -14361,6 +14560,12 @@
       },
       {
         "fromSymbol": "EmbeddedHeadlessTabsNavigator",
+        "toSymbol": "resolveAppearance",
+        "callExpression": "resolveAppearance",
+        "sourcePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx"
+      },
+      {
+        "fromSymbol": "EmbeddedHeadlessTabsNavigator",
         "toSymbol": "renderEmbeddedTabScreens",
         "callExpression": "renderEmbeddedTabScreens",
         "sourcePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx"
@@ -14378,18 +14583,6 @@
         "sourcePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx"
       },
       {
-        "fromSymbol": "resolveEmbeddedTabScreenOptions",
-        "toSymbol": "resolveNavigatorIcon",
-        "callExpression": "resolveNavigatorIcon",
-        "sourcePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx"
-      },
-      {
-        "fromSymbol": "resolveEmbeddedTabScreenOptions",
-        "toSymbol": "resolveEmbeddedScreenOptions",
-        "callExpression": "resolveEmbeddedScreenOptions",
-        "sourcePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx"
-      },
-      {
         "fromSymbol": "src/features/embedded/adapters/inbound/EmbeddedTabsPresentation.tsx",
         "toSymbol": "createEmbeddedHeadlessTabsRoute",
         "callExpression": "createEmbeddedHeadlessTabsRoute",
@@ -14400,6 +14593,18 @@
         "toSymbol": "resolveNavigatorIcon",
         "callExpression": "resolveNavigatorIcon",
         "sourcePath": "src/features/embedded/adapters/inbound/EmbeddedTabsPresentation.tsx"
+      },
+      {
+        "fromSymbol": "resolveEmbeddedTabScreenOptions",
+        "toSymbol": "resolveNavigatorIcon",
+        "callExpression": "resolveNavigatorIcon",
+        "sourcePath": "src/features/embedded/adapters/inbound/resolveEmbeddedTabScreenOptions.tsx"
+      },
+      {
+        "fromSymbol": "resolveEmbeddedTabScreenOptions",
+        "toSymbol": "resolveEmbeddedScreenOptions",
+        "callExpression": "resolveEmbeddedScreenOptions",
+        "sourcePath": "src/features/embedded/adapters/inbound/resolveEmbeddedTabScreenOptions.tsx"
       },
       {
         "fromSymbol": "src/features/routing/adapters/outbound/createNavigatorLayoutImports.test.ts",
@@ -14514,6 +14719,42 @@
         "toSymbol": "quoteJavaScriptString",
         "callExpression": "quoteJavaScriptString",
         "sourcePath": "src/features/split-view/adapters/outbound/generateSplitViewLayoutFile.ts"
+      },
+      {
+        "fromSymbol": "src/features/tabs/adapters/inbound/BuiltInTabsPresentation.test.tsx",
+        "toSymbol": "BuiltInTabsPresentation",
+        "callExpression": "BuiltInTabsPresentation",
+        "sourcePath": "src/features/tabs/adapters/inbound/BuiltInTabsPresentation.test.tsx"
+      },
+      {
+        "fromSymbol": "src/features/tabs/adapters/inbound/BuiltInTabsPresentation.test.tsx",
+        "toSymbol": "__type",
+        "callExpression": "(result.type as (props: unknown) => ReactElement<{ children: ReactNode }>)",
+        "sourcePath": "src/features/tabs/adapters/inbound/BuiltInTabsPresentation.test.tsx"
+      },
+      {
+        "fromSymbol": "src/features/tabs/adapters/inbound/BuiltInTabsPresentation.test.tsx",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/tabs/adapters/inbound/BuiltInTabsPresentation.test.tsx"
+      },
+      {
+        "fromSymbol": "src/features/tabs/adapters/inbound/BuiltInTabsPresentation.test.tsx",
+        "toSymbol": "findFragmentKeys",
+        "callExpression": "findFragmentKeys",
+        "sourcePath": "src/features/tabs/adapters/inbound/BuiltInTabsPresentation.test.tsx"
+      },
+      {
+        "fromSymbol": "findFragmentKeys",
+        "toSymbol": "isValidElement",
+        "callExpression": "isValidElement",
+        "sourcePath": "src/features/tabs/adapters/inbound/BuiltInTabsPresentation.test.tsx"
+      },
+      {
+        "fromSymbol": "findFragmentKeys",
+        "toSymbol": "findFragmentKeys",
+        "callExpression": "findFragmentKeys",
+        "sourcePath": "src/features/tabs/adapters/inbound/BuiltInTabsPresentation.test.tsx"
       },
       {
         "fromSymbol": "src/features/tabs/adapters/inbound/BuiltInTabsPresentation.tsx",
@@ -15042,6 +15283,12 @@
         "toSymbol": "setMenuOpen",
         "callExpression": "setMenuOpen",
         "sourcePath": "src/features/workspace/adapters/inbound/useWorkspaceActions.ts"
+      },
+      {
+        "fromSymbol": "WorkspaceBottomInset",
+        "toSymbol": "renderWorkspaceBarItems",
+        "callExpression": "renderWorkspaceBarItems",
+        "sourcePath": "src/features/workspace/adapters/inbound/WorkspaceBottomInset.tsx"
       },
       {
         "fromSymbol": "WorkspaceNavigationItem",
@@ -15755,6 +16002,16 @@
       },
       {
         "fromSymbol": "EmbeddedNavigatorProps",
+        "toType": "HeadlessTabsBrandingMediaResolver",
+        "sourcePath": "src/types/embeddedNavigation.ts"
+      },
+      {
+        "fromSymbol": "EmbeddedNavigatorProps",
+        "toType": "HeadlessTabsThemeRoleResolver",
+        "sourcePath": "src/types/embeddedNavigation.ts"
+      },
+      {
+        "fromSymbol": "EmbeddedNavigatorProps",
         "toType": "NavigationContainerRef",
         "sourcePath": "src/types/embeddedNavigation.ts"
       },
@@ -15790,7 +16047,7 @@
       {
         "fromComponent": "EmbeddedNavigator",
         "toComponent": "EmbeddedNavigatorNode",
-        "jsxElement": "<EmbeddedNavigatorNode\n          iconSourceResolver={iconSourceResolver}\n          node={manifest}\n          renderScreen={renderScreen}\n        />",
+        "jsxElement": "<EmbeddedNavigatorNode\n          brandingMediaResolver={brandingMediaResolver}\n          iconSourceResolver={iconSourceResolver}\n          node={manifest}\n          renderScreen={renderScreen}\n          themeRoleResolver={themeRoleResolver}\n        />",
         "sourcePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx"
       },
       {
@@ -15832,13 +16089,13 @@
       {
         "fromComponent": "WorkspaceNavigator",
         "toComponent": "WorkspaceHeader",
-        "jsxElement": "<WorkspaceHeader\n          active={routes.find((route) => route.id === activeRouteId)}\n          appearance={topBar}\n          branding={branding}\n          compact={compact}\n          exitLabel={exit?.label}\n          menu={compact && !bottom}\n          title={title}\n          onExit={leave}\n          onOpenMenu={() => setMenuOpen(true)}\n        />",
+        "jsxElement": "<WorkspaceHeader\n          active={routes.find((route) => route.id === activeRouteId)}\n          appearance={topBar}\n          branding={branding}\n          compact={compact}\n          exitLabel={exit?.label}\n          menu={showMenu}\n          title={title}\n          onExit={leave}\n          onOpenMenu={() => setMenuOpen(true)}\n        />",
         "sourcePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx"
       },
       {
         "fromComponent": "WorkspaceNavigator",
         "toComponent": "WorkspaceBody",
-        "jsxElement": "<WorkspaceBody\n          {...list}\n          background={background}\n          compact={compact}\n          medium={size === 'medium'}\n        />",
+        "jsxElement": "<WorkspaceBody {...body} />",
         "sourcePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx"
       },
       {
@@ -15850,7 +16107,7 @@
       {
         "fromComponent": "WorkspaceNavigator",
         "toComponent": "WorkspaceBottomInset",
-        "jsxElement": "<WorkspaceBottomInset\n          {...destinations}\n          appearance={presentation.bottomNavigation}\n          background={background}\n          bar={bottom}\n        />",
+        "jsxElement": "<WorkspaceBottomInset\n          {...destinations}\n          appearance={presentation.bottomNavigation}\n          background={background}\n          bar={bottom}\n          rootBar={rootBottom}\n        />",
         "sourcePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx"
       }
     ]

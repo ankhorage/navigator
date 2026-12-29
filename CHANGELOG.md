@@ -1,5 +1,11 @@
 # @ankhorage/navigator
 
+## 3.17.6
+
+### Patch Changes
+
+- 2ecaaf8: Fix built-in tab list keys, add compact root workspace navigation, and resolve declared embedded tab appearance.
+
 ## 3.17.5
 
 ### Patch Changes
