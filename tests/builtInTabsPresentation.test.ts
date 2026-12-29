@@ -1,5 +1,5 @@
 import { expect, mock, test } from 'bun:test';
-import { isValidElement, type ReactNode } from 'react';
+import { createElement, isValidElement, type ReactNode } from 'react';
 
 import type { BuiltInTabsPresentation as Presentation } from '../src/features/tabs/adapters/inbound/BuiltInTabsPresentation';
 
@@ -34,13 +34,32 @@ void mock.module('react-native', () => ({
   Text,
   View,
 }));
-void mock.module('@react-native-vector-icons/fontawesome', () => ({ FontAwesome: Host }));
-void mock.module('@react-native-vector-icons/fontawesome5', () => ({ FontAwesome5: Host }));
-void mock.module('@react-native-vector-icons/fontawesome6', () => ({ FontAwesome6: Host }));
-void mock.module('@react-native-vector-icons/ionicons', () => ({ Ionicons: Host }));
-void mock.module('@react-native-vector-icons/material-design-icons', () => ({
-  MaterialDesignIcons: Host,
+void mock.module('@react-native-vector-icons/fontawesome', () => ({
+  FontAwesome: createFamily('FontAwesome'),
 }));
+void mock.module('@react-native-vector-icons/fontawesome5', () => ({
+  FontAwesome5: createFamily('FontAwesome5'),
+}));
+void mock.module('@react-native-vector-icons/fontawesome6', () => ({
+  FontAwesome6: createFamily('FontAwesome6'),
+}));
+void mock.module('@react-native-vector-icons/ionicons', () => ({
+  Ionicons: createFamily('Ionicons'),
+}));
+void mock.module('@react-native-vector-icons/material-design-icons', () => ({
+  MaterialDesignIcons: createFamily('MaterialDesignIcons'),
+}));
+
+/*** Keep vector stand-ins compatible with the icon presentation suite in a shared Bun process. */
+function createFamily(family: string) {
+  return (props: { color?: string; name: string; size: number }) =>
+    createElement('i', {
+      'data-color': props.color,
+      'data-family': family,
+      'data-name': props.name,
+      'data-size': props.size,
+    });
+}
 
 // Another test file mocks this module for the whole process; the query loads the real one.
 const specifier = '../src/features/tabs/adapters/inbound/BuiltInTabsPresentation.tsx?real';

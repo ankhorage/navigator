@@ -2,6 +2,8 @@ import { expect, mock, test } from 'bun:test';
 
 import { Fragment, isValidElement, type ReactElement, type ReactNode } from 'react';
 
+import type { BuiltInTabsPresentation as Presentation } from './BuiltInTabsPresentation.js';
+
 const View = () => null;
 const ScrollView = () => null;
 const Text = () => null;
@@ -19,7 +21,11 @@ void mock.module('react-native', () => ({
 void mock.module('./NavigatorTabTrigger.js', () => ({ NavigatorTabTrigger: () => null }));
 void mock.module('./NavigatorTabItem.js', () => ({ NavigatorTabItem: () => null }));
 
-const { BuiltInTabsPresentation } = await import('./BuiltInTabsPresentation.js');
+// Another suite mocks the shared module; load the implementation for this test's route-key contract.
+const specifier = './BuiltInTabsPresentation.tsx?real';
+const { BuiltInTabsPresentation } = (await import(specifier)) as {
+  BuiltInTabsPresentation: typeof Presentation;
+};
 
 const routes = [
   { href: 'first', label: 'First', name: 'first', visible: true },
