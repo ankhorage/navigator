@@ -1,5 +1,11 @@
 # @ankhorage/navigator
 
+## 3.17.12
+
+### Patch Changes
+
+- 5653d6d: Update dependencies: `@ankhorage/contracts`.
+
 ## 3.17.11
 
 ### Patch Changes
