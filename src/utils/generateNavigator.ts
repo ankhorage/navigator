@@ -21,6 +21,7 @@ import { createRootOutputPlan } from '../features/routing/domain/createRootOutpu
 import { resolveExpoRouterRoutePath } from '../features/routing/domain/resolveExpoRouterRoutePath.js';
 import { generateSlotLayoutFile } from '../features/slot/adapters/outbound/generateSlotLayoutFile.js';
 import { generateSplitViewLayoutFile } from '../features/split-view/adapters/outbound/generateSplitViewLayoutFile.js';
+import { resolveMasterDetailLayout } from '../features/stack/adapters/outbound/resolveMasterDetailLayout.js';
 import { shouldHideUnnamedGroupHeader } from '../features/stack/domain/shouldHideUnnamedGroupHeader.js';
 import { generateTabsLayoutFile } from '../features/tabs/adapters/outbound/generateTabsLayoutFile.js';
 
@@ -91,7 +92,6 @@ function createGenerationResult(
 }
 
 const APP_DIRECTORY = 'src/app';
-
 /*** Generation additions owned by Navigator until their Contracts release is consumed. */
 type NavigatorGenerationOptionsWithRootShell = NavigatorGenerationOptions & {
   /** Statically imported provider component that wraps only the generated root layout. */
@@ -229,8 +229,9 @@ function createNavigatorContents(
       : node.type === 'drawer'
         ? node.drawer?.options
         : undefined;
-  const anchor = renderNavigatorLayoutAnchor(node);
+  const masterDetail = resolveMasterDetailLayout(node);
   const props = [
+    masterDetail?.props,
     navigatorOptions === undefined
       ? undefined
       : `screenOptions={${serializeJavaScriptLiteral(navigatorOptions)}}`,
@@ -248,7 +249,7 @@ function createNavigatorContents(
     hasRootLayoutWrapper,
     guardAliases.size > 0,
   );
-  return `${imports}${anchor}\n\n${body}`;
+  return `${imports}${renderNavigatorLayoutAnchor(masterDetail?.node ?? node)}\n\n${body}`;
 }
 
 /*** Wrap a generated screen in the conjunction of its registered route guards. */

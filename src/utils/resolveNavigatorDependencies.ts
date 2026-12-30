@@ -30,6 +30,7 @@ function visitNode(
   addHeadlessTabsDependencies(node, platform, packageNames);
   addJavaScriptTopTabsDependencies(node, packageNames);
   addNativeTabsDependencies(node, packageNames);
+  addMasterDetailDependencies(node, packageNames);
   for (const route of node.routes) {
     if (route.navigator !== undefined) visitNode(route.navigator, platform, packageNames);
   }
@@ -74,6 +75,18 @@ function addJavaScriptTopTabsDependencies(
   if (node.adapter.id !== 'tabs.javascript' || node.tabs?.presentation !== 'top') return;
   packageNames.add('react-native-pager-view');
   packageNames.add('react-native-tab-view');
+}
+
+/*** Add packages imported by the Navigator-owned master-detail Stack. */
+function addMasterDetailDependencies(node: NavigatorNodePlan, packageNames: Set<string>): void {
+  if (node.adapter.exportName !== 'MasterDetailStack') return;
+  for (const packageName of [
+    packageJson.name,
+    'react',
+    'react-native',
+    'react-native-safe-area-context',
+  ])
+    packageNames.add(packageName);
 }
 
 /*** Add the selected native icon families imported by generated Native Tabs. */

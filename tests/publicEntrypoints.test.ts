@@ -45,6 +45,7 @@ const publicSymbols = {
     'EmbeddedNavigatorScreenInput',
     'EmbeddedNavigatorScreenRenderer',
   ],
+  './master-detail': ['MasterDetailStack', 'useNavigatorBack', 'NavigatorBack'],
   './metadata': ['NAVIGATOR_PACKAGE_METADATA'],
   './tabs': [
     'HeadlessTabsItem',

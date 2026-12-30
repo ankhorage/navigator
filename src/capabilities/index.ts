@@ -15,6 +15,7 @@ export const CAPABILITIES = [
         properties: {
           route: { type: ['string', 'null'] },
           path: { type: 'string' },
+          canGoBack: { type: 'boolean' },
           params: { additionalProperties: true, type: 'object' },
         },
       },

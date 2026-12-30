@@ -19,6 +19,7 @@ import { createDrawerAdapter } from '../features/drawer/application/createDrawer
 import { createSlotAdapter } from '../features/slot/application/createSlotAdapter.js';
 import { resolveSplitViewAdapterPlan } from '../features/split-view/application/resolveSplitViewAdapterPlan.js';
 import { createStackAdapter } from '../features/stack/application/createStackAdapter.js';
+import { isSplitMasterDetail } from '../features/stack/domain/isSplitMasterDetail.js';
 import { resolveEffectiveStackConfig } from '../features/stack/domain/resolveEffectiveStackConfig.js';
 import { createTabsAdapter } from '../features/tabs/application/createTabsAdapter.js';
 import { resolveTabsPlan } from '../features/tabs/application/resolveTabsPlan.js';
@@ -185,7 +186,12 @@ function createAdapter(
     case 'slot':
       return createSlotAdapter();
     case 'stack':
-      return createStackAdapter(stack, platform, routerMajor);
+      return createStackAdapter(
+        stack,
+        platform,
+        routerMajor,
+        isSplitMasterDetail(node.masterDetail),
+      );
     case 'drawer':
       return createDrawerAdapter();
     case 'tabs':
@@ -207,6 +213,7 @@ function createNodeDetails(
   switch (node.type) {
     case 'stack':
       return {
+        ...(node.masterDetail === undefined ? {} : { masterDetail: node.masterDetail }),
         stack: {
           implementation: stack?.implementation ?? 'native',
           ...(stack?.options === undefined ? {} : { options: stack.options }),
@@ -244,5 +251,5 @@ function createNodeDetails(
 }
 
 type NodeDetails = Partial<
-  Pick<NavigatorNodePlan, 'custom' | 'drawer' | 'splitView' | 'stack' | 'tabs'>
+  Pick<NavigatorNodePlan, 'custom' | 'drawer' | 'masterDetail' | 'splitView' | 'stack' | 'tabs'>
 >;

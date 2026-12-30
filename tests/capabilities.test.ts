@@ -39,6 +39,7 @@ describe('Navigator capability catalog', () => {
           properties: {
             route: { type: ['string', 'null'] },
             path: { type: 'string' },
+            canGoBack: { type: 'boolean' },
             params: { type: 'object', additionalProperties: true },
           },
         },

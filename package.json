@@ -61,6 +61,10 @@
       "types": "./dist/workspace.d.ts",
       "default": "./dist/workspace.js"
     },
+    "./master-detail": {
+      "types": "./dist/masterDetail.d.ts",
+      "default": "./dist/masterDetail.js"
+    },
     "./embedded": {
       "types": "./dist/embedded.d.ts",
       "default": "./dist/embedded.js"
@@ -130,6 +134,9 @@
               },
               "path": {
                 "type": "string"
+              },
+              "canGoBack": {
+                "type": "boolean"
               },
               "params": {
                 "additionalProperties": true,
@@ -327,7 +334,7 @@
   },
   "dependencies": {
     "@ankhorage/capability": "^0.2.4",
-    "@ankhorage/contracts": "^31.14.0",
+    "@ankhorage/contracts": "^31.16.0",
     "@ankhorage/utility": "^1.15.1"
   },
   "peerDependencies": {
@@ -368,8 +375,8 @@
     }
   },
   "devDependencies": {
-    "@ankhorage/ankh": "^0.13.63",
-    "@ankhorage/devtools": "^4.0.53",
+    "@ankhorage/ankh": "^0.13.65",
+    "@ankhorage/devtools": "^4.0.54",
     "@ankhorage/paradox": "^0.7.8",
     "@playwright/test": "^1.65.2",
     "@react-native-vector-icons/fontawesome": "^14.0.0",
