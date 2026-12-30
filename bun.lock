@@ -86,9 +86,9 @@
 
     "@ankhorage/connection": ["@ankhorage/connection@0.3.0", "", {}, "sha512-pxXaBy8eTtBdUpbCDzh+MKc/F/br+w1tpWb/gZqB+Q3WRPy9ADZzE7rICXqb9IIzez3C5D62zSbF75xCzEonBw=="],
 
-    "@ankhorage/contracts": ["@ankhorage/contracts@31.14.0", "", { "dependencies": { "@ankhorage/color-theory": "^0.5.0", "@ankhorage/structure": "^0.5.1", "@ankhorage/utility": "^1.15.1" } }, "sha512-67Zq69+GMcUafOuIe8fYGnwq0yvmH9bjHp5qSdNznxQEADEe1VPClQmzIUTpsgYZMbiCxmn/Nti5mUi5jJ6JWQ=="],
+    "@ankhorage/contracts": ["@ankhorage/contracts@31.15.0", "", { "dependencies": { "@ankhorage/color-theory": "^0.5.0", "@ankhorage/structure": "^0.5.1", "@ankhorage/utility": "^1.15.1" } }, "sha512-ZX196k71c6lJfqUS3ls2qXUQ9gOvRgzV55oLlajvCBkL6jFzXC7osA3sX5dUxve06Rdf8Z/+TAsgWAkAgOmzag=="],
 
-    "@ankhorage/data-sources": ["@ankhorage/data-sources@2.17.6", "", { "dependencies": { "@ankhorage/contracts": "^31.14.0", "h5wasm": "^0.11.1", "proj4": "^2.23.1" } }, "sha512-XKcOwE/vlo59ZgpVhUwvcg94/kAVCkF7WQyOybLpo1/lkKh7z1euyJ4oISDCfzDB3D/aImLubWurbTUuUhv/nw=="],
+    "@ankhorage/data-sources": ["@ankhorage/data-sources@2.18.0", "", { "dependencies": { "@ankhorage/contracts": "^31.14.0", "h5wasm": "^0.11.1", "proj4": "^2.23.1" } }, "sha512-D5dUfRIK87PpTizFJ+M4r9QiGORkf0FhHZWmZxKtKg2kW7mrehRZA82t7Izg19DD4ujuhXFG6jUC6o1ho6FCQQ=="],
 
     "@ankhorage/db-fs": ["@ankhorage/db-fs@0.2.1", "", { "dependencies": { "@ankhorage/contracts": "^28.7.1", "@ankhorage/utility": "^1.14.0" } }, "sha512-vu1r7wLbWHBINXkDjA1i9lrJ/HPcelo0f3QvU53fwslfWeTy1DmXmZuqgisIlTAsMC209Nicx5XCnwCay6P7vw=="],
 
