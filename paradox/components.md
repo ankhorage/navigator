@@ -36,6 +36,23 @@ Export paths: `src/features/tabs/tabs.ts`
 | routes | `readonly HeadlessTabsRoute[]` | yes | — |  |
 | themeRoleResolver | `HeadlessTabsThemeRoleResolver \| undefined` | no | — |  |
 
+## MasterDetailStack
+
+Source: `src/features/stack/adapters/inbound/MasterDetailStack.tsx:15:1`
+
+Present one Stack route tree as stacked screens or as master and detail panes, depending on the
+viewport. Both presentations share routes, URLs, history and mounted screens.
+
+Export paths: `src/masterDetail.ts`
+
+| Prop | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| children | `ReactNode \| undefined` | no | — |  |
+| detail | `string` | yes | — |  |
+| master | `string` | yes | — |  |
+| presentation | `ResponsiveMasterDetailPresentation` | yes | — |  |
+| screenOptions | `ComponentProps<typeof Navigator>['screenOptions'] \| undefined` | no | — |  |
+
 ## WorkspaceNavigator
 
 Source: `src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx:21:1`

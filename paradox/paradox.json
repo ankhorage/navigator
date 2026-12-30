@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v3.17.12",
+      "value": "v3.18.0",
       "color": "cb3837"
     },
     {
@@ -86,6 +86,7 @@
     "src/embedded.ts",
     "src/features/tabs/nativeIcons.ts",
     "src/features/tabs/tabs.ts",
+    "src/masterDetail.ts",
     "src/metadata.ts",
     "src/navigator.ts",
     "src/workspace.ts"
@@ -746,6 +747,86 @@
       ]
     },
     {
+      "path": "src/features/stack/adapters/inbound/createMasterDetailRouter.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/stack/domain/ensureMasterRoute.ts",
+        "src/features/stack/domain/isMasterDetailSelectionChange.ts"
+      ],
+      "exports": [
+        "createMasterDetailRouter"
+      ]
+    },
+    {
+      "path": "src/features/stack/adapters/inbound/MasterDetailBackContext.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/masterDetail.ts"
+      ],
+      "exports": [
+        "MasterDetailBackContext"
+      ]
+    },
+    {
+      "path": "src/features/stack/adapters/inbound/MasterDetailPane.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/stack/adapters/inbound/MasterDetailBackContext.ts",
+        "src/types/masterDetail.ts"
+      ],
+      "exports": [
+        "MasterDetailPane"
+      ]
+    },
+    {
+      "path": "src/features/stack/adapters/inbound/MasterDetailStack.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/stack/adapters/inbound/createMasterDetailRouter.ts",
+        "src/features/stack/adapters/inbound/MasterDetailView.tsx",
+        "src/utils/resolveWindowResponsiveSize.ts"
+      ],
+      "exports": [
+        "MasterDetailStack"
+      ]
+    },
+    {
+      "path": "src/features/stack/adapters/inbound/MasterDetailView.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/stack/adapters/inbound/MasterDetailPane.tsx",
+        "src/features/stack/domain/resolveMasterDetailLayers.ts",
+        "src/features/stack/domain/resolveStackBackTarget.ts",
+        "src/utils/useHydrationSafeSize.ts"
+      ],
+      "exports": [
+        "MasterDetailView"
+      ]
+    },
+    {
+      "path": "src/features/stack/adapters/inbound/useNavigatorBack.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/stack/adapters/inbound/MasterDetailBackContext.ts",
+        "src/features/stack/domain/resolveStackBackTarget.ts",
+        "src/types/masterDetail.ts"
+      ],
+      "exports": [
+        "useNavigatorBack"
+      ]
+    },
+    {
+      "path": "src/features/stack/adapters/outbound/resolveMasterDetailLayout.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/routing/domain/resolveExpoRouterRoutePath.ts",
+        "src/features/stack/domain/isSplitMasterDetail.ts"
+      ],
+      "exports": [
+        "resolveMasterDetailLayout"
+      ]
+    },
+    {
       "path": "src/features/stack/application/createStackAdapter.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -767,6 +848,17 @@
       ]
     },
     {
+      "path": "src/features/stack/domain/addMasterDetailDiagnostics.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/routing/domain/resolveExpoRouterRoutePath.ts",
+        "src/features/stack/domain/isSplitMasterDetail.ts"
+      ],
+      "exports": [
+        "addMasterDetailDiagnostics"
+      ]
+    },
+    {
       "path": "src/features/stack/domain/addStackAdapterDiagnostics.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -775,6 +867,30 @@
       ],
       "exports": [
         "addStackAdapterDiagnostics"
+      ]
+    },
+    {
+      "path": "src/features/stack/domain/ensureMasterRoute.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "ensureMasterRoute"
+      ]
+    },
+    {
+      "path": "src/features/stack/domain/isMasterDetailSelectionChange.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "isMasterDetailSelectionChange"
+      ]
+    },
+    {
+      "path": "src/features/stack/domain/isSplitMasterDetail.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "isSplitMasterDetail"
       ]
     },
     {
@@ -796,11 +912,27 @@
       ]
     },
     {
+      "path": "src/features/stack/domain/resolveMasterDetailLayers.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "resolveMasterDetailLayers"
+      ]
+    },
+    {
       "path": "src/features/stack/domain/resolveNavigatorHeaderOwnership.ts",
       "isEntrypoint": false,
       "dependencies": [],
       "exports": [
         "resolveNavigatorHeaderOwnership"
+      ]
+    },
+    {
+      "path": "src/features/stack/domain/resolveStackBackTarget.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "resolveStackBackTarget"
       ]
     },
     {
@@ -1214,6 +1346,16 @@
       ]
     },
     {
+      "path": "src/masterDetail.ts",
+      "isEntrypoint": true,
+      "dependencies": [],
+      "exports": [
+        "MasterDetailStack",
+        "NavigatorBack",
+        "useNavigatorBack"
+      ]
+    },
+    {
       "path": "src/metadata.ts",
       "isEntrypoint": true,
       "dependencies": [],
@@ -1283,6 +1425,14 @@
         "HeadlessTabsRoute",
         "HeadlessTabsSidebarCollapse",
         "HeadlessTabsThemeRoleResolver"
+      ]
+    },
+    {
+      "path": "src/types/masterDetail.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "NavigatorBack"
       ]
     },
     {
@@ -1414,6 +1564,7 @@
         "src/features/slot/application/createSlotAdapter.ts",
         "src/features/split-view/application/resolveSplitViewAdapterPlan.ts",
         "src/features/stack/application/createStackAdapter.ts",
+        "src/features/stack/domain/isSplitMasterDetail.ts",
         "src/features/stack/domain/resolveEffectiveStackConfig.ts",
         "src/features/tabs/application/createTabsAdapter.ts",
         "src/features/tabs/application/resolveTabsPlan.ts",
@@ -1449,6 +1600,7 @@
         "src/features/routing/domain/resolveExpoRouterRoutePath.ts",
         "src/features/slot/adapters/outbound/generateSlotLayoutFile.ts",
         "src/features/split-view/adapters/outbound/generateSplitViewLayoutFile.ts",
+        "src/features/stack/adapters/outbound/resolveMasterDetailLayout.ts",
         "src/features/stack/domain/shouldHideUnnamedGroupHeader.ts",
         "src/features/tabs/adapters/outbound/generateTabsLayoutFile.ts",
         "src/utils/resolveNavigatorRootDirectory.ts",
@@ -1616,9 +1768,19 @@
       ]
     },
     {
-      "path": "src/utils/useHydrationSafeSize.ts",
+      "path": "src/utils/resolveWindowResponsiveSize.ts",
       "isEntrypoint": false,
       "dependencies": [],
+      "exports": [
+        "resolveWindowResponsiveSize"
+      ]
+    },
+    {
+      "path": "src/utils/useHydrationSafeSize.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/utils/resolveWindowResponsiveSize.ts"
+      ],
       "exports": [
         "useHydrationSafeSize"
       ]
@@ -1655,6 +1817,7 @@
         "src/features/slot/domain/addSlotDiagnostics.ts",
         "src/features/split-view/domain/addSplitViewDiagnostics.ts",
         "src/features/stack/domain/addExperimentalStackDiagnostics.ts",
+        "src/features/stack/domain/addMasterDetailDiagnostics.ts",
         "src/features/stack/domain/addStackAdapterDiagnostics.ts",
         "src/features/stack/domain/resolveEffectiveStackConfig.ts",
         "src/features/stack/domain/validateStackRouteOptions.ts",
@@ -1886,6 +2049,24 @@
       "exports": []
     },
     {
+      "path": "tests/masterDetail.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/stack/domain/ensureMasterRoute.ts",
+        "src/features/stack/domain/isMasterDetailSelectionChange.ts",
+        "src/features/stack/domain/resolveMasterDetailLayers.ts",
+        "src/features/stack/domain/resolveStackBackTarget.ts",
+        "src/navigator.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "tests/masterDetailRouter.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": []
+    },
+    {
       "path": "tests/packageBoundary.test.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -1993,7 +2174,7 @@
       "modulePath": "src/utils/createNavigatorPlan.ts",
       "sourceLocation": {
         "filePath": "src/utils/createNavigatorPlan.ts",
-        "line": 32,
+        "line": 33,
         "column": 1
       },
       "exportPaths": [
@@ -2335,7 +2516,7 @@
       "modulePath": "src/utils/generateNavigator.ts",
       "sourceLocation": {
         "filePath": "src/utils/generateNavigator.ts",
-        "line": 31,
+        "line": 32,
         "column": 1
       },
       "exportPaths": [
@@ -3025,6 +3206,42 @@
       "structuredRows": []
     },
     {
+      "name": "MasterDetailStack",
+      "title": null,
+      "description": "Present one Stack route tree as stacked screens or as master and detail panes, depending on the\nviewport. Both presentations share routes, URLs, history and mounted screens.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/stack/adapters/inbound/MasterDetailStack.tsx",
+      "sourceLocation": {
+        "filePath": "src/features/stack/adapters/inbound/MasterDetailStack.tsx",
+        "line": 15,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/masterDetail.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [
+        {
+          "label": "({\n  master,\n  detail,\n  presentation,\n  screenOptions,\n  children,\n}: { readonly detail: string; readonly master: string; readonly presentation: ResponsiveMasterDetailPresentation; readonly children?: ReactNode; readonly screenOptions?: ComponentProps<typeof Navigator>[\"screenOptions\"]; }) => import(\"react\").JSX.Element",
+          "parameters": [
+            {
+              "name": "{\n  master,\n  detail,\n  presentation,\n  screenOptions,\n  children,\n}",
+              "type": "{ readonly detail: string; readonly master: string; readonly presentation: ResponsiveMasterDetailPresentation; readonly children?: ReactNode; readonly screenOptions?: ComponentProps<typeof Navigator>[\"screenOptions\"]; }",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "import(\"react\").JSX.Element",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
       "name": "NativeFontAwesome5Family",
       "title": null,
       "description": "Regular-style Font Awesome 5 family adapter for Expo Native Tabs.",
@@ -3154,6 +3371,43 @@
       "relatedSymbols": [],
       "signatures": [],
       "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "NavigatorBack",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/masterDetail.ts",
+      "sourceLocation": {
+        "filePath": "src/types/masterDetail.ts",
+        "line": 2,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/masterDetail.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "back",
+          "kind": "property",
+          "type": "() => void",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "canGoBack",
+          "kind": "property",
+          "type": "boolean",
+          "required": true,
+          "description": null
+        }
+      ],
       "structuredRows": []
     },
     {
@@ -3723,6 +3977,37 @@
       "structuredRows": []
     },
     {
+      "name": "useNavigatorBack",
+      "title": null,
+      "description": "Read whether the current screen has a real back destination, for wiring an app bar's leading back\naction. Inside master-detail panes the master beside a detail is not a back destination.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/stack/adapters/inbound/useNavigatorBack.ts",
+      "sourceLocation": {
+        "filePath": "src/features/stack/adapters/inbound/useNavigatorBack.ts",
+        "line": 13,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/masterDetail.ts"
+      ],
+      "relatedSymbols": [
+        "NavigatorBack"
+      ],
+      "signatures": [
+        {
+          "label": "() => NavigatorBack",
+          "parameters": [],
+          "returnType": "NavigatorBack",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
       "name": "validateNavigator",
       "title": null,
       "description": "Structurally and semantically validate standalone navigator input without writing files.",
@@ -3835,7 +4120,7 @@
       "modulePath": "src/utils/validateNavigatorManifest.ts",
       "sourceLocation": {
         "filePath": "src/utils/validateNavigatorManifest.ts",
-        "line": 24,
+        "line": 25,
         "column": 1
       },
       "exportPaths": [
@@ -4536,6 +4821,54 @@
         {
           "name": "themeRoleResolver",
           "type": "HeadlessTabsThemeRoleResolver | undefined",
+          "required": false,
+          "description": null
+        }
+      ]
+    },
+    {
+      "name": "MasterDetailStack",
+      "description": "Present one Stack route tree as stacked screens or as master and detail panes, depending on the\nviewport. Both presentations share routes, URLs, history and mounted screens.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "modulePath": "src/features/stack/adapters/inbound/MasterDetailStack.tsx",
+      "sourceLocation": {
+        "filePath": "src/features/stack/adapters/inbound/MasterDetailStack.tsx",
+        "line": 15,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/masterDetail.ts"
+      ],
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "detail",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "master",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "presentation",
+          "type": "ResponsiveMasterDetailPresentation",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "screenOptions",
+          "type": "ComponentProps<typeof Navigator>['screenOptions'] | undefined",
           "required": false,
           "description": null
         }
@@ -6182,13 +6515,123 @@
       }
     },
     {
+      "name": "createMasterDetailRouter",
+      "description": "Extend the Expo Router Stack so that selecting another item beside its master replaces the one\ndetail entry instead of adding history, and a directly entered detail keeps its master below it.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/stack/adapters/inbound/createMasterDetailRouter.ts",
+        "line": 21,
+        "column": 1
+      }
+    },
+    {
+      "name": "anchored",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/stack/adapters/inbound/createMasterDetailRouter.ts",
+        "line": 36,
+        "column": 9
+      }
+    },
+    {
+      "name": "resolveDetailReplacement",
+      "description": "Turn selecting another item beside the master into a replacement of the focused detail.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/stack/adapters/inbound/createMasterDetailRouter.ts",
+        "line": 73,
+        "column": 1
+      }
+    },
+    {
+      "name": "MasterDetailPane",
+      "description": "Present one mounted Stack route as a full, master or detail layer with its own Stack header.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/stack/adapters/inbound/MasterDetailPane.tsx",
+        "line": 10,
+        "column": 1
+      }
+    },
+    {
+      "name": "MasterDetailStack",
+      "description": "Present one Stack route tree as stacked screens or as master and detail panes, depending on the\nviewport. Both presentations share routes, URLs, history and mounted screens.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/stack/adapters/inbound/MasterDetailStack.tsx",
+        "line": 15,
+        "column": 1
+      }
+    },
+    {
+      "name": "MasterDetailView",
+      "description": "Render every active route as its own bounded layer. Covered layers stay mounted, so list position,\nquery and filters survive detail, back and resize; screens keep owning their scrolling.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/stack/adapters/inbound/MasterDetailView.tsx",
+        "line": 16,
+        "column": 1
+      }
+    },
+    {
+      "name": "useNavigatorBack",
+      "description": "Read whether the current screen has a real back destination, for wiring an app bar's leading back\naction. Inside master-detail panes the master beside a detail is not a back destination.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/stack/adapters/inbound/useNavigatorBack.ts",
+        "line": 13,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveMasterDetailLayout",
+      "description": "Resolve the props and anchored node of a split-capable Stack layout, mapping the semantic route\nnames to the module names Expo Router registers.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/stack/adapters/outbound/resolveMasterDetailLayout.ts",
+        "line": 11,
+        "column": 1
+      }
+    },
+    {
+      "name": "modulePath",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/stack/adapters/outbound/resolveMasterDetailLayout.ts",
+        "line": 16,
+        "column": 9
+      }
+    },
+    {
       "name": "createStackAdapter",
       "description": "Resolve a Stack implementation to its version- and platform-aware Expo Router adapter.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/stack/application/createStackAdapter.ts",
-        "line": 10,
+        "line": 13,
+        "column": 1
+      }
+    },
+    {
+      "name": "createMasterDetailAdapter",
+      "description": "Resolve the Navigator-owned Stack view that can place master and detail side by side.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/stack/application/createStackAdapter.ts",
+        "line": 35,
         "column": 1
       }
     },
@@ -6199,7 +6642,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/stack/application/createStackAdapter.ts",
-        "line": 30,
+        "line": 47,
         "column": 1
       }
     },
@@ -6210,7 +6653,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/stack/application/createStackAdapter.ts",
-        "line": 48,
+        "line": 65,
         "column": 1
       }
     },
@@ -6259,6 +6702,39 @@
       }
     },
     {
+      "name": "addMasterDetailDiagnostics",
+      "description": "Reject master-detail declarations that cannot be planned as one Stack relationship.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/stack/domain/addMasterDetailDiagnostics.ts",
+        "line": 12,
+        "column": 1
+      }
+    },
+    {
+      "name": "report",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/stack/domain/addMasterDetailDiagnostics.ts",
+        "line": 19,
+        "column": 9
+      }
+    },
+    {
+      "name": "findScreenRoute",
+      "description": "Find the route of this Stack that renders a screen under one semantic name.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/stack/domain/addMasterDetailDiagnostics.ts",
+        "line": 57,
+        "column": 1
+      }
+    },
+    {
       "name": "addStackAdapterDiagnostics",
       "description": "Diagnose a JavaScript Stack selection that requires a newer Expo Router version.",
       "see": [],
@@ -6266,6 +6742,39 @@
       "sourceLocation": {
         "filePath": "src/features/stack/domain/addStackAdapterDiagnostics.ts",
         "line": 13,
+        "column": 1
+      }
+    },
+    {
+      "name": "ensureMasterRoute",
+      "description": "Keep the master below a detail that was entered directly, so back always has its destination.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/stack/domain/ensureMasterRoute.ts",
+        "line": 2,
+        "column": 1
+      }
+    },
+    {
+      "name": "isMasterDetailSelectionChange",
+      "description": "Report whether two Stack states differ only by which detail item is focused.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/stack/domain/isMasterDetailSelectionChange.ts",
+        "line": 2,
+        "column": 1
+      }
+    },
+    {
+      "name": "isSplitMasterDetail",
+      "description": "Report whether a relationship needs split panes at any canonical breakpoint.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/stack/domain/isSplitMasterDetail.ts",
+        "line": 4,
         "column": 1
       }
     },
@@ -6310,6 +6819,17 @@
       "sourceLocation": {
         "filePath": "src/features/stack/domain/resolveEffectiveStackConfigSource.ts",
         "line": 50,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveMasterDetailLayers",
+      "description": "Place every active Stack route. A route keeps its layer across breakpoints, so resizing only moves\npanes and never remounts a screen.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/stack/domain/resolveMasterDetailLayers.ts",
+        "line": 5,
         "column": 1
       }
     },
@@ -6376,6 +6896,17 @@
       "sourceLocation": {
         "filePath": "src/features/stack/domain/resolveNavigatorHeaderOwnership.ts",
         "line": 100,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveStackBackTarget",
+      "description": "Find the nearest navigator, starting at the given one, whose Stack history can be popped.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/stack/domain/resolveStackBackTarget.ts",
+        "line": 2,
         "column": 1
       }
     },
@@ -7849,7 +8380,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/utils/createNavigatorPlan.ts",
-        "line": 32,
+        "line": 33,
         "column": 1
       }
     },
@@ -7860,7 +8391,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/utils/createNavigatorPlan.ts",
-        "line": 56,
+        "line": 57,
         "column": 1
       }
     },
@@ -7871,7 +8402,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/utils/createNavigatorPlan.ts",
-        "line": 63,
+        "line": 64,
         "column": 1
       }
     },
@@ -7882,7 +8413,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/utils/createNavigatorPlan.ts",
-        "line": 68,
+        "line": 69,
         "column": 1
       }
     },
@@ -7893,7 +8424,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/utils/createNavigatorPlan.ts",
-        "line": 78,
+        "line": 79,
         "column": 1
       }
     },
@@ -7904,7 +8435,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/utils/createNavigatorPlan.ts",
-        "line": 98,
+        "line": 99,
         "column": 1
       }
     },
@@ -7915,7 +8446,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/utils/createNavigatorPlan.ts",
-        "line": 139,
+        "line": 140,
         "column": 1
       }
     },
@@ -7926,7 +8457,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/utils/createNavigatorPlan.ts",
-        "line": 176,
+        "line": 177,
         "column": 1
       }
     },
@@ -7937,7 +8468,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/utils/createNavigatorPlan.ts",
-        "line": 202,
+        "line": 208,
         "column": 1
       }
     },
@@ -7959,7 +8490,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/utils/generateNavigator.ts",
-        "line": 31,
+        "line": 32,
         "column": 1
       }
     },
@@ -7970,7 +8501,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/utils/generateNavigator.ts",
-        "line": 78,
+        "line": 79,
         "column": 1
       }
     },
@@ -8036,7 +8567,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/utils/generateNavigator.ts",
-        "line": 255,
+        "line": 256,
         "column": 1
       }
     },
@@ -8047,7 +8578,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/utils/generateNavigator.ts",
-        "line": 284,
+        "line": 285,
         "column": 1
       }
     },
@@ -8058,7 +8589,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/utils/generateNavigator.ts",
-        "line": 310,
+        "line": 311,
         "column": 1
       }
     },
@@ -8311,7 +8842,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/utils/resolveNavigatorDependencies.ts",
-        "line": 39,
+        "line": 40,
         "column": 1
       }
     },
@@ -8322,7 +8853,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/utils/resolveNavigatorDependencies.ts",
-        "line": 51,
+        "line": 52,
         "column": 1
       }
     },
@@ -8333,7 +8864,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/utils/resolveNavigatorDependencies.ts",
-        "line": 70,
+        "line": 71,
+        "column": 1
+      }
+    },
+    {
+      "name": "addMasterDetailDependencies",
+      "description": "Add packages imported by the Navigator-owned master-detail Stack.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/utils/resolveNavigatorDependencies.ts",
+        "line": 81,
         "column": 1
       }
     },
@@ -8344,7 +8886,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/utils/resolveNavigatorDependencies.ts",
-        "line": 80,
+        "line": 93,
         "column": 1
       }
     },
@@ -8355,7 +8897,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/utils/resolveNavigatorDependencies.ts",
-        "line": 94,
+        "line": 107,
         "column": 1
       }
     },
@@ -8382,30 +8924,30 @@
       }
     },
     {
+      "name": "resolveWindowResponsiveSize",
+      "description": "Resolve the responsive policy from the current native window dimensions.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/utils/resolveWindowResponsiveSize.ts",
+        "line": 6,
+        "column": 1
+      }
+    },
+    {
       "name": "useHydrationSafeSize",
       "description": "Resolve Navigator-owned responsive policy from the current React Native viewport.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/utils/useHydrationSafeSize.ts",
-        "line": 7,
+        "line": 9,
         "column": 1
       }
     },
     {
       "name": "subscribeToWindowSize",
       "description": "Subscribe React to React Native viewport changes after browser hydration.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/utils/useHydrationSafeSize.ts",
-        "line": 12,
-        "column": 1
-      }
-    },
-    {
-      "name": "resolveWindowSize",
-      "description": "Resolve the responsive policy from the current native window dimensions.",
       "see": [],
       "security": [],
       "sourceLocation": {
@@ -8421,7 +8963,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/utils/useHydrationSafeSize.ts",
-        "line": 26,
+        "line": 24,
         "column": 1
       }
     },
@@ -8531,7 +9073,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/utils/validateNavigatorManifest.ts",
-        "line": 24,
+        "line": 25,
         "column": 1
       }
     },
@@ -8542,7 +9084,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/utils/validateNavigatorManifest.ts",
-        "line": 53,
+        "line": 54,
         "column": 1
       }
     },
@@ -8553,7 +9095,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/utils/validateNavigatorManifest.ts",
-        "line": 87,
+        "line": 89,
         "column": 1
       }
     },
@@ -8564,7 +9106,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/utils/validateNavigatorManifest.ts",
-        "line": 104,
+        "line": 106,
         "column": 1
       }
     },
@@ -8575,7 +9117,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/utils/validateNavigatorManifest.ts",
-        "line": 124,
+        "line": 126,
         "column": 1
       }
     },
@@ -8586,7 +9128,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/utils/validateNavigatorManifest.ts",
-        "line": 138,
+        "line": 140,
         "column": 1
       }
     },
@@ -8597,7 +9139,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/utils/validateNavigatorManifest.ts",
-        "line": 166,
+        "line": 168,
         "column": 1
       }
     },
@@ -8608,7 +9150,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/utils/validateNavigatorManifest.ts",
-        "line": 182,
+        "line": 184,
         "column": 1
       }
     },
@@ -8751,6 +9293,14 @@
     },
     {
       "kind": "export",
+      "name": "MasterDetailStack",
+      "sourcePath": "src/features/stack/adapters/inbound/MasterDetailStack.tsx",
+      "symbolName": "MasterDetailStack",
+      "description": "Present one Stack route tree as stacked screens or as master and detail panes, depending on the\nviewport. Both presentations share routes, URLs, history and mounted screens.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
       "name": "resolveExpoRouterRoute",
       "sourcePath": "src/features/routing/domain/resolveExpoRouterRoute.ts",
       "symbolName": "resolveExpoRouterRoute",
@@ -8787,6 +9337,14 @@
       "sourcePath": "src/features/tabs/application/resolveTabsNavigatorPlan.ts",
       "symbolName": "resolveTabsNavigatorPlan",
       "description": "Resolve the Expo Router module/export and presentation for one tabs implementation.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
+      "name": "useNavigatorBack",
+      "sourcePath": "src/features/stack/adapters/inbound/useNavigatorBack.ts",
+      "symbolName": "useNavigatorBack",
+      "description": "Read whether the current screen has a real back destination, for wiring an app bar's leading back\naction. Inside master-detail panes the master beside a detail is not a back destination.",
       "isReadme": false
     },
     {
@@ -8849,6 +9407,21 @@
         "fromPath": "src/embedded.ts",
         "toPath": "src/types/embeddedNavigation.ts",
         "sourcePath": "src/embedded.ts"
+      },
+      {
+        "fromPath": "src/masterDetail.ts",
+        "toPath": "src/features/stack/adapters/inbound/MasterDetailStack.tsx",
+        "sourcePath": "src/masterDetail.ts"
+      },
+      {
+        "fromPath": "src/masterDetail.ts",
+        "toPath": "src/features/stack/adapters/inbound/useNavigatorBack.ts",
+        "sourcePath": "src/masterDetail.ts"
+      },
+      {
+        "fromPath": "src/masterDetail.ts",
+        "toPath": "src/types/masterDetail.ts",
+        "sourcePath": "src/masterDetail.ts"
       },
       {
         "fromPath": "src/metadata.ts",
@@ -9196,6 +9769,31 @@
         "sourcePath": "tests/index.test.ts"
       },
       {
+        "fromPath": "tests/masterDetail.test.ts",
+        "toPath": "src/features/stack/domain/ensureMasterRoute.ts",
+        "sourcePath": "tests/masterDetail.test.ts"
+      },
+      {
+        "fromPath": "tests/masterDetail.test.ts",
+        "toPath": "src/features/stack/domain/isMasterDetailSelectionChange.ts",
+        "sourcePath": "tests/masterDetail.test.ts"
+      },
+      {
+        "fromPath": "tests/masterDetail.test.ts",
+        "toPath": "src/features/stack/domain/resolveMasterDetailLayers.ts",
+        "sourcePath": "tests/masterDetail.test.ts"
+      },
+      {
+        "fromPath": "tests/masterDetail.test.ts",
+        "toPath": "src/features/stack/domain/resolveStackBackTarget.ts",
+        "sourcePath": "tests/masterDetail.test.ts"
+      },
+      {
+        "fromPath": "tests/masterDetail.test.ts",
+        "toPath": "src/navigator.ts",
+        "sourcePath": "tests/masterDetail.test.ts"
+      },
+      {
         "fromPath": "tests/packageBoundary.test.ts",
         "toPath": "src/features/catalog/composition/getNavigatorCatalog.ts",
         "sourcePath": "tests/packageBoundary.test.ts"
@@ -9412,6 +10010,11 @@
       },
       {
         "fromPath": "src/utils/createNavigatorPlan.ts",
+        "toPath": "src/features/stack/domain/isSplitMasterDetail.ts",
+        "sourcePath": "src/utils/createNavigatorPlan.ts"
+      },
+      {
+        "fromPath": "src/utils/createNavigatorPlan.ts",
         "toPath": "src/features/stack/domain/resolveEffectiveStackConfig.ts",
         "sourcePath": "src/utils/createNavigatorPlan.ts"
       },
@@ -9503,6 +10106,11 @@
       {
         "fromPath": "src/utils/generateNavigator.ts",
         "toPath": "src/features/split-view/adapters/outbound/generateSplitViewLayoutFile.ts",
+        "sourcePath": "src/utils/generateNavigator.ts"
+      },
+      {
+        "fromPath": "src/utils/generateNavigator.ts",
+        "toPath": "src/features/stack/adapters/outbound/resolveMasterDetailLayout.ts",
         "sourcePath": "src/utils/generateNavigator.ts"
       },
       {
@@ -9626,6 +10234,11 @@
         "sourcePath": "src/utils/resolveNavigatorIcon.ts"
       },
       {
+        "fromPath": "src/utils/useHydrationSafeSize.ts",
+        "toPath": "src/utils/resolveWindowResponsiveSize.ts",
+        "sourcePath": "src/utils/useHydrationSafeSize.ts"
+      },
+      {
         "fromPath": "src/utils/validateNavigator.ts",
         "toPath": "src/utils/createNavigatorPlan.ts",
         "sourcePath": "src/utils/validateNavigator.ts"
@@ -9673,6 +10286,11 @@
       {
         "fromPath": "src/utils/validateNavigatorManifest.ts",
         "toPath": "src/features/stack/domain/addExperimentalStackDiagnostics.ts",
+        "sourcePath": "src/utils/validateNavigatorManifest.ts"
+      },
+      {
+        "fromPath": "src/utils/validateNavigatorManifest.ts",
+        "toPath": "src/features/stack/domain/addMasterDetailDiagnostics.ts",
         "sourcePath": "src/utils/validateNavigatorManifest.ts"
       },
       {
@@ -10311,6 +10929,16 @@
         "sourcePath": "src/features/stack/domain/addExperimentalStackDiagnostics.ts"
       },
       {
+        "fromPath": "src/features/stack/domain/addMasterDetailDiagnostics.ts",
+        "toPath": "src/features/routing/domain/resolveExpoRouterRoutePath.ts",
+        "sourcePath": "src/features/stack/domain/addMasterDetailDiagnostics.ts"
+      },
+      {
+        "fromPath": "src/features/stack/domain/addMasterDetailDiagnostics.ts",
+        "toPath": "src/features/stack/domain/isSplitMasterDetail.ts",
+        "sourcePath": "src/features/stack/domain/addMasterDetailDiagnostics.ts"
+      },
+      {
         "fromPath": "src/features/stack/domain/addStackAdapterDiagnostics.ts",
         "toPath": "src/constants/navigator.ts",
         "sourcePath": "src/features/stack/domain/addStackAdapterDiagnostics.ts"
@@ -10474,6 +11102,91 @@
         "fromPath": "src/features/routing/adapters/outbound/renderNavigatorLayoutAnchor.ts",
         "toPath": "src/features/routing/domain/resolveNavigatorInitialRouteName.ts",
         "sourcePath": "src/features/routing/adapters/outbound/renderNavigatorLayoutAnchor.ts"
+      },
+      {
+        "fromPath": "src/features/stack/adapters/inbound/createMasterDetailRouter.ts",
+        "toPath": "src/features/stack/domain/ensureMasterRoute.ts",
+        "sourcePath": "src/features/stack/adapters/inbound/createMasterDetailRouter.ts"
+      },
+      {
+        "fromPath": "src/features/stack/adapters/inbound/createMasterDetailRouter.ts",
+        "toPath": "src/features/stack/domain/isMasterDetailSelectionChange.ts",
+        "sourcePath": "src/features/stack/adapters/inbound/createMasterDetailRouter.ts"
+      },
+      {
+        "fromPath": "src/features/stack/adapters/inbound/MasterDetailBackContext.ts",
+        "toPath": "src/types/masterDetail.ts",
+        "sourcePath": "src/features/stack/adapters/inbound/MasterDetailBackContext.ts"
+      },
+      {
+        "fromPath": "src/features/stack/adapters/inbound/MasterDetailPane.tsx",
+        "toPath": "src/types/masterDetail.ts",
+        "sourcePath": "src/features/stack/adapters/inbound/MasterDetailPane.tsx"
+      },
+      {
+        "fromPath": "src/features/stack/adapters/inbound/MasterDetailPane.tsx",
+        "toPath": "src/features/stack/adapters/inbound/MasterDetailBackContext.ts",
+        "sourcePath": "src/features/stack/adapters/inbound/MasterDetailPane.tsx"
+      },
+      {
+        "fromPath": "src/features/stack/adapters/inbound/MasterDetailStack.tsx",
+        "toPath": "src/utils/resolveWindowResponsiveSize.ts",
+        "sourcePath": "src/features/stack/adapters/inbound/MasterDetailStack.tsx"
+      },
+      {
+        "fromPath": "src/features/stack/adapters/inbound/MasterDetailStack.tsx",
+        "toPath": "src/features/stack/adapters/inbound/createMasterDetailRouter.ts",
+        "sourcePath": "src/features/stack/adapters/inbound/MasterDetailStack.tsx"
+      },
+      {
+        "fromPath": "src/features/stack/adapters/inbound/MasterDetailStack.tsx",
+        "toPath": "src/features/stack/adapters/inbound/MasterDetailView.tsx",
+        "sourcePath": "src/features/stack/adapters/inbound/MasterDetailStack.tsx"
+      },
+      {
+        "fromPath": "src/features/stack/adapters/inbound/MasterDetailView.tsx",
+        "toPath": "src/utils/useHydrationSafeSize.ts",
+        "sourcePath": "src/features/stack/adapters/inbound/MasterDetailView.tsx"
+      },
+      {
+        "fromPath": "src/features/stack/adapters/inbound/MasterDetailView.tsx",
+        "toPath": "src/features/stack/domain/resolveMasterDetailLayers.ts",
+        "sourcePath": "src/features/stack/adapters/inbound/MasterDetailView.tsx"
+      },
+      {
+        "fromPath": "src/features/stack/adapters/inbound/MasterDetailView.tsx",
+        "toPath": "src/features/stack/domain/resolveStackBackTarget.ts",
+        "sourcePath": "src/features/stack/adapters/inbound/MasterDetailView.tsx"
+      },
+      {
+        "fromPath": "src/features/stack/adapters/inbound/MasterDetailView.tsx",
+        "toPath": "src/features/stack/adapters/inbound/MasterDetailPane.tsx",
+        "sourcePath": "src/features/stack/adapters/inbound/MasterDetailView.tsx"
+      },
+      {
+        "fromPath": "src/features/stack/adapters/inbound/useNavigatorBack.ts",
+        "toPath": "src/types/masterDetail.ts",
+        "sourcePath": "src/features/stack/adapters/inbound/useNavigatorBack.ts"
+      },
+      {
+        "fromPath": "src/features/stack/adapters/inbound/useNavigatorBack.ts",
+        "toPath": "src/features/stack/domain/resolveStackBackTarget.ts",
+        "sourcePath": "src/features/stack/adapters/inbound/useNavigatorBack.ts"
+      },
+      {
+        "fromPath": "src/features/stack/adapters/inbound/useNavigatorBack.ts",
+        "toPath": "src/features/stack/adapters/inbound/MasterDetailBackContext.ts",
+        "sourcePath": "src/features/stack/adapters/inbound/useNavigatorBack.ts"
+      },
+      {
+        "fromPath": "src/features/stack/adapters/outbound/resolveMasterDetailLayout.ts",
+        "toPath": "src/features/routing/domain/resolveExpoRouterRoutePath.ts",
+        "sourcePath": "src/features/stack/adapters/outbound/resolveMasterDetailLayout.ts"
+      },
+      {
+        "fromPath": "src/features/stack/adapters/outbound/resolveMasterDetailLayout.ts",
+        "toPath": "src/features/stack/domain/isSplitMasterDetail.ts",
+        "sourcePath": "src/features/stack/adapters/outbound/resolveMasterDetailLayout.ts"
       },
       {
         "fromPath": "src/features/tabs/adapters/inbound/BuiltInTabsPresentation.test.tsx",
@@ -11660,6 +12373,96 @@
         "sourcePath": "tests/index.test.ts"
       },
       {
+        "fromSymbol": "tests/masterDetail.test.ts",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "tests/masterDetail.test.ts"
+      },
+      {
+        "fromSymbol": "tests/masterDetail.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "tests/masterDetail.test.ts"
+      },
+      {
+        "fromSymbol": "tests/masterDetail.test.ts",
+        "toSymbol": "createNavigatorPlan",
+        "callExpression": "createNavigatorPlan",
+        "sourcePath": "tests/masterDetail.test.ts"
+      },
+      {
+        "fromSymbol": "tests/masterDetail.test.ts",
+        "toSymbol": "manifest",
+        "callExpression": "manifest",
+        "sourcePath": "tests/masterDetail.test.ts"
+      },
+      {
+        "fromSymbol": "tests/masterDetail.test.ts",
+        "toSymbol": "generateNavigator",
+        "callExpression": "generateNavigator",
+        "sourcePath": "tests/masterDetail.test.ts"
+      },
+      {
+        "fromSymbol": "tests/masterDetail.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "tests/masterDetail.test.ts"
+      },
+      {
+        "fromSymbol": "tests/masterDetail.test.ts",
+        "toSymbol": "resolveMasterDetailLayers",
+        "callExpression": "resolveMasterDetailLayers",
+        "sourcePath": "tests/masterDetail.test.ts"
+      },
+      {
+        "fromSymbol": "tests/masterDetail.test.ts",
+        "toSymbol": "ensureMasterRoute",
+        "callExpression": "ensureMasterRoute",
+        "sourcePath": "tests/masterDetail.test.ts"
+      },
+      {
+        "fromSymbol": "tests/masterDetail.test.ts",
+        "toSymbol": "isMasterDetailSelectionChange",
+        "callExpression": "isMasterDetailSelectionChange",
+        "sourcePath": "tests/masterDetail.test.ts"
+      },
+      {
+        "fromSymbol": "tests/masterDetail.test.ts",
+        "toSymbol": "resolveStackBackTarget",
+        "callExpression": "resolveStackBackTarget",
+        "sourcePath": "tests/masterDetail.test.ts"
+      },
+      {
+        "fromSymbol": "tests/masterDetailRouter.test.ts",
+        "toSymbol": "createMasterDetailRouter",
+        "callExpression": "createMasterDetailRouter",
+        "sourcePath": "tests/masterDetailRouter.test.ts"
+      },
+      {
+        "fromSymbol": "tests/masterDetailRouter.test.ts",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "tests/masterDetailRouter.test.ts"
+      },
+      {
+        "fromSymbol": "tests/masterDetailRouter.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "tests/masterDetailRouter.test.ts"
+      },
+      {
+        "fromSymbol": "tests/masterDetailRouter.test.ts",
+        "toSymbol": "select",
+        "callExpression": "select",
+        "sourcePath": "tests/masterDetailRouter.test.ts"
+      },
+      {
+        "fromSymbol": "tests/masterDetailRouter.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "tests/masterDetailRouter.test.ts"
+      },
+      {
         "fromSymbol": "collectProductionTypeScriptFiles",
         "toSymbol": "readdir",
         "callExpression": "readdir",
@@ -12405,6 +13208,12 @@
       },
       {
         "fromSymbol": "createAdapter",
+        "toSymbol": "isSplitMasterDetail",
+        "callExpression": "isSplitMasterDetail",
+        "sourcePath": "src/utils/createNavigatorPlan.ts"
+      },
+      {
+        "fromSymbol": "createAdapter",
         "toSymbol": "createDrawerAdapter",
         "callExpression": "createDrawerAdapter",
         "sourcePath": "src/utils/createNavigatorPlan.ts"
@@ -12579,8 +13388,8 @@
       },
       {
         "fromSymbol": "createNavigatorContents",
-        "toSymbol": "renderNavigatorLayoutAnchor",
-        "callExpression": "renderNavigatorLayoutAnchor",
+        "toSymbol": "resolveMasterDetailLayout",
+        "callExpression": "resolveMasterDetailLayout",
         "sourcePath": "src/utils/generateNavigator.ts"
       },
       {
@@ -12599,6 +13408,12 @@
         "fromSymbol": "createNavigatorContents",
         "toSymbol": "renderNavigatorLayoutComponent",
         "callExpression": "renderNavigatorLayoutComponent",
+        "sourcePath": "src/utils/generateNavigator.ts"
+      },
+      {
+        "fromSymbol": "createNavigatorContents",
+        "toSymbol": "renderNavigatorLayoutAnchor",
+        "callExpression": "renderNavigatorLayoutAnchor",
         "sourcePath": "src/utils/generateNavigator.ts"
       },
       {
@@ -12837,6 +13652,12 @@
       },
       {
         "fromSymbol": "visitNode",
+        "toSymbol": "addMasterDetailDependencies",
+        "callExpression": "addMasterDetailDependencies",
+        "sourcePath": "src/utils/resolveNavigatorDependencies.ts"
+      },
+      {
+        "fromSymbol": "visitNode",
         "toSymbol": "visitNode",
         "callExpression": "visitNode",
         "sourcePath": "src/utils/resolveNavigatorDependencies.ts"
@@ -13031,6 +13852,12 @@
         "fromSymbol": "validateNode",
         "toSymbol": "addSlotDiagnostics",
         "callExpression": "addSlotDiagnostics",
+        "sourcePath": "src/utils/validateNavigatorManifest.ts"
+      },
+      {
+        "fromSymbol": "validateNode",
+        "toSymbol": "addMasterDetailDiagnostics",
+        "callExpression": "addMasterDetailDiagnostics",
         "sourcePath": "src/utils/validateNavigatorManifest.ts"
       },
       {
@@ -14360,6 +15187,12 @@
         "sourcePath": "src/features/stack/application/createStackAdapter.ts"
       },
       {
+        "fromSymbol": "createStackAdapter",
+        "toSymbol": "createMasterDetailAdapter",
+        "callExpression": "createMasterDetailAdapter",
+        "sourcePath": "src/features/stack/application/createStackAdapter.ts"
+      },
+      {
         "fromSymbol": "addExperimentalStackDiagnostics",
         "toSymbol": "auditStackTree",
         "callExpression": "auditStackTree",
@@ -14388,6 +15221,30 @@
         "toSymbol": "addUnsupportedOptionDiagnostics",
         "callExpression": "addUnsupportedOptionDiagnostics",
         "sourcePath": "src/features/stack/domain/addExperimentalStackDiagnostics.ts"
+      },
+      {
+        "fromSymbol": "addMasterDetailDiagnostics",
+        "toSymbol": "findScreenRoute",
+        "callExpression": "findScreenRoute",
+        "sourcePath": "src/features/stack/domain/addMasterDetailDiagnostics.ts"
+      },
+      {
+        "fromSymbol": "addMasterDetailDiagnostics",
+        "toSymbol": "report",
+        "callExpression": "report",
+        "sourcePath": "src/features/stack/domain/addMasterDetailDiagnostics.ts"
+      },
+      {
+        "fromSymbol": "addMasterDetailDiagnostics",
+        "toSymbol": "resolveExpoRouterRoutePath",
+        "callExpression": "resolveExpoRouterRoutePath",
+        "sourcePath": "src/features/stack/domain/addMasterDetailDiagnostics.ts"
+      },
+      {
+        "fromSymbol": "addMasterDetailDiagnostics",
+        "toSymbol": "isSplitMasterDetail",
+        "callExpression": "isSplitMasterDetail",
+        "sourcePath": "src/features/stack/domain/addMasterDetailDiagnostics.ts"
       },
       {
         "fromSymbol": "addStackAdapterDiagnostics",
@@ -14448,6 +15305,24 @@
         "toSymbol": "navigatorContainsScreen",
         "callExpression": "navigatorContainsScreen",
         "sourcePath": "src/features/stack/domain/resolveNavigatorHeaderOwnership.ts"
+      },
+      {
+        "fromSymbol": "resolveStackBackTarget",
+        "toSymbol": "getState",
+        "callExpression": "navigator.getState",
+        "sourcePath": "src/features/stack/domain/resolveStackBackTarget.ts"
+      },
+      {
+        "fromSymbol": "resolveStackBackTarget",
+        "toSymbol": "resolveStackBackTarget",
+        "callExpression": "resolveStackBackTarget",
+        "sourcePath": "src/features/stack/domain/resolveStackBackTarget.ts"
+      },
+      {
+        "fromSymbol": "resolveStackBackTarget",
+        "toSymbol": "getParent",
+        "callExpression": "navigator.getParent",
+        "sourcePath": "src/features/stack/domain/resolveStackBackTarget.ts"
       },
       {
         "fromSymbol": "resolveTabsNavigatorPlan",
@@ -14880,6 +15755,132 @@
         "toSymbol": "quoteJavaScriptString",
         "callExpression": "quoteJavaScriptString",
         "sourcePath": "src/features/split-view/adapters/outbound/generateSplitViewLayoutFile.ts"
+      },
+      {
+        "fromSymbol": "createMasterDetailRouter",
+        "toSymbol": "StackRouter",
+        "callExpression": "StackRouter",
+        "sourcePath": "src/features/stack/adapters/inbound/createMasterDetailRouter.ts"
+      },
+      {
+        "fromSymbol": "anchored",
+        "toSymbol": "ensureMasterRoute",
+        "callExpression": "ensureMasterRoute",
+        "sourcePath": "src/features/stack/adapters/inbound/createMasterDetailRouter.ts"
+      },
+      {
+        "fromSymbol": "getStateForAction",
+        "toSymbol": "resolveSize",
+        "callExpression": "resolveSize",
+        "sourcePath": "src/features/stack/adapters/inbound/createMasterDetailRouter.ts"
+      },
+      {
+        "fromSymbol": "getStateForAction",
+        "toSymbol": "resolveDetailReplacement",
+        "callExpression": "resolveDetailReplacement",
+        "sourcePath": "src/features/stack/adapters/inbound/createMasterDetailRouter.ts"
+      },
+      {
+        "fromSymbol": "getStateForAction",
+        "toSymbol": "anchored",
+        "callExpression": "anchored",
+        "sourcePath": "src/features/stack/adapters/inbound/createMasterDetailRouter.ts"
+      },
+      {
+        "fromSymbol": "getBrowserHistoryForAction",
+        "toSymbol": "isMasterDetailSelectionChange",
+        "callExpression": "isMasterDetailSelectionChange",
+        "sourcePath": "src/features/stack/adapters/inbound/createMasterDetailRouter.ts"
+      },
+      {
+        "fromSymbol": "normalizeState",
+        "toSymbol": "anchored",
+        "callExpression": "anchored",
+        "sourcePath": "src/features/stack/adapters/inbound/createMasterDetailRouter.ts"
+      },
+      {
+        "fromSymbol": "getRehydratedState",
+        "toSymbol": "anchored",
+        "callExpression": "anchored",
+        "sourcePath": "src/features/stack/adapters/inbound/createMasterDetailRouter.ts"
+      },
+      {
+        "fromSymbol": "getRehydratedState",
+        "toSymbol": "rehydrate",
+        "callExpression": "rehydrate",
+        "sourcePath": "src/features/stack/adapters/inbound/createMasterDetailRouter.ts"
+      },
+      {
+        "fromSymbol": "src/features/stack/adapters/inbound/MasterDetailBackContext.ts",
+        "toSymbol": "createContext",
+        "callExpression": "createContext",
+        "sourcePath": "src/features/stack/adapters/inbound/MasterDetailBackContext.ts"
+      },
+      {
+        "fromSymbol": "MasterDetailPane",
+        "toSymbol": "useTheme",
+        "callExpression": "useTheme",
+        "sourcePath": "src/features/stack/adapters/inbound/MasterDetailPane.tsx"
+      },
+      {
+        "fromSymbol": "MasterDetailView",
+        "toSymbol": "useHydrationSafeSize",
+        "callExpression": "useHydrationSafeSize",
+        "sourcePath": "src/features/stack/adapters/inbound/MasterDetailView.tsx"
+      },
+      {
+        "fromSymbol": "MasterDetailView",
+        "toSymbol": "resolveMasterDetailLayers",
+        "callExpression": "resolveMasterDetailLayers",
+        "sourcePath": "src/features/stack/adapters/inbound/MasterDetailView.tsx"
+      },
+      {
+        "fromSymbol": "src/features/stack/adapters/inbound/MasterDetailView.tsx",
+        "toSymbol": "resolveStackBackTarget",
+        "callExpression": "resolveStackBackTarget",
+        "sourcePath": "src/features/stack/adapters/inbound/MasterDetailView.tsx"
+      },
+      {
+        "fromSymbol": "useNavigatorBack",
+        "toSymbol": "useContext",
+        "callExpression": "useContext",
+        "sourcePath": "src/features/stack/adapters/inbound/useNavigatorBack.ts"
+      },
+      {
+        "fromSymbol": "useNavigatorBack",
+        "toSymbol": "useNavigation",
+        "callExpression": "useNavigation",
+        "sourcePath": "src/features/stack/adapters/inbound/useNavigatorBack.ts"
+      },
+      {
+        "fromSymbol": "useNavigatorBack",
+        "toSymbol": "resolveStackBackTarget",
+        "callExpression": "resolveStackBackTarget",
+        "sourcePath": "src/features/stack/adapters/inbound/useNavigatorBack.ts"
+      },
+      {
+        "fromSymbol": "resolveMasterDetailLayout",
+        "toSymbol": "isSplitMasterDetail",
+        "callExpression": "isSplitMasterDetail",
+        "sourcePath": "src/features/stack/adapters/outbound/resolveMasterDetailLayout.ts"
+      },
+      {
+        "fromSymbol": "modulePath",
+        "toSymbol": "resolveExpoRouterRoutePath",
+        "callExpression": "resolveExpoRouterRoutePath",
+        "sourcePath": "src/features/stack/adapters/outbound/resolveMasterDetailLayout.ts"
+      },
+      {
+        "fromSymbol": "resolveMasterDetailLayout",
+        "toSymbol": "modulePath",
+        "callExpression": "modulePath",
+        "sourcePath": "src/features/stack/adapters/outbound/resolveMasterDetailLayout.ts"
+      },
+      {
+        "fromSymbol": "resolveMasterDetailLayout",
+        "toSymbol": "serializeJavaScriptLiteral",
+        "callExpression": "serializeJavaScriptLiteral",
+        "sourcePath": "src/features/stack/adapters/outbound/resolveMasterDetailLayout.ts"
       },
       {
         "fromSymbol": "src/features/tabs/adapters/inbound/BuiltInTabsPresentation.test.tsx",
@@ -16142,6 +17143,31 @@
         "sourcePath": "src/types/workspacePresentation.ts"
       },
       {
+        "fromSymbol": "MasterDetailStack",
+        "toType": "ComponentProps",
+        "sourcePath": "src/features/stack/adapters/inbound/MasterDetailStack.tsx"
+      },
+      {
+        "fromSymbol": "MasterDetailStack",
+        "toType": "Navigator",
+        "sourcePath": "src/features/stack/adapters/inbound/MasterDetailStack.tsx"
+      },
+      {
+        "fromSymbol": "MasterDetailStack",
+        "toType": "ReactNode",
+        "sourcePath": "src/features/stack/adapters/inbound/MasterDetailStack.tsx"
+      },
+      {
+        "fromSymbol": "MasterDetailStack",
+        "toType": "ResponsiveMasterDetailPresentation",
+        "sourcePath": "src/features/stack/adapters/inbound/MasterDetailStack.tsx"
+      },
+      {
+        "fromSymbol": "useNavigatorBack",
+        "toType": "NavigatorBack",
+        "sourcePath": "src/features/stack/adapters/inbound/useNavigatorBack.ts"
+      },
+      {
         "fromSymbol": "EmbeddedNavigator",
         "toType": "EmbeddedNavigatorProps",
         "sourcePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx"
@@ -16234,6 +17260,18 @@
         "toComponent": "TabTrigger",
         "jsxElement": "<TabTrigger href={route.href as Href} key={route.name} name={route.name} />",
         "sourcePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx"
+      },
+      {
+        "fromComponent": "MasterDetailStack",
+        "toComponent": "Navigator",
+        "jsxElement": "<Navigator\n      router={createMasterDetailRouter}\n      routerOptions={{ master, detail, presentation, resolveSize: resolveWindowResponsiveSize }}\n      screenOptions={screenOptions}\n    >",
+        "sourcePath": "src/features/stack/adapters/inbound/MasterDetailStack.tsx"
+      },
+      {
+        "fromComponent": "MasterDetailStack",
+        "toComponent": "MasterDetailView",
+        "jsxElement": "<MasterDetailView detail={detail} master={master} presentation={presentation} />",
+        "sourcePath": "src/features/stack/adapters/inbound/MasterDetailStack.tsx"
       },
       {
         "fromComponent": "WorkspaceNavigator",

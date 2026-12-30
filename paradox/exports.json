@@ -32,7 +32,7 @@
     "modulePath": "src/utils/createNavigatorPlan.ts",
     "sourceLocation": {
       "filePath": "src/utils/createNavigatorPlan.ts",
-      "line": 32,
+      "line": 33,
       "column": 1
     },
     "exportPaths": [
@@ -374,7 +374,7 @@
     "modulePath": "src/utils/generateNavigator.ts",
     "sourceLocation": {
       "filePath": "src/utils/generateNavigator.ts",
-      "line": 31,
+      "line": 32,
       "column": 1
     },
     "exportPaths": [
@@ -1064,6 +1064,42 @@
     "structuredRows": []
   },
   {
+    "name": "MasterDetailStack",
+    "title": null,
+    "description": "Present one Stack route tree as stacked screens or as master and detail panes, depending on the\nviewport. Both presentations share routes, URLs, history and mounted screens.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/stack/adapters/inbound/MasterDetailStack.tsx",
+    "sourceLocation": {
+      "filePath": "src/features/stack/adapters/inbound/MasterDetailStack.tsx",
+      "line": 15,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/masterDetail.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [
+      {
+        "label": "({\n  master,\n  detail,\n  presentation,\n  screenOptions,\n  children,\n}: { readonly detail: string; readonly master: string; readonly presentation: ResponsiveMasterDetailPresentation; readonly children?: ReactNode; readonly screenOptions?: ComponentProps<typeof Navigator>[\"screenOptions\"]; }) => import(\"react\").JSX.Element",
+        "parameters": [
+          {
+            "name": "{\n  master,\n  detail,\n  presentation,\n  screenOptions,\n  children,\n}",
+            "type": "{ readonly detail: string; readonly master: string; readonly presentation: ResponsiveMasterDetailPresentation; readonly children?: ReactNode; readonly screenOptions?: ComponentProps<typeof Navigator>[\"screenOptions\"]; }",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "import(\"react\").JSX.Element",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
     "name": "NativeFontAwesome5Family",
     "title": null,
     "description": "Regular-style Font Awesome 5 family adapter for Expo Native Tabs.",
@@ -1193,6 +1229,43 @@
     "relatedSymbols": [],
     "signatures": [],
     "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "NavigatorBack",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/masterDetail.ts",
+    "sourceLocation": {
+      "filePath": "src/types/masterDetail.ts",
+      "line": 2,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/masterDetail.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "back",
+        "kind": "property",
+        "type": "() => void",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "canGoBack",
+        "kind": "property",
+        "type": "boolean",
+        "required": true,
+        "description": null
+      }
+    ],
     "structuredRows": []
   },
   {
@@ -1762,6 +1835,37 @@
     "structuredRows": []
   },
   {
+    "name": "useNavigatorBack",
+    "title": null,
+    "description": "Read whether the current screen has a real back destination, for wiring an app bar's leading back\naction. Inside master-detail panes the master beside a detail is not a back destination.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/stack/adapters/inbound/useNavigatorBack.ts",
+    "sourceLocation": {
+      "filePath": "src/features/stack/adapters/inbound/useNavigatorBack.ts",
+      "line": 13,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/masterDetail.ts"
+    ],
+    "relatedSymbols": [
+      "NavigatorBack"
+    ],
+    "signatures": [
+      {
+        "label": "() => NavigatorBack",
+        "parameters": [],
+        "returnType": "NavigatorBack",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
     "name": "validateNavigator",
     "title": null,
     "description": "Structurally and semantically validate standalone navigator input without writing files.",
@@ -1874,7 +1978,7 @@
     "modulePath": "src/utils/validateNavigatorManifest.ts",
     "sourceLocation": {
       "filePath": "src/utils/validateNavigatorManifest.ts",
-      "line": 24,
+      "line": 25,
       "column": 1
     },
     "exportPaths": [

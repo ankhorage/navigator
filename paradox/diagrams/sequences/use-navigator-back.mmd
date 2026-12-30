@@ -1,0 +1,19 @@
+sequenceDiagram
+  participant participant_getParent as getParent
+  participant participant_getState as getState
+  participant participant_resolveStackBackTarget as resolveStackBackTarget
+  participant participant_useContext as useContext
+  participant participant_useNavigation as useNavigation
+  participant participant_useNavigatorBack as useNavigatorBack
+  participant_useNavigatorBack->>participant_useContext: useContext()
+  participant_useContext-->>participant_useNavigatorBack: return
+  participant_useNavigatorBack->>participant_useNavigation: useNavigation()
+  participant_useNavigation-->>participant_useNavigatorBack: return
+  participant_useNavigatorBack->>participant_resolveStackBackTarget: resolveStackBackTarget()
+  participant_resolveStackBackTarget->>participant_getState: navigator.getState()
+  participant_getState-->>participant_resolveStackBackTarget: return
+  participant_resolveStackBackTarget->>participant_resolveStackBackTarget: resolveStackBackTarget()
+  participant_resolveStackBackTarget->>participant_getParent: navigator.getParent()
+  participant_getParent-->>participant_resolveStackBackTarget: return
+  participant_resolveStackBackTarget-->>participant_resolveStackBackTarget: return
+  participant_resolveStackBackTarget-->>participant_useNavigatorBack: return

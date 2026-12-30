@@ -59,12 +59,25 @@ graph LR
   module_src_features_split_view_adapters_outbound_generateSplitViewLayoutFile_ts["src/features/split-view/adapters/outbound/generateSplitViewLayoutFile.ts"]
   module_src_features_split_view_application_resolveSplitViewAdapterPlan_ts["src/features/split-view/application/resolveSplitViewAdapterPlan.ts"]
   module_src_features_split_view_domain_addSplitViewDiagnostics_ts["src/features/split-view/domain/addSplitViewDiagnostics.ts"]
+  module_src_features_stack_adapters_inbound_createMasterDetailRouter_ts["src/features/stack/adapters/inbound/createMasterDetailRouter.ts"]
+  module_src_features_stack_adapters_inbound_MasterDetailBackContext_ts["src/features/stack/adapters/inbound/MasterDetailBackContext.ts"]
+  module_src_features_stack_adapters_inbound_MasterDetailPane_tsx["src/features/stack/adapters/inbound/MasterDetailPane.tsx"]
+  module_src_features_stack_adapters_inbound_MasterDetailStack_tsx["src/features/stack/adapters/inbound/MasterDetailStack.tsx"]
+  module_src_features_stack_adapters_inbound_MasterDetailView_tsx["src/features/stack/adapters/inbound/MasterDetailView.tsx"]
+  module_src_features_stack_adapters_inbound_useNavigatorBack_ts["src/features/stack/adapters/inbound/useNavigatorBack.ts"]
+  module_src_features_stack_adapters_outbound_resolveMasterDetailLayout_ts["src/features/stack/adapters/outbound/resolveMasterDetailLayout.ts"]
   module_src_features_stack_application_createStackAdapter_ts["src/features/stack/application/createStackAdapter.ts"]
   module_src_features_stack_domain_addExperimentalStackDiagnostics_ts["src/features/stack/domain/addExperimentalStackDiagnostics.ts"]
+  module_src_features_stack_domain_addMasterDetailDiagnostics_ts["src/features/stack/domain/addMasterDetailDiagnostics.ts"]
   module_src_features_stack_domain_addStackAdapterDiagnostics_ts["src/features/stack/domain/addStackAdapterDiagnostics.ts"]
+  module_src_features_stack_domain_ensureMasterRoute_ts["src/features/stack/domain/ensureMasterRoute.ts"]
+  module_src_features_stack_domain_isMasterDetailSelectionChange_ts["src/features/stack/domain/isMasterDetailSelectionChange.ts"]
+  module_src_features_stack_domain_isSplitMasterDetail_ts["src/features/stack/domain/isSplitMasterDetail.ts"]
   module_src_features_stack_domain_resolveEffectiveStackConfig_ts["src/features/stack/domain/resolveEffectiveStackConfig.ts"]
   module_src_features_stack_domain_resolveEffectiveStackConfigSource_ts["src/features/stack/domain/resolveEffectiveStackConfigSource.ts"]
+  module_src_features_stack_domain_resolveMasterDetailLayers_ts["src/features/stack/domain/resolveMasterDetailLayers.ts"]
   module_src_features_stack_domain_resolveNavigatorHeaderOwnership_ts["src/features/stack/domain/resolveNavigatorHeaderOwnership.ts"]
+  module_src_features_stack_domain_resolveStackBackTarget_ts["src/features/stack/domain/resolveStackBackTarget.ts"]
   module_src_features_stack_domain_shouldHideUnnamedGroupHeader_ts["src/features/stack/domain/shouldHideUnnamedGroupHeader.ts"]
   module_src_features_stack_domain_validateStackRouteOptions_ts["src/features/stack/domain/validateStackRouteOptions.ts"]
   module_src_features_tabs_adapters_inbound_BuiltInTabsPresentation_test_tsx["src/features/tabs/adapters/inbound/BuiltInTabsPresentation.test.tsx"]
@@ -104,10 +117,12 @@ graph LR
   module_src_features_workspace_adapters_outbound_generateWorkspaceLayout_ts["src/features/workspace/adapters/outbound/generateWorkspaceLayout.ts"]
   module_src_features_workspace_domain_resolveWorkspaceNavigation_test_ts["src/features/workspace/domain/resolveWorkspaceNavigation.test.ts"]
   module_src_features_workspace_domain_resolveWorkspaceNavigation_ts["src/features/workspace/domain/resolveWorkspaceNavigation.ts"]
+  module_src_masterDetail_ts["src/masterDetail.ts"]
   module_src_metadata_ts["src/metadata.ts"]
   module_src_navigator_ts["src/navigator.ts"]
   module_src_types_embeddedNavigation_ts["src/types/embeddedNavigation.ts"]
   module_src_types_headlessTabs_ts["src/types/headlessTabs.ts"]
+  module_src_types_masterDetail_ts["src/types/masterDetail.ts"]
   module_src_types_nativeIcons_ts["src/types/nativeIcons.ts"]
   module_src_types_navigatorCli_ts["src/types/navigatorCli.ts"]
   module_src_types_navigatorExamples_ts["src/types/navigatorExamples.ts"]
@@ -138,6 +153,7 @@ graph LR
   module_src_utils_resolveNavigatorIcon_test_ts["src/utils/resolveNavigatorIcon.test.ts"]
   module_src_utils_resolveNavigatorIcon_ts["src/utils/resolveNavigatorIcon.ts"]
   module_src_utils_resolveNavigatorRootDirectory_ts["src/utils/resolveNavigatorRootDirectory.ts"]
+  module_src_utils_resolveWindowResponsiveSize_ts["src/utils/resolveWindowResponsiveSize.ts"]
   module_src_utils_useHydrationSafeSize_ts["src/utils/useHydrationSafeSize.ts"]
   module_src_utils_validateNavigator_ts["src/utils/validateNavigator.ts"]
   module_src_utils_validateNavigatorBindings_ts["src/utils/validateNavigatorBindings.ts"]
@@ -164,6 +180,8 @@ graph LR
   module_tests_headlessTabsIcons_test_ts["tests/headlessTabsIcons.test.ts"]
   module_tests_headlessTabsPresentation_test_ts["tests/headlessTabsPresentation.test.ts"]
   module_tests_index_test_ts["tests/index.test.ts"]
+  module_tests_masterDetail_test_ts["tests/masterDetail.test.ts"]
+  module_tests_masterDetailRouter_test_ts["tests/masterDetailRouter.test.ts"]
   module_tests_packageBoundary_test_ts["tests/packageBoundary.test.ts"]
   module_tests_publicEntrypoints_test_ts["tests/publicEntrypoints.test.ts"]
   module_tests_resolveNavigatorHeaderOwnership_test_ts["tests/resolveNavigatorHeaderOwnership.test.ts"]
@@ -242,6 +260,8 @@ graph LR
   module_src_types_headlessTabs_ts --> export_HeadlessTabsThemeRoleResolver
   export_isNavigatorGenerationBindings["isNavigatorGenerationBindings"]
   module_src_utils_isNavigatorGenerationBindings_ts --> export_isNavigatorGenerationBindings
+  export_MasterDetailStack["MasterDetailStack"]
+  module_src_features_stack_adapters_inbound_MasterDetailStack_tsx --> export_MasterDetailStack
   export_NativeFontAwesome5Family["NativeFontAwesome5Family"]
   module_src_features_tabs_adapters_inbound_NativeFontAwesome5Family_ts --> export_NativeFontAwesome5Family
   export_NativeFontAwesome6Family["NativeFontAwesome6Family"]
@@ -254,6 +274,8 @@ graph LR
   module_src_features_tabs_adapters_inbound_NativeMaterialDesignIconsFamily_ts --> export_NativeMaterialDesignIconsFamily
   export_NAVIGATOR_PACKAGE_METADATA["NAVIGATOR_PACKAGE_METADATA"]
   module_src_constants_navigator_ts --> export_NAVIGATOR_PACKAGE_METADATA
+  export_NavigatorBack["NavigatorBack"]
+  module_src_types_masterDetail_ts --> export_NavigatorBack
   export_NavigatorExampleDescriptor["NavigatorExampleDescriptor"]
   module_src_types_navigatorExamples_ts --> export_NavigatorExampleDescriptor
   export_NavigatorExampleDescriptor -.-> export_NavigatorExampleId
@@ -287,6 +309,9 @@ graph LR
   module_src_features_catalog_domain_resolveNavigatorPreset_ts --> export_resolveNavigatorPreset
   export_resolveTabsNavigatorPlan["resolveTabsNavigatorPlan"]
   module_src_features_tabs_application_resolveTabsNavigatorPlan_ts --> export_resolveTabsNavigatorPlan
+  export_useNavigatorBack["useNavigatorBack"]
+  module_src_features_stack_adapters_inbound_useNavigatorBack_ts --> export_useNavigatorBack
+  export_useNavigatorBack -.-> export_NavigatorBack
   export_validateNavigator["validateNavigator"]
   module_src_utils_validateNavigator_ts --> export_validateNavigator
   export_validateNavigatorBindings["validateNavigatorBindings"]

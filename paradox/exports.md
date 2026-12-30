@@ -12,7 +12,7 @@ Publish the portable capabilities owned by Navigator.
 
 Kind: `function`
 Module: `src/utils/createNavigatorPlan.ts`
-Source: `src/utils/createNavigatorPlan.ts:32:1`
+Source: `src/utils/createNavigatorPlan.ts:33:1`
 
 Create a disposable, provider-aware plan from only the navigator desired-state slice.
 
@@ -134,7 +134,7 @@ Represent one declared route in the form consumed by Expo Router navigation and 
 
 Kind: `function`
 Module: `src/utils/generateNavigator.ts`
-Source: `src/utils/generateNavigator.ts:31:1`
+Source: `src/utils/generateNavigator.ts:32:1`
 
 Generate a structured deterministic Expo Router result from one resolved plan and narrow bindings.
 
@@ -361,6 +361,33 @@ Narrow unknown CLI or composer input to the portable generated-module binding sh
   - value: `unknown`
   - returns: `boolean`
 
+## MasterDetailStack
+
+Kind: `function`
+Module: `src/features/stack/adapters/inbound/MasterDetailStack.tsx`
+Source: `src/features/stack/adapters/inbound/MasterDetailStack.tsx:15:1`
+
+Present one Stack route tree as stacked screens or as master and detail panes, depending on the
+viewport. Both presentations share routes, URLs, history and mounted screens.
+
+### Signatures
+
+- `({
+  master,
+  detail,
+  presentation,
+  screenOptions,
+  children,
+}: { readonly detail: string; readonly master: string; readonly presentation: ResponsiveMasterDetailPresentation; readonly children?: ReactNode; readonly screenOptions?: ComponentProps<typeof Navigator>["screenOptions"]; }) => import("react").JSX.Element`
+  - {
+  master,
+  detail,
+  presentation,
+  screenOptions,
+  children,
+}: `{ readonly detail: string; readonly master: string; readonly presentation: ResponsiveMasterDetailPresentation; readonly children?: ReactNode; readonly screenOptions?: ComponentProps<typeof Navigator>["screenOptions"]; }`
+  - returns: `import("react").JSX.Element`
+
 ## NativeFontAwesome5Family
 
 Kind: `value`
@@ -408,6 +435,19 @@ Module: `src/constants/navigator.ts`
 Source: `src/constants/navigator.ts:4:14`
 
 Publish static Navigator package metadata without composing the runtime catalog.
+
+## NavigatorBack
+
+Kind: `type`
+Module: `src/types/masterDetail.ts`
+Source: `src/types/masterDetail.ts:2:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| back | property | `() => void` | yes |  |
+| canGoBack | property | `boolean` | yes |  |
 
 ## NavigatorExampleDescriptor
 
@@ -592,6 +632,20 @@ Resolve the Expo Router module/export and presentation for one tabs implementati
   - size: `NavigatorResponsiveSize`
   - returns: `TabsNavigatorPlan`
 
+## useNavigatorBack
+
+Kind: `function`
+Module: `src/features/stack/adapters/inbound/useNavigatorBack.ts`
+Source: `src/features/stack/adapters/inbound/useNavigatorBack.ts:13:1`
+
+Read whether the current screen has a real back destination, for wiring an app bar's leading back
+action. Inside master-detail panes the master beside a detail is not a back destination.
+
+### Signatures
+
+- `() => NavigatorBack`
+  - returns: `NavigatorBack`
+
 ## validateNavigator
 
 Kind: `function`
@@ -629,7 +683,7 @@ Validate only the narrow generated-module bindings required by a resolved naviga
 
 Kind: `function`
 Module: `src/utils/validateNavigatorManifest.ts`
-Source: `src/utils/validateNavigatorManifest.ts:24:1`
+Source: `src/utils/validateNavigatorManifest.ts:25:1`
 
 Validate one navigator desired-state slice for a concrete Expo Router target.
 
