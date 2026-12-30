@@ -4,18 +4,23 @@ import type {
   StackImplementationConfig,
 } from '@ankhorage/contracts/navigator';
 
-import { NAVIGATOR_ROUTER_POLICY } from '../../../constants/navigator.js';
+import {
+  NAVIGATOR_PACKAGE_METADATA,
+  NAVIGATOR_ROUTER_POLICY,
+} from '../../../constants/navigator.js';
 
 /*** Resolve a Stack implementation to its version- and platform-aware Expo Router adapter. */
 export function createStackAdapter(
   stack: StackImplementationConfig | undefined,
   platform: NavigatorRuntimePlatform,
   routerMajor: number | undefined,
+  splitMasterDetail = false,
 ): NavigatorAdapterPlan {
   const implementation = stack?.implementation ?? 'native';
   if (implementation === 'javascript') return createJavaScriptStackAdapter(routerMajor);
   if (implementation === 'experimental')
     return createExperimentalStackAdapter(platform, routerMajor);
+  if (splitMasterDetail) return createMasterDetailAdapter();
   return {
     id: 'stack.native',
     module: 'expo-router',
@@ -23,6 +28,18 @@ export function createStackAdapter(
     support: 'supported',
     stability: 'stable',
     limitations: [],
+  };
+}
+
+/*** Resolve the Navigator-owned Stack view that can place master and detail side by side. */
+function createMasterDetailAdapter(): NavigatorAdapterPlan {
+  return {
+    id: 'stack.native',
+    module: `${NAVIGATOR_PACKAGE_METADATA.packageName}/master-detail`,
+    exportName: 'MasterDetailStack',
+    support: 'supported',
+    stability: 'stable',
+    limitations: ['Master-detail screens change without native Stack transitions or swipe-back.'],
   };
 }
 

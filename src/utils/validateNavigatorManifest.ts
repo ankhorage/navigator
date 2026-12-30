@@ -12,6 +12,7 @@ import { resolveExpoRouterRoutePath } from '../features/routing/domain/resolveEx
 import { addSlotDiagnostics } from '../features/slot/domain/addSlotDiagnostics.js';
 import { addSplitViewDiagnostics } from '../features/split-view/domain/addSplitViewDiagnostics.js';
 import { addExperimentalStackDiagnostics } from '../features/stack/domain/addExperimentalStackDiagnostics.js';
+import { addMasterDetailDiagnostics } from '../features/stack/domain/addMasterDetailDiagnostics.js';
 import { addStackAdapterDiagnostics } from '../features/stack/domain/addStackAdapterDiagnostics.js';
 import { resolveEffectiveStackConfig } from '../features/stack/domain/resolveEffectiveStackConfig.js';
 import { validateStackRouteOptions } from '../features/stack/domain/validateStackRouteOptions.js';
@@ -65,6 +66,7 @@ function validateNode(
       : undefined;
   addUnsupportedAdapterDiagnostics(diagnostics, manifest, node, pointer, context, routerMajor);
   addSlotDiagnostics(diagnostics, node, pointer);
+  addMasterDetailDiagnostics(diagnostics, node, pointer, stackImplementation);
   validateInitialRoute(diagnostics, node, pointer);
 
   for (const [index, route] of node.routes.entries()) {
