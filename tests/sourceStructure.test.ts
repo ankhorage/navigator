@@ -25,6 +25,7 @@ test('keeps the catalog, routing, and navigation capabilities as peers, without 
     'constants',
     'embedded.ts',
     'features',
+    'geometry.ts',
     'masterDetail.ts',
     'metadata',
     'metadata.ts',

@@ -41,6 +41,10 @@
       "types": "./dist/metadata.d.ts",
       "default": "./dist/metadata.js"
     },
+    "./geometry": {
+      "types": "./dist/geometry.d.ts",
+      "default": "./dist/geometry.js"
+    },
     "./cli": {
       "types": "./dist/cli/createCliProvider.d.ts",
       "default": "./dist/cli/createCliProvider.js"
@@ -376,7 +380,7 @@
   },
   "devDependencies": {
     "@ankhorage/ankh": "^0.13.69",
-    "@ankhorage/devtools": "^4.0.71",
+    "@ankhorage/devtools": "^4.0.73",
     "@ankhorage/paradox": "^0.7.8",
     "@playwright/test": "^1.66.1",
     "@react-native-vector-icons/fontawesome": "^14.0.3",
