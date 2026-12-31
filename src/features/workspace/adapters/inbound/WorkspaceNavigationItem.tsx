@@ -1,5 +1,6 @@
 import { Pressable, StyleSheet, Text } from 'react-native';
 
+import { NAVIGATION_GEOMETRY } from '../../../../constants/navigationGeometry.js';
 import type { ResolvedWorkspaceNavigationRoute } from '../../../../types/workspaceNavigation.js';
 import type { WorkspaceNavigationAppearance } from '../../../../types/workspacePresentation.js';
 import { NavigatorTabIcon } from '../../../tabs/adapters/inbound/NavigatorTabIcon.js';
@@ -36,10 +37,15 @@ export function WorkspaceNavigationItem({
       onPress={() => onNavigate(route)}
     >
       {showIcon && route.icon !== undefined ? (
-        <NavigatorTabIcon color={color} icon={route.icon} />
+        <NavigatorTabIcon
+          color={color}
+          defaultSize={
+            vertical ? NAVIGATION_GEOMETRY.sidebar.iconSize : NAVIGATION_GEOMETRY.bottomBar.iconSize
+          }
+          icon={route.icon}
+        />
       ) : null}
       <Text
-        numberOfLines={vertical ? undefined : 1}
         style={[
           vertical ? null : styles.tabLabel,
           color === undefined ? null : { color },
@@ -58,20 +64,22 @@ function resolveForeground(appearance: undefined | WorkspaceNavigationAppearance
 }
 
 const styles = StyleSheet.create({
-  item: { alignItems: 'center', borderRadius: 8, minHeight: 44 },
+  item: { alignItems: 'center', borderRadius: NAVIGATION_GEOMETRY.itemRadius },
   row: {
     flexDirection: 'row',
-    gap: 8,
+    gap: NAVIGATION_GEOMETRY.sidebar.iconLabelGap,
     justifyContent: 'flex-start',
+    minHeight: NAVIGATION_GEOMETRY.sidebar.itemMinHeight,
     paddingHorizontal: 12,
   },
   tab: {
     flexGrow: 1,
-    gap: 2,
+    gap: NAVIGATION_GEOMETRY.bottomBar.iconLabelGap,
     justifyContent: 'center',
+    minHeight: NAVIGATION_GEOMETRY.bottomBar.minHeight,
     minWidth: 72,
     paddingHorizontal: 8,
-    paddingVertical: 6,
+    paddingVertical: 4,
   },
   tabLabel: { fontSize: 12 },
   disabled: { opacity: 0.45 },

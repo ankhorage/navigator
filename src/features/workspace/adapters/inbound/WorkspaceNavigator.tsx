@@ -2,13 +2,14 @@ import { Slot } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { NAVIGATION_GEOMETRY } from '../../../../constants/navigationGeometry.js';
 import type { ResolvedWorkspaceNavigationRoute } from '../../../../types/workspaceNavigation.js';
 import type {
   WorkspaceBranding,
   WorkspaceNavigationAppearance,
   WorkspaceNavigatorProps,
 } from '../../../../types/workspacePresentation.js';
-import { useHydrationSafeSize } from '../../../../utils/useHydrationSafeSize.js';
+import { useContainerResponsiveSize } from '../../../../utils/useContainerResponsiveSize.js';
 import { resolveWorkspaceNavigation } from '../../domain/resolveWorkspaceNavigation.js';
 
 import { useWorkspaceActions } from './useWorkspaceActions.js';
@@ -21,7 +22,7 @@ import { WorkspaceNavigationItem } from './WorkspaceNavigationItem.js';
 export function WorkspaceNavigator(props: WorkspaceNavigatorProps) {
   const { routes, activeRouteId, title, exit, presentation = {} } = props;
   const { background, branding, sidebar, topBar, showSidebarIcons = false } = presentation;
-  const size = useHydrationSafeSize();
+  const { size, onLayout } = useContainerResponsiveSize();
   const { menuOpen, setMenuOpen, navigate, leave } = useWorkspaceActions(props);
   const compact = size === 'compact';
   const compactMode = compact ? presentation.compactNavigation : undefined;
@@ -37,7 +38,7 @@ export function WorkspaceNavigator(props: WorkspaceNavigatorProps) {
   const body = { ...list, background, compact, medium: size === 'medium' };
 
   return (
-    <View style={styles.frame}>
+    <View style={styles.frame} onLayout={onLayout}>
       <SafeAreaView
         edges={splitInset ? ['top', 'left', 'right'] : undefined}
         style={[styles.root, tint(topBar?.background ?? background)]}
@@ -102,7 +103,7 @@ function WorkspaceBody({
           navigation={navigation}
           showIcons={showIcons}
           title={title}
-          width={medium ? 220 : 280}
+          width={medium ? 220 : NAVIGATION_GEOMETRY.sidebar.width}
           onNavigate={onNavigate}
         />
       ) : null}
@@ -145,7 +146,7 @@ function WorkspaceNavigationOverlay({
         navigation={navigation}
         showIcons={showIcons}
         title={title}
-        width={280}
+        width={NAVIGATION_GEOMETRY.sidebar.width}
         onNavigate={onNavigate}
       />
     </View>
@@ -180,7 +181,10 @@ function WorkspaceNavigationList({
         tint(appearance?.background),
         appearance?.divider === undefined
           ? null
-          : { borderRightColor: appearance.divider, borderRightWidth: StyleSheet.hairlineWidth },
+          : {
+              borderRightColor: appearance.divider,
+              borderRightWidth: NAVIGATION_GEOMETRY.borderWidth,
+            },
       ]}
     >
       <WorkspaceNavigationTitle appearance={appearance} branding={branding} title={title} />

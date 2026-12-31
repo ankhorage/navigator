@@ -1,6 +1,7 @@
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { NAVIGATION_GEOMETRY } from '../../../../constants/navigationGeometry.js';
 import type { ResolvedWorkspaceNavigationRoute } from '../../../../types/workspaceNavigation.js';
 import type { WorkspaceNavigationAppearance } from '../../../../types/workspacePresentation.js';
 
@@ -83,7 +84,7 @@ function renderWorkspaceBarItems(
 }
 
 const styles = StyleSheet.create({
-  bar: { borderTopColor: '#d1d5db', borderTopWidth: StyleSheet.hairlineWidth },
-  content: { flexGrow: 1, gap: 4, padding: 4 },
-  rootContent: { flexDirection: 'row', flexWrap: 'wrap', gap: 4, padding: 4 },
+  bar: { borderTopColor: '#d1d5db', borderTopWidth: NAVIGATION_GEOMETRY.borderWidth },
+  content: { flexGrow: 1, gap: 4, paddingHorizontal: 4 },
+  rootContent: { flexDirection: 'row', flexWrap: 'wrap', gap: 4, paddingHorizontal: 4 },
 });

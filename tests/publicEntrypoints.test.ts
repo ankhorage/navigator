@@ -52,6 +52,7 @@ const publicSymbols = {
     'HeadlessTabsIcon',
     'HeadlessTabsBrandingMediaResolver',
     'HeadlessTabsLayout',
+    'NAVIGATION_GEOMETRY',
     'HeadlessTabsPresentation',
     'HeadlessTabsPresentationOrientation',
     'HeadlessTabsPresentationProps',

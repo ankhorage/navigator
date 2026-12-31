@@ -33,8 +33,8 @@ void mock.module('react-native', () => ({
   Text,
   View,
 }));
-void mock.module('../../../../utils/useHydrationSafeSize.js', () => ({
-  useHydrationSafeSize: () => size,
+void mock.module('../../../../utils/useContainerResponsiveSize.js', () => ({
+  useContainerResponsiveSize: () => ({ size, onLayout: () => undefined }),
 }));
 void mock.module('@react-native-vector-icons/fontawesome', () => ({ FontAwesome: Glyph }));
 void mock.module('@react-native-vector-icons/fontawesome5', () => ({ FontAwesome5: Glyph }));
@@ -96,7 +96,9 @@ test('shows every visible destination with icons and states in the compact botto
     { disabled: false, selected: true },
     { disabled: true, selected: false },
   ]);
-  expect(findAll(tree, NavigatorTabIcon)).toEqual([{ color: 'on-active', icon: { name: 'home' } }]);
+  expect(findAll(tree, NavigatorTabIcon)).toMatchObject([
+    { color: 'on-active', defaultSize: 24, icon: { name: 'home' } },
+  ]);
 
   (links[1]?.onPress as () => void)();
   (links[2]?.onPress as () => void)();

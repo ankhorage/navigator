@@ -7,11 +7,16 @@ import type { ComponentType } from 'react';
 import type { ColorValue, ImageSourcePropType } from 'react-native';
 import { Image } from 'react-native';
 
+import { NAVIGATION_GEOMETRY } from '../../../../constants/navigationGeometry.js';
 import type { HeadlessTabsIcon } from '../../../../types/headlessTabs.js';
 
 /*** Render one route icon as a named vector glyph or a consumer-resolved media source. */
-export function NavigatorTabIcon({ color, icon }: NavigatorTabIconProps) {
-  const size = typeof icon.size === 'number' ? icon.size : DEFAULT_ICON_SIZE;
+export function NavigatorTabIcon({
+  color,
+  defaultSize = NAVIGATION_GEOMETRY.bottomBar.iconSize,
+  icon,
+}: NavigatorTabIconProps) {
+  const size = typeof icon.size === 'number' ? icon.size : defaultSize;
   const resolvedColor = color ?? icon.color;
   if ('source' in icon) {
     if (!isRenderableImageSource(icon.source)) return null;
@@ -42,6 +47,8 @@ interface NavigatorTabIconProps {
     readonly color?: string;
     readonly size?: number | string;
   };
+  /** Glyph size for the hosting chrome when the icon does not author one. */
+  defaultSize?: number;
 }
 
 /*** Accept only sources an application resolver produced; unresolved portable references are skipped. */
@@ -54,8 +61,6 @@ function isRenderableImageSource(source: unknown): source is ImageSourcePropType
     typeof (source as { readonly uri?: unknown }).uri === 'string'
   );
 }
-
-const DEFAULT_ICON_SIZE = 24;
 
 type VectorIconComponent = ComponentType<{
   color: ColorValue | undefined;

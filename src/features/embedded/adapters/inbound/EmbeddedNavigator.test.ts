@@ -19,8 +19,12 @@ void mock.module('@react-navigation/bottom-tabs', () => ({
 void mock.module('@react-navigation/drawer', () => ({
   createDrawerNavigator: createNavigatorStub,
 }));
-void mock.module('../../../../utils/useHydrationSafeSize.js', () => ({
-  useHydrationSafeSize: () => 'compact',
+void mock.module('react-native', () => ({
+  StyleSheet: { create: (styles: unknown) => styles },
+  View: () => null,
+}));
+void mock.module('../../../../utils/useContainerResponsiveSize.js', () => ({
+  useContainerResponsiveSize: () => ({ size: 'compact', onLayout: () => undefined }),
 }));
 void mock.module('../../../tabs/adapters/inbound/BuiltInTabsPresentation.js', () => ({
   BuiltInTabsPresentation: () => null,
@@ -43,6 +47,10 @@ const renderElement = (element: ReactElement) =>
   (element.type as (input: unknown) => ReactElement)(element.props) as ReactElement<
     Record<string, unknown>
   >;
+
+/*** Unwrap the measured container around the embedded headless tab navigator. */
+const renderContained = (tabs: ReactElement) =>
+  renderElement(renderElement(tabs)).props.children as ReactElement<Record<string, unknown>>;
 
 const props = {
   manifest: { type: 'stack' as const, routes: [{ name: 'home', screenId: 'home' }] },
@@ -131,7 +139,7 @@ test('uses the canonical headless responsive presentation instead of the default
   });
   const node = tree.props.children.props.children;
   const tabs = renderElement(node);
-  const headlessTabs = renderElement(renderElement(tabs));
+  const headlessTabs = renderContained(tabs);
 
   expect(headlessTabs.props.screenOptions).toEqual({ tabBarPosition: 'top' });
   expect(headlessTabs.props.tabBar).toBeTypeOf('function');
@@ -164,7 +172,7 @@ test('resolves declared headless appearance and branding for the embedded tab ba
     },
   });
   const tabs = renderElement(tree.props.children.props.children);
-  const navigator = renderElement(renderElement(tabs));
+  const navigator = renderContained(tabs);
   const tabBar = navigator.props.tabBar as (
     props: unknown,
   ) => ReactElement<Record<string, unknown>>;

@@ -89,6 +89,10 @@ test('gives implementation modules one matching export before private declaratio
       continue;
     }
     const local = relative(sourceRoot, file);
+    if (local === 'constants/navigationGeometry.ts') {
+      expect(exports.map(exportedName), local).toEqual(['NAVIGATION_GEOMETRY']);
+      continue;
+    }
     if (local === 'constants/navigator.ts') {
       expect(exports.length, local).toBe(2);
       expect(exports.map(exportedName), local).toEqual([

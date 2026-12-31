@@ -114,14 +114,14 @@ test('contains wide and square branding logos within the sidebar image area', ()
 });
 
 test.each([
-  ['rail', 'Calendar', 2],
-  ['rail', 'Approvals', 2],
-  ['sidebar', 'Approvals', 1],
-  ['horizontal', 'Approvals', 1],
-] as const)('renders the canonical %s label %s', (orientation, label, lines) => {
+  ['rail', 'Calendar'],
+  ['sidebar', 'Approvals'],
+  ['bottom', 'Approvals'],
+  ['top', 'Approvals'],
+] as const)('lets the %s label %s wrap instead of truncating', (presentation, label) => {
   const item = NavigatorTabItem({
     appearance,
-    orientation,
+    presentation,
     item: {
       accessibilityState: { disabled: false, selected: false },
       active: false,
@@ -133,7 +133,8 @@ test.each([
     },
   });
 
-  expect(findElement(item, Text)?.props).toMatchObject({ children: label, numberOfLines: lines });
+  expect(findElement(item, Text)?.props.children).toBe(label);
+  expect(findElement(item, Text)?.props.numberOfLines).toBeUndefined();
 });
 
 /*** Unwrap the vertical presentation down to its outermost host element. */

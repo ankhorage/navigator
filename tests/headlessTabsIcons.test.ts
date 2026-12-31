@@ -87,7 +87,7 @@ const appearance = {
 /*** Render one item through the built-in tab item chrome and return its host elements. */
 function render(
   icon: HeadlessTabsItem['icon'],
-  orientation: 'horizontal' | 'rail' | 'sidebar' = 'horizontal',
+  presentation: 'bottom' | 'rail' | 'sidebar' = 'bottom',
   withAppearance = true,
   badge?: ReactNode,
 ): Host[] {
@@ -103,7 +103,11 @@ function render(
     onPress: () => undefined,
   };
   return flatten(
-    NavigatorTabItem({ appearance: withAppearance ? appearance : undefined, item, orientation }),
+    NavigatorTabItem({
+      appearance: withAppearance ? appearance : undefined,
+      item,
+      presentation,
+    }),
   );
 }
 
@@ -133,7 +137,7 @@ test('renders named icons through each supported vector family with the theme fo
 });
 
 test('defaults named icons to Ionicons and honors authored size and color without a theme', () => {
-  const [glyph] = glyphs(render({ color: '#123456', name: 'home', size: 32 }, 'horizontal', false));
+  const [glyph] = glyphs(render({ color: '#123456', name: 'home', size: 32 }, 'bottom', false));
   expect(glyph?.props).toMatchObject({
     'data-color': '#123456',
     'data-family': 'Ionicons',
@@ -142,12 +146,13 @@ test('defaults named icons to Ionicons and honors authored size and color withou
 });
 
 test('renders resolved media sources in every built-in orientation', () => {
-  for (const orientation of ['horizontal', 'rail', 'sidebar'] as const) {
+  for (const orientation of ['bottom', 'rail', 'sidebar'] as const) {
     const image = render({ source: { uri: 'https://example.test/a.png' } }, orientation).find(
       ({ type }) => type === 'image',
     );
     expect(image?.props.source).toEqual({ uri: 'https://example.test/a.png' });
-    expect(image?.props.style).toMatchObject({ height: 24, tintColor: '#abcdef', width: 24 });
+    const size = orientation === 'sidebar' ? 20 : 24;
+    expect(image?.props.style).toMatchObject({ height: size, tintColor: '#abcdef', width: size });
   }
 });
 
@@ -182,7 +187,7 @@ test('places sidebar icons left of the label while rail and bottom navigation st
   const icon = { name: 'home' };
   expect(contentStyle(render(icon, 'sidebar'))).toMatchObject({ flexDirection: 'row' });
   expect(contentStyle(render(icon, 'rail')).flexDirection).toBeUndefined();
-  expect(contentStyle(render(icon, 'horizontal')).flexDirection).toBeUndefined();
+  expect(contentStyle(render(icon, 'bottom')).flexDirection).toBeUndefined();
   const hosts = render(icon, 'sidebar');
   expect(hosts.findIndex(({ type }) => type === 'i')).toBeLessThan(
     hosts.findIndex(({ props }) => props.children === 'Home'),
@@ -207,7 +212,7 @@ function itemStyle(
     onPress: () => undefined,
     ...overrides,
   };
-  const [pressable] = flatten(NavigatorTabItem({ appearance, item, orientation: 'sidebar' }));
+  const [pressable] = flatten(NavigatorTabItem({ appearance, item, presentation: 'sidebar' }));
   const style = pressable?.props.style as (state: { pressed: boolean }) => unknown[];
   const resolved = style({ pressed })[1];
   interaction.focused = false;
