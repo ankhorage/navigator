@@ -132,7 +132,7 @@
     "modulePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx",
     "sourceLocation": {
       "filePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx",
-      "line": 28,
+      "line": 29,
       "column": 1
     },
     "exportPaths": [
@@ -689,7 +689,7 @@
     "modulePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx",
     "sourceLocation": {
       "filePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx",
-      "line": 30,
+      "line": 31,
       "column": 1
     },
     "exportPaths": [
@@ -1203,6 +1203,28 @@
     },
     "exportPaths": [
       "src/features/tabs/nativeIcons.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "NAVIGATION_GEOMETRY",
+    "title": null,
+    "description": "Navigator-owned navigation chrome geometry in logical units (Ankhorage Design Geometry v1.0).\nHeights are minimums that grow with content and font scaling; safe-area insets are added on top.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "value",
+    "modulePath": "src/constants/navigationGeometry.ts",
+    "sourceLocation": {
+      "filePath": "src/constants/navigationGeometry.ts",
+      "line": 5,
+      "column": 14
+    },
+    "exportPaths": [
+      "src/features/tabs/tabs.ts"
     ],
     "relatedSymbols": [],
     "signatures": [],
@@ -2338,7 +2360,7 @@
     "modulePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx",
     "sourceLocation": {
       "filePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx",
-      "line": 21,
+      "line": 22,
       "column": 1
     },
     "exportPaths": [

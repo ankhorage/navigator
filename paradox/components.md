@@ -2,7 +2,7 @@
 
 ## EmbeddedNavigator
 
-Source: `src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx:28:1`
+Source: `src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx:29:1`
 
 Mount an AppNavigatorManifest in navigation state isolated from its Expo Router host.
 
@@ -19,7 +19,7 @@ Export paths: `src/embedded.ts`
 
 ## HeadlessTabsLayout
 
-Source: `src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx:30:1`
+Source: `src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx:31:1`
 
 Render one stable headless Expo Router tab topology with Navigator-owned presentations.
 
@@ -55,7 +55,7 @@ Export paths: `src/masterDetail.ts`
 
 ## WorkspaceNavigator
 
-Source: `src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx:21:1`
+Source: `src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx:22:1`
 
 Render accessible, consumer-themeable workspace navigation around Expo Router page content.
 

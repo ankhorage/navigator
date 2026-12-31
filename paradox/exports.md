@@ -47,7 +47,7 @@ Define an immutable, duplicate-free custom navigator registry for one compositio
 
 Kind: `function`
 Module: `src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx`
-Source: `src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx:28:1`
+Source: `src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx:29:1`
 
 Mount an AppNavigatorManifest in navigation state isolated from its Expo Router host.
 
@@ -238,7 +238,7 @@ Source: `src/types/headlessTabs.ts:22:1`
 
 Kind: `function`
 Module: `src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx`
-Source: `src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx:30:1`
+Source: `src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx:31:1`
 
 Render one stable headless Expo Router tab topology with Navigator-owned presentations.
 
@@ -427,6 +427,15 @@ Module: `src/features/tabs/adapters/inbound/NativeMaterialDesignIconsFamily.ts`
 Source: `src/features/tabs/adapters/inbound/NativeMaterialDesignIconsFamily.ts:6:14`
 
 Material Design Icons family adapter for Expo Native Tabs.
+
+## NAVIGATION_GEOMETRY
+
+Kind: `value`
+Module: `src/constants/navigationGeometry.ts`
+Source: `src/constants/navigationGeometry.ts:5:14`
+
+Navigator-owned navigation chrome geometry in logical units (Ankhorage Design Geometry v1.0).
+Heights are minimums that grow with content and font scaling; safe-area insets are added on top.
 
 ## NAVIGATOR_PACKAGE_METADATA
 
@@ -792,7 +801,7 @@ Source: `src/types/workspaceNavigation.ts:4:1`
 
 Kind: `function`
 Module: `src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx`
-Source: `src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx:21:1`
+Source: `src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx:22:1`
 
 Render accessible, consumer-themeable workspace navigation around Expo Router page content.
 

@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v3.18.1",
+      "value": "v3.19.0",
       "color": "cb3837"
     },
     {
@@ -235,6 +235,14 @@
       ],
       "exports": [
         "default"
+      ]
+    },
+    {
+      "path": "src/constants/navigationGeometry.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "NAVIGATION_GEOMETRY"
       ]
     },
     {
@@ -514,7 +522,7 @@
         "src/features/tabs/domain/resolveHeadlessTabsPresentation.ts",
         "src/types/embeddedNavigation.ts",
         "src/types/headlessTabs.ts",
-        "src/utils/useHydrationSafeSize.ts"
+        "src/utils/useContainerResponsiveSize.ts"
       ],
       "exports": [
         "EmbeddedNavigator"
@@ -527,6 +535,7 @@
         "src/features/tabs/adapters/inbound/BuiltInTabsPresentation.tsx",
         "src/features/tabs/adapters/inbound/NavigatorTabItem.tsx",
         "src/features/tabs/domain/resolveHeadlessTabsPresentation.ts",
+        "src/features/tabs/domain/resolveNavigationPanelStyle.ts",
         "src/types/embeddedNavigation.ts",
         "src/types/headlessTabs.ts",
         "src/utils/resolveNavigatorIcon.ts"
@@ -975,6 +984,7 @@
       "path": "src/features/tabs/adapters/inbound/HeadlessTabsBody.tsx",
       "isEntrypoint": false,
       "dependencies": [
+        "src/constants/navigationGeometry.ts",
         "src/features/tabs/adapters/inbound/HeadlessTabsViewport.tsx",
         "src/types/headlessTabs.ts"
       ],
@@ -991,8 +1001,9 @@
         "src/features/tabs/adapters/inbound/NavigatorTabTrigger.tsx",
         "src/features/tabs/adapters/inbound/resolveHeadlessTabsAppearance.ts",
         "src/features/tabs/domain/resolveHeadlessTabsPrimaryNavigation.ts",
+        "src/features/tabs/domain/resolveNavigationPanelStyle.ts",
         "src/types/headlessTabs.ts",
-        "src/utils/useHydrationSafeSize.ts"
+        "src/utils/useContainerResponsiveSize.ts"
       ],
       "exports": [
         "HeadlessTabsLayout"
@@ -1060,6 +1071,7 @@
       "path": "src/features/tabs/adapters/inbound/NavigatorTabIcon.tsx",
       "isEntrypoint": false,
       "dependencies": [
+        "src/constants/navigationGeometry.ts",
         "src/types/headlessTabs.ts"
       ],
       "exports": [
@@ -1070,6 +1082,7 @@
       "path": "src/features/tabs/adapters/inbound/NavigatorTabItem.tsx",
       "isEntrypoint": false,
       "dependencies": [
+        "src/constants/navigationGeometry.ts",
         "src/features/tabs/adapters/inbound/NavigatorTabIcon.tsx",
         "src/types/headlessTabs.ts"
       ],
@@ -1197,6 +1210,16 @@
       ]
     },
     {
+      "path": "src/features/tabs/domain/resolveNavigationPanelStyle.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/constants/navigationGeometry.ts"
+      ],
+      "exports": [
+        "resolveNavigationPanelStyle"
+      ]
+    },
+    {
       "path": "src/features/tabs/nativeIcons.ts",
       "isEntrypoint": true,
       "dependencies": [],
@@ -1223,7 +1246,8 @@
         "HeadlessTabsResolvedAppearance",
         "HeadlessTabsRoute",
         "HeadlessTabsSidebarCollapse",
-        "HeadlessTabsThemeRoleResolver"
+        "HeadlessTabsThemeRoleResolver",
+        "NAVIGATION_GEOMETRY"
       ]
     },
     {
@@ -1241,6 +1265,7 @@
       "path": "src/features/workspace/adapters/inbound/WorkspaceBottomInset.tsx",
       "isEntrypoint": false,
       "dependencies": [
+        "src/constants/navigationGeometry.ts",
         "src/features/workspace/adapters/inbound/WorkspaceNavigationItem.tsx",
         "src/types/workspaceNavigation.ts",
         "src/types/workspacePresentation.ts"
@@ -1263,6 +1288,7 @@
       "path": "src/features/workspace/adapters/inbound/WorkspaceHeader.tsx",
       "isEntrypoint": false,
       "dependencies": [
+        "src/constants/navigationGeometry.ts",
         "src/features/workspace/adapters/inbound/WorkspaceBrand.tsx",
         "src/types/workspaceNavigation.ts",
         "src/types/workspacePresentation.ts"
@@ -1275,6 +1301,7 @@
       "path": "src/features/workspace/adapters/inbound/WorkspaceNavigationItem.tsx",
       "isEntrypoint": false,
       "dependencies": [
+        "src/constants/navigationGeometry.ts",
         "src/features/tabs/adapters/inbound/NavigatorTabIcon.tsx",
         "src/types/workspaceNavigation.ts",
         "src/types/workspacePresentation.ts"
@@ -1295,6 +1322,7 @@
       "path": "src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx",
       "isEntrypoint": false,
       "dependencies": [
+        "src/constants/navigationGeometry.ts",
         "src/features/workspace/adapters/inbound/useWorkspaceActions.ts",
         "src/features/workspace/adapters/inbound/WorkspaceBottomInset.tsx",
         "src/features/workspace/adapters/inbound/WorkspaceBrand.tsx",
@@ -1303,7 +1331,7 @@
         "src/features/workspace/domain/resolveWorkspaceNavigation.ts",
         "src/types/workspaceNavigation.ts",
         "src/types/workspacePresentation.ts",
-        "src/utils/useHydrationSafeSize.ts"
+        "src/utils/useContainerResponsiveSize.ts"
       ],
       "exports": [
         "WorkspaceNavigator"
@@ -1768,11 +1796,32 @@
       ]
     },
     {
-      "path": "src/utils/resolveWindowResponsiveSize.ts",
+      "path": "src/utils/resolveResponsiveSize.ts",
       "isEntrypoint": false,
       "dependencies": [],
       "exports": [
+        "resolveResponsiveSize"
+      ]
+    },
+    {
+      "path": "src/utils/resolveWindowResponsiveSize.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/utils/resolveResponsiveSize.ts"
+      ],
+      "exports": [
         "resolveWindowResponsiveSize"
+      ]
+    },
+    {
+      "path": "src/utils/useContainerResponsiveSize.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/utils/resolveResponsiveSize.ts",
+        "src/utils/useHydrationSafeSize.ts"
+      ],
+      "exports": [
+        "useContainerResponsiveSize"
       ]
     },
     {
@@ -2067,6 +2116,16 @@
       "exports": []
     },
     {
+      "path": "tests/navigationGeometry.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/constants/navigationGeometry.ts",
+        "src/features/tabs/domain/resolveNavigationPanelStyle.ts",
+        "src/utils/resolveResponsiveSize.ts"
+      ],
+      "exports": []
+    },
+    {
       "path": "tests/packageBoundary.test.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -2274,7 +2333,7 @@
       "modulePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx",
       "sourceLocation": {
         "filePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx",
-        "line": 28,
+        "line": 29,
         "column": 1
       },
       "exportPaths": [
@@ -2831,7 +2890,7 @@
       "modulePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx",
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx",
-        "line": 30,
+        "line": 31,
         "column": 1
       },
       "exportPaths": [
@@ -3345,6 +3404,28 @@
       },
       "exportPaths": [
         "src/features/tabs/nativeIcons.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "NAVIGATION_GEOMETRY",
+      "title": null,
+      "description": "Navigator-owned navigation chrome geometry in logical units (Ankhorage Design Geometry v1.0).\nHeights are minimums that grow with content and font scaling; safe-area insets are added on top.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "value",
+      "modulePath": "src/constants/navigationGeometry.ts",
+      "sourceLocation": {
+        "filePath": "src/constants/navigationGeometry.ts",
+        "line": 5,
+        "column": 14
+      },
+      "exportPaths": [
+        "src/features/tabs/tabs.ts"
       ],
       "relatedSymbols": [],
       "signatures": [],
@@ -4480,7 +4561,7 @@
       "modulePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx",
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx",
-        "line": 21,
+        "line": 22,
         "column": 1
       },
       "exportPaths": [
@@ -4714,7 +4795,7 @@
       "modulePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx",
       "sourceLocation": {
         "filePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx",
-        "line": 28,
+        "line": 29,
         "column": 1
       },
       "exportPaths": [
@@ -4768,7 +4849,7 @@
       "modulePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx",
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx",
-        "line": 30,
+        "line": 31,
         "column": 1
       },
       "exportPaths": [
@@ -4883,7 +4964,7 @@
       "modulePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx",
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx",
-        "line": 21,
+        "line": 22,
         "column": 1
       },
       "exportPaths": [
@@ -5894,7 +5975,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.test.ts",
-        "line": 37,
+        "line": 41,
         "column": 7
       }
     },
@@ -5905,7 +5986,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.test.ts",
-        "line": 42,
+        "line": 46,
+        "column": 7
+      }
+    },
+    {
+      "name": "renderContained",
+      "description": "Unwrap the measured container around the embedded headless tab navigator.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.test.ts",
+        "line": 52,
         "column": 7
       }
     },
@@ -5916,7 +6008,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.test.ts",
-        "line": 92,
+        "line": 100,
         "column": 9
       }
     },
@@ -5927,7 +6019,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.test.ts",
-        "line": 141,
+        "line": 149,
         "column": 9
       }
     },
@@ -5938,7 +6030,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx",
-        "line": 28,
+        "line": 29,
         "column": 1
       }
     },
@@ -5949,7 +6041,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx",
-        "line": 56,
+        "line": 57,
         "column": 1
       }
     },
@@ -5960,7 +6052,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx",
-        "line": 92,
+        "line": 93,
         "column": 1
       }
     },
@@ -5971,7 +6063,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx",
-        "line": 129,
+        "line": 130,
         "column": 1
       }
     },
@@ -5982,7 +6074,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx",
-        "line": 167,
+        "line": 168,
         "column": 1
       }
     },
@@ -5993,7 +6085,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx",
-        "line": 219,
+        "line": 220,
         "column": 1
       }
     },
@@ -6004,7 +6096,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx",
-        "line": 246,
+        "line": 247,
         "column": 1
       }
     },
@@ -6015,7 +6107,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx",
-        "line": 283,
+        "line": 284,
         "column": 1
       }
     },
@@ -6026,7 +6118,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/embedded/adapters/inbound/EmbeddedTabsPresentation.tsx",
-        "line": 16,
+        "line": 18,
         "column": 1
       }
     },
@@ -6037,7 +6129,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/embedded/adapters/inbound/EmbeddedTabsPresentation.tsx",
-        "line": 69,
+        "line": 78,
         "column": 1
       }
     },
@@ -7049,7 +7141,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/inbound/BuiltInTabsPresentation.tsx",
-        "line": 129,
+        "line": 127,
         "column": 1
       }
     },
@@ -7060,7 +7152,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/inbound/HeadlessTabsBody.tsx",
-        "line": 9,
+        "line": 10,
         "column": 1
       }
     },
@@ -7071,7 +7163,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx",
-        "line": 30,
+        "line": 31,
         "column": 1
       }
     },
@@ -7109,13 +7201,24 @@
       }
     },
     {
+      "name": "resolveLeadingPanelStyle",
+      "description": "Size the leading navigation panel; custom chrome keeps owning its own dimensions.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx",
+        "line": 186,
+        "column": 1
+      }
+    },
+    {
       "name": "resolveHeadlessTabsPresentationOrientation",
       "description": "Resolve the actual selected presentation direction without changing Navigator-owned geometry.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx",
-        "line": 202,
+        "line": 201,
         "column": 1
       }
     },
@@ -7126,7 +7229,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx",
-        "line": 221,
+        "line": 219,
         "column": 1
       }
     },
@@ -7137,7 +7240,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx",
-        "line": 236,
+        "line": 234,
         "column": 1
       }
     },
@@ -7148,7 +7251,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx",
-        "line": 252,
+        "line": 250,
         "column": 9
       }
     },
@@ -7170,7 +7273,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/inbound/NavigatorTabIcon.tsx",
-        "line": 13,
+        "line": 14,
         "column": 1
       }
     },
@@ -7181,7 +7284,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/inbound/NavigatorTabIcon.tsx",
-        "line": 48,
+        "line": 55,
         "column": 1
       }
     },
@@ -7192,7 +7295,29 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/inbound/NavigatorTabItem.tsx",
-        "line": 13,
+        "line": 14,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolvePresentationGeometry",
+      "description": "Resolve the glyph size and minimum item box of one built-in presentation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/tabs/adapters/inbound/NavigatorTabItem.tsx",
+        "line": 62,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveLabelStyle",
+      "description": "Resolve label emphasis, centering rail labels under their glyph.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/tabs/adapters/inbound/NavigatorTabItem.tsx",
+        "line": 77,
         "column": 1
       }
     },
@@ -7203,7 +7328,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/inbound/NavigatorTabItem.tsx",
-        "line": 72,
+        "line": 99,
         "column": 1
       }
     },
@@ -7791,6 +7916,17 @@
       }
     },
     {
+      "name": "resolveNavigationPanelStyle",
+      "description": "Resolve one navigation panel's size and safe-area padding. Each inset is consumed once here and\nwidens side panels, so it never shrinks their visual size.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/tabs/domain/resolveNavigationPanelStyle.ts",
+        "line": 7,
+        "column": 1
+      }
+    },
+    {
       "name": "useWorkspaceActions",
       "description": "Own compact menu state and the Expo Router transitions shared by every destination surface.",
       "see": [],
@@ -7830,7 +7966,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/WorkspaceBottomInset.tsx",
-        "line": 12,
+        "line": 13,
         "column": 1
       }
     },
@@ -7841,7 +7977,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/WorkspaceBottomInset.tsx",
-        "line": 65,
+        "line": 66,
         "column": 1
       }
     },
@@ -7863,7 +7999,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/WorkspaceHeader.tsx",
-        "line": 12,
+        "line": 13,
         "column": 1
       }
     },
@@ -7874,7 +8010,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/WorkspaceHeader.tsx",
-        "line": 65,
+        "line": 66,
         "column": 1
       }
     },
@@ -7885,7 +8021,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/WorkspaceNavigationItem.tsx",
-        "line": 8,
+        "line": 9,
         "column": 1
       }
     },
@@ -7896,7 +8032,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/WorkspaceNavigationItem.tsx",
-        "line": 56,
+        "line": 62,
         "column": 1
       }
     },
@@ -7995,7 +8131,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.test.ts",
-        "line": 179,
+        "line": 181,
         "column": 1
       }
     },
@@ -8006,7 +8142,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.test.ts",
-        "line": 184,
+        "line": 186,
         "column": 1
       }
     },
@@ -8017,7 +8153,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.test.ts",
-        "line": 204,
+        "line": 206,
         "column": 1
       }
     },
@@ -8028,7 +8164,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.test.ts",
-        "line": 212,
+        "line": 214,
         "column": 1
       }
     },
@@ -8039,7 +8175,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx",
-        "line": 21,
+        "line": 22,
         "column": 1
       }
     },
@@ -8050,7 +8186,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx",
-        "line": 75,
+        "line": 76,
         "column": 1
       }
     },
@@ -8061,7 +8197,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx",
-        "line": 117,
+        "line": 118,
         "column": 1
       }
     },
@@ -8072,7 +8208,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx",
-        "line": 156,
+        "line": 157,
         "column": 1
       }
     },
@@ -8083,7 +8219,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx",
-        "line": 202,
+        "line": 206,
         "column": 1
       }
     },
@@ -8094,7 +8230,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx",
-        "line": 231,
+        "line": 235,
         "column": 1
       }
     },
@@ -8924,13 +9060,35 @@
       }
     },
     {
+      "name": "resolveResponsiveSize",
+      "description": "Classify one available width with Navigator's responsive breakpoints.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/utils/resolveResponsiveSize.ts",
+        "line": 4,
+        "column": 1
+      }
+    },
+    {
       "name": "resolveWindowResponsiveSize",
       "description": "Resolve the responsive policy from the current native window dimensions.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/utils/resolveWindowResponsiveSize.ts",
-        "line": 6,
+        "line": 8,
+        "column": 1
+      }
+    },
+    {
+      "name": "useContainerResponsiveSize",
+      "description": "Resolve responsive policy from the width a navigation container actually receives. Until its first\nlayout the hydration-safe window size applies, so server and first client renders stay identical.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/utils/useContainerResponsiveSize.ts",
+        "line": 13,
         "column": 1
       }
     },
@@ -9794,6 +9952,21 @@
         "sourcePath": "tests/masterDetail.test.ts"
       },
       {
+        "fromPath": "tests/navigationGeometry.test.ts",
+        "toPath": "src/constants/navigationGeometry.ts",
+        "sourcePath": "tests/navigationGeometry.test.ts"
+      },
+      {
+        "fromPath": "tests/navigationGeometry.test.ts",
+        "toPath": "src/features/tabs/domain/resolveNavigationPanelStyle.ts",
+        "sourcePath": "tests/navigationGeometry.test.ts"
+      },
+      {
+        "fromPath": "tests/navigationGeometry.test.ts",
+        "toPath": "src/utils/resolveResponsiveSize.ts",
+        "sourcePath": "tests/navigationGeometry.test.ts"
+      },
+      {
         "fromPath": "tests/packageBoundary.test.ts",
         "toPath": "src/features/catalog/composition/getNavigatorCatalog.ts",
         "sourcePath": "tests/packageBoundary.test.ts"
@@ -10234,6 +10407,21 @@
         "sourcePath": "src/utils/resolveNavigatorIcon.ts"
       },
       {
+        "fromPath": "src/utils/resolveWindowResponsiveSize.ts",
+        "toPath": "src/utils/resolveResponsiveSize.ts",
+        "sourcePath": "src/utils/resolveWindowResponsiveSize.ts"
+      },
+      {
+        "fromPath": "src/utils/useContainerResponsiveSize.ts",
+        "toPath": "src/utils/resolveResponsiveSize.ts",
+        "sourcePath": "src/utils/useContainerResponsiveSize.ts"
+      },
+      {
+        "fromPath": "src/utils/useContainerResponsiveSize.ts",
+        "toPath": "src/utils/useHydrationSafeSize.ts",
+        "sourcePath": "src/utils/useContainerResponsiveSize.ts"
+      },
+      {
         "fromPath": "src/utils/useHydrationSafeSize.ts",
         "toPath": "src/utils/resolveWindowResponsiveSize.ts",
         "sourcePath": "src/utils/useHydrationSafeSize.ts"
@@ -10557,6 +10745,11 @@
         "fromPath": "src/features/tabs/nativeIcons.ts",
         "toPath": "src/features/tabs/adapters/inbound/NativeMaterialDesignIconsFamily.ts",
         "sourcePath": "src/features/tabs/nativeIcons.ts"
+      },
+      {
+        "fromPath": "src/features/tabs/tabs.ts",
+        "toPath": "src/constants/navigationGeometry.ts",
+        "sourcePath": "src/features/tabs/tabs.ts"
       },
       {
         "fromPath": "src/features/tabs/tabs.ts",
@@ -10979,6 +11172,11 @@
         "sourcePath": "src/features/tabs/domain/addTabsAdapterDiagnostics.ts"
       },
       {
+        "fromPath": "src/features/tabs/domain/resolveNavigationPanelStyle.ts",
+        "toPath": "src/constants/navigationGeometry.ts",
+        "sourcePath": "src/features/tabs/domain/resolveNavigationPanelStyle.ts"
+      },
+      {
         "fromPath": "src/features/workspace/domain/resolveWorkspaceNavigation.test.ts",
         "toPath": "src/features/workspace/domain/resolveWorkspaceNavigation.ts",
         "sourcePath": "src/features/workspace/domain/resolveWorkspaceNavigation.test.ts"
@@ -11000,7 +11198,7 @@
       },
       {
         "fromPath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx",
-        "toPath": "src/utils/useHydrationSafeSize.ts",
+        "toPath": "src/utils/useContainerResponsiveSize.ts",
         "sourcePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx"
       },
       {
@@ -11061,6 +11259,11 @@
       {
         "fromPath": "src/features/embedded/adapters/inbound/EmbeddedTabsPresentation.tsx",
         "toPath": "src/features/tabs/domain/resolveHeadlessTabsPresentation.ts",
+        "sourcePath": "src/features/embedded/adapters/inbound/EmbeddedTabsPresentation.tsx"
+      },
+      {
+        "fromPath": "src/features/embedded/adapters/inbound/EmbeddedTabsPresentation.tsx",
+        "toPath": "src/features/tabs/domain/resolveNavigationPanelStyle.ts",
         "sourcePath": "src/features/embedded/adapters/inbound/EmbeddedTabsPresentation.tsx"
       },
       {
@@ -11210,6 +11413,11 @@
       },
       {
         "fromPath": "src/features/tabs/adapters/inbound/HeadlessTabsBody.tsx",
+        "toPath": "src/constants/navigationGeometry.ts",
+        "sourcePath": "src/features/tabs/adapters/inbound/HeadlessTabsBody.tsx"
+      },
+      {
+        "fromPath": "src/features/tabs/adapters/inbound/HeadlessTabsBody.tsx",
         "toPath": "src/types/headlessTabs.ts",
         "sourcePath": "src/features/tabs/adapters/inbound/HeadlessTabsBody.tsx"
       },
@@ -11225,12 +11433,17 @@
       },
       {
         "fromPath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx",
-        "toPath": "src/utils/useHydrationSafeSize.ts",
+        "toPath": "src/utils/useContainerResponsiveSize.ts",
         "sourcePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx"
       },
       {
         "fromPath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx",
         "toPath": "src/features/tabs/domain/resolveHeadlessTabsPrimaryNavigation.ts",
+        "sourcePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx"
+      },
+      {
+        "fromPath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx",
+        "toPath": "src/features/tabs/domain/resolveNavigationPanelStyle.ts",
         "sourcePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx"
       },
       {
@@ -11280,8 +11493,18 @@
       },
       {
         "fromPath": "src/features/tabs/adapters/inbound/NavigatorTabIcon.tsx",
+        "toPath": "src/constants/navigationGeometry.ts",
+        "sourcePath": "src/features/tabs/adapters/inbound/NavigatorTabIcon.tsx"
+      },
+      {
+        "fromPath": "src/features/tabs/adapters/inbound/NavigatorTabIcon.tsx",
         "toPath": "src/types/headlessTabs.ts",
         "sourcePath": "src/features/tabs/adapters/inbound/NavigatorTabIcon.tsx"
+      },
+      {
+        "fromPath": "src/features/tabs/adapters/inbound/NavigatorTabItem.tsx",
+        "toPath": "src/constants/navigationGeometry.ts",
+        "sourcePath": "src/features/tabs/adapters/inbound/NavigatorTabItem.tsx"
       },
       {
         "fromPath": "src/features/tabs/adapters/inbound/NavigatorTabItem.tsx",
@@ -11350,6 +11573,11 @@
       },
       {
         "fromPath": "src/features/workspace/adapters/inbound/WorkspaceBottomInset.tsx",
+        "toPath": "src/constants/navigationGeometry.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/WorkspaceBottomInset.tsx"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/WorkspaceBottomInset.tsx",
         "toPath": "src/types/workspaceNavigation.ts",
         "sourcePath": "src/features/workspace/adapters/inbound/WorkspaceBottomInset.tsx"
       },
@@ -11370,6 +11598,11 @@
       },
       {
         "fromPath": "src/features/workspace/adapters/inbound/WorkspaceHeader.tsx",
+        "toPath": "src/constants/navigationGeometry.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/WorkspaceHeader.tsx"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/WorkspaceHeader.tsx",
         "toPath": "src/types/workspaceNavigation.ts",
         "sourcePath": "src/features/workspace/adapters/inbound/WorkspaceHeader.tsx"
       },
@@ -11382,6 +11615,11 @@
         "fromPath": "src/features/workspace/adapters/inbound/WorkspaceHeader.tsx",
         "toPath": "src/features/workspace/adapters/inbound/WorkspaceBrand.tsx",
         "sourcePath": "src/features/workspace/adapters/inbound/WorkspaceHeader.tsx"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/WorkspaceNavigationItem.tsx",
+        "toPath": "src/constants/navigationGeometry.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/WorkspaceNavigationItem.tsx"
       },
       {
         "fromPath": "src/features/workspace/adapters/inbound/WorkspaceNavigationItem.tsx",
@@ -11405,6 +11643,11 @@
       },
       {
         "fromPath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx",
+        "toPath": "src/constants/navigationGeometry.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx",
         "toPath": "src/types/workspaceNavigation.ts",
         "sourcePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx"
       },
@@ -11415,7 +11658,7 @@
       },
       {
         "fromPath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx",
-        "toPath": "src/utils/useHydrationSafeSize.ts",
+        "toPath": "src/utils/useContainerResponsiveSize.ts",
         "sourcePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx"
       },
       {
@@ -12461,6 +12704,30 @@
         "toSymbol": "expect",
         "callExpression": "expect",
         "sourcePath": "tests/masterDetailRouter.test.ts"
+      },
+      {
+        "fromSymbol": "tests/navigationGeometry.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "tests/navigationGeometry.test.ts"
+      },
+      {
+        "fromSymbol": "tests/navigationGeometry.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "tests/navigationGeometry.test.ts"
+      },
+      {
+        "fromSymbol": "tests/navigationGeometry.test.ts",
+        "toSymbol": "resolveResponsiveSize",
+        "callExpression": "resolveResponsiveSize",
+        "sourcePath": "tests/navigationGeometry.test.ts"
+      },
+      {
+        "fromSymbol": "tests/navigationGeometry.test.ts",
+        "toSymbol": "resolveNavigationPanelStyle",
+        "callExpression": "resolveNavigationPanelStyle",
+        "sourcePath": "tests/navigationGeometry.test.ts"
       },
       {
         "fromSymbol": "collectProductionTypeScriptFiles",
@@ -13691,6 +13958,42 @@
         "toSymbol": "iconSourceResolver",
         "callExpression": "iconSourceResolver",
         "sourcePath": "src/utils/resolveNavigatorIcon.ts"
+      },
+      {
+        "fromSymbol": "resolveWindowResponsiveSize",
+        "toSymbol": "resolveResponsiveSize",
+        "callExpression": "resolveResponsiveSize",
+        "sourcePath": "src/utils/resolveWindowResponsiveSize.ts"
+      },
+      {
+        "fromSymbol": "useContainerResponsiveSize",
+        "toSymbol": "useHydrationSafeSize",
+        "callExpression": "useHydrationSafeSize",
+        "sourcePath": "src/utils/useContainerResponsiveSize.ts"
+      },
+      {
+        "fromSymbol": "useContainerResponsiveSize",
+        "toSymbol": "useState",
+        "callExpression": "useState",
+        "sourcePath": "src/utils/useContainerResponsiveSize.ts"
+      },
+      {
+        "fromSymbol": "useContainerResponsiveSize",
+        "toSymbol": "useCallback",
+        "callExpression": "useCallback",
+        "sourcePath": "src/utils/useContainerResponsiveSize.ts"
+      },
+      {
+        "fromSymbol": "src/utils/useContainerResponsiveSize.ts",
+        "toSymbol": "setContainerSize",
+        "callExpression": "setContainerSize",
+        "sourcePath": "src/utils/useContainerResponsiveSize.ts"
+      },
+      {
+        "fromSymbol": "src/utils/useContainerResponsiveSize.ts",
+        "toSymbol": "resolveResponsiveSize",
+        "callExpression": "resolveResponsiveSize",
+        "sourcePath": "src/utils/useContainerResponsiveSize.ts"
       },
       {
         "fromSymbol": "useHydrationSafeSize",
@@ -15487,6 +15790,12 @@
         "sourcePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.test.ts"
       },
       {
+        "fromSymbol": "renderContained",
+        "toSymbol": "renderElement",
+        "callExpression": "renderElement",
+        "sourcePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.test.ts"
+      },
+      {
         "fromSymbol": "src/features/embedded/adapters/inbound/EmbeddedNavigator.test.ts",
         "toSymbol": "test",
         "callExpression": "test",
@@ -15520,6 +15829,12 @@
         "fromSymbol": "src/features/embedded/adapters/inbound/EmbeddedNavigator.test.ts",
         "toSymbol": "tabBarIcon",
         "callExpression": "options.tabBarIcon",
+        "sourcePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/embedded/adapters/inbound/EmbeddedNavigator.test.ts",
+        "toSymbol": "renderContained",
+        "callExpression": "renderContained",
         "sourcePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.test.ts"
       },
       {
@@ -15572,14 +15887,14 @@
       },
       {
         "fromSymbol": "EmbeddedHeadlessTabsNavigator",
-        "toSymbol": "resolveHeadlessTabsPresentation",
-        "callExpression": "resolveHeadlessTabsPresentation",
+        "toSymbol": "useContainerResponsiveSize",
+        "callExpression": "useContainerResponsiveSize",
         "sourcePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx"
       },
       {
         "fromSymbol": "EmbeddedHeadlessTabsNavigator",
-        "toSymbol": "useHydrationSafeSize",
-        "callExpression": "useHydrationSafeSize",
+        "toSymbol": "resolveHeadlessTabsPresentation",
+        "callExpression": "resolveHeadlessTabsPresentation",
         "sourcePath": "src/features/embedded/adapters/inbound/EmbeddedNavigator.tsx"
       },
       {
@@ -15610,6 +15925,12 @@
         "fromSymbol": "src/features/embedded/adapters/inbound/EmbeddedTabsPresentation.tsx",
         "toSymbol": "createEmbeddedHeadlessTabsRoute",
         "callExpression": "createEmbeddedHeadlessTabsRoute",
+        "sourcePath": "src/features/embedded/adapters/inbound/EmbeddedTabsPresentation.tsx"
+      },
+      {
+        "fromSymbol": "EmbeddedTabsPresentation",
+        "toSymbol": "resolveNavigationPanelStyle",
+        "callExpression": "resolveNavigationPanelStyle",
         "sourcePath": "src/features/embedded/adapters/inbound/EmbeddedTabsPresentation.tsx"
       },
       {
@@ -15938,8 +16259,8 @@
       },
       {
         "fromSymbol": "HeadlessTabsLayout",
-        "toSymbol": "useHydrationSafeSize",
-        "callExpression": "useHydrationSafeSize",
+        "toSymbol": "useContainerResponsiveSize",
+        "callExpression": "useContainerResponsiveSize",
         "sourcePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx"
       },
       {
@@ -16003,6 +16324,24 @@
         "sourcePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx"
       },
       {
+        "fromSymbol": "resolveHeadlessTabsLayout",
+        "toSymbol": "resolveNavigationPanelStyle",
+        "callExpression": "resolveNavigationPanelStyle",
+        "sourcePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx"
+      },
+      {
+        "fromSymbol": "resolveHeadlessTabsLayout",
+        "toSymbol": "resolveLeadingPanelStyle",
+        "callExpression": "resolveLeadingPanelStyle",
+        "sourcePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx"
+      },
+      {
+        "fromSymbol": "resolveLeadingPanelStyle",
+        "toSymbol": "resolveNavigationPanelStyle",
+        "callExpression": "resolveNavigationPanelStyle",
+        "sourcePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx"
+      },
+      {
         "fromSymbol": "TabsNavigation",
         "toSymbol": "usePathname",
         "callExpression": "usePathname",
@@ -16027,6 +16366,12 @@
         "sourcePath": "src/features/tabs/adapters/inbound/NavigatorTabItem.tsx"
       },
       {
+        "fromSymbol": "NavigatorTabItem",
+        "toSymbol": "resolvePresentationGeometry",
+        "callExpression": "resolvePresentationGeometry",
+        "sourcePath": "src/features/tabs/adapters/inbound/NavigatorTabItem.tsx"
+      },
+      {
         "fromSymbol": "src/features/tabs/adapters/inbound/NavigatorTabItem.tsx",
         "toSymbol": "resolveNavigationItemStyle",
         "callExpression": "resolveNavigationItemStyle",
@@ -16042,6 +16387,12 @@
         "fromSymbol": "src/features/tabs/adapters/inbound/NavigatorTabItem.tsx",
         "toSymbol": "setHovered",
         "callExpression": "setHovered",
+        "sourcePath": "src/features/tabs/adapters/inbound/NavigatorTabItem.tsx"
+      },
+      {
+        "fromSymbol": "NavigatorTabItem",
+        "toSymbol": "resolveLabelStyle",
+        "callExpression": "resolveLabelStyle",
         "sourcePath": "src/features/tabs/adapters/inbound/NavigatorTabItem.tsx"
       },
       {
@@ -16574,8 +16925,8 @@
       },
       {
         "fromSymbol": "WorkspaceNavigator",
-        "toSymbol": "useHydrationSafeSize",
-        "callExpression": "useHydrationSafeSize",
+        "toSymbol": "useContainerResponsiveSize",
+        "callExpression": "useContainerResponsiveSize",
         "sourcePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx"
       },
       {
@@ -17240,13 +17591,13 @@
       {
         "fromComponent": "HeadlessTabsLayout",
         "toComponent": "Tabs",
-        "jsxElement": "<Tabs style={styles.root}>",
+        "jsxElement": "<Tabs style={styles.root} onLayout={onLayout}>",
         "sourcePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx"
       },
       {
         "fromComponent": "HeadlessTabsLayout",
         "toComponent": "HeadlessTabsBody",
-        "jsxElement": "<HeadlessTabsBody\n        appearance={model.appearance}\n        bottomNavigationStyle={model.layout.bottomNavigationStyle}\n        layoutStyle={model.layout.layoutStyle}\n        navigation={model.navigation}\n        navigationFirst={model.layout.navigationFirst}\n        navigationInsets={model.layout.navigationInsets}\n        navigationPanelStyle={model.layout.navigationPanelStyle}\n        vertical={model.layout.vertical}\n      />",
+        "jsxElement": "<HeadlessTabsBody\n        appearance={model.appearance}\n        bottomNavigationStyle={model.layout.bottomNavigationStyle}\n        layoutStyle={model.layout.layoutStyle}\n        navigation={model.navigation}\n        navigationFirst={model.layout.navigationFirst}\n        navigationPanelStyle={model.layout.navigationPanelStyle}\n        vertical={model.layout.vertical}\n      />",
         "sourcePath": "src/features/tabs/adapters/inbound/HeadlessTabsLayout.tsx"
       },
       {
@@ -17276,7 +17627,7 @@
       {
         "fromComponent": "WorkspaceNavigator",
         "toComponent": "View",
-        "jsxElement": "<View style={styles.frame}>",
+        "jsxElement": "<View style={styles.frame} onLayout={onLayout}>",
         "sourcePath": "src/features/workspace/adapters/inbound/WorkspaceNavigator.tsx"
       },
       {
