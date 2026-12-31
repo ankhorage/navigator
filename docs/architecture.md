@@ -62,6 +62,7 @@ the root `examples/` directory exists.
 | `@ankhorage/navigator`                   | `src/navigator.ts`                        |
 | `@ankhorage/navigator/cli`               | `src/cli/createCliProvider.ts`            |
 | `@ankhorage/navigator/metadata`          | `src/utils/NAVIGATOR_PACKAGE_METADATA.ts` |
+| `@ankhorage/navigator/geometry`          | `src/geometry.ts`                         |
 | `@ankhorage/navigator/tabs`              | `src/features/tabs/tabs.ts`               |
 | `@ankhorage/navigator/tabs/native-icons` | `src/features/tabs/nativeIcons.ts`        |
 | `@ankhorage/navigator/workspace`         | `src/workspace.ts`                        |
