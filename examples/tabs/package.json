@@ -14,16 +14,16 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@ankhorage/navigator": "3.18.0",
-    "@react-native-vector-icons/ionicons": "^14.0.0",
+    "@ankhorage/navigator": "3.18.1",
+    "@react-native-vector-icons/ionicons": "^14.0.3",
     "expo": "58.1.2",
     "expo-router": "58.0.35",
     "react": "19.3.0",
     "react-native": "0.88.2"
   },
   "devDependencies": {
-    "@ankhorage/ankh": "^0.13.67",
-    "@types/react": "^19.3.3",
+    "@ankhorage/ankh": "^0.13.68",
+    "@types/react": "^19.3.4",
     "typescript": "~6.0.3"
   }
 }
