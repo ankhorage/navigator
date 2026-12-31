@@ -1,5 +1,11 @@
 # @ankhorage/navigator
 
+## 3.20.1
+
+### Patch Changes
+
+- b9dabfa: Update dependencies: `@ankhorage/utility`.
+
 ## 3.20.0
 
 ### Minor Changes
