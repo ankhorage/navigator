@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v3.19.1",
+      "value": "v3.20.0",
       "color": "cb3837"
     },
     {
@@ -86,6 +86,7 @@
     "src/embedded.ts",
     "src/features/tabs/nativeIcons.ts",
     "src/features/tabs/tabs.ts",
+    "src/geometry.ts",
     "src/masterDetail.ts",
     "src/metadata.ts",
     "src/navigator.ts",
@@ -1374,6 +1375,14 @@
       ]
     },
     {
+      "path": "src/geometry.ts",
+      "isEntrypoint": true,
+      "dependencies": [],
+      "exports": [
+        "NAVIGATION_GEOMETRY"
+      ]
+    },
+    {
       "path": "src/masterDetail.ts",
       "isEntrypoint": true,
       "dependencies": [],
@@ -2062,6 +2071,16 @@
       "exports": [
         "generateFiles"
       ]
+    },
+    {
+      "path": "tests/geometryEntrypoint.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "package.json",
+        "src/constants/navigationGeometry.ts",
+        "src/geometry.ts"
+      ],
+      "exports": []
     },
     {
       "path": "tests/headlessTabsAppearance.test.ts",
@@ -3425,7 +3444,8 @@
         "column": 14
       },
       "exportPaths": [
-        "src/features/tabs/tabs.ts"
+        "src/features/tabs/tabs.ts",
+        "src/geometry.ts"
       ],
       "relatedSymbols": [],
       "signatures": [],
@@ -9567,6 +9587,11 @@
         "sourcePath": "src/embedded.ts"
       },
       {
+        "fromPath": "src/geometry.ts",
+        "toPath": "src/constants/navigationGeometry.ts",
+        "sourcePath": "src/geometry.ts"
+      },
+      {
         "fromPath": "src/masterDetail.ts",
         "toPath": "src/features/stack/adapters/inbound/MasterDetailStack.tsx",
         "sourcePath": "src/masterDetail.ts"
@@ -9895,6 +9920,21 @@
         "fromPath": "tests/generateFiles.ts",
         "toPath": "src/navigator.ts",
         "sourcePath": "tests/generateFiles.ts"
+      },
+      {
+        "fromPath": "tests/geometryEntrypoint.test.ts",
+        "toPath": "package.json",
+        "sourcePath": "tests/geometryEntrypoint.test.ts"
+      },
+      {
+        "fromPath": "tests/geometryEntrypoint.test.ts",
+        "toPath": "src/constants/navigationGeometry.ts",
+        "sourcePath": "tests/geometryEntrypoint.test.ts"
+      },
+      {
+        "fromPath": "tests/geometryEntrypoint.test.ts",
+        "toPath": "src/geometry.ts",
+        "sourcePath": "tests/geometryEntrypoint.test.ts"
       },
       {
         "fromPath": "tests/headlessTabsAppearance.test.ts",
@@ -12344,6 +12384,24 @@
         "toSymbol": "generateNavigator",
         "callExpression": "generateNavigator",
         "sourcePath": "tests/generateFiles.ts"
+      },
+      {
+        "fromSymbol": "tests/geometryEntrypoint.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "tests/geometryEntrypoint.test.ts"
+      },
+      {
+        "fromSymbol": "tests/geometryEntrypoint.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "tests/geometryEntrypoint.test.ts"
+      },
+      {
+        "fromSymbol": "tests/geometryEntrypoint.test.ts",
+        "toSymbol": "resolve",
+        "callExpression": "resolve",
+        "sourcePath": "tests/geometryEntrypoint.test.ts"
       },
       {
         "fromSymbol": "tests/headlessTabsAppearance.test.ts",

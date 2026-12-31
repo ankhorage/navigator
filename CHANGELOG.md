@@ -1,5 +1,13 @@
 # @ankhorage/navigator
 
+## 3.20.0
+
+### Minor Changes
+
+- b26680b: Add the dependency-free `@ankhorage/navigator/geometry` subpath, which exports the existing
+  `NAVIGATION_GEOMETRY` without loading `expo-router`, React or React Native. The `./tabs` export is
+  unchanged.
+
 ## 3.19.1
 
 ### Patch Changes

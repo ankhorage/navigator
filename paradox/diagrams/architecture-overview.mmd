@@ -10,6 +10,8 @@ graph TD
   package__ankhorage_navigator --> entrypoint_src_features_tabs_nativeIcons_ts
   entrypoint_src_features_tabs_tabs_ts["src/features/tabs/tabs.ts"]
   package__ankhorage_navigator --> entrypoint_src_features_tabs_tabs_ts
+  entrypoint_src_geometry_ts["src/geometry.ts"]
+  package__ankhorage_navigator --> entrypoint_src_geometry_ts
   entrypoint_src_masterDetail_ts["src/masterDetail.ts"]
   package__ankhorage_navigator --> entrypoint_src_masterDetail_ts
   entrypoint_src_metadata_ts["src/metadata.ts"]
@@ -488,6 +490,7 @@ graph TD
   module_src_features_workspace_domain_resolveWorkspaceNavigation_ts["src/features/workspace/domain/resolveWorkspaceNavigation.ts"]
   package__ankhorage_navigator -.-> module_src_features_workspace_domain_resolveWorkspaceNavigation_ts
   module_src_features_workspace_domain_resolveWorkspaceNavigation_ts --> module_src_types_workspaceNavigation_ts
+  module_src_geometry_ts["src/geometry.ts"]
   module_src_masterDetail_ts["src/masterDetail.ts"]
   module_src_metadata_ts["src/metadata.ts"]
   module_src_navigator_ts["src/navigator.ts"]
@@ -733,6 +736,11 @@ graph TD
   module_tests_generateFiles_ts["tests/generateFiles.ts"]
   package__ankhorage_navigator -.-> module_tests_generateFiles_ts
   module_tests_generateFiles_ts --> module_src_navigator_ts
+  module_tests_geometryEntrypoint_test_ts["tests/geometryEntrypoint.test.ts"]
+  package__ankhorage_navigator -.-> module_tests_geometryEntrypoint_test_ts
+  module_tests_geometryEntrypoint_test_ts --> module_package_json
+  module_tests_geometryEntrypoint_test_ts --> module_src_constants_navigationGeometry_ts
+  module_tests_geometryEntrypoint_test_ts --> module_src_geometry_ts
   module_tests_headlessTabsAppearance_test_ts["tests/headlessTabsAppearance.test.ts"]
   package__ankhorage_navigator -.-> module_tests_headlessTabsAppearance_test_ts
   module_tests_headlessTabsAppearance_test_ts --> module_src_navigator_ts

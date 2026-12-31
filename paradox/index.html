@@ -804,12 +804,12 @@
       <div class="summary">
         <div><strong>63</strong><span class="muted">public exports</span></div>
         <div><strong>4</strong><span class="muted">components</span></div>
-        <div><strong>196</strong><span class="muted">modules</span></div>
-        <div><strong>9</strong><span class="muted">entrypoints</span></div>
+        <div><strong>198</strong><span class="muted">modules</span></div>
+        <div><strong>10</strong><span class="muted">entrypoints</span></div>
       </div>
       <h3>Entrypoints</h3>
       <ul class="meta-list">
-        <li><code>src/capabilities/index.ts</code></li><li><code>src/cli/createCliProvider.ts</code></li><li><code>src/embedded.ts</code></li><li><code>src/features/tabs/nativeIcons.ts</code></li><li><code>src/features/tabs/tabs.ts</code></li><li><code>src/masterDetail.ts</code></li><li><code>src/metadata.ts</code></li><li><code>src/navigator.ts</code></li><li><code>src/workspace.ts</code></li>
+        <li><code>src/capabilities/index.ts</code></li><li><code>src/cli/createCliProvider.ts</code></li><li><code>src/embedded.ts</code></li><li><code>src/features/tabs/nativeIcons.ts</code></li><li><code>src/features/tabs/tabs.ts</code></li><li><code>src/geometry.ts</code></li><li><code>src/masterDetail.ts</code></li><li><code>src/metadata.ts</code></li><li><code>src/navigator.ts</code></li><li><code>src/workspace.ts</code></li>
       </ul>
     </section>
 
@@ -1431,6 +1431,11 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/types/workspaceNavigation.ts</code></p>
     <p><strong>Exports:</strong> <code>resolveWorkspaceNavigation</code></p>
+  </article><article class="item" data-search="src/geometry.ts NAVIGATION_GEOMETRY">
+    <h3>src/geometry.ts</h3>
+    <p class="muted">Configured entrypoint</p>
+    <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
+    <p><strong>Exports:</strong> <code>NAVIGATION_GEOMETRY</code></p>
   </article><article class="item" data-search="src/masterDetail.ts MasterDetailStack NavigatorBack useNavigatorBack">
     <h3>src/masterDetail.ts</h3>
     <p class="muted">Configured entrypoint</p>
@@ -1736,6 +1741,11 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/navigator.ts</code></p>
     <p><strong>Exports:</strong> <code>generateFiles</code></p>
+  </article><article class="item" data-search="tests/geometryEntrypoint.test.ts package.json src/constants/navigationGeometry.ts src/geometry.ts">
+    <h3>tests/geometryEntrypoint.test.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>package.json</code>, <code>src/constants/navigationGeometry.ts</code>, <code>src/geometry.ts</code></p>
+    <p><strong>Exports:</strong> <span class="empty">None</span></p>
   </article><article class="item" data-search="tests/headlessTabsAppearance.test.ts src/navigator.ts">
     <h3>tests/headlessTabsAppearance.test.ts</h3>
     <p class="muted">Referenced module</p>
@@ -1853,7 +1863,7 @@
     <p>Navigator-owned navigation chrome geometry in logical units (Ankhorage Design Geometry v1.0).
 Heights are minimums that grow with content and font scaling; safe-area insets are added on top.</p>
     
-    <p><strong>Export paths:</strong> <code>src/features/tabs/tabs.ts</code></p>
+    <p><strong>Export paths:</strong> <code>src/features/tabs/tabs.ts</code>, <code>src/geometry.ts</code></p>
     <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
     
     
@@ -3978,6 +3988,8 @@ viewport. Both presentations share routes, URLs, history and mounted screens.</p
   package__ankhorage_navigator --&gt; entrypoint_src_features_tabs_nativeIcons_ts
   entrypoint_src_features_tabs_tabs_ts[&quot;src/features/tabs/tabs.ts&quot;]
   package__ankhorage_navigator --&gt; entrypoint_src_features_tabs_tabs_ts
+  entrypoint_src_geometry_ts[&quot;src/geometry.ts&quot;]
+  package__ankhorage_navigator --&gt; entrypoint_src_geometry_ts
   entrypoint_src_masterDetail_ts[&quot;src/masterDetail.ts&quot;]
   package__ankhorage_navigator --&gt; entrypoint_src_masterDetail_ts
   entrypoint_src_metadata_ts[&quot;src/metadata.ts&quot;]
@@ -4456,6 +4468,7 @@ viewport. Both presentations share routes, URLs, history and mounted screens.</p
   module_src_features_workspace_domain_resolveWorkspaceNavigation_ts[&quot;src/features/workspace/domain/resolveWorkspaceNavigation.ts&quot;]
   package__ankhorage_navigator -.-&gt; module_src_features_workspace_domain_resolveWorkspaceNavigation_ts
   module_src_features_workspace_domain_resolveWorkspaceNavigation_ts --&gt; module_src_types_workspaceNavigation_ts
+  module_src_geometry_ts[&quot;src/geometry.ts&quot;]
   module_src_masterDetail_ts[&quot;src/masterDetail.ts&quot;]
   module_src_metadata_ts[&quot;src/metadata.ts&quot;]
   module_src_navigator_ts[&quot;src/navigator.ts&quot;]
@@ -4701,6 +4714,11 @@ viewport. Both presentations share routes, URLs, history and mounted screens.</p
   module_tests_generateFiles_ts[&quot;tests/generateFiles.ts&quot;]
   package__ankhorage_navigator -.-&gt; module_tests_generateFiles_ts
   module_tests_generateFiles_ts --&gt; module_src_navigator_ts
+  module_tests_geometryEntrypoint_test_ts[&quot;tests/geometryEntrypoint.test.ts&quot;]
+  package__ankhorage_navigator -.-&gt; module_tests_geometryEntrypoint_test_ts
+  module_tests_geometryEntrypoint_test_ts --&gt; module_package_json
+  module_tests_geometryEntrypoint_test_ts --&gt; module_src_constants_navigationGeometry_ts
+  module_tests_geometryEntrypoint_test_ts --&gt; module_src_geometry_ts
   module_tests_headlessTabsAppearance_test_ts[&quot;tests/headlessTabsAppearance.test.ts&quot;]
   package__ankhorage_navigator -.-&gt; module_tests_headlessTabsAppearance_test_ts
   module_tests_headlessTabsAppearance_test_ts --&gt; module_src_navigator_ts
@@ -4775,6 +4793,8 @@ viewport. Both presentations share routes, URLs, history and mounted screens.</p
   package__ankhorage_navigator --&gt; entrypoint_src_features_tabs_nativeIcons_ts
   entrypoint_src_features_tabs_tabs_ts[&quot;src/features/tabs/tabs.ts&quot;]
   package__ankhorage_navigator --&gt; entrypoint_src_features_tabs_tabs_ts
+  entrypoint_src_geometry_ts[&quot;src/geometry.ts&quot;]
+  package__ankhorage_navigator --&gt; entrypoint_src_geometry_ts
   entrypoint_src_masterDetail_ts[&quot;src/masterDetail.ts&quot;]
   package__ankhorage_navigator --&gt; entrypoint_src_masterDetail_ts
   entrypoint_src_metadata_ts[&quot;src/metadata.ts&quot;]
@@ -5253,6 +5273,7 @@ viewport. Both presentations share routes, URLs, history and mounted screens.</p
   module_src_features_workspace_domain_resolveWorkspaceNavigation_ts[&quot;src/features/workspace/domain/resolveWorkspaceNavigation.ts&quot;]
   package__ankhorage_navigator -.-&gt; module_src_features_workspace_domain_resolveWorkspaceNavigation_ts
   module_src_features_workspace_domain_resolveWorkspaceNavigation_ts --&gt; module_src_types_workspaceNavigation_ts
+  module_src_geometry_ts[&quot;src/geometry.ts&quot;]
   module_src_masterDetail_ts[&quot;src/masterDetail.ts&quot;]
   module_src_metadata_ts[&quot;src/metadata.ts&quot;]
   module_src_navigator_ts[&quot;src/navigator.ts&quot;]
@@ -5498,6 +5519,11 @@ viewport. Both presentations share routes, URLs, history and mounted screens.</p
   module_tests_generateFiles_ts[&quot;tests/generateFiles.ts&quot;]
   package__ankhorage_navigator -.-&gt; module_tests_generateFiles_ts
   module_tests_generateFiles_ts --&gt; module_src_navigator_ts
+  module_tests_geometryEntrypoint_test_ts[&quot;tests/geometryEntrypoint.test.ts&quot;]
+  package__ankhorage_navigator -.-&gt; module_tests_geometryEntrypoint_test_ts
+  module_tests_geometryEntrypoint_test_ts --&gt; module_package_json
+  module_tests_geometryEntrypoint_test_ts --&gt; module_src_constants_navigationGeometry_ts
+  module_tests_geometryEntrypoint_test_ts --&gt; module_src_geometry_ts
   module_tests_headlessTabsAppearance_test_ts[&quot;tests/headlessTabsAppearance.test.ts&quot;]
   package__ankhorage_navigator -.-&gt; module_tests_headlessTabsAppearance_test_ts
   module_tests_headlessTabsAppearance_test_ts --&gt; module_src_navigator_ts
@@ -5683,6 +5709,7 @@ viewport. Both presentations share routes, URLs, history and mounted screens.</p
   module_src_features_workspace_adapters_outbound_generateWorkspaceLayout_ts[&quot;src/features/workspace/adapters/outbound/generateWorkspaceLayout.ts&quot;]
   module_src_features_workspace_domain_resolveWorkspaceNavigation_test_ts[&quot;src/features/workspace/domain/resolveWorkspaceNavigation.test.ts&quot;]
   module_src_features_workspace_domain_resolveWorkspaceNavigation_ts[&quot;src/features/workspace/domain/resolveWorkspaceNavigation.ts&quot;]
+  module_src_geometry_ts[&quot;src/geometry.ts&quot;]
   module_src_masterDetail_ts[&quot;src/masterDetail.ts&quot;]
   module_src_metadata_ts[&quot;src/metadata.ts&quot;]
   module_src_navigator_ts[&quot;src/navigator.ts&quot;]
@@ -5744,6 +5771,7 @@ viewport. Both presentations share routes, URLs, history and mounted screens.</p
   module_tests_generatedTabsTypecheck_test_ts[&quot;tests/generatedTabsTypecheck.test.ts&quot;]
   module_tests_generatedWorkspaceTypecheck_test_ts[&quot;tests/generatedWorkspaceTypecheck.test.ts&quot;]
   module_tests_generateFiles_ts[&quot;tests/generateFiles.ts&quot;]
+  module_tests_geometryEntrypoint_test_ts[&quot;tests/geometryEntrypoint.test.ts&quot;]
   module_tests_headlessTabsAppearance_test_ts[&quot;tests/headlessTabsAppearance.test.ts&quot;]
   module_tests_headlessTabsIcons_test_ts[&quot;tests/headlessTabsIcons.test.ts&quot;]
   module_tests_headlessTabsPresentation_test_ts[&quot;tests/headlessTabsPresentation.test.ts&quot;]
@@ -6121,6 +6149,9 @@ viewport. Both presentations share routes, URLs, history and mounted screens.</p
   module_tests_generatedTabsTypecheck_test_ts --&gt; module_tests_routerPolicy_ts
   module_tests_generatedWorkspaceTypecheck_test_ts --&gt; module_src_navigator_ts
   module_tests_generateFiles_ts --&gt; module_src_navigator_ts
+  module_tests_geometryEntrypoint_test_ts --&gt; module_package_json
+  module_tests_geometryEntrypoint_test_ts --&gt; module_src_constants_navigationGeometry_ts
+  module_tests_geometryEntrypoint_test_ts --&gt; module_src_geometry_ts
   module_tests_headlessTabsAppearance_test_ts --&gt; module_src_navigator_ts
   module_tests_headlessTabsIcons_test_ts --&gt; module_src_types_headlessTabs_ts
   module_tests_headlessTabsPresentation_test_ts --&gt; module_src_types_headlessTabs_ts
@@ -6274,6 +6305,7 @@ viewport. Both presentations share routes, URLs, history and mounted screens.</p
   module_src_features_workspace_adapters_outbound_generateWorkspaceLayout_ts[&quot;src/features/workspace/adapters/outbound/generateWorkspaceLayout.ts&quot;]
   module_src_features_workspace_domain_resolveWorkspaceNavigation_test_ts[&quot;src/features/workspace/domain/resolveWorkspaceNavigation.test.ts&quot;]
   module_src_features_workspace_domain_resolveWorkspaceNavigation_ts[&quot;src/features/workspace/domain/resolveWorkspaceNavigation.ts&quot;]
+  module_src_geometry_ts[&quot;src/geometry.ts&quot;]
   module_src_masterDetail_ts[&quot;src/masterDetail.ts&quot;]
   module_src_metadata_ts[&quot;src/metadata.ts&quot;]
   module_src_navigator_ts[&quot;src/navigator.ts&quot;]
@@ -6335,6 +6367,7 @@ viewport. Both presentations share routes, URLs, history and mounted screens.</p
   module_tests_generatedTabsTypecheck_test_ts[&quot;tests/generatedTabsTypecheck.test.ts&quot;]
   module_tests_generatedWorkspaceTypecheck_test_ts[&quot;tests/generatedWorkspaceTypecheck.test.ts&quot;]
   module_tests_generateFiles_ts[&quot;tests/generateFiles.ts&quot;]
+  module_tests_geometryEntrypoint_test_ts[&quot;tests/geometryEntrypoint.test.ts&quot;]
   module_tests_headlessTabsAppearance_test_ts[&quot;tests/headlessTabsAppearance.test.ts&quot;]
   module_tests_headlessTabsIcons_test_ts[&quot;tests/headlessTabsIcons.test.ts&quot;]
   module_tests_headlessTabsPresentation_test_ts[&quot;tests/headlessTabsPresentation.test.ts&quot;]
@@ -6712,6 +6745,9 @@ viewport. Both presentations share routes, URLs, history and mounted screens.</p
   module_tests_generatedTabsTypecheck_test_ts --&gt; module_tests_routerPolicy_ts
   module_tests_generatedWorkspaceTypecheck_test_ts --&gt; module_src_navigator_ts
   module_tests_generateFiles_ts --&gt; module_src_navigator_ts
+  module_tests_geometryEntrypoint_test_ts --&gt; module_package_json
+  module_tests_geometryEntrypoint_test_ts --&gt; module_src_constants_navigationGeometry_ts
+  module_tests_geometryEntrypoint_test_ts --&gt; module_src_geometry_ts
   module_tests_headlessTabsAppearance_test_ts --&gt; module_src_navigator_ts
   module_tests_headlessTabsIcons_test_ts --&gt; module_src_types_headlessTabs_ts
   module_tests_headlessTabsPresentation_test_ts --&gt; module_src_types_headlessTabs_ts
@@ -6867,6 +6903,7 @@ viewport. Both presentations share routes, URLs, history and mounted screens.</p
   module_src_features_workspace_adapters_outbound_generateWorkspaceLayout_ts[&quot;src/features/workspace/adapters/outbound/generateWorkspaceLayout.ts&quot;]
   module_src_features_workspace_domain_resolveWorkspaceNavigation_test_ts[&quot;src/features/workspace/domain/resolveWorkspaceNavigation.test.ts&quot;]
   module_src_features_workspace_domain_resolveWorkspaceNavigation_ts[&quot;src/features/workspace/domain/resolveWorkspaceNavigation.ts&quot;]
+  module_src_geometry_ts[&quot;src/geometry.ts&quot;]
   module_src_masterDetail_ts[&quot;src/masterDetail.ts&quot;]
   module_src_metadata_ts[&quot;src/metadata.ts&quot;]
   module_src_navigator_ts[&quot;src/navigator.ts&quot;]
@@ -6928,6 +6965,7 @@ viewport. Both presentations share routes, URLs, history and mounted screens.</p
   module_tests_generatedTabsTypecheck_test_ts[&quot;tests/generatedTabsTypecheck.test.ts&quot;]
   module_tests_generatedWorkspaceTypecheck_test_ts[&quot;tests/generatedWorkspaceTypecheck.test.ts&quot;]
   module_tests_generateFiles_ts[&quot;tests/generateFiles.ts&quot;]
+  module_tests_geometryEntrypoint_test_ts[&quot;tests/geometryEntrypoint.test.ts&quot;]
   module_tests_headlessTabsAppearance_test_ts[&quot;tests/headlessTabsAppearance.test.ts&quot;]
   module_tests_headlessTabsIcons_test_ts[&quot;tests/headlessTabsIcons.test.ts&quot;]
   module_tests_headlessTabsPresentation_test_ts[&quot;tests/headlessTabsPresentation.test.ts&quot;]
@@ -7227,6 +7265,7 @@ viewport. Both presentations share routes, URLs, history and mounted screens.</p
   module_src_features_workspace_adapters_outbound_generateWorkspaceLayout_ts[&quot;src/features/workspace/adapters/outbound/generateWorkspaceLayout.ts&quot;]
   module_src_features_workspace_domain_resolveWorkspaceNavigation_test_ts[&quot;src/features/workspace/domain/resolveWorkspaceNavigation.test.ts&quot;]
   module_src_features_workspace_domain_resolveWorkspaceNavigation_ts[&quot;src/features/workspace/domain/resolveWorkspaceNavigation.ts&quot;]
+  module_src_geometry_ts[&quot;src/geometry.ts&quot;]
   module_src_masterDetail_ts[&quot;src/masterDetail.ts&quot;]
   module_src_metadata_ts[&quot;src/metadata.ts&quot;]
   module_src_navigator_ts[&quot;src/navigator.ts&quot;]
@@ -7288,6 +7327,7 @@ viewport. Both presentations share routes, URLs, history and mounted screens.</p
   module_tests_generatedTabsTypecheck_test_ts[&quot;tests/generatedTabsTypecheck.test.ts&quot;]
   module_tests_generatedWorkspaceTypecheck_test_ts[&quot;tests/generatedWorkspaceTypecheck.test.ts&quot;]
   module_tests_generateFiles_ts[&quot;tests/generateFiles.ts&quot;]
+  module_tests_geometryEntrypoint_test_ts[&quot;tests/geometryEntrypoint.test.ts&quot;]
   module_tests_headlessTabsAppearance_test_ts[&quot;tests/headlessTabsAppearance.test.ts&quot;]
   module_tests_headlessTabsIcons_test_ts[&quot;tests/headlessTabsIcons.test.ts&quot;]
   module_tests_headlessTabsPresentation_test_ts[&quot;tests/headlessTabsPresentation.test.ts&quot;]

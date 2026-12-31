@@ -1224,7 +1224,8 @@
       "column": 14
     },
     "exportPaths": [
-      "src/features/tabs/tabs.ts"
+      "src/features/tabs/tabs.ts",
+      "src/geometry.ts"
     ],
     "relatedSymbols": [],
     "signatures": [],
