@@ -1,5 +1,12 @@
 # @ankhorage/navigator
 
+## 3.20.2
+
+### Patch Changes
+
+- 9f3dd6e: Update dependencies: `@ankhorage/contracts`.
+- 24a6a84: Update dependencies: `@ankhorage/contracts`.
+
 ## 3.20.1
 
 ### Patch Changes
