@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native';
 
+import { NAVIGATION_GEOMETRY } from '../../../../constants/navigationGeometry.js';
 import type { HeadlessTabsResolvedAppearance } from '../../../../types/headlessTabs.js';
 
 import { HeadlessTabsViewport } from './HeadlessTabsViewport.js';
@@ -12,7 +13,6 @@ export function HeadlessTabsBody({
   layoutStyle,
   navigation,
   navigationFirst,
-  navigationInsets,
   navigationPanelStyle,
   vertical,
 }: HeadlessTabsBodyProps) {
@@ -21,7 +21,7 @@ export function HeadlessTabsBody({
   return (
     <View style={[layoutStyle, backgroundStyle]}>
       {navigationFirst ? (
-        <View style={[navigationPanelStyle, navigationInsets, backgroundStyle]}>{navigation}</View>
+        <View style={[navigationPanelStyle, backgroundStyle]}>{navigation}</View>
       ) : null}
       {vertical ? (
         <View
@@ -45,11 +45,10 @@ interface HeadlessTabsBodyProps {
   layoutStyle: StyleProp<ViewStyle>;
   navigation: ReactNode;
   navigationFirst: boolean;
-  navigationInsets: undefined | ViewStyle;
   navigationPanelStyle: StyleProp<ViewStyle>;
   vertical: boolean;
 }
 
 const styles = StyleSheet.create({
-  divider: { alignSelf: 'stretch', width: StyleSheet.hairlineWidth },
+  divider: { alignSelf: 'stretch', width: NAVIGATION_GEOMETRY.borderWidth },
 });

@@ -18,8 +18,9 @@ import type {
   HeadlessTabsRoute,
   HeadlessTabsThemeRoleResolver,
 } from '../../../../types/headlessTabs.js';
-import { useHydrationSafeSize } from '../../../../utils/useHydrationSafeSize.js';
+import { useContainerResponsiveSize } from '../../../../utils/useContainerResponsiveSize.js';
 import { resolveHeadlessTabsPrimaryNavigation } from '../../domain/resolveHeadlessTabsPrimaryNavigation.js';
+import { resolveNavigationPanelStyle } from '../../domain/resolveNavigationPanelStyle.js';
 
 import { BuiltInTabsPresentation } from './BuiltInTabsPresentation.js';
 import { HeadlessTabsBody } from './HeadlessTabsBody.js';
@@ -36,7 +37,7 @@ export function HeadlessTabsLayout({
   customPresentationOrientation = 'horizontal',
   themeRoleResolver,
 }: HeadlessTabsLayoutProps) {
-  const size = useHydrationSafeSize();
+  const { size, onLayout } = useContainerResponsiveSize();
   const presentation = selectPresentation(presentations, size);
   const sidebarCollapse = useSidebarCollapse(presentation);
   const insets = useSafeAreaInsets();
@@ -53,14 +54,13 @@ export function HeadlessTabsLayout({
     themeRoleResolver,
   });
   return (
-    <Tabs style={styles.root}>
+    <Tabs style={styles.root} onLayout={onLayout}>
       <HeadlessTabsBody
         appearance={model.appearance}
         bottomNavigationStyle={model.layout.bottomNavigationStyle}
         layoutStyle={model.layout.layoutStyle}
         navigation={model.navigation}
         navigationFirst={model.layout.navigationFirst}
-        navigationInsets={model.layout.navigationInsets}
         navigationPanelStyle={model.layout.navigationPanelStyle}
         vertical={model.layout.vertical}
       />
@@ -168,34 +168,33 @@ function resolveHeadlessTabsLayout(
     presentation === 'rail' ||
     presentation === 'sidebar' ||
     (presentation === 'custom' && orientation === 'vertical');
-  const navigationInsets =
-    presentation === 'top'
-      ? { paddingTop: insets.top }
-      : vertical
-        ? {
-            paddingBottom: insets.bottom,
-            paddingLeft: insets.left,
-            paddingTop: insets.top,
-          }
-        : undefined;
-  const navigationPanelStyle =
-    presentation === 'rail'
-      ? styles.railPanel
-      : presentation === 'sidebar'
-        ? sidebarCollapsed
-          ? styles.railPanel
-          : styles.sidebarPanel
-        : undefined;
   return {
-    bottomNavigationStyle: StyleSheet.compose(styles.bottomNavigation, {
-      paddingBottom: insets.bottom,
-    }),
+    bottomNavigationStyle: resolveNavigationPanelStyle({ presentation: 'bottom', insets }),
     layoutStyle: vertical ? styles.row : styles.column,
     navigationFirst: vertical || presentation === 'top' || presentation === 'custom',
-    navigationInsets,
-    navigationPanelStyle,
+    navigationPanelStyle: resolveLeadingPanelStyle(
+      presentation,
+      vertical,
+      insets,
+      sidebarCollapsed,
+    ),
     vertical,
   };
+}
+
+/*** Size the leading navigation panel; custom chrome keeps owning its own dimensions. */
+function resolveLeadingPanelStyle(
+  presentation: ResolvedTabsPresentation,
+  vertical: boolean,
+  insets: EdgeInsets,
+  collapsed: boolean,
+): StyleProp<ViewStyle> {
+  if (presentation === 'custom') {
+    return vertical
+      ? { paddingBottom: insets.bottom, paddingLeft: insets.left, paddingTop: insets.top }
+      : undefined;
+  }
+  return resolveNavigationPanelStyle({ presentation, insets, collapsed });
 }
 
 /*** Resolve the actual selected presentation direction without changing Navigator-owned geometry. */
@@ -212,7 +211,6 @@ interface ResolvedHeadlessTabsLayout {
   bottomNavigationStyle: StyleProp<ViewStyle>;
   layoutStyle: StyleProp<ViewStyle>;
   navigationFirst: boolean;
-  navigationInsets: undefined | ViewStyle;
   navigationPanelStyle: StyleProp<ViewStyle>;
   vertical: boolean;
 }
@@ -289,11 +287,8 @@ interface TabsNavigationProps {
 }
 
 const styles = StyleSheet.create({
-  bottomNavigation: {},
   column: { flex: 1, flexDirection: 'column' },
   hidden: { display: 'none' },
-  railPanel: { flexShrink: 0, minHeight: 0, width: 88 },
   root: { flex: 1 },
   row: { flex: 1, flexDirection: 'row' },
-  sidebarPanel: { flexShrink: 0, minHeight: 0, width: 280 },
 });

@@ -59,8 +59,8 @@ mock.module('../src/features/tabs/adapters/inbound/BuiltInTabsPresentation', () 
     return null;
   },
 }));
-mock.module('../src/utils/useHydrationSafeSize', () => ({
-  useHydrationSafeSize: () => responsiveSize,
+mock.module('../src/utils/useContainerResponsiveSize', () => ({
+  useContainerResponsiveSize: () => ({ size: responsiveSize, onLayout: () => undefined }),
 }));
 
 const { NavigatorTabTrigger } =

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { PressableStateCallbackType } from 'react-native';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { NAVIGATION_GEOMETRY } from '../../../../constants/navigationGeometry.js';
 import type {
   HeadlessTabsItem,
   HeadlessTabsResolvedAppearance,
@@ -10,11 +11,11 @@ import type {
 import { NavigatorTabIcon } from './NavigatorTabIcon.js';
 
 /*** Render the accessible unthemed fallback for one Navigator tab trigger. */
-export function NavigatorTabItem({ appearance, item, orientation }: NavigatorTabItemProps) {
-  const horizontal = orientation === 'horizontal';
-  const rail = orientation === 'rail';
+export function NavigatorTabItem({ appearance, item, presentation }: NavigatorTabItemProps) {
+  const sidebar = presentation === 'sidebar';
   const [focused, setFocused] = useState(false);
   const [hovered, setHovered] = useState(false);
+  const { glyph, minimum } = resolvePresentationGeometry(presentation);
 
   return (
     <Pressable
@@ -23,8 +24,9 @@ export function NavigatorTabItem({ appearance, item, orientation }: NavigatorTab
       accessibilityState={item.accessibilityState}
       disabled={item.disabled}
       style={(state) => [
-        horizontal ? styles.horizontalButton : styles.verticalButton,
+        styles.button,
         resolveNavigationItemStyle(appearance, focused, hovered, item, state),
+        minimum,
       ]}
       testID={`navigator-tabs-item-${item.name}`}
       onBlur={() => setFocused(false)}
@@ -36,36 +38,61 @@ export function NavigatorTabItem({ appearance, item, orientation }: NavigatorTab
       <View
         style={[
           styles.content,
-          rail ? styles.railContent : horizontal ? undefined : styles.sidebarContent,
+          presentation === 'rail'
+            ? styles.railContent
+            : sidebar
+              ? styles.sidebarContent
+              : undefined,
           appearance === undefined && item.active ? styles.activeContent : undefined,
         ]}
       >
         {item.icon === undefined ? null : (
-          <NavigatorTabIcon color={appearance?.foreground} icon={item.icon} />
+          <NavigatorTabIcon color={appearance?.foreground} defaultSize={glyph} icon={item.icon} />
         )}
-        <Text
-          numberOfLines={rail ? 2 : 1}
-          style={[
-            rail ? styles.railLabel : undefined,
-            appearance === undefined
-              ? item.active
-                ? styles.activeLabel
-                : undefined
-              : { color: appearance.foreground },
-          ]}
-        >
+        <Text style={resolveLabelStyle(appearance, item.active, presentation === 'rail')}>
           {item.label}
         </Text>
-        {item.badge ? <View style={rail ? styles.railBadge : undefined}>{item.badge}</View> : null}
+        {item.badge ? <View style={sidebar ? undefined : styles.badge}>{item.badge}</View> : null}
       </View>
     </Pressable>
   );
 }
 
+/*** Resolve the glyph size and minimum item box of one built-in presentation. */
+function resolvePresentationGeometry(presentation: NavigatorTabItemProps['presentation']) {
+  const { bottomBar, rail, sidebar } = NAVIGATION_GEOMETRY;
+  switch (presentation) {
+    case 'bottom':
+      return { glyph: bottomBar.iconSize, minimum: styles.bottom };
+    case 'rail':
+      return { glyph: rail.iconSize, minimum: styles.rail };
+    case 'sidebar':
+      return { glyph: sidebar.iconSize, minimum: styles.sidebar };
+    case 'top':
+      return { glyph: bottomBar.iconSize, minimum: styles.top };
+  }
+}
+
+/*** Resolve label emphasis, centering rail labels under their glyph. */
+function resolveLabelStyle(
+  appearance: HeadlessTabsResolvedAppearance | undefined,
+  active: boolean,
+  rail: boolean,
+) {
+  return [
+    rail ? styles.railLabel : undefined,
+    appearance === undefined
+      ? active
+        ? styles.activeLabel
+        : undefined
+      : { color: appearance.foreground },
+  ];
+}
+
 interface NavigatorTabItemProps {
   appearance: HeadlessTabsResolvedAppearance | undefined;
   item: HeadlessTabsItem;
-  orientation: 'horizontal' | 'rail' | 'sidebar';
+  presentation: 'bottom' | 'rail' | 'sidebar' | 'top';
 }
 
 /*** Resolve interactive chrome from application theme roles without introducing Navigator colors. */
@@ -89,7 +116,10 @@ function resolveNavigationItemStyle(
   return {
     ...(backgroundColor === undefined ? {} : { backgroundColor }),
     ...(focused
-      ? { borderColor: appearance.interaction.focus, borderWidth: StyleSheet.hairlineWidth }
+      ? {
+          borderColor: appearance.interaction.focus,
+          borderWidth: NAVIGATION_GEOMETRY.borderWidth,
+        }
       : {}),
   };
 }
@@ -97,17 +127,38 @@ function resolveNavigationItemStyle(
 const styles = StyleSheet.create({
   activeContent: {},
   activeLabel: { fontWeight: '700' },
+  badge: { position: 'absolute', right: 2, top: 2 },
+  bottom: {
+    flex: 1,
+    minHeight: NAVIGATION_GEOMETRY.bottomBar.minHeight,
+    minWidth: NAVIGATION_GEOMETRY.minTargetSize,
+  },
+  // The border is always reserved, so showing the focus color never moves the item.
+  button: {
+    borderColor: 'transparent',
+    borderRadius: NAVIGATION_GEOMETRY.itemRadius,
+    borderWidth: NAVIGATION_GEOMETRY.borderWidth,
+  },
   content: {
     alignItems: 'center',
-    borderRadius: 8,
-    gap: 4,
+    flexGrow: 1,
+    gap: NAVIGATION_GEOMETRY.bottomBar.iconLabelGap,
     justifyContent: 'center',
-    padding: 8,
+    paddingHorizontal: 8,
+    paddingVertical: 4,
   },
-  horizontalButton: { flex: 1 },
-  railBadge: { position: 'absolute', right: 2, top: 2 },
-  railContent: { minHeight: 64, paddingHorizontal: 2 },
+  rail: { minHeight: 64, width: '100%' },
+  railContent: { paddingHorizontal: 2 },
   railLabel: { textAlign: 'center' },
-  sidebarContent: { flexDirection: 'row', gap: 12, justifyContent: 'flex-start', minHeight: 48 },
-  verticalButton: { width: '100%' },
+  sidebar: { minHeight: NAVIGATION_GEOMETRY.sidebar.itemMinHeight, width: '100%' },
+  sidebarContent: {
+    flexDirection: 'row',
+    gap: NAVIGATION_GEOMETRY.sidebar.iconLabelGap,
+    justifyContent: 'flex-start',
+  },
+  top: {
+    flex: 1,
+    minHeight: NAVIGATION_GEOMETRY.topTabs.minHeight,
+    minWidth: NAVIGATION_GEOMETRY.minTargetSize,
+  },
 });

@@ -1,4 +1,5 @@
 import type { BottomTabBarProps } from '@react-navigation/bottom-tabs';
+import { View } from 'react-native';
 
 import type { NavigatorNode, RouteDefinition } from '@ankhorage/contracts/navigator';
 
@@ -11,6 +12,7 @@ import { resolveNavigatorIcon } from '../../../../utils/resolveNavigatorIcon.js'
 import { BuiltInTabsPresentation } from '../../../tabs/adapters/inbound/BuiltInTabsPresentation.js';
 import { NavigatorTabItem } from '../../../tabs/adapters/inbound/NavigatorTabItem.js';
 import type { resolveHeadlessTabsPresentation } from '../../../tabs/domain/resolveHeadlessTabsPresentation.js';
+import { resolveNavigationPanelStyle } from '../../../tabs/domain/resolveNavigationPanelStyle.js';
 
 /** Adapt Navigator's built-in tab presentation to isolated React Navigation state. */
 export function EmbeddedTabsPresentation({
@@ -25,32 +27,39 @@ export function EmbeddedTabsPresentation({
     .filter((route) => route.showInPrimaryNavigation !== false)
     .map((route) => createEmbeddedHeadlessTabsRoute(route, iconSourceResolver));
   return (
-    <BuiltInTabsPresentation
-      appearance={appearance}
-      presentation={presentation}
-      renderItem={(route, orientation) => {
-        const index = props.state.routes.findIndex((entry) => entry.name === route.name);
-        return (
-          <NavigatorTabItem
-            appearance={appearance}
-            item={{
-              accessibilityState: { disabled: false, selected: route.name === activeRoute },
-              active: route.name === activeRoute,
-              disabled: false,
-              href: route.href,
-              icon: route.icon,
-              label: route.label,
-              name: route.name,
-              onPress: () => {
-                if (index >= 0) props.navigation.navigate(route.name);
-              },
-            }}
-            orientation={orientation}
-          />
-        );
-      }}
-      routes={routes}
-    />
+    <View
+      style={[
+        resolveNavigationPanelStyle({ presentation, insets: props.insets }),
+        appearance === undefined ? undefined : { backgroundColor: appearance.background },
+      ]}
+    >
+      <BuiltInTabsPresentation
+        appearance={appearance}
+        presentation={presentation}
+        renderItem={(route, itemPresentation) => {
+          const index = props.state.routes.findIndex((entry) => entry.name === route.name);
+          return (
+            <NavigatorTabItem
+              appearance={appearance}
+              item={{
+                accessibilityState: { disabled: false, selected: route.name === activeRoute },
+                active: route.name === activeRoute,
+                disabled: false,
+                href: route.href,
+                icon: route.icon,
+                label: route.label,
+                name: route.name,
+                onPress: () => {
+                  if (index >= 0) props.navigation.navigate(route.name);
+                },
+              }}
+              presentation={itemPresentation}
+            />
+          );
+        }}
+        routes={routes}
+      />
+    </View>
   );
 }
 

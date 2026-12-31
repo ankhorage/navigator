@@ -3,6 +3,7 @@ import { createDrawerNavigator } from '@react-navigation/drawer';
 import { NavigationContainer, NavigationIndependentTree } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import type { ReactNode } from 'react';
+import { StyleSheet, View } from 'react-native';
 
 import type { NavigatorNode, RouteDefinition } from '@ankhorage/contracts/navigator';
 
@@ -15,7 +16,7 @@ import type {
   HeadlessTabsBrandingMediaResolver,
   HeadlessTabsThemeRoleResolver,
 } from '../../../../types/headlessTabs.js';
-import { useHydrationSafeSize } from '../../../../utils/useHydrationSafeSize.js';
+import { useContainerResponsiveSize } from '../../../../utils/useContainerResponsiveSize.js';
 import { resolveHeadlessTabsAppearance as resolveAppearance } from '../../../tabs/adapters/inbound/resolveHeadlessTabsAppearance.js';
 import { resolveHeadlessTabsPresentation } from '../../../tabs/domain/resolveHeadlessTabsPresentation.js';
 import { resolveEmbeddedInitialRoute } from '../../domain/resolveEmbeddedInitialRoute.js';
@@ -177,10 +178,8 @@ function EmbeddedHeadlessTabsNavigator({
   renderScreen: EmbeddedNavigatorScreenRenderer;
   themeRoleResolver: HeadlessTabsThemeRoleResolver | undefined;
 }) {
-  const { presentation, appearance } = resolveHeadlessTabsPresentation(
-    node,
-    useHydrationSafeSize(),
-  );
+  const { size, onLayout } = useContainerResponsiveSize();
+  const { presentation, appearance } = resolveHeadlessTabsPresentation(node, size);
   const resolvedAppearance = resolveAppearance(
     appearance,
     brandingMediaResolver,
@@ -191,27 +190,29 @@ function EmbeddedHeadlessTabsNavigator({
   const tabBarPosition =
     presentation === 'rail' || presentation === 'sidebar' ? 'left' : presentation;
   return (
-    <Tabs.Navigator
-      initialRouteName={node.initialRouteName}
-      screenOptions={{ tabBarPosition }}
-      tabBar={(props) => (
-        <EmbeddedTabsPresentation
-          appearance={resolvedAppearance}
-          iconSourceResolver={iconSourceResolver}
-          node={node}
-          presentation={presentation}
-          props={props}
-        />
-      )}
-    >
-      {renderEmbeddedTabScreens(
-        node,
-        renderScreen,
-        iconSourceResolver,
-        brandingMediaResolver,
-        themeRoleResolver,
-      )}
-    </Tabs.Navigator>
+    <View style={styles.container} onLayout={onLayout}>
+      <Tabs.Navigator
+        initialRouteName={node.initialRouteName}
+        screenOptions={{ tabBarPosition }}
+        tabBar={(props) => (
+          <EmbeddedTabsPresentation
+            appearance={resolvedAppearance}
+            iconSourceResolver={iconSourceResolver}
+            node={node}
+            presentation={presentation}
+            props={props}
+          />
+        )}
+      >
+        {renderEmbeddedTabScreens(
+          node,
+          renderScreen,
+          iconSourceResolver,
+          brandingMediaResolver,
+          themeRoleResolver,
+        )}
+      </Tabs.Navigator>
+    </View>
   );
 }
 
@@ -309,3 +310,7 @@ function EmbeddedRoute({
   }
   return renderScreen({ route, screenId: route.screenId });
 }
+
+const styles = StyleSheet.create({
+  container: { flex: 1 },
+});

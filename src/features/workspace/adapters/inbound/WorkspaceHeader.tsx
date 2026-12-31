@@ -1,5 +1,6 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { NAVIGATION_GEOMETRY } from '../../../../constants/navigationGeometry.js';
 import type { WorkspaceNavigationRoute } from '../../../../types/workspaceNavigation.js';
 import type {
   WorkspaceBranding,
@@ -77,13 +78,9 @@ function WorkspaceHeading({
 
   return (
     <View style={styles.headerTitle}>
-      <Text numberOfLines={1} style={[styles.title, text]}>
-        {route?.label ?? title}
-      </Text>
+      <Text style={[styles.title, text]}>{route?.label ?? title}</Text>
       {route?.description ? (
-        <Text numberOfLines={1} style={[styles.description, muted]}>
-          {route.description}
-        </Text>
+        <Text style={[styles.description, muted]}>{route.description}</Text>
       ) : null}
     </View>
   );
@@ -93,13 +90,18 @@ const styles = StyleSheet.create({
   header: {
     alignItems: 'center',
     borderBottomColor: '#d1d5db',
-    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomWidth: NAVIGATION_GEOMETRY.borderWidth,
     flexDirection: 'row',
     gap: 12,
-    minHeight: 60,
+    minHeight: NAVIGATION_GEOMETRY.appBar.minHeight,
     paddingHorizontal: 16,
   },
-  headerAction: { justifyContent: 'center', minHeight: 44 },
+  headerAction: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    minHeight: NAVIGATION_GEOMETRY.minTargetSize,
+    minWidth: NAVIGATION_GEOMETRY.minTargetSize,
+  },
   headerActionText: { fontSize: 14, fontWeight: '600' },
   headerTitle: { flex: 1, minWidth: 0 },
   title: { fontSize: 17, fontWeight: '700' },

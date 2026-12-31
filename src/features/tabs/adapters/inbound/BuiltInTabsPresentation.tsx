@@ -38,7 +38,7 @@ export function BuiltInTabsPresentation({
     >
       {routes.map((route) => (
         <Fragment key={route.name}>
-          {renderTabItem(route, appearance, 'horizontal', renderItem)}
+          {renderTabItem(route, appearance, presentation, renderItem)}
         </Fragment>
       ))}
     </View>
@@ -91,14 +91,14 @@ interface BuiltInTabsVerticalNavigationProps {
 function renderTabItem(
   route: HeadlessTabsRoute,
   appearance: HeadlessTabsResolvedAppearance | undefined,
-  orientation: 'horizontal' | 'rail' | 'sidebar',
+  presentation: 'bottom' | 'rail' | 'sidebar' | 'top',
   renderItem: BuiltInTabsPresentationProps['renderItem'],
 ) {
-  if (renderItem !== undefined) return renderItem(route, orientation);
+  if (renderItem !== undefined) return renderItem(route, presentation);
   return (
     <NavigatorTabTrigger
       key={route.name}
-      render={createItemRenderer(appearance, orientation)}
+      render={createItemRenderer(appearance, presentation)}
       route={route}
     />
   );
@@ -117,9 +117,7 @@ function BuiltInTabsBranding({
     >
       <Image resizeMode="contain" source={appearance.branding.source} style={styles.brandingLogo} />
       {appearance.branding.label === undefined ? null : (
-        <Text numberOfLines={1} style={{ color: appearance.foreground }}>
-          {appearance.branding.label}
-        </Text>
+        <Text style={{ color: appearance.foreground }}>{appearance.branding.label}</Text>
       )}
     </View>
   );
@@ -128,10 +126,10 @@ function BuiltInTabsBranding({
 /*** Adapt the shared item binding to Navigator's minimal standalone item chrome. */
 function createItemRenderer(
   appearance: HeadlessTabsResolvedAppearance | undefined,
-  orientation: 'horizontal' | 'rail' | 'sidebar',
+  presentation: 'bottom' | 'rail' | 'sidebar' | 'top',
 ): (item: HeadlessTabsItem) => ReactNode {
   return (item) => (
-    <NavigatorTabItem appearance={appearance} item={item} orientation={orientation} />
+    <NavigatorTabItem appearance={appearance} item={item} presentation={presentation} />
   );
 }
 
@@ -141,7 +139,7 @@ interface BuiltInTabsPresentationProps {
   routes: readonly HeadlessTabsRoute[];
   renderItem?: (
     route: HeadlessTabsRoute,
-    orientation: 'horizontal' | 'rail' | 'sidebar',
+    presentation: 'bottom' | 'rail' | 'sidebar' | 'top',
   ) => ReactNode;
 }
 
@@ -149,7 +147,7 @@ const styles = StyleSheet.create({
   branding: { alignItems: 'center', gap: 8, paddingBottom: 8 },
   brandingInline: { alignItems: 'center', flexDirection: 'row', gap: 8, paddingBottom: 8 },
   brandingLogo: { height: 32, width: 80 },
-  horizontalNavigation: { flexDirection: 'row' },
+  horizontalNavigation: { flexDirection: 'row', flexWrap: 'wrap' },
   railItems: { gap: 8, paddingHorizontal: 4, paddingVertical: 8, width: '100%' },
   sidebarItems: { gap: 8, padding: 16, width: '100%' },
   sidebarBackground: { flex: 1, minHeight: 0, width: '100%' },
