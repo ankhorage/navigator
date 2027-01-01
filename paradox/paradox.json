@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v3.20.2",
+      "value": "v3.20.3",
       "color": "cb3837"
     },
     {
@@ -2132,6 +2132,20 @@
       "path": "tests/masterDetailRouter.test.ts",
       "isEntrypoint": false,
       "dependencies": [],
+      "exports": []
+    },
+    {
+      "path": "tests/masterDetailView.fixture.tsx",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": []
+    },
+    {
+      "path": "tests/masterDetailView.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "tests/masterDetailView.fixture.tsx"
+      ],
       "exports": []
     },
     {
@@ -6688,7 +6702,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/stack/adapters/inbound/MasterDetailView.tsx",
-        "line": 16,
+        "line": 17,
+        "column": 1
+      }
+    },
+    {
+      "name": "MasterDetailLayers",
+      "description": "Update responsive layers beneath the navigator content's render-phase boundary.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/stack/adapters/inbound/MasterDetailView.tsx",
+        "line": 41,
         "column": 1
       }
     },
@@ -9992,6 +10017,11 @@
         "sourcePath": "tests/masterDetail.test.ts"
       },
       {
+        "fromPath": "tests/masterDetailView.test.ts",
+        "toPath": "tests/masterDetailView.fixture.tsx",
+        "sourcePath": "tests/masterDetailView.test.ts"
+      },
+      {
         "fromPath": "tests/navigationGeometry.test.ts",
         "toPath": "src/constants/navigationGeometry.ts",
         "sourcePath": "tests/navigationGeometry.test.ts"
@@ -12762,6 +12792,54 @@
         "toSymbol": "expect",
         "callExpression": "expect",
         "sourcePath": "tests/masterDetailRouter.test.ts"
+      },
+      {
+        "fromSymbol": "tests/masterDetailView.fixture.tsx",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "tests/masterDetailView.fixture.tsx"
+      },
+      {
+        "fromSymbol": "tests/masterDetailView.fixture.tsx",
+        "toSymbol": "MasterDetailView",
+        "callExpression": "MasterDetailView",
+        "sourcePath": "tests/masterDetailView.fixture.tsx"
+      },
+      {
+        "fromSymbol": "tests/masterDetailView.fixture.tsx",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "tests/masterDetailView.fixture.tsx"
+      },
+      {
+        "fromSymbol": "tests/masterDetailView.fixture.tsx",
+        "toSymbol": "isValidElement",
+        "callExpression": "isValidElement",
+        "sourcePath": "tests/masterDetailView.fixture.tsx"
+      },
+      {
+        "fromSymbol": "tests/masterDetailView.fixture.tsx",
+        "toSymbol": "__type",
+        "callExpression": "(content.type as (props: typeof content.props) => ReactElement)",
+        "sourcePath": "tests/masterDetailView.fixture.tsx"
+      },
+      {
+        "fromSymbol": "tests/masterDetailView.fixture.tsx",
+        "toSymbol": "__type",
+        "callExpression": "(\n      child.type as (props: typeof child.props) => ReactElement<{\n        children: ReactElement<{ children: string; pane: string }>[];\n        style: unknown[];\n      }>\n    )",
+        "sourcePath": "tests/masterDetailView.fixture.tsx"
+      },
+      {
+        "fromSymbol": "tests/masterDetailView.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "tests/masterDetailView.test.ts"
+      },
+      {
+        "fromSymbol": "tests/masterDetailView.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "tests/masterDetailView.test.ts"
       },
       {
         "fromSymbol": "tests/navigationGeometry.test.ts",
@@ -16202,13 +16280,19 @@
         "sourcePath": "src/features/stack/adapters/inbound/MasterDetailPane.tsx"
       },
       {
-        "fromSymbol": "MasterDetailView",
+        "fromSymbol": "MasterDetailLayers",
+        "toSymbol": "useTheme",
+        "callExpression": "useTheme",
+        "sourcePath": "src/features/stack/adapters/inbound/MasterDetailView.tsx"
+      },
+      {
+        "fromSymbol": "MasterDetailLayers",
         "toSymbol": "useHydrationSafeSize",
         "callExpression": "useHydrationSafeSize",
         "sourcePath": "src/features/stack/adapters/inbound/MasterDetailView.tsx"
       },
       {
-        "fromSymbol": "MasterDetailView",
+        "fromSymbol": "MasterDetailLayers",
         "toSymbol": "resolveMasterDetailLayers",
         "callExpression": "resolveMasterDetailLayers",
         "sourcePath": "src/features/stack/adapters/inbound/MasterDetailView.tsx"

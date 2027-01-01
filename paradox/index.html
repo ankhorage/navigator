@@ -405,7 +405,7 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/stack/adapters/inbound/MasterDetailView.tsx">
       src/features/stack/adapters/inbound/MasterDetailView.tsx
-      <small>1 function</small>
+      <small>2 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/stack/adapters/inbound/useNavigatorBack.ts">
@@ -804,7 +804,7 @@
       <div class="summary">
         <div><strong>63</strong><span class="muted">public exports</span></div>
         <div><strong>4</strong><span class="muted">components</span></div>
-        <div><strong>198</strong><span class="muted">modules</span></div>
+        <div><strong>200</strong><span class="muted">modules</span></div>
         <div><strong>10</strong><span class="muted">entrypoints</span></div>
       </div>
       <h3>Entrypoints</h3>
@@ -1775,6 +1775,16 @@
     <h3>tests/masterDetailRouter.test.ts</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
+    <p><strong>Exports:</strong> <span class="empty">None</span></p>
+  </article><article class="item" data-search="tests/masterDetailView.fixture.tsx">
+    <h3>tests/masterDetailView.fixture.tsx</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
+    <p><strong>Exports:</strong> <span class="empty">None</span></p>
+  </article><article class="item" data-search="tests/masterDetailView.test.ts tests/masterDetailView.fixture.tsx">
+    <h3>tests/masterDetailView.test.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>tests/masterDetailView.fixture.tsx</code></p>
     <p><strong>Exports:</strong> <span class="empty">None</span></p>
   </article><article class="item" data-search="tests/navigationGeometry.test.ts src/constants/navigationGeometry.ts src/features/tabs/domain/resolveNavigationPanelStyle.ts src/utils/resolveResponsiveSize.ts">
     <h3>tests/navigationGeometry.test.ts</h3>
@@ -4742,6 +4752,11 @@ viewport. Both presentations share routes, URLs, history and mounted screens.</p
   module_tests_masterDetail_test_ts --&gt; module_src_navigator_ts
   module_tests_masterDetailRouter_test_ts[&quot;tests/masterDetailRouter.test.ts&quot;]
   package__ankhorage_navigator -.-&gt; module_tests_masterDetailRouter_test_ts
+  module_tests_masterDetailView_fixture_tsx[&quot;tests/masterDetailView.fixture.tsx&quot;]
+  package__ankhorage_navigator -.-&gt; module_tests_masterDetailView_fixture_tsx
+  module_tests_masterDetailView_test_ts[&quot;tests/masterDetailView.test.ts&quot;]
+  package__ankhorage_navigator -.-&gt; module_tests_masterDetailView_test_ts
+  module_tests_masterDetailView_test_ts --&gt; module_tests_masterDetailView_fixture_tsx
   module_tests_navigationGeometry_test_ts[&quot;tests/navigationGeometry.test.ts&quot;]
   package__ankhorage_navigator -.-&gt; module_tests_navigationGeometry_test_ts
   module_tests_navigationGeometry_test_ts --&gt; module_src_constants_navigationGeometry_ts
@@ -5547,6 +5562,11 @@ viewport. Both presentations share routes, URLs, history and mounted screens.</p
   module_tests_masterDetail_test_ts --&gt; module_src_navigator_ts
   module_tests_masterDetailRouter_test_ts[&quot;tests/masterDetailRouter.test.ts&quot;]
   package__ankhorage_navigator -.-&gt; module_tests_masterDetailRouter_test_ts
+  module_tests_masterDetailView_fixture_tsx[&quot;tests/masterDetailView.fixture.tsx&quot;]
+  package__ankhorage_navigator -.-&gt; module_tests_masterDetailView_fixture_tsx
+  module_tests_masterDetailView_test_ts[&quot;tests/masterDetailView.test.ts&quot;]
+  package__ankhorage_navigator -.-&gt; module_tests_masterDetailView_test_ts
+  module_tests_masterDetailView_test_ts --&gt; module_tests_masterDetailView_fixture_tsx
   module_tests_navigationGeometry_test_ts[&quot;tests/navigationGeometry.test.ts&quot;]
   package__ankhorage_navigator -.-&gt; module_tests_navigationGeometry_test_ts
   module_tests_navigationGeometry_test_ts --&gt; module_src_constants_navigationGeometry_ts
@@ -5778,6 +5798,8 @@ viewport. Both presentations share routes, URLs, history and mounted screens.</p
   module_tests_index_test_ts[&quot;tests/index.test.ts&quot;]
   module_tests_masterDetail_test_ts[&quot;tests/masterDetail.test.ts&quot;]
   module_tests_masterDetailRouter_test_ts[&quot;tests/masterDetailRouter.test.ts&quot;]
+  module_tests_masterDetailView_fixture_tsx[&quot;tests/masterDetailView.fixture.tsx&quot;]
+  module_tests_masterDetailView_test_ts[&quot;tests/masterDetailView.test.ts&quot;]
   module_tests_navigationGeometry_test_ts[&quot;tests/navigationGeometry.test.ts&quot;]
   module_tests_packageBoundary_test_ts[&quot;tests/packageBoundary.test.ts&quot;]
   module_tests_publicEntrypoints_test_ts[&quot;tests/publicEntrypoints.test.ts&quot;]
@@ -6163,6 +6185,7 @@ viewport. Both presentations share routes, URLs, history and mounted screens.</p
   module_tests_masterDetail_test_ts --&gt; module_src_features_stack_domain_resolveMasterDetailLayers_ts
   module_tests_masterDetail_test_ts --&gt; module_src_features_stack_domain_resolveStackBackTarget_ts
   module_tests_masterDetail_test_ts --&gt; module_src_navigator_ts
+  module_tests_masterDetailView_test_ts --&gt; module_tests_masterDetailView_fixture_tsx
   module_tests_navigationGeometry_test_ts --&gt; module_src_constants_navigationGeometry_ts
   module_tests_navigationGeometry_test_ts --&gt; module_src_features_tabs_domain_resolveNavigationPanelStyle_ts
   module_tests_navigationGeometry_test_ts --&gt; module_src_utils_resolveResponsiveSize_ts
@@ -6374,6 +6397,8 @@ viewport. Both presentations share routes, URLs, history and mounted screens.</p
   module_tests_index_test_ts[&quot;tests/index.test.ts&quot;]
   module_tests_masterDetail_test_ts[&quot;tests/masterDetail.test.ts&quot;]
   module_tests_masterDetailRouter_test_ts[&quot;tests/masterDetailRouter.test.ts&quot;]
+  module_tests_masterDetailView_fixture_tsx[&quot;tests/masterDetailView.fixture.tsx&quot;]
+  module_tests_masterDetailView_test_ts[&quot;tests/masterDetailView.test.ts&quot;]
   module_tests_navigationGeometry_test_ts[&quot;tests/navigationGeometry.test.ts&quot;]
   module_tests_packageBoundary_test_ts[&quot;tests/packageBoundary.test.ts&quot;]
   module_tests_publicEntrypoints_test_ts[&quot;tests/publicEntrypoints.test.ts&quot;]
@@ -6759,6 +6784,7 @@ viewport. Both presentations share routes, URLs, history and mounted screens.</p
   module_tests_masterDetail_test_ts --&gt; module_src_features_stack_domain_resolveMasterDetailLayers_ts
   module_tests_masterDetail_test_ts --&gt; module_src_features_stack_domain_resolveStackBackTarget_ts
   module_tests_masterDetail_test_ts --&gt; module_src_navigator_ts
+  module_tests_masterDetailView_test_ts --&gt; module_tests_masterDetailView_fixture_tsx
   module_tests_navigationGeometry_test_ts --&gt; module_src_constants_navigationGeometry_ts
   module_tests_navigationGeometry_test_ts --&gt; module_src_features_tabs_domain_resolveNavigationPanelStyle_ts
   module_tests_navigationGeometry_test_ts --&gt; module_src_utils_resolveResponsiveSize_ts
@@ -6972,6 +6998,8 @@ viewport. Both presentations share routes, URLs, history and mounted screens.</p
   module_tests_index_test_ts[&quot;tests/index.test.ts&quot;]
   module_tests_masterDetail_test_ts[&quot;tests/masterDetail.test.ts&quot;]
   module_tests_masterDetailRouter_test_ts[&quot;tests/masterDetailRouter.test.ts&quot;]
+  module_tests_masterDetailView_fixture_tsx[&quot;tests/masterDetailView.fixture.tsx&quot;]
+  module_tests_masterDetailView_test_ts[&quot;tests/masterDetailView.test.ts&quot;]
   module_tests_navigationGeometry_test_ts[&quot;tests/navigationGeometry.test.ts&quot;]
   module_tests_packageBoundary_test_ts[&quot;tests/packageBoundary.test.ts&quot;]
   module_tests_publicEntrypoints_test_ts[&quot;tests/publicEntrypoints.test.ts&quot;]
@@ -7334,6 +7362,8 @@ viewport. Both presentations share routes, URLs, history and mounted screens.</p
   module_tests_index_test_ts[&quot;tests/index.test.ts&quot;]
   module_tests_masterDetail_test_ts[&quot;tests/masterDetail.test.ts&quot;]
   module_tests_masterDetailRouter_test_ts[&quot;tests/masterDetailRouter.test.ts&quot;]
+  module_tests_masterDetailView_fixture_tsx[&quot;tests/masterDetailView.fixture.tsx&quot;]
+  module_tests_masterDetailView_test_ts[&quot;tests/masterDetailView.test.ts&quot;]
   module_tests_navigationGeometry_test_ts[&quot;tests/navigationGeometry.test.ts&quot;]
   module_tests_packageBoundary_test_ts[&quot;tests/packageBoundary.test.ts&quot;]
   module_tests_publicEntrypoints_test_ts[&quot;tests/publicEntrypoints.test.ts&quot;]
@@ -8699,9 +8729,13 @@ viewport. Both presentations share routes, URLs, history and mounted screens.</p
       <h2>src/features/stack/adapters/inbound/MasterDetailView.tsx</h2>
       <article class="item" data-search="MasterDetailView src/features/stack/adapters/inbound/MasterDetailView.tsx Render every active route as its own bounded layer. Covered layers stay mounted, so list position,&#10;query and filters survive detail, back and resize; screens keep owning their scrolling.">
     <h3>MasterDetailView</h3>
-    <p class="muted"><code>src/features/stack/adapters/inbound/MasterDetailView.tsx:16:1</code></p>
+    <p class="muted"><code>src/features/stack/adapters/inbound/MasterDetailView.tsx:17:1</code></p>
     <p>Render every active route as its own bounded layer. Covered layers stay mounted, so list position,
 query and filters survive detail, back and resize; screens keep owning their scrolling.</p>
+</article><article class="item" data-search="MasterDetailLayers src/features/stack/adapters/inbound/MasterDetailView.tsx Update responsive layers beneath the navigator content&#39;s render-phase boundary.">
+    <h3>MasterDetailLayers</h3>
+    <p class="muted"><code>src/features/stack/adapters/inbound/MasterDetailView.tsx:41:1</code></p>
+    <p>Update responsive layers beneath the navigator content&#39;s render-phase boundary.</p>
 </article>
     </section>
   </section><section id="view-src-features-stack-adapters-inbound-usenavigatorback-ts" class="view" data-view="src/features/stack/adapters/inbound/useNavigatorBack.ts" hidden>

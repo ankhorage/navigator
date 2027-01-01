@@ -1,5 +1,11 @@
 # @ankhorage/navigator
 
+## 3.20.3
+
+### Patch Changes
+
+- f9fe521: Fix master-detail resize lifecycle and empty detail surface
+
 ## 3.20.2
 
 ### Patch Changes

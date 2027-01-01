@@ -764,6 +764,11 @@ graph TD
   module_tests_masterDetail_test_ts --> module_src_navigator_ts
   module_tests_masterDetailRouter_test_ts["tests/masterDetailRouter.test.ts"]
   package__ankhorage_navigator -.-> module_tests_masterDetailRouter_test_ts
+  module_tests_masterDetailView_fixture_tsx["tests/masterDetailView.fixture.tsx"]
+  package__ankhorage_navigator -.-> module_tests_masterDetailView_fixture_tsx
+  module_tests_masterDetailView_test_ts["tests/masterDetailView.test.ts"]
+  package__ankhorage_navigator -.-> module_tests_masterDetailView_test_ts
+  module_tests_masterDetailView_test_ts --> module_tests_masterDetailView_fixture_tsx
   module_tests_navigationGeometry_test_ts["tests/navigationGeometry.test.ts"]
   package__ankhorage_navigator -.-> module_tests_navigationGeometry_test_ts
   module_tests_navigationGeometry_test_ts --> module_src_constants_navigationGeometry_ts
