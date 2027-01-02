@@ -1,6 +1,6 @@
 {
   "name": "@ankhorage/navigator",
-  "version": "3.20.3",
+  "version": "3.20.4",
   "description": "Standalone manifest-driven navigator capability for Expo Router across React Native and React Native Web.",
   "keywords": [
     "ankhorage",

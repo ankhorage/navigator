@@ -1,5 +1,11 @@
 # @ankhorage/navigator
 
+## 3.20.4
+
+### Patch Changes
+
+- 5a231f9: Render the authored `sidebarBackground` artwork behind both the rail and the full sidebar of the built-in Headless Tabs presentations. Bottom and top bars are unchanged.
+
 ## 3.20.3
 
 ### Patch Changes

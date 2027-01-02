@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v3.20.3",
+      "value": "v3.20.4",
       "color": "cb3837"
     },
     {
@@ -7148,7 +7148,7 @@
     },
     {
       "name": "BuiltInTabsVerticalNavigation",
-      "description": "Render the scrollable Navigator rail or sidebar, including sidebar-only branding.",
+      "description": "Render the scrollable rail or sidebar over shared decorative artwork, with sidebar-only branding.",
       "see": [],
       "security": [],
       "sourceLocation": {
@@ -11787,12 +11787,6 @@
       },
       {
         "fromSymbol": "tests/builtInTabsPresentation.test.ts",
-        "toSymbol": "test",
-        "callExpression": "test",
-        "sourcePath": "tests/builtInTabsPresentation.test.ts"
-      },
-      {
-        "fromSymbol": "tests/builtInTabsPresentation.test.ts",
         "toSymbol": "renderVerticalNavigation",
         "callExpression": "renderVerticalNavigation",
         "sourcePath": "tests/builtInTabsPresentation.test.ts"
@@ -11813,6 +11807,12 @@
         "fromSymbol": "tests/builtInTabsPresentation.test.ts",
         "toSymbol": "BuiltInTabsPresentation",
         "callExpression": "BuiltInTabsPresentation",
+        "sourcePath": "tests/builtInTabsPresentation.test.ts"
+      },
+      {
+        "fromSymbol": "tests/builtInTabsPresentation.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
         "sourcePath": "tests/builtInTabsPresentation.test.ts"
       },
       {
