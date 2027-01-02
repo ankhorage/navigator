@@ -82,22 +82,27 @@ const appearance = {
   sidebarBackground: { uri: 'artwork' },
 };
 
-test('fills the sidebar panel with artwork behind the scrollable items', () => {
-  const background = renderVerticalNavigation('sidebar');
+test.each(['rail', 'sidebar'] as const)(
+  'fills the %s panel with artwork behind the scrollable items',
+  (presentation) => {
+    const background = renderVerticalNavigation(presentation);
 
-  expect(background.type).toBe(ImageBackground);
-  expect(background.props).toMatchObject({
-    source: { uri: 'artwork' },
-    style: { flex: 1, minHeight: 0, width: '100%' },
-  });
-  expect(findElement(background, ScrollView)?.props).toMatchObject({
-    accessibilityRole: 'tablist',
-    testID: 'navigator-tabs-sidebar',
-  });
-});
+    expect(background.type).toBe(ImageBackground);
+    expect(background.props).toMatchObject({
+      source: { uri: 'artwork' },
+      style: { flex: 1, minHeight: 0, width: '100%' },
+    });
+    expect(findElement(background, ScrollView)?.props).toMatchObject({
+      accessibilityRole: 'tablist',
+      testID: `navigator-tabs-${presentation}`,
+    });
+  },
+);
 
-test('omits sidebar artwork from the rail', () => {
-  expect(renderVerticalNavigation('rail').type).toBe(ScrollView);
+test.each(['bottom', 'top'] as const)('keeps the %s bar free of artwork', (presentation) => {
+  const navigation = BuiltInTabsPresentation({ appearance, presentation, routes: [] });
+
+  expect(findElement(navigation, ImageBackground)).toBeUndefined();
 });
 
 test('contains wide and square branding logos within the sidebar image area', () => {

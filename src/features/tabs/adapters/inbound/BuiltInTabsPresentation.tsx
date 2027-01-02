@@ -45,7 +45,7 @@ export function BuiltInTabsPresentation({
   );
 }
 
-/*** Render the scrollable Navigator rail or sidebar, including sidebar-only branding. */
+/*** Render the scrollable rail or sidebar over shared decorative artwork, with sidebar-only branding. */
 function BuiltInTabsVerticalNavigation({
   appearance,
   presentation,
@@ -72,9 +72,9 @@ function BuiltInTabsVerticalNavigation({
       {items}
     </ScrollView>
   );
-  if (presentation !== 'sidebar' || appearance?.sidebarBackground === undefined) return navigation;
+  if (appearance?.sidebarBackground === undefined) return navigation;
   return (
-    <ImageBackground source={appearance.sidebarBackground} style={styles.sidebarBackground}>
+    <ImageBackground source={appearance.sidebarBackground} style={styles.verticalBackground}>
       {navigation}
     </ImageBackground>
   );
@@ -150,6 +150,6 @@ const styles = StyleSheet.create({
   horizontalNavigation: { flexDirection: 'row', flexWrap: 'wrap' },
   railItems: { gap: 8, paddingHorizontal: 4, paddingVertical: 8, width: '100%' },
   sidebarItems: { gap: 8, padding: 16, width: '100%' },
-  sidebarBackground: { flex: 1, minHeight: 0, width: '100%' },
+  verticalBackground: { flex: 1, minHeight: 0, width: '100%' },
   verticalNavigation: { flex: 1, minHeight: 0, width: '100%' },
 });
